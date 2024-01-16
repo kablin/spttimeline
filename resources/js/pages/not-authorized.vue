@@ -1,0 +1,68 @@
+<script setup>
+import page401 from '@images/pages/401.png'
+import miscMaskDark from '@images/pages/misc-mask-dark.png'
+import miscMaskLight from '@images/pages/misc-mask-light.png'
+import { useGenerateImageVariant } from '@core/composable/useGenerateImageVariant'
+import { initialAbility } from '@/plugins/casl/ability'
+import { useAppAbility } from '@/plugins/casl/useAppAbility'
+const router = useRouter()
+const ability = useAppAbility()
+const authThemeMask = useGenerateImageVariant(miscMaskLight, miscMaskDark)
+
+
+const logout = () => {
+
+  // Remove "userData" from localStorage
+  localStorage.removeItem('userData')
+
+  // Remove "accessToken" from localStorage
+  localStorage.removeItem('accessToken')
+  router.push('/login').then(() => {
+
+    // Remove "userAbilities" from localStorage
+    localStorage.removeItem('userAbilities')
+
+    // Reset ability to initial ability
+    ability.update(initialAbility)
+  })
+}
+
+
+</script>
+
+<template>
+  <div class="misc-wrapper">
+    <div class="misc-center-content text-center mb-12">
+      <!-- 👉 Title and subtitle -->
+      <h4 class="text-h4 font-weight-medium mb-3">
+        Вы не авторизованы 🔐
+      </h4>
+      <p>У вас нет разрешения на доступ к этой странице</p>
+      <VBtn :to="{ name: 'testresults' }">
+        Домой
+      </VBtn>
+
+    </div>
+
+    <VBtn class=" mb-5" @click="logout">
+      Выйти из системы
+    </VBtn>
+    <!-- 👉 Image -->
+    <div class="misc-avatar w-100 text-center">
+      <VImg max-width="371" src="/images/login.png" alt="Coming Soon" class="mx-auto" />
+    </div>
+
+    <VImg :src="authThemeMask" class="misc-footer-img d-none d-md-block" />
+  </div>
+</template>
+
+<style lang="scss">
+@use "@core-scss/template/pages/misc.scss";
+</style>
+
+<route lang="yaml">
+meta:
+  layout: blank
+  action: read
+  subject: Auth
+</route>

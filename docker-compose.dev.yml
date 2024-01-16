@@ -1,0 +1,111 @@
+version: '3'
+services:
+  db:
+    image: postgres:15.3-alpine
+    container_name: spttest-db
+    command: postgres -c log_min_duration_statement=3000
+    shm_size: 512m
+    volumes:
+      - ./docker/db/:/var/lib/postgresql/data
+    restart: unless-stopped
+    environment:
+      - TZ=Europe/Moscow
+      - POSTGRES_DB=spt
+      - POSTGRES_USER=spt
+      - POSTGRES_PASSWORD="${DB_PASSWORD}"
+    ports:
+      - '61006:5432'
+    logging: &log_settings
+      driver: json-file
+      options:
+        tag: "{{.ImageName}}|{{.Name}}|{{.ImageFullID}}|{{.FullID}}"
+ 
+
+  redis:
+    image: redis:7.0.10
+    container_name: spttest-redis
+    restart: unless-stopped
+    environment:
+      - TZ=Europe/Moscow
+    logging: *log_settings
+  
+
+  spt2nginx:
+    container_name: spt2nginx
+    depends_on:
+      - spt2fpm
+    build:
+      context: ./
+      dockerfile: docker/nginx.docker
+
+    volumes:
+      - ./:/var/www
+    ports:
+      - "448:443"
+      - "80:80"
+
+
+
+  spt2fpm:
+   # network_mode: host
+    container_name: spt2fpm
+    depends_on:
+      - db
+    build:
+      context: ./
+      args:
+        USER_ID: ${USER_ID:-0}
+        GROUP_ID: ${GROUP_ID:-0}
+      dockerfile: docker/php-fpm.docker
+     # network: host
+    volumes:
+      - ./:/var/www
+    environment:
+      - "DB_PORT=5432"
+      - "DB_HOST=db"
+
+
+  spt2-adminer:
+    image: adminer
+    restart: always
+    ports:
+      - 5088:8080
+
+
+  spt2-node:
+    image: node:20
+    tty: true
+    working_dir: /var/www
+    volumes:
+      - ./:/var/www
+    ports:
+      - "8000:8000"
+      - "5173:5173"
+
+  spt2-cli:
+    container_name: spt2-cli
+    #network_mode: host
+    restart: always
+    build:
+      context: ./
+      args:
+        USER_ID: ${USER_ID:-0}
+        GROUP_ID: ${GROUP_ID:-0}
+      dockerfile: php-cli.docker
+      #network: host
+    volumes:
+        - ./:/var/www
+        - ./docker/composer:/var/composer
+    tty: true
+    environment:
+        - "DB_PORT=5432"
+        - "DB_HOST=db"
+        - "COMPOSER_MEMORY_LIMIT=-1"
+    depends_on:
+        - db
+    ports:
+      - "7010:8000"
+
+
+
+

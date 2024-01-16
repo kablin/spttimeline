@@ -1,0 +1,78 @@
+name: Deploy DEV
+
+on:
+  push:
+    branches:
+      - main
+  #   paths:
+  #     - '**.php'
+  # pull_request:
+  #   paths:
+  #     - '**.php'
+
+jobs:
+  deploy-dev:
+    runs-on: self-hosted
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v3
+
+      - name: Install PHP
+        run: |
+          if ! command -v php &> /dev/null
+          then
+            echo "–––––––– PHP is not installed ––––––––"
+            # apt update
+            add-apt-repository -y ppa:ondrej/php
+            apt install -y php8.2 --no-install-recommends
+            rm -rf /var/lib/apt/lists/*
+          else
+            echo "–––––––– PHP is already installed ––––––––"
+          fi
+        
+      - name: Print PHP Version
+        run: php -v
+
+      - name: PHP Lint
+        run: |
+          echo ""
+          echo "–––––––– PHP syntax check ––––––––"
+          cp /dev/null errors.txt
+          files=$(find . -type f -name "*.php")
+          for file in $files; do
+            echo "✓ $file"
+            php -l "$file" | grep -v "No syntax errors detected" >> errors.txt || true
+          done
+
+          echo ""
+          if [ -s errors.txt ]; then
+            echo "–––––––– Errors were found in the following files ––––––––"
+            cat errors.txt | sed 's/Errors parsing //'
+            exit 1
+          else
+            echo "–––––––– No errors found! ––––––––"
+          fi
+          rm errors.txt
+
+      - name: Print SFTP Hostname
+        run: sshpass -p "${{ secrets.DEV_SFTP_PASSWORD }}" ssh -o stricthostkeychecking=no www-data@${{ secrets.DEV_SFTP_IP }} -p${{ secrets.DEV_SFTP_PORT }} 'echo $HOSTNAME;'
+
+      - name: Copy Files
+        run: |
+          if [ -d "../html" ]; then
+            rm -rf ../html
+          fi
+          mkdir ../html
+          cp -r ../spt/. ../html
+          
+          rm -rf ../html/.github
+          rm -rf ../html/.git
+          
+          sshpass -p "${{ secrets.DEV_SFTP_PASSWORD }}" scp -P ${{ secrets.DEV_SFTP_PORT }} -r ../html www-data@${{ secrets.DEV_SFTP_IP }}:/var/www/
+          sshpass -p "${{ secrets.DEV_SFTP_PASSWORD }}" ssh -o stricthostkeychecking=no www-data@${{ secrets.DEV_SFTP_IP }} -p${{ secrets.DEV_SFTP_PORT }} '/bin/bash -lc "cd /var/www/html/ && ls -l"'
+
+      - name: Database Migrations
+        run: sshpass -p "${{ secrets.DEV_SFTP_PASSWORD }}" ssh -o stricthostkeychecking=no www-data@${{ secrets.DEV_SFTP_IP }} -p${{ secrets.DEV_SFTP_PORT }} '/bin/bash -lc "cd /var/www/html/ && ls -l database/migrations/ && php artisan migrate && composer install && php artisan route:cache && php artisan config:cache && php artisan config:clear"'
+
+      - name: Build
+        run: sshpass -p "${{ secrets.DEV_SFTP_PASSWORD }}" ssh -o stricthostkeychecking=no www-data@${{ secrets.DEV_SFTP_IP }} -p${{ secrets.DEV_SFTP_PORT }} '/bin/bash -lc "cd /var/www/html/ && ls -l && yarn && yarn build"'

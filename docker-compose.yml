@@ -1,0 +1,69 @@
+version: "3"
+
+services:
+    spt-db:
+      container_name: spt-db
+      image: postgres
+      restart: always
+      environment:
+         POSTGRES_PASSWORD:  "${DB_PASSWORD}"
+      volumes:
+        - ./docker/db/:/var/lib/postgresql/data
+      ports:
+        - '5532:5432'
+      networks:
+        - spt
+
+
+    spt-adminer:
+      image: adminer
+      restart: always
+      ports:
+        - 5088:8080
+      networks:
+        - spt
+
+
+    spt-node:
+      image: node:20
+      tty: true
+      networks:
+        - spt
+      working_dir: /var/www
+      volumes:
+        - ./:/var/www
+      ports:
+        - "8000:8000"
+        - "5173:5173"
+
+
+
+    spt-cli:
+      container_name: spt-cli
+      restart: always
+      build:
+        context: ./
+        args:
+          USER_ID: ${USER_ID:-0}
+          GROUP_ID: ${GROUP_ID:-0}
+        dockerfile: php-cli.docker
+      volumes:
+          - ./:/var/www
+          - ./docker/composer:/var/composer
+      tty: true
+      environment:
+          - "DB_PORT=5432"
+          - "DB_HOST=spt-db"
+          - "COMPOSER_MEMORY_LIMIT=-1"
+      depends_on:
+          - spt-db
+      networks:
+          - spt
+      ports:
+        - "7777:8000"
+
+
+
+networks:
+    spt:
+        driver: bridge
