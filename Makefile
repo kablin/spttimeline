@@ -14,14 +14,14 @@
 
 
 
-up-swarm: 
-	docker compose -f docker-compose.dev.yml  up -d
+up: 
+	docker-compose -f docker-compose.dev.yml  up -d
 
 
 
-down-swarm:
+down:
 
-	docker compose -f docker-compose.dev.yml stop ${service}
+	docker-compose -f docker-compose.dev.yml stop ${service}
 
 
 null:
@@ -45,15 +45,11 @@ docker-build-no-deps:
 docker-log:
 	docker compose  logs ${service}
 
-php:
-	docker compose  exec spt-cli bash
 
 queue-restart:
 	docker compose  exec -u root -T php-fpm supervisorctl restart queue
 
 
-node:
-	docker compose exec spt-node bash
 
 
 dev:
@@ -61,15 +57,15 @@ dev:
 
 
 
-php-swarm:
-	docker compose  exec spt2-cli bash
+php:
+	docker-compose  -f docker-compose.dev.yml exec spt2-cli bash
 
-node-swarm:     
-	docker compose  exec spt2-node bash
+node:     
+	docker-compose  -f docker-compose.dev.yml exec spt2-node bash
 
 
 
-rnginx:   docker compose -f docker-compose.dev.yml up   -d --no-deps --build spt2nginx
+nginx:   docker-compose -f docker-compose.dev.yml up   -d --no-deps --build spt2nginx
 
 
 

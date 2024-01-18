@@ -1,3 +1,4 @@
+
 version: '3'
 services:
   db:
@@ -12,13 +13,15 @@ services:
       - TZ=Europe/Moscow
       - POSTGRES_DB=spt
       - POSTGRES_USER=spt
-      - POSTGRES_PASSWORD="${DB_PASSWORD}"
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
     ports:
       - '61006:5432'
     logging: &log_settings
       driver: json-file
       options:
         tag: "{{.ImageName}}|{{.Name}}|{{.ImageFullID}}|{{.FullID}}"
+    networks:
+      - my-net
  
 
   redis:
@@ -28,6 +31,8 @@ services:
     environment:
       - TZ=Europe/Moscow
     logging: *log_settings
+    networks:
+      - my-net
   
 
   spt2nginx:
@@ -43,6 +48,8 @@ services:
     ports:
       - "448:443"
       - "80:80"
+    networks:
+      - my-net
 
 
 
@@ -63,6 +70,8 @@ services:
     environment:
       - "DB_PORT=5432"
       - "DB_HOST=db"
+    networks:
+      - my-net
 
 
   spt2-adminer:
@@ -70,6 +79,8 @@ services:
     restart: always
     ports:
       - 5088:8080
+    networks:
+      - my-net
 
 
   spt2-node:
@@ -81,6 +92,8 @@ services:
     ports:
       - "8000:8000"
       - "5173:5173"
+    networks:
+      - my-net
 
   spt2-cli:
     container_name: spt2-cli
@@ -105,7 +118,14 @@ services:
         - db
     ports:
       - "7010:8000"
+    networks:
+      - my-net
 
 
 
 
+networks:
+  my-net:
+    driver: bridge
+    driver_opts:
+      com.docker.network.driver.mtu: 1450
