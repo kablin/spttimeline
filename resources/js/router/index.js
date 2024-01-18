@@ -27,6 +27,10 @@ const router = createRouter({
       redirect: () => ({ name: 'pages-user-profile-tab', params: { tab: 'profile' } }),
     },
     {
+      path: '/course',
+      redirect: () => ({ name: 'course' }),
+    },
+    {
       path: '/pages/account-settings',
       redirect: () => ({ name: 'pages-account-settings-tab', params: { tab: 'account' } }),
     },
@@ -66,6 +70,8 @@ router.beforeEach(to => {
     localStorage.removeItem('accessToken')
     localStorage.removeItem('userAbilities')
   }
+
+  
 
   if (canNavigate(to)) {
  

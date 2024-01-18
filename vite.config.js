@@ -20,6 +20,7 @@ export default defineConfig({
       // host: '127.0.0.1',
       //host: process.env.VUE_APP_HOST || '127.0.0.1',
       host: '127.0.0.1',
+     // port: 5183,
       // host: process.env.VUE_APP_HOST,
     },
 
@@ -845,6 +846,19 @@ export default defineConfig({
           },
 
         },
+
+        {
+          path: '/course',
+          name: 'course',
+          component: '/resources/js/pages/course.vue',
+          meta: {
+            action: 'read',
+            subject: 'Testing',
+          },
+
+        },
+
+
 
         // Email label
         {

@@ -12,10 +12,10 @@ function goLogin(data) {
 
 
 <template>
-  <v-app-bar class="top-menu d-flex">
+  <v-app-bar class="top-menu " scroll-behavior="hide"   density="compact"  scroll-threshold="30" >
     <VImg max-width="44" src="/images/logosmall.svg" class="ms-5 " />
 
-    <VBtn v-if="router.currentRoute.value.name === 'home' || router.currentRoute.value.name === 'profile'" variant="flat"
+    <VBtn v-if="router.currentRoute.value.name === 'home' || router.currentRoute.value.name === 'course'" variant="flat"
       class="ms-auto me-3 text-capitalize" color="success" @click="goLogin"> Авторизация </VBtn>
   </v-app-bar>
 </template>
