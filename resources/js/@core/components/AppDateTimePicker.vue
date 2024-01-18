@@ -2,8 +2,8 @@
 import FlatPickr from 'vue-flatpickr-component'
 import { useTheme } from 'vuetify'
 import {
-  filterFieldProps,
-// makeVFieldProps,
+//  filterFieldProps,
+ makeVFieldProps,
 } from 'vuetify/lib/components/VField/VField'
 import {
   filterInputProps,
