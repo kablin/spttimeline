@@ -3,7 +3,7 @@ import FlatPickr from 'vue-flatpickr-component'
 import { useTheme } from 'vuetify'
 import {
   filterFieldProps,
-  makeVFieldProps,
+// makeVFieldProps,
 } from 'vuetify/lib/components/VField/VField'
 import {
   filterInputProps,
@@ -18,10 +18,10 @@ const props = defineProps({
     density: 'compact',
     hideDetails: 'auto',
   }),
-  ...makeVFieldProps({
+/*  ...makeVFieldProps({
     variant: 'outlined',
     color: 'primary',
-  }),
+  }),*/
 })
 
 const emit = defineEmits([
