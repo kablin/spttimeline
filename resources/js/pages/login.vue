@@ -143,7 +143,7 @@ const login = () => {
     localStorage.setItem('userData', JSON.stringify(userData_))
 
     // Redirect to `to` query if exist or redirect to index route
-    router.replace(route.query.to ? String(route.query.to) : '/apps/testresults')
+    router.replace(route.query.to ? String(route.query.to) : '/apps/access/index')
 
   }).catch(e => {
     const { errors: formErrors } = e.response.data

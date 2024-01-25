@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\spt_doljn;
+
 use App\Models\spt_users;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -102,36 +102,8 @@ class UserController extends Controller
         return json_encode($data);
           }
 
-    public function UpdateUserPosts(Request $request)//, $id
-    {
-        $UserPost = spt_doljn::find($request->input('spt_doljn_id'));
-        $UserPost->spt_doljn_name = $request->input('spt_doljn_name');
-        $UserPost->spt_doljn_status = $request->input('spt_doljn_status');
-        $UserPost->spt_doljn_comment = $request->input('spt_doljn_comment');
 
 
-        $UserPost->update();
-        $data['status'] = 'Данные о должности обновлены успешно';
-        return json_encode($data);
-    }
-    public function DeleteUserPosts(Request $request)
-    {
-        $UserPost = spt_doljn::find($request->input('spt_doljn_id'));
-        $UserPost->delete();
-        $data['status'] = 'Должность успешно удалена';
-        return json_encode($data);
-    }
-    public function storeUserPosts(Request $request)
-    {
-        $UserPost = new spt_doljn;
-        $UserPost->spt_doljn_name = $request->input('spt_doljn_name');
-        $UserPost->spt_doljn_status = $request->input('spt_doljn_status');
-        $UserPost->spt_doljn_comment = $request->input('spt_doljn_comment');
-        $UserPost->save();
-        $data['status'] = 'Новая должность добавлена успешно';
-        return json_encode($data);
-
-    }
 
     public function getUserList(Request $request)
     {
@@ -163,11 +135,11 @@ class UserController extends Controller
         $currentPage = $request->get('currentPage') ;
         $perPage = $request->get('perPage');
         $q= $request->get('q');
-        $data = User::select('email','name','spt_users_type','spt_users_type_name as spt_users_type_txt','spt_user_id','spt_user_comment','spt_user_mobile','spt_spr_status_name as spt_users_status_txt','msk_oo_name as spt_oo_id_txt', 'spt_oo_id','spt_users_status')
+        $data = User::select('email','name','spt_users_type','spt_users_type_name as spt_users_type_txt','spt_user_id','spt_user_comment','spt_user_mobile','spt_spr_status_name as spt_users_status_txt','spt_users_status')
         //->where('spt_users_status',1)
             ->LEFTJoin('spt_spr_status', 'spt_users.spt_users_status', '=', 'spt_spr_status.spt_spr_status_id')
-            ->LEFTJoin('spt_users_type', 'spt_users.spt_users_type', '=', 'spt_users_type.spt_users_type_id')
-            ->LEFTJoin('msk_oo', 'spt_users.spt_oo_id', '=', 'msk_oo.msk_oo_id');
+            ->LEFTJoin('spt_users_type', 'spt_users.spt_users_type', '=', 'spt_users_type.spt_users_type_id');
+            
                  if (!is_null($q)) $data =$data ->where('name','ILIKE',"%{$q}%");
            $data=$data ->orderby('name')
             ->paginate($perPage,['*'],null,$currentPage);

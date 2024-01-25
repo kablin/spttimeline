@@ -3,7 +3,7 @@ version: '3'
 services:
   db:
     image: postgres:15.3-alpine
-    container_name: spttest-db
+    container_name: spttimeline-db
     command: postgres -c log_min_duration_statement=3000
     shm_size: 512m
     volumes:
@@ -26,7 +26,7 @@ services:
 
   redis:
     image: redis:7.0.10
-    container_name: spttest-redis
+    container_name: spttimeline-redis
     restart: unless-stopped
     environment:
       - TZ=Europe/Moscow
@@ -36,7 +36,7 @@ services:
   
 
   spt2nginx:
-    container_name: spt2nginx
+    container_name: sptspttimeline-nginx
     depends_on:
       - spt2fpm
     build:
@@ -47,7 +47,7 @@ services:
       - ./:/var/www
     ports:
       - "448:443"
-      - "80:80"
+      - "98:80"
     networks:
       - my-net
 
@@ -55,7 +55,7 @@ services:
 
   spt2fpm:
    # network_mode: host
-    container_name: spt2fpm
+    container_name: spttimeline-fpm
     depends_on:
       - db
     build:
@@ -91,12 +91,12 @@ services:
       - ./:/var/www
     ports:
       - "8000:8000"
-      - "5173:5173"
+      - "5183:5183"
     networks:
       - my-net
 
   spt2-cli:
-    container_name: spt2-cli
+    container_name: spttimeline-cli
     #network_mode: host
     restart: always
     build:
@@ -127,5 +127,5 @@ services:
 networks:
   my-net:
     driver: bridge
-    driver_opts:
-      com.docker.network.driver.mtu: 1450
+    
+      

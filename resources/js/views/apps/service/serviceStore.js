@@ -32,11 +32,7 @@ export const useServiceStore = defineStore('serviceStore', {
       return x
     },
 
-    async getLogTable() {
-      const x = await axios.get('/apps/nuke/index')
 
-      return x
-    },
 
   },
 })

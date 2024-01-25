@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\spt_access;
 use App\Models\spt_users_oo;
 use App\Models\User;
-use App\Models\spt_doljn;
+
 use App\Models\spt_login;
 use App\Notifications\GrandAccessNotification;
 use Illuminate\Http\Request;
@@ -106,13 +106,12 @@ class AccessController extends Controller
         $perPage = $request->get('perPage');
         $q= $request->get('q');
      //   $data = DB::table('spt_access')
-        $data = spt_access::select('spt_access_id', 'spt_access_name', 'spt_access_post','spt_doljn.spt_doljn_name as spt_access_post_txt', 'spt_access_date', 'spt_access_email', 'spt_access_comment', 'spt_access_status','spt_spr_access_status_name as spt_access_status_txt','spt_access_confirm','msk_oo_name as spt_access_oo_id_txt','okrug_name',DB::raw('COALESCE(spt_access_oo_id,0) as spt_access_oo_id'),DB::raw('COALESCE(spt_access_user_id,0) as spt_access_user_id') ) // DB::raw('COALESCE(okrug_name, -) as okrug_name_txt')
-            ->LEFTJOIN('msk_oo', 'spt_access.spt_access_oo_id', '=', 'msk_oo.msk_oo_id')
-            ->LEFTJOIN( 'msk_okrug',  'msk_oo.id_msk_okrug','msk_okrug.id_okrn')
-            ->LEFTJOIN('spt_spr_access_status', 'spt_access.spt_access_status', '=', 'spt_spr_access_status.spt_spr_access_status_id')
-            ->LEFTJOIN('spt_doljn', 'spt_access.spt_access_post', '=', 'spt_doljn.spt_doljn_id');
+        $data = spt_access::select('spt_access_id', 'spt_access_name', 'spt_access_post', 'spt_access_date', 'spt_access_email', 'spt_access_comment', 'spt_access_status','spt_spr_access_status_name as spt_access_status_txt','spt_access_confirm',DB::raw('COALESCE(spt_access_oo_id,0) as spt_access_oo_id'),DB::raw('COALESCE(spt_access_user_id,0) as spt_access_user_id') ) 
+           
+            ->LEFTJOIN('spt_spr_access_status', 'spt_access.spt_access_status', '=', 'spt_spr_access_status.spt_spr_access_status_id');
+           
            // ->where ('spt_access_id','!=', '')
-               if (!is_null($q)) $data =$data ->where('spt_access_name','ILIKE',"%{$q}%")->orWhere('msk_oo_name','ILIKE',"%{$q}%")->orWhere('okrug_name','ILIKE',"%{$q}%");
+               if (!is_null($q)) $data =$data ->where('spt_access_name','ILIKE',"%{$q}%");
            $data=$data ->orderby('spt_access_id','DESC')->paginate($perPage,['*'],null,$currentPage);
           //  ->limit($perPage)->offset($currentPage*$perPage)->get();
 
@@ -143,11 +142,10 @@ class AccessController extends Controller
         $a_id=$request->spt_access_id;
         if(!is_null($a_id)){
 
-            $dataa = spt_access::select('xa_email','spt_access_ip','spt_doljn_access','spt_access_phone','spt_access_user_id','spt_access_agreement','spt_access_id','spt_access_name', 'spt_access_post', 'spt_access_date', 'spt_access_email', 'spt_access_comment', 'spt_access_status','spt_spr_access_status_name as spt_access_status_txt','spt_access_confirm','spt_access_oo_id','msk_oo_name' )
-                ->LEFTJOIN('msk_oo', 'spt_access.spt_access_oo_id', '=', 'msk_oo.msk_oo_id')
-                ->LEFTJOIN('online_pars_oo_a', 'msk_oo.ekis_id', '=', 'online_pars_oo_a.eo_id')
+            $dataa = spt_access::select('xa_email','spt_access_ip','spt_doljn_access','spt_access_phone','spt_access_user_id','spt_access_agreement','spt_access_id','spt_access_name', 'spt_access_post', 'spt_access_date', 'spt_access_email', 'spt_access_comment', 'spt_access_status','spt_spr_access_status_name as spt_access_status_txt','spt_access_confirm','spt_access_oo_id' )
+        
                 ->JOIN('spt_spr_access_status', 'spt_access.spt_access_status', '=', 'spt_spr_access_status.spt_spr_access_status_id')
-                ->JOIN('spt_doljn', 'spt_access.spt_access_post', '=', 'spt_doljn.spt_doljn_id')
+              
                 ->where ('spt_access_id','=', $a_id)
                 ->where('actual', '=', '1')
             //;                $dataa-> where(function ($dataa)  {
@@ -163,7 +161,7 @@ class AccessController extends Controller
             $a5 = $dataa->spt_access_status;
             $a6 = $dataa->spt_access_post;
             $a7 = $dataa->spt_access_phone;
-            $a8 = $dataa->msk_oo_name;
+ 
             $a9 = $dataa->spt_access_comment;
             $a10 = $dataa->spt_access_ip;
             $a11 = $dataa->spt_access_agreement;
@@ -245,11 +243,9 @@ class AccessController extends Controller
         $a_id=$request->spt_access_id;
         if(!is_null($a_id)){
 
-            $dataa = spt_access::select('xa_email','spt_access_ip','spt_doljn_access','spt_access_phone','spt_access_user_id','spt_access_agreement','spt_access_id','spt_access_name', 'spt_access_post', 'spt_access_date', 'spt_access_email', 'spt_access_comment', 'spt_access_status','spt_spr_access_status_name as spt_access_status_txt','spt_access_confirm','spt_access_oo_id','msk_oo_name' )
-                ->LEFTJOIN('msk_oo', 'spt_access.spt_access_oo_id', '=', 'msk_oo.msk_oo_id')
-                ->LEFTJOIN('online_pars_oo_a', 'msk_oo.ekis_id', '=', 'online_pars_oo_a.eo_id')
+            $dataa = spt_access::select('xa_email','spt_access_ip','spt_doljn_access','spt_access_phone','spt_access_user_id','spt_access_agreement','spt_access_id','spt_access_name', 'spt_access_post', 'spt_access_date', 'spt_access_email', 'spt_access_comment', 'spt_access_status','spt_spr_access_status_name as spt_access_status_txt','spt_access_confirm','spt_access_oo_id' )
                 ->JOIN('spt_spr_access_status', 'spt_access.spt_access_status', '=', 'spt_spr_access_status.spt_spr_access_status_id')
-                ->JOIN('spt_doljn', 'spt_access.spt_access_post', '=', 'spt_doljn.spt_doljn_id')
+     
                 ->where ('spt_access_id','=', $a_id)
                 ->where('actual', '=', '1')
                 ->first();
@@ -261,7 +257,7 @@ class AccessController extends Controller
             $a5 = $dataa->spt_access_status;
             $a6 = $dataa->spt_access_post;
             $a7 = $dataa->spt_access_phone;
-            $a8 = $dataa->msk_oo_name;
+ 
             $a9 = $dataa->spt_access_comment;
             $a10 = $dataa->spt_access_ip;
             $a11 = $dataa->spt_access_agreement;
@@ -352,7 +348,6 @@ class AccessController extends Controller
         if(!is_null($a_id)){
         //аннулировать доступ
         $dataa = spt_access::select('spt_access_id', 'spt_access_name', 'spt_access_email', 'spt_access_oo_id','spt_access_user_id' )
-            ->LEFTJOIN('msk_oo', 'spt_access.spt_access_oo_id', '=', 'msk_oo.msk_oo_id')
             ->LEFTJOIN('spt_users', 'spt_access.spt_access_user_id', '=', 'spt_users.spt_user_id')
             ->JOIN('spt_spr_access_status', 'spt_access.spt_access_status', '=', 'spt_spr_access_status.spt_spr_access_status_id')
             ->where ('spt_access_id','=', $a_id)
@@ -418,9 +413,7 @@ if (!is_null($a4)) {
         $a_id=$request->spt_access_id;
         if(!is_null($a_id)){
 
-            $dataa = spt_access::select('xa_email','spt_access_phone','spt_access_agreement','spt_access_ip','spt_access_id', 'spt_access_name', 'spt_access_post', 'spt_access_date', 'spt_access_email', 'spt_access_comment', 'spt_access_status','spt_spr_access_status_name as spt_access_status_txt','spt_access_confirm','spt_access_oo_id','spt_access_user_id','msk_oo_name' )
-                ->LEFTJOIN('msk_oo', 'spt_access.spt_access_oo_id', '=', 'msk_oo.msk_oo_id')
-                ->LEFTJOIN('online_pars_oo_a', 'msk_oo.ekis_id', '=', 'online_pars_oo_a.eo_id')
+            $dataa = spt_access::select('xa_email','spt_access_phone','spt_access_agreement','spt_access_ip','spt_access_id', 'spt_access_name', 'spt_access_post', 'spt_access_date', 'spt_access_email', 'spt_access_comment', 'spt_access_status','spt_spr_access_status_name as spt_access_status_txt','spt_access_confirm','spt_access_oo_id','spt_access_user_id' )
                 ->LEFTJOIN('spt_users', 'spt_access.spt_access_user_id', '=', 'spt_users.spt_user_id')
                 ->JOIN('spt_spr_access_status', 'spt_access.spt_access_status', '=', 'spt_spr_access_status.spt_spr_access_status_id')
                 ->where ('spt_access_id','=', $a_id)
@@ -434,7 +427,7 @@ if (!is_null($a4)) {
             $a5 = $dataa->spt_access_status;
             $a6 = $dataa->spt_access_post;
             $a7 = $dataa->spt_access_phone;
-            $a8 = $dataa->msk_oo_name;
+            
             $a9 = $dataa->spt_access_comment;
             $a10 = $dataa->spt_access_ip;
             $a11 = $dataa->spt_access_agreement;
@@ -498,7 +491,6 @@ if (!is_null($a4)) {
         if(!is_null($a_id)){
         //аннулировать доступ
         $dataa = spt_access::select('spt_access_id', 'spt_access_name', 'spt_access_email', 'spt_access_oo_id', 'spt_access_user_id' )
-            ->LEFTJOIN('msk_oo', 'spt_access.spt_access_oo_id', '=', 'msk_oo.msk_oo_id')
             ->LEFTJOIN('spt_users', 'spt_access.spt_access_user_id', '=', 'spt_users.spt_user_id')
             ->JOIN('spt_spr_access_status', 'spt_access.spt_access_status', '=', 'spt_spr_access_status.spt_spr_access_status_id')
             ->where ('spt_access_id','=', $a_id)
@@ -529,11 +521,9 @@ if (!is_null($a4)) {
     {
         $a_id=$request->spt_access_id;
         if(!is_null($a_id)){
-            $dataa = spt_access::select('spt_access_id','spt_access_agreement', 'spt_access_ip', 'spt_access_phone','spt_access_name', 'spt_access_post', 'spt_doljn.spt_doljn_name as spt_access_post_txt','spt_access_date', 'spt_access_email', 'spt_access_comment', 'spt_access_status','spt_spr_access_status_name as spt_access_status_txt','spt_access_confirm','spt_access_user_id','spt_access_oo_id','msk_oo_name','name' )
-                ->LEFTJOIN('msk_oo', 'spt_access.spt_access_oo_id', '=', 'msk_oo.msk_oo_id')
+            $dataa = spt_access::select('spt_access_id','spt_access_agreement', 'spt_access_ip', 'spt_access_phone','spt_access_name', 'spt_access_post', 'spt_access_date', 'spt_access_email', 'spt_access_comment', 'spt_access_status','spt_spr_access_status_name as spt_access_status_txt','spt_access_confirm','spt_access_user_id','spt_access_oo_id','name' )
                 ->LEFTJOIN('spt_users', 'spt_access.spt_access_user_id', '=', 'spt_users.spt_user_id')
-                ->LEFTJOIN('spt_doljn', 'spt_access.spt_access_post', '=', 'spt_doljn.spt_doljn_id')
-                ->JOIN('spt_spr_access_status', 'spt_access.spt_access_status', '=', 'spt_spr_access_status.spt_spr_access_status_id')
+                    ->JOIN('spt_spr_access_status', 'spt_access.spt_access_status', '=', 'spt_spr_access_status.spt_spr_access_status_id')
                 ->where ('spt_access_id','=', $a_id)
                 ->first();
             $a1 = $dataa->spt_access_name;
@@ -545,7 +535,6 @@ if (!is_null($a4)) {
             $a6 = $dataa->spt_access_post;
             $a6t = $dataa->spt_access_post_txt;
             $a7 = $dataa->spt_access_phone;
-            $a8 = $dataa->msk_oo_name;
             $a9 = $dataa->spt_access_comment;
             $a10 = $dataa->spt_access_ip;
             $a11 = $dataa->spt_access_agreement;

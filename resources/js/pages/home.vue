@@ -1,5 +1,5 @@
 <script setup>
-import { useTestingStore } from "@/views/apps/testing/useTestingStore"
+
 import {
   alphaDashValidator,
   emailValidator,
@@ -8,7 +8,7 @@ import {
   integerValidator
 } from '@validators'
 
-const testingStore = useTestingStore()
+
 const code = ref('')
 const messageShow = ref(false)
 const infoMessage = ref('')
@@ -26,24 +26,6 @@ const label = ref('All Courses')
 const totalCourse = ref(10)
 
 
-const sendForm = Form => {
-
-  var params = {}
-
-  params['kod'] = code.value.trim()
-  testingStore.testCode(params).then(response => {
-    if (response.data.kod_status === "1") {
-      router.push({ name: 'profile', params: { kod: code.value.trim() } })
-    }
-    else {
-
-      infoMessage.value = response.data.status
-      messageShow.value = true
-    }
-  }).catch(error => {
-    console.error(error)
-  })
-}
 
 
 

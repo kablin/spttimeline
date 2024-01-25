@@ -29,7 +29,7 @@ class RezultsDecode extends Command
     public function handle()
     {
        // $data=[];
-        $data =  json_decode(ServiceController::decodeRezultSaveS(1));
+       // $data =  json_decode(ServiceController::decodeRezultSaveS(1));
         return json_encode($data);//Command::SUCCESS;
     }
 }

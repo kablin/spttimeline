@@ -153,8 +153,7 @@ class AuthController extends Controller
         //$usertype= User::where('email',request('email'))
                 ->LEFTJOIN ('spt_users_type', 'spt_users.spt_users_type', '=', 'spt_users_type.spt_users_type_id')
                 ->LEFTJOIN( 'spt_users_oo','spt_users.spt_user_id', '=','spt_users_oo.spt_users_oo_uid')
-                ->LEFTJOIN('msk_oo', 'spt_users_oo.spt_users_oo_bd_id', '=', 'msk_oo.msk_oo_id')
-                ->select('spt_users_type_admin as admin','spt_users_type_s1 as s1','spt_users_type_s2 as s2','spt_users_type_s3 as s3','spt_users_type_s4 as s4','spt_users_type_s5 as s5','spt_users_type_s6 as s6','spt_users_type_s7 as s7','spt_users_type_s8 as s8','spt_users_type_s9 as s9','spt_users_type_s10 as s10','spt_users_type_s11 as s11','spt_users_type_id as a_id','spt_users_type_name as a_type','name','msk_oo_name as ooid_name','msk_oo_id as ooid')
+                ->select('spt_users_type_admin as admin','spt_users_type_s1 as s1','spt_users_type_s2 as s2','spt_users_type_s3 as s3','spt_users_type_s4 as s4','spt_users_type_s5 as s5','spt_users_type_s6 as s6','spt_users_type_s7 as s7','spt_users_type_s8 as s8','spt_users_type_s9 as s9','spt_users_type_s10 as s10','spt_users_type_s11 as s11','spt_users_type_id as a_id','spt_users_type_name as a_type','name')
                 ->first();
         $attlog = new spt_login;
         $attlog->login_log =  $credentials['email'] ;//request('email')

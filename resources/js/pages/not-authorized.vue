@@ -38,7 +38,7 @@ const logout = () => {
         Вы не авторизованы 🔐
       </h4>
       <p>У вас нет разрешения на доступ к этой странице</p>
-      <VBtn :to="{ name: 'testresults' }">
+      <VBtn :to="{ name: 'home' }">
         Домой
       </VBtn>
 

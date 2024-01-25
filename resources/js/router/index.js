@@ -15,7 +15,7 @@ const router = createRouter({
         const userData = JSON.parse(localStorage.getItem('userData') || '{}')
         const userRole = userData && userData.role ? userData.role : null
         if (userRole === 'admin')
-          return { name: 'testresults' }
+          return { name: 'apps-access-list' }
         if (userRole === 'client')
           return { name: 'access-control' }
 
@@ -79,7 +79,7 @@ router.beforeEach(to => {
       return '/'
     }
     if (to.meta.redirectToDashboard && isLoggedIn) {
-      return { name: 'testresults' }
+      return { name: 'apps-access-list' }
     }
 
 

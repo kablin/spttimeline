@@ -20,31 +20,6 @@ const decodeRezultSave = () => {
   serviceStore.decodeRezultSave()
 
 }
-/*const getnuke = () => {
-  serviceStore.getnuke()
-
-}
-*/
-
-const getLog = () => {
-  serviceStore
-    .getLogTable({
-      perPage: rowPerPage.value,
-      currentPage: currentPage.value,
-    })
-    .then((response) => {
-      rows.value = response.data.data
-      totalPage.value = response.data.last_page
-      totalRows.value = response.data.total
-    })
-    .catch((error) => {
-      console.error(error)
-    })
-
-}
-
-watchEffect(getLog)
-
 
 
 watchEffect(() => {
@@ -165,75 +140,6 @@ const exportData = () => {
       </VCol>
     </VRow>
 
-
-
-    <VRow>
-      <VCol cols="12">
-        <VCard title="Лог измененных вопросов">
-        
-
-
-
-          <VTable class="text-no-wrap_">
-            <!-- 👉 table head -->
-            <thead>
-              <tr>
-                <th scope="col">Дата</th>
-                <th scope="col">Код</th>
-                <th scope="col">Инфо</th>
-                <th scope="col">Ид вопроса</th>
-                <th scope="col">Исходный вопрос</th>
-                <th scope="col">Измененный вопрос</th>
-              </tr>
-            </thead>
-            <!-- 👉 table body -->
-            <tbody>
-              <tr v-for="(row, index) in rows" style="height: 3.75rem" :key="index" >
-                <td>
-                  <span class="text-base font-weight-semibold">{{ row.created_at }}</span>
-                </td>
-                <td>
-                  <span class="text-base font-weight-semibold">{{ row.spt_test_nuke_kod }}</span>
-                </td>
-                <td>
-                  <span class="text-base font-weight-semibold">{{ row.spt_test_nuke_log }}</span>
-                </td>
-                <td>
-                  <span class="text-base font-weight-semibold">{{ row.spt_test_nuke_text_id }}</span>
-                </td>
-                <td>
-                  <span class="text-base font-weight-semibold">{{ row.spt_test_nuke_text_sample }}</span>
-                </td>
-
-                <td>
-                  <span class="text-base font-weight-semibold">{{ row.spt_test_nuke_text_modify }}</span>
-                </td>
-              </tr>
-            </tbody>
-
-            <!-- 👉 table footer  -->
-            <tfoot v-show="!rows.length">
-              <tr>
-                <td colspan="6" class="text-center">Нет данных</td>
-              </tr>
-            </tfoot>
-          </VTable>
-
-          <VDivider />
-
-          <VCardText class="d-flex align-center flex-wrap justify-space-between gap-4 py-3 px-5">
-            <span class="text-sm text-disabled">
-              {{ paginationData }}
-            </span>
-
-            <VPagination v-if="rows" v-model="currentPage" size="small" :total-visible="5" :length="totalPage"
-              />
-          </VCardText>
-
-
-        </VCard>
-      </VCol>
-    </VRow>
 
 
   </section>
