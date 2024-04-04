@@ -1,5 +1,6 @@
 <script setup>
 import InvoiceProductEdit from './InvoiceProductEdit.vue'
+import { useInvoiceStore } from './useInvoiceStore'
 import { VNodeRenderer } from '@layouts/components/VNodeRenderer'
 import { themeConfig } from '@themeConfig'
 
@@ -10,50 +11,42 @@ const props = defineProps({
   },
 })
 
-const emit = defineEmits([
-  'push',
-  'remove',
-])
-
-const invoice = ref(props.data.invoice)
-const salesperson = ref(props.data.salesperson)
-const thanksNote = ref(props.data.thanksNote)
-const note = ref(props.data.note)
+const invoiceListStore = useInvoiceStore()
 
 // 👉 Clients
 const clients = ref([])
 
 // 👉 fetchClients
-const fetchClients = async () => {
-  const { data, error } = await useApi('/apps/invoice/clients')
-  if (error.value)
-    console.log(error.value)
-  else
-    clients.value = data.value
-}
-
-fetchClients()
+invoiceListStore.fetchClients().then(response => {
+  clients.value = response.data
+}).catch(err => {
+  console.log(err)
+})
 
 // 👉 Add item function
 const addItem = () => {
-  emit('push', {
+
+  // eslint-disable-next-line vue/no-mutating-props
+  props.data.purchasedProducts.push({
     title: 'App Design',
     cost: 24,
-    qty: 1,
+    hours: 1,
     description: 'Designed UI kit & app pages.',
   })
 }
 
 const removeProduct = id => {
-  emit('remove', id)
+
+  // eslint-disable-next-line vue/no-mutating-props
+  props.data.purchasedProducts.splice(id, 1)
 }
 </script>
 
 <template>
   <VCard>
     <!-- SECTION Header -->
-
-    <VCardText class="d-flex flex-wrap justify-space-between gap-y-5 flex-column flex-sm-row">
+    <!--  eslint-disable vue/no-mutating-props -->
+    <VCardText class="d-flex flex-wrap justify-space-between flex-column flex-sm-row">
       <!-- 👉 Left Content -->
       <div class="ma-sm-4">
         <div class="d-flex align-center mb-6">
@@ -64,7 +57,7 @@ const removeProduct = id => {
           />
 
           <!-- 👉 Title -->
-          <h6 class="font-weight-bold text-capitalize text-h4">
+          <h6 class="font-weight-bold text-xl">
             {{ themeConfig.app.title }}
           </h6>
         </div>
@@ -73,7 +66,7 @@ const removeProduct = id => {
         <p class="mb-0">
           Office 149, 450 South Brand Brooklyn
         </p>
-        <p class="my-2">
+        <p class="mb-0">
           San Diego County, CA 91905, USA
         </p>
         <p class="mb-0">
@@ -85,150 +78,131 @@ const removeProduct = id => {
       <div class="mt-4 ma-sm-4">
         <!-- 👉 Invoice Id -->
         <h6 class="d-flex align-center font-weight-medium justify-sm-end text-xl mb-3">
-          <span
-            class="me-3 text-h4"
-            style="inline-size: 6rem;"
-          >Invoice</span>
+          <span class="me-3">Invoice</span>
 
           <span>
-            <AppTextField
-              v-model="invoice.id"
+            <VTextField
+              v-model="props.data.invoice.id"
               disabled
               prefix="#"
               density="compact"
-              style="inline-size: 9.5rem;"
+              style="width: 8.9rem;"
             />
           </span>
         </h6>
 
         <!-- 👉 Issue Date -->
-        <div class="d-flex align-center justify-sm-end mb-3">
-          <span
-            class="me-3"
-            style="inline-size: 6rem;"
-          >Date Issued</span>
+        <p class="d-flex align-center justify-sm-end mb-3">
+          <span class="me-3">Date Issued</span>
 
-          <span style="inline-size: 9.5rem;">
+          <span>
             <AppDateTimePicker
-              v-model="invoice.issuedDate"
+              v-model="props.data.invoice.issuedDate"
               density="compact"
               placeholder="YYYY-MM-DD"
+              style="width: 8.9rem;"
               :config="{ position: 'auto right' }"
             />
           </span>
-        </div>
+        </p>
 
         <!-- 👉 Due Date -->
-        <div class="d-flex align-center justify-sm-end mb-0">
-          <span
-            class="me-3"
-            style="inline-size: 6rem;"
-          >Due Date</span>
+        <p class="d-flex align-center justify-sm-end mb-0">
+          <span class="me-3">Due Date</span>
 
-          <span style="min-inline-size: 9.5rem;">
+          <span>
             <AppDateTimePicker
-              v-model="invoice.dueDate"
+              v-model="props.data.invoice.dueDate"
               density="compact"
               placeholder="YYYY-MM-DD"
+              style="width: 8.9rem;"
               :config="{ position: 'auto right' }"
             />
           </span>
-        </div>
+        </p>
       </div>
     </VCardText>
     <!-- !SECTION -->
 
     <VDivider />
 
-    <VCardText class="d-flex flex-wrap justify-space-between flex-column flex-sm-row gap-y-5 gap-4">
+    <VCardText class="d-flex flex-wrap justify-space-between flex-column flex-sm-row gap-4">
       <div
         class="ma-sm-4"
-        style="inline-size: 15.5rem;"
+        style="width: 15.5rem;"
       >
-        <h6 class="text-base font-weight-medium mb-6">
+        <h6 class="text-sm font-weight-medium mb-3">
           Invoice To:
         </h6>
 
-        <AppSelect
-          v-model="invoice.client"
+        <VSelect
+          v-model="props.data.invoice.client"
           :items="clients"
           item-title="name"
           item-value="name"
-          placeholder="Select Client"
+          placeholder="Select Customer"
           return-object
           class="mb-6"
           density="compact"
         />
         <p class="mb-1">
-          {{ invoice.client.name }}
+          {{ props.data.invoice.client.name }}
         </p>
         <p class="mb-1">
-          {{ invoice.client.company }}
+          {{ props.data.invoice.client.company }}
         </p>
         <p
-          v-if="invoice.client.address"
+          v-if="props.data.invoice.client.address"
           class="mb-1"
         >
-          {{ invoice.client.address }}, {{ invoice.client.country }}
+          {{ props.data.invoice.client.address }}, {{ props.data.invoice.client.country }}
         </p>
         <p class="mb-1">
-          {{ invoice.client.contact }}
+          {{ props.data.invoice.client.contact }}
         </p>
         <p class="mb-0">
-          {{ invoice.client.companyEmail }}
+          {{ props.data.invoice.client.companyEmail }}
         </p>
       </div>
 
       <div class="ma-sm-4">
-        <h6 class="text-base font-weight-medium mb-6">
+        <h6 class="text-sm font-weight-medium mb-3">
           Bill To:
         </h6>
 
         <table>
           <tbody>
             <tr>
-              <td class="pe-6 pb-1">
+              <td class="pe-6">
                 Total Due:
               </td>
-              <td class="font-weight-medium pb-1">
+              <td class="font-weight-semibold">
                 {{ props.data.paymentDetails.totalDue }}
               </td>
             </tr>
-
             <tr>
-              <td class="pe-6 pb-1">
+              <td class="pe-6">
                 Bank Name:
               </td>
-              <td class="pb-1">
-                {{ props.data.paymentDetails.bankName }}
-              </td>
+              <td>{{ props.data.paymentDetails.bankName }}</td>
             </tr>
-
             <tr>
-              <td class="pe-6 pb-1">
+              <td class="pe-6">
                 Country:
               </td>
-              <td class="pb-1">
-                {{ props.data.paymentDetails.country }}
-              </td>
+              <td>{{ props.data.paymentDetails.country }}</td>
             </tr>
-
             <tr>
-              <td class="pe-6 pb-1">
+              <td class="pe-6">
                 IBAN:
               </td>
-              <td class="pb-1">
-                {{ props.data.paymentDetails.iban }}
-              </td>
+              <td>{{ props.data.paymentDetails.iban }}</td>
             </tr>
-
             <tr>
-              <td class="pe-6 pb-1">
+              <td class="pe-6">
                 SWIFT Code:
               </td>
-              <td class="pb-1">
-                {{ props.data.paymentDetails.swiftCode }}
-              </td>
+              <td>{{ props.data.paymentDetails.swiftCode }}</td>
             </tr>
           </tbody>
         </table>
@@ -242,7 +216,7 @@ const removeProduct = id => {
       <div
         v-for="(product, index) in props.data.purchasedProducts"
         :key="product.title"
-        class="my-4 ma-sm-4"
+        class="ma-sm-4"
       >
         <InvoiceProductEdit
           :id="index"
@@ -262,75 +236,58 @@ const removeProduct = id => {
 
     <!-- 👉 Total Amount -->
     <VCardText class="d-flex justify-space-between flex-wrap flex-column flex-sm-row">
-      <div class="mx-sm-4 my-4">
+      <div class="mx-sm-4 my-2">
         <div class="d-flex align-center mb-4">
-          <h6 class="text-sm font-weight-medium me-10">
+          <h6 class="text-sm font-weight-semibold me-2">
             Salesperson:
           </h6>
-          <AppTextField
-            v-model="salesperson"
-            style="inline-size: 10rem;"
-            placeholder="John Doe"
+          <VTextField
+            v-model="props.data.salesperson"
+            style="width: 10rem;"
           />
         </div>
 
-        <AppTextField
-          v-model="thanksNote"
-          placeholder="Message"
+        <VTextField
+          v-model="props.data.thanksNote"
+          placeholder="Thanks for your business"
         />
       </div>
 
-      <div class="mx-sm-4 my-4">
-        <table class="w-100">
-          <tbody>
-            <tr>
-              <td class="pe-16">
-                Subtotal:
-              </td>
-              <td :class="$vuetify.locale.isRtl ? 'text-start' : 'text-end'">
-                <h6 class="text-sm">
-                  $1800
-                </h6>
-              </td>
-            </tr>
-            <tr>
-              <td class="pe-16">
-                Discount:
-              </td>
-              <td :class="$vuetify.locale.isRtl ? 'text-start' : 'text-end'">
-                <h6 class="text-sm">
-                  $28
-                </h6>
-              </td>
-            </tr>
-            <tr>
-              <td class="pe-16">
-                Tax:
-              </td>
-              <td :class="$vuetify.locale.isRtl ? 'text-start' : 'text-end'">
-                <h6 class="text-sm">
-                  21%
-                </h6>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="my-2 mx-sm-4">
+        <table>
+          <tr>
+            <td class="text-end">
+              <div class="me-5">
+                <p class="mb-2">
+                  Subtotal:
+                </p>
+                <p class="mb-2">
+                  Discount:
+                </p>
+                <p class="mb-2">
+                  Tax:
+                </p>
+                <p class="mb-2">
+                  Total:
+                </p>
+              </div>
+            </td>
 
-        <VDivider class="mt-4 mb-3" />
-
-        <table class="w-100">
-          <tbody>
-            <tr>
-              <td class="pe-16">
-                Total:
-              </td>
-              <td :class="$vuetify.locale.isRtl ? 'text-start' : 'text-end'">
-                <h6 class="text-sm">
-                  $1690
-                </h6>
-              </td>
-            </tr>
-          </tbody>
+            <td class="font-weight-semibold">
+              <p class="mb-2">
+                $154.25
+              </p>
+              <p class="mb-2">
+                $00.00
+              </p>
+              <p class="mb-2">
+                $50.00
+              </p>
+              <p class="mb-2">
+                $204.25
+              </p>
+            </td>
+          </tr>
         </table>
       </div>
     </VCardText>
@@ -338,12 +295,11 @@ const removeProduct = id => {
     <VDivider />
 
     <VCardText class="mx-sm-4">
-      <p class="font-weight-medium text-sm text-high-emphasis mb-2">
+      <p class="font-weight-semibold mb-2">
         Note:
       </p>
-      <AppTextarea
-        v-model="note"
-        placeholder="Write note here..."
+      <VTextarea
+        v-model="props.data.note"
         :rows="2"
       />
     </VCardText>

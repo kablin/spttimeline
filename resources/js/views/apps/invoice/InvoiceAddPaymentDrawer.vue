@@ -13,8 +13,8 @@ const emit = defineEmits([
   'submit',
 ])
 
-const invoiceBalance = ref()
-const paymentAmount = ref()
+const invoiceBalance = ref('')
+const paymentAmount = ref('')
 const paymentDate = ref('')
 const paymentMethod = ref()
 const paymentNote = ref('')
@@ -45,10 +45,27 @@ const handleDrawerModelValueUpdate = val => {
     @update:model-value="handleDrawerModelValueUpdate"
   >
     <!-- 👉 Header -->
-    <AppDrawerHeaderSection
-      title="Add Payment"
-      @cancel="$emit('update:isDrawerOpen', false)"
-    />
+    <div class="d-flex align-center pa-6 pb-1">
+      <h6 class="text-h6">
+        Add Payment
+      </h6>
+
+      <VSpacer />
+
+      <VBtn
+        icon
+        size="32"
+        color="default"
+        variant="tonal"
+        class="rounded"
+        @click="handleDrawerModelValueUpdate(false)"
+      >
+        <VIcon
+          size="18"
+          icon="tabler-x"
+        />
+      </VBtn>
+    </div>
 
     <PerfectScrollbar :options="{ wheelPropagation: false }">
       <VCard flat>
@@ -56,20 +73,16 @@ const handleDrawerModelValueUpdate = val => {
           <VForm @submit.prevent="onSubmit">
             <VRow>
               <VCol cols="12">
-                <AppTextField
+                <VTextField
                   v-model="invoiceBalance"
                   label="Invoice Balance"
-                  type="number"
-                  placeholder="$99"
                 />
               </VCol>
 
               <VCol cols="12">
-                <AppTextField
+                <VTextField
                   v-model="paymentAmount"
                   label="Payment Amount"
-                  type="number"
-                  placeholder="$99"
                 />
               </VCol>
 
@@ -77,24 +90,21 @@ const handleDrawerModelValueUpdate = val => {
                 <AppDateTimePicker
                   v-model="paymentDate"
                   label="Payment Date"
-                  placeholder="Select Date"
                 />
               </VCol>
 
               <VCol cols="12">
-                <AppSelect
+                <VSelect
                   v-model="paymentMethod"
                   label="Select Payment Method"
-                  placeholder="Select Payment Method"
-                  :items="['Cash', 'Bank Transfer', 'Debit', 'Credit', 'PayPal']"
+                  :items="['Cash', 'Bank Transfer', 'Debit', 'Credit', 'Paypal']"
                 />
               </VCol>
 
               <VCol cols="12">
-                <AppTextarea
+                <VTextarea
                   v-model="paymentNote"
                   label="Internal Payment Note"
-                  placeholder="Internal Payment Note"
                 />
               </VCol>
 
