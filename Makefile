@@ -15,13 +15,13 @@
 
 
 up: 
-	docker-compose -f docker-compose.dev.yml  up -d
+	docker compose -f docker-compose.dev.yml  up -d
 
 
 
 down:
 
-	docker-compose -f docker-compose.dev.yml stop ${service}
+	docker compose -f docker-compose.dev.yml stop ${service}
 
 
 null:
@@ -58,10 +58,10 @@ dev:
 
 
 php:
-	docker-compose  -f docker-compose.dev.yml exec spt2-cli bash
+	docker compose  -f docker-compose.dev.yml exec spt2-cli bash  
 
 node:     
-	docker-compose  -f docker-compose.dev.yml exec spt2-node bash
+	docker compose  -f docker-compose.dev.yml exec spt2-node bash
 
 
 
