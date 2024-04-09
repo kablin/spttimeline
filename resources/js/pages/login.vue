@@ -105,7 +105,7 @@ const login = () => {
       userAbilities.push({ action: "manage", subject: "all" })
     }
 
-
+//tetst
     if (r.data.access_array['s9']>1) {
       userAbilities.push({ action: "manage", subject: "requests" })
       userAbilities.push({ action: "manage", subject: "selfmonitoring" })
