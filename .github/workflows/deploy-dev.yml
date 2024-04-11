@@ -63,7 +63,7 @@ jobs:
             rm -rf ../html
           fi
           mkdir ../html
-          cp -r ../spttimeline/. ../html
+          cp -r ../go/. ../html
           
           rm -rf ../html/.github
           rm -rf ../html/.git
