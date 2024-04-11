@@ -1,4 +1,3 @@
-
 version: '3'
 services:
   db:
@@ -54,7 +53,6 @@ services:
 
 
   spt2fpm:
-   # network_mode: host
     container_name: spttimeline-fpm
     depends_on:
       - db
@@ -64,7 +62,6 @@ services:
         USER_ID: ${USER_ID:-0}
         GROUP_ID: ${GROUP_ID:-0}
       dockerfile: docker/php-fpm.docker
-     # network: host
     volumes:
       - ./:/var/www
     environment:
@@ -97,15 +94,13 @@ services:
 
   spt2-cli:
     container_name: spttimeline-cli
-    #network_mode: host
     restart: always
     build:
       context: ./
       args:
         USER_ID: ${USER_ID:-0}
         GROUP_ID: ${GROUP_ID:-0}
-      dockerfile: php-cli.docker
-      #network: host
+      dockerfile: docker/php-cli.docker
     volumes:
         - ./:/var/www
         - ./docker/composer:/var/composer
@@ -118,6 +113,24 @@ services:
         - db
     ports:
       - "7010:8000"
+    networks:
+      - my-net
+
+  sftp-timeline:
+    build:
+      context: ./
+      args:
+        USER_ID: ${USER_ID:-0}
+        GROUP_ID: ${GROUP_ID:-0}
+      dockerfile: docker/sftp.docker
+    container_name: timeline-sftp
+    volumes:
+      - ./:/var/www/html/
+    restart: unless-stopped
+    environment:
+      - TZ=Europe/Moscow
+    ports: 
+      - '61022:22'
     networks:
       - my-net
 
