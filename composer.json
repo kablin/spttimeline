@@ -4,6 +4,7 @@
     "description": "The Laravel Framework.",
     "keywords": ["framework", "laravel"],
     "license": "MIT",
+    "version":"9",
     "require": {
         "php": "^8.0.2",
         "ext-soap": "*",
