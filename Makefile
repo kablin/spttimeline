@@ -17,7 +17,7 @@
 up: 
 	docker compose -f docker-compose.dev.yml  up -d
 
-
+ 
 
 down:
 
@@ -35,7 +35,7 @@ docker-down:
 
 
 docker-build:
-	docker compose  up --build -d ${service}
+	docker compose  -f docker-compose.dev.yml up --build -d ${service}
 
 build: docker-build
 
