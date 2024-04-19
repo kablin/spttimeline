@@ -1,5 +1,9 @@
 <script setup>
 
+import VueInlineCalendar from 'vue-inline-calendar';
+import "vue-inline-calendar/dist/style.css";
+
+
 import {
   alphaDashValidator,
   emailValidator,
@@ -25,7 +29,7 @@ const label = ref('All Courses')
 
 const totalCourse = ref(10)
 
-
+const selectedDate = ref(null);
 
 
 
@@ -75,6 +79,15 @@ const resolveChipColor = tags => {
 
 
 <template>
+
+
+    <div id="app" class="mt-15">
+        <vue-inline-calendar @update:selected-date="selectedDate = $event"   :show-year="false" locale="ru-RU"/>
+    </div>
+
+
+    {{ selectedDate }}
+
   <VCard class="mb-6 mt-15" >
     <VCardText class="mx-10"> 
       <!-- 👉 Header -->

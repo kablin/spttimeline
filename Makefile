@@ -53,7 +53,7 @@ queue-restart:
 
 
 dev:
-	docker compose  exec -it spt-cli  php artisan serve --host 0.0.0.0 --port 8000
+	docker compose  exec -it spt2-cli  php artisan serve --host 0.0.0.0 --port 8000
 
 
 
