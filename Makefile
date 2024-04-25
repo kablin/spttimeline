@@ -25,7 +25,7 @@ down:
 
 
 null:
-	docker compose build --no-cache
+	docker compose -f docker-compose.dev.yml build --no-cache
 
 docker-stop:
 	docker compose  stop ${service}
@@ -65,7 +65,17 @@ node:
 
 
 
-nginx:   docker-compose -f docker-compose.dev.yml up   -d --no-deps --build spt2nginx
+nginx:   
+	docker compose -f docker-compose.dev.yml up   -d --no-deps --build spt2nginx
+
+nginxstart:  
+	docker exec sptspttimeline-nginx nginx -s reload
+
+nginxe:  
+	docker cp /home/kablin/spttimeline/docker/default.conf sptspttimeline-nginx:/etc/nginx/conf.d/default.conf       
+	docker compose -f docker-compose.dev.yml  exec -T spt2nginx sh -c "nginx -s reload"
+
+	
 
 
 
