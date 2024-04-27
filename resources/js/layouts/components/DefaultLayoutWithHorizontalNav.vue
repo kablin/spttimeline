@@ -25,9 +25,14 @@ const { appRouteTransition } = useThemeConfig()
     <template #navbar>
       <RouterLink
         to="/"
-        class="app-logo d-flex align-center gap-x-3"
+        class="app-logo d-flex align-center gap-x-10"
       >
-        <VNodeRenderer :nodes="themeConfig.app.logo" />
+      <VImg
+              min-width="102"
+              min-height="102"
+              src="/images/logo-m.svg"
+              class="auth-illustration  mb-2"
+            />
 
         <h1 class="app-title font-weight-bold leading-normal text-xl">
           {{ themeConfig.app.title }}
@@ -35,7 +40,7 @@ const { appRouteTransition } = useThemeConfig()
       </RouterLink>
       <VSpacer />
 
-      <NavSearchBar trigger-btn-class="ms-lg-n3" />
+      <!--NavSearchBar trigger-btn-class="ms-lg-n3" /-->
 
       <NavBarI18n />
       <NavbarThemeSwitcher />

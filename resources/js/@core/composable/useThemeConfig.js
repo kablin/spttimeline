@@ -5,9 +5,8 @@ import { themeConfig } from '@themeConfig'
 export const useThemeConfig = () => {
   const theme = computed({
     get() {
-      return 'dark'
-
-      // return themeConfig.app.theme.value
+      //return 'dark'
+      return themeConfig.app.theme.value
     },
     set(value) {
       themeConfig.app.theme.value = value
@@ -21,10 +20,10 @@ export const useThemeConfig = () => {
 
   const isVerticalNavSemiDark = computed({
     get() {
-      return false
+      //return false
 
 
-      // return themeConfig.verticalNav.isVerticalNavSemiDark.value
+      return themeConfig.verticalNav.isVerticalNavSemiDark.value
     },
     set(value) {
       themeConfig.verticalNav.isVerticalNavSemiDark.value = value
