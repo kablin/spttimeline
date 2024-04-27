@@ -49,6 +49,11 @@ docker-log:
 queue-restart:
 	docker compose  exec -u root -T php-fpm supervisorctl restart queue
 
+sql:
+	docker exec -it spttimeline-db bash
+
+
+
 
 
 
