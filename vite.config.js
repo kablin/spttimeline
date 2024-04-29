@@ -211,10 +211,7 @@ export default defineConfig({
           },
 
         },
-
-
-
-        // Email label
+       // Email label
         {
           path: '/apps/email/label/:label',
           name: 'apps-email-label',
@@ -225,6 +222,27 @@ export default defineConfig({
             layoutWrapperClasses: 'layout-content-height-fixed',
           },
         },
+
+        //-----------------------------------------------------------------------------
+        // new routes
+
+
+        {
+          path: '/apps/events/index',
+          name: 'event-show',
+          component: '/resources/js/pages/apps/events/index.vue',
+
+          /*meta: {
+              breadcrumb: [
+              {
+                title: 'СПТ',
+              },
+              { title: 'Сервисные функции' }
+            ]
+          },*/
+
+        },
+
         ...routes,
       ],
     }),
