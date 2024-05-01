@@ -144,9 +144,191 @@ const paginationData = computed(() => {
 
     <VRow>
       <VCol cols="8" class="mt-5">
-        <v-btn color="success" variant="flat" type="submit" >Зарегистрироваться</v-btn>
-       </VCol>
-      <VCol cols="4" class=""> 
+        <div class="d-flex gap-5">
+          <v-btn class="v-btn-700" color="success" variant="flat" type=""
+            >Зарегистрироваться</v-btn
+          >
+          <v-btn class="v-btn-700" color="error" variant="flat" type=""
+            >Опубликовать</v-btn
+          >
+          <v-btn class="v-btn-700" color="error" variant="flat" type=""
+            >Отправить на доработку</v-btn
+          >
+          <v-btn class="v-btn-700" color="error" variant="flat" type="">
+            <VIcon icon="clarity:pencil-solid"
+          /></v-btn>
+        </div>
+        <div class="mt-10">
+          <VImg
+            min-width="102"
+            min-height="102"
+            src="/images/demo.png"
+            class="auth-illustration mb-2"
+          />
+        </div>
+
+        <div class="mt-10 d-flex justify-space-around">
+          <div>
+            <VImg
+              max-height="80"
+              src="/images/room-avatar-1.png"
+              class="auth-illustration mb-2 mx-auto"
+            />
+            <p class="text-center">Комната №1</p>
+            <v-btn color="primary" class="v-btn-500" variant="flat" type=""
+              >ссылка на подключение</v-btn
+            >
+          </div>
+
+          <div>
+            <VImg
+              max-height="80"
+              src="/images/room-avatar-2.png"
+              class="auth-illustration mb-2 mx-auto"
+            />
+            <p class="text-center">Комната №2</p>
+            <v-btn color="primary" class="v-btn-500" variant="flat" type=""
+              >ссылка на подключение</v-btn
+            >
+          </div>
+
+          <div>
+            <VImg
+              max-height="80"
+              src="/images/room-avatar-3.png"
+              class="auth-illustration mb-2 mx-auto"
+            />
+            <p class="text-center">Комната №3</p>
+            <v-btn color="primary" class="v-btn-500" variant="flat" type=""
+              >ссылка на подключение</v-btn
+            >
+          </div>
+        </div>
+
+        <div class="mt-10">
+          <p>Уважаемые коллеги!</p>
+          <p>
+            В рамках проекта «Взаимообучение городов» Городской психолого-педагогический
+            центр и Московский центр развития кадрового потенциала образования приглашают
+            принять участие в очередной Skills-сессии «Вариативные маршруты обучения детей
+            с расстройствами аутистического спектра: различия и преимущества».
+          </p>
+          <p>
+            В ходе сессии вы: познакомитесь с тремя наиболее распространенными
+            образовательными моделями при организации обучения детей с аутизмом; совместно
+            с экспертами выделите наиболее значимые критерии для определения специальных
+            образовательных условий, актуальных для обучающегося с РАС; узнаете об
+            основных факторах, влияющих на решение о выборе наиболее эффективной
+            образовательной модели на основе обобщенной характеристики обучающихся по
+            разных вариантам АООП НОО для детей с РАС; составите алгоритм организации
+            образовательного процесса для обучающегося с РАС.
+          </p>
+          <p>
+            Свой опыт представят эксперты из школ-участниц проекта «Ресурсная школа»: ГБОУ
+            Школа №1540, ГБОУ Школа №2009 и ГБОУ Школа №285.
+          </p>
+          <p>
+            Регистрация и участие в Skills-сессии: Для тех, кто зарегистрируется на
+            встречу на сайте МЦРКПО (в разделе «Взаимообучение городов»)
+            https://mcrkpo.ru/депозитарий/#check_in), предусмотрена выдача сертификата
+            участника.
+          </p>
+        </div>
+
+        <VImg src="/images/logos.png" class="auth-illustration mt-10" />
+      </VCol>
+      <VCol cols="4" class="">
+        <VCardTitle class="fw-700 fs-20 color-blue"> Спикеры </VCardTitle>
+
+        <VCard class="shadow">
+          <VCardText class="d-flex gap-5">
+            <div>
+              <VImg src="/images/ava1.png" min-width="60" />
+            </div>
+
+            <div>
+              <b>Иванов Иван Иванович</b><br />
+              <span class="fs-12"
+                >старший методист, ГБУ ГППЦ ДОНМ <br />Email: ZagladinVS@edu.mos.ru<br />
+                Тел.: +7(903)595-81-66
+              </span>
+            </div>
+          </VCardText>
+          <VCardText class="d-flex gap-5">
+            <div>
+              <VImg src="/images/ava2.png" min-width="60" />
+            </div>
+
+            <div>
+              <b> Иванова Ивана Ивановна</b><br />
+              <span class="fs-12"
+                >сначальник отдела, ГБУ ГППЦ ДОНМ<br />
+                Email: ZagladinVS@edu.mos.ru<br />
+                Тел.: +7(903)595-81-66
+              </span>
+            </div>
+          </VCardText>
+          <VCardText class="d-flex gap-5">
+            <div>
+              <VImg src="/images/ava3.png" min-width="60" />
+            </div>
+
+            <div>
+              <b>Иванов Иван Иванович</b><br />
+              <span class="fs-12"
+                >старший методист, ГБУ ГППЦ ДОНМ<br />
+                Email: ZagladinVS@edu.mos.ru<br />
+                Тел.: +7(903)595-81-66
+              </span>
+            </div>
+          </VCardText>
+        </VCard>
+
+        <VCardTitle class="fw-700 fs-20 color-blue"> Контактные лица </VCardTitle>
+
+        <VCard class="shadow">
+          <VCardText class="d-flex gap-5">
+            <div>
+              <VImg src="/images/ava1.png" min-width="60" />
+            </div>
+
+            <div>
+              <b>Иванов Иван Иванович</b><br />
+              <span class="fs-12"
+                >старший методист, ГБУ ГППЦ ДОНМ <br />Email: ZagladinVS@edu.mos.ru<br />
+                Тел.: +7(903)595-81-66
+              </span>
+            </div>
+          </VCardText>
+          <VCardText class="d-flex gap-5">
+            <div>
+              <VImg src="/images/ava2.png" min-width="60" />
+            </div>
+
+            <div>
+              <b> Иванова Ивана Ивановна</b><br />
+              <span class="fs-12"
+                >сначальник отдела, ГБУ ГППЦ ДОНМ<br />
+                Email: ZagladinVS@edu.mos.ru<br />
+                Тел.: +7(903)595-81-66
+              </span>
+            </div>
+          </VCardText>
+          <VCardText class="d-flex gap-5">
+            <div>
+              <VImg src="/images/ava3.png" min-width="60" />
+            </div>
+
+            <div>
+              <b>Иванов Иван Иванович</b><br />
+              <span class="fs-12"
+                >старший методист, ГБУ ГППЦ ДОНМ<br />
+                Email: ZagladinVS@edu.mos.ru<br />
+                Тел.: +7(903)595-81-66
+              </span>
+            </div>
+          </VCardText>
+        </VCard>
       </VCol>
     </VRow>
   </section>
@@ -175,8 +357,13 @@ const paginationData = computed(() => {
     text-align: left;
     color: #999999;
   }
-}
 
+  .shadow {
+    box-shadow: 20px 20px 0 #f1f1f1, 20px -20px 0 0 #f1f1f1, 0px 4px 20px 0px #0000000d;
+    margin-top: 20px;
+    margin-bottom: 40px;
+  }
+}
 #tooltip-share {
   .v-overlay__content {
     pointer-events: initial;

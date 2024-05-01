@@ -301,8 +301,6 @@ body {
 .v-application {
   background-image: url("/images/main-back.png") !important;
   background-size: cover;
-  --v-theme-background: #f00303;
-  --v-theme-on-background: #eb0505;
-  --skin-theme-background: #d10d0d;
+
 }
 </style>
