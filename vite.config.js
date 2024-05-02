@@ -73,8 +73,6 @@ export default defineConfig({
             breadcrumb: [
               {
                 title: 'СПТ',
-              
-
               },
               { title: 'Уровни доступа' }
             ]
@@ -197,6 +195,12 @@ export default defineConfig({
           meta: {
             action: 'read',
             subject: 'Testing',
+            breadcrumb: [
+              {
+                title: 'Календарь мероприятий',
+              },
+              { title: 'Направление' }
+            ]
           },
 
         },
@@ -240,6 +244,23 @@ export default defineConfig({
               { title: 'Сервисные функции' }
             ]
           },*/
+
+        },
+
+
+        {
+          path: '/apps/calendar/index',
+          name: 'calendar',
+          component: '/resources/js/pages/apps/calendar/index.vue',
+
+          meta: {
+              breadcrumb: [
+              {
+                title: 'Календарь мероприятий',
+              },
+              { title: 'Направление' }
+            ]
+          },
 
         },
 
