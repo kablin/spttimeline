@@ -13,30 +13,49 @@ import NavSearchBar from "@/layouts/components/NavSearchBar.vue";
 import UserProfile from "@/layouts/components/UserProfile.vue";
 import { HorizontalNavLayout } from "@layouts";
 import { VNodeRenderer } from "@layouts/components/VNodeRenderer";
+import { isUserLoggedIn } from '@/router/utils'
+import { useRouter } from 'vue-router'
 
 const { appRouteTransition } = useThemeConfig();
+const userData = JSON.parse(localStorage.getItem('userData') || 'null')
+const breadCrumbs = ref([])
+const router = useRouter()
+const route = useRoute()
+
+const getBreadcrumbs = () => {
+  breadCrumbs.value = []
+  if (route.meta.breadcrumb) {
+    route.meta.breadcrumb.forEach(element => {
+      const item = element
+      item['to'] = router.resolve({
+        name: element['name']
+      }).path
+      breadCrumbs.value.push(item)
+    })
+  }
+}
+
+
+watchEffect(getBreadcrumbs)
+
+
 </script>
 
 <template>
-  <HorizontalNavLayout :nav-items="navItems">
+  <HorizontalNavLayout :nav-items="isUserLoggedIn() ? navItems : null "  >
     <!-- 👉 navbar -->
     <template #navbar>
       <RouterLink to="/" class="app-logo d-flex align-center gap-x-10">
-        <VImg
-          min-width="102"
-          min-height="102"
-          src="/images/logo-m.svg"
-          class="auth-illustration mb-2"
-        />
+        <VImg min-width="102" min-height="102" src="/images/logo-m.svg" class="auth-illustration mb-2" />
 
         <h1 class="app-title font-weight-bold leading-normal text-xl">
-          {{ themeConfig.app.title }}
+          {{ themeConfig.app.title }} 
         </h1>
       </RouterLink>
       <VSpacer />
 
       <!--NavSearchBar trigger-btn-class="ms-lg-n3" /-->
-      <ul class="main-nav d-flex gap-5">
+      <ul  v-if="isUserLoggedIn()" class="main-nav d-flex gap-5">
         <li>
           <a href="#" class="nav-link">
             <VIcon size="24" class="active" icon="tabler-home" color="white" />
@@ -75,8 +94,24 @@ const { appRouteTransition } = useThemeConfig();
       <NavbarThemeSwitcher />
       <NavbarShortcuts />
       <NavBarNotifications class="me-2" /-->
-      <UserProfile />
+      <UserProfile  v-if="isUserLoggedIn()" />
+      <template v-else>
+        <VBtn href="/login" color="success" class="me-5"> 
+          Войти
+        </VBtn>
+        <VBtn href="/register">
+          Зарегестрироваться
+        </VBtn>
+
+
+      </template>
     </template>
+
+    <v-breadcrumbs :items="breadCrumbs">
+      <template v-slot:divider >
+        <v-icon icon="tdesign:chevron-right-double-s"></v-icon>
+      </template>
+    </v-breadcrumbs>
 
     <!-- 👉 Pages -->
     <RouterView v-slot="{ Component, route }">
@@ -96,8 +131,6 @@ const { appRouteTransition } = useThemeConfig();
 </template>
 
 <style lang="scss">
-
-
 .active {
   background: #7367f0;
   border-radius: 5px;
@@ -108,10 +141,8 @@ const { appRouteTransition } = useThemeConfig();
   align-items: center;
 }
 
- .main-nav li{
+.main-nav li {
 
   display: inline;
 }
-
-
 </style>

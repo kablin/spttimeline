@@ -34,9 +34,9 @@ const logout = () => {
     color="success"
   >
 
-  {{ userData.name }}<br>
-  {{ userData.ooid_name }}<br>
-  {{ userData.rolename }}
+  {{ userData?.name }}<br>
+  {{ userData?.ooid_name }}<br>
+  {{ userData?.rolename }}
   <VAvatar
       class="cursor-pointer ms-3"
       color="primary"
@@ -80,9 +80,9 @@ const logout = () => {
             </template>
 
             <VListItemTitle class="font-weight-semibold">
-              {{ userData.fullName }}
+              {{ userData?.fullName }}
             </VListItemTitle>
-            <VListItemSubtitle>{{ userData.role }}</VListItemSubtitle>
+            <VListItemSubtitle>{{ userData?.role }}</VListItemSubtitle>
           </VListItem>
 
     

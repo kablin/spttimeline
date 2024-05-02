@@ -2,6 +2,7 @@
 
 import VueInlineCalendar from 'vue-inline-calendar';
 import "vue-inline-calendar/dist/style.css";
+import EventCard from "@/layouts/components/EventCard.vue";
 
 
 import {
@@ -35,26 +36,26 @@ const selectedDate = ref(null);
 
 const courses = [
   {
-  tags:'Web',
-  rating: '4.4',
-  ratingCount:'5',
-  completedTasks:'4',
-  tutorImg:'https://lipsum.app/640x480',
-  totalTasks:'6',
-  courseTitle:'"Эклеромания1111"',
-  desc:'это новый курс, благодаря которому вы приручите капризное заварное тесто, научитесь готовить 9 разных видов эклеров. В каждом уроке - новые техники, глазури, кремы, начинки. Настоящая феерия вкусов!'
-},
+    tags: 'Web',
+    rating: '4.4',
+    ratingCount: '5',
+    completedTasks: '4',
+    tutorImg: 'https://lipsum.app/640x480',
+    totalTasks: '6',
+    courseTitle: '"Эклеромания1111"',
+    desc: 'это новый курс, благодаря которому вы приручите капризное заварное тесто, научитесь готовить 9 разных видов эклеров. В каждом уроке - новые техники, глазури, кремы, начинки. Настоящая феерия вкусов!'
+  },
 
-{
-  tags:'Art',
-  rating: '5.4',
-  ratingCount:'5',
-  completedTasks:'4',
-  tutorImg:'https://lipsum.app/640x480',
-  totalTasks:'6',
-  courseTitle:'"Следопыт"',
-  desc:'Испытание представляет собой умение ориентироваться на местности для преодоления определенного маршрута с препятствиями.'
-}
+  {
+    tags: 'Art',
+    rating: '5.4',
+    ratingCount: '5',
+    completedTasks: '4',
+    tutorImg: 'https://lipsum.app/640x480',
+    totalTasks: '6',
+    courseTitle: '"Следопыт"',
+    desc: 'Испытание представляет собой умение ориентироваться на местности для преодоления определенного маршрута с препятствиями.'
+  }
 
 ]
 
@@ -79,17 +80,38 @@ const resolveChipColor = tags => {
 
 
 <template>
+  <VRow>
+    <VCol cols="9" class="">
+      <vue-inline-calendar @update:selected-date="selectedDate = $event" :enableMousewheelScroll="true" :show-year="false"
+        locale="ru-RU" who="педагогическим работникам" />
+      {{ selectedDate }}
+
+      <div class="d-flex gap-3">
+        <VSelect label="Направление" :items="['Туда', 'Сюда']" />
+        <VSelect label="Формат" :items="['Тот', 'Этот']" />
+        <VSelect label="Вид" :items="['Профиль', 'Фас']" />
+        <VTextField type="date" label="Дата мероприятия" />
+      </div>
+      <div class="d-flex gap-3">
+
+        <EventCard title="Дистанционно / Региональный / День открытых дверей" time="10:00 - 18:00" usercount="999" :date="new Date()" 
+        about="Особенности реализации адаптированных основных общеобразовательных программ на уровне основного общего образования"
+              color="success" who="педагогическим работникам"/>
+      </div>
+    </VCol>
+    <VCol cols="3" class="">
 
 
-    <div id="app" class="mt-15">
-        <vue-inline-calendar @update:selected-date="selectedDate = $event"   :show-year="false" locale="ru-RU"/>
-    </div>
+    </VCol>
+  </VRow>
 
 
-    {{ selectedDate }}
 
-  <VCard class="mb-6 mt-15" >
-    <VCardText class="mx-10"> 
+
+
+
+  <VCard class=" mb-6 mt-15">
+    <VCardText class="mx-10">
       <!-- 👉 Header -->
       <div class="d-flex justify-space-between align-center flex-wrap gap-4 mb-6">
         <div>
@@ -102,137 +124,69 @@ const resolveChipColor = tags => {
         </div>
 
         <div class="d-flex flex-wrap align-center gap-4">
-          <VSelect
-            v-model="label"
-            :items="[
-              { title: 'Web', value: 'web' },
-              { title: 'Art', value: 'art' },
-              { title: 'UI/UX', value: 'ui/ux' },
-              { title: 'Psychology', value: 'psychology' },
-              { title: 'Design', value: 'design' },
-              { title: 'All Courses', value: 'All Courses' },
-            ]"
-            density="compact"
-            style="min-inline-size: 250px;"
-          />
-          <VSwitch
-            v-model="hideCompleted"
-            label="Hide Completed"
-          />
+          <VSelect v-model="label" :items="[
+            { title: 'Web', value: 'web' },
+            { title: 'Art', value: 'art' },
+            { title: 'UI/UX', value: 'ui/ux' },
+            { title: 'Psychology', value: 'psychology' },
+            { title: 'Design', value: 'design' },
+            { title: 'All Courses', value: 'All Courses' },
+          ]" density="compact" style="min-inline-size: 250px;" />
+          <VSwitch v-model="hideCompleted" label="Hide Completed" />
         </div>
       </div>
 
       <!-- 👉 Course List -->
       <div class="mb-6  mx-0">
         <VRow>
-          <template
-            v-for="course in courses"
-            :key="course.id"
-          >
-            <VCol
-              cols="12"
-              md="4"
-              sm="6"
-            >
-              <VCard
-                flat
-                border
-              >
+          <template v-for="course in courses" :key="course.id">
+            <VCol cols="12" md="4" sm="6">
+              <VCard flat border>
                 <div class="pa-2">
-                  <VImg
-                    :src="course.tutorImg"
-                    class="cursor-pointer"
-                    @click="() => $router.push({ name: 'course' })"
-                  />
+                  <VImg :src="course.tutorImg" class="cursor-pointer" @click="() => $router.push({ name: 'course' })" />
                 </div>
                 <VCardText>
                   <div class="d-flex justify-space-between align-center mb-4">
-                    <VChip
-                      variant="tonal"
-                      :color="resolveChipColor(course.tags)"
-                      label
-                    >
+                    <VChip variant="tonal" :color="resolveChipColor(course.tags)" label>
                       {{ course.tags }}
                     </VChip>
                     <div class="d-flex">
                       <span class="text-body-1 font-weight-medium align-center">
                         {{ course.rating }}
                       </span>
-                      <VIcon
-                        icon="tabler-star-filled"
-                        color="warning"
-                        class="me-2"
-                        size="20"
-                      />
+                      <VIcon icon="tabler-star-filled" color="warning" class="me-2" size="20" />
                       <span class="text-body-1 text-disabled font-weight-medium">({{ course.ratingCount }})</span>
                     </div>
                   </div>
                   <h5 class="text-h5 mb-1">
-                    <RouterLink
-                      :to="{ name: 'course' }"
-                      class="course-title"
-                    >
+                    <RouterLink :to="{ name: 'course' }" class="course-title">
                       {{ course.courseTitle }}
                     </RouterLink>
                   </h5>
                   <p>
                     {{ course.desc }}
                   </p>
-                  <div
-                    v-if="course.completedTasks !== course.totalTasks"
-                    class="d-flex align-center mb-4"
-                  >
-                    <VIcon
-                      icon="tabler-clock"
-                      size="20"
-                      class="me-1"
-                    />
+                  <div v-if="course.completedTasks !== course.totalTasks" class="d-flex align-center mb-4">
+                    <VIcon icon="tabler-clock" size="20" class="me-1" />
                     <span class="text-body-1 my-auto"> {{ course.time }}</span>
                   </div>
-                  <div
-                    v-else
-                    class="mb-2"
-                  >
-                    <VIcon
-                      icon="tabler-checks"
-                      color="success"
-                      class="me-1"
-                    />
+                  <div v-else class="mb-2">
+                    <VIcon icon="tabler-checks" color="success" class="me-1" />
                     <span class="text-success text-body-1">Completed</span>
                   </div>
-                  <VProgressLinear
-                    :model-value="(course.completedTasks / course.totalTasks) * 100"
-                    rounded
-                    color="primary"
-                    height="8"
-                    class="mb-6"
-                  />
+                  <VProgressLinear :model-value="(course.completedTasks / course.totalTasks) * 100" rounded
+                    color="primary" height="8" class="mb-6" />
                   <div class="d-flex flex-wrap gap-4">
-                    <VBtn
-                      variant="tonal"
-                      color="secondary"
-                      class="flex-grow-1"
-                      :to="{ name: 'course' }"
-                    >
+                    <VBtn variant="tonal" color="secondary" class="flex-grow-1" :to="{ name: 'course' }">
                       <template #prepend>
-                        <VIcon
-                          icon="tabler-rotate-clockwise-2"
-                          class="flip-in-rtl"
-                        />
+                        <VIcon icon="tabler-rotate-clockwise-2" class="flip-in-rtl" />
                       </template>
                       Start Over
                     </VBtn>
-                    <VBtn
-                      v-if="course.completedTasks !== course.totalTasks"
-                      variant="tonal"
-                      class="flex-grow-1"
-                      :to="{ name: 'course' }"
-                    >
+                    <VBtn v-if="course.completedTasks !== course.totalTasks" variant="tonal" class="flex-grow-1"
+                      :to="{ name: 'course' }">
                       <template #append>
-                        <VIcon
-                          icon="tabler-arrow-right"
-                          class="flip-in-rtl"
-                        />
+                        <VIcon icon="tabler-arrow-right" class="flip-in-rtl" />
                       </template>
                       Continue
                     </VBtn>
@@ -243,27 +197,14 @@ const resolveChipColor = tags => {
           </template>
         </VRow>
       </div>
-      <VPagination
-        v-model="page"
-        :length="Math.ceil(totalCourse / itemsPerPage)"
-      >
+      <VPagination v-model="page" :length="Math.ceil(totalCourse / itemsPerPage)">
         <template #prev="slotProps">
-          <VBtn
-            variant="tonal"
-            color="default"
-            v-bind="slotProps"
-            :icon="false"
-          >
+          <VBtn variant="tonal" color="default" v-bind="slotProps" :icon="false">
             Previous
           </VBtn>
         </template>
         <template #next="slotProps">
-          <VBtn
-            variant="tonal"
-            color="default"
-            v-bind="slotProps"
-            :icon="false"
-          >
+          <VBtn variant="tonal" color="default" v-bind="slotProps" :icon="false">
             Next
           </VBtn>
         </template>
@@ -277,30 +218,11 @@ meta:
   action: read
   subject: Testing
   redirectToDashboard: true
+  breadcrumb: 
+    - title: 'Календарь мероприятий'
+    - title: 'Направление' 
+            
 </route>
 
 
-<style lang="scss">
-.testing-process {
-  .v-card-title {
-    white-space: unset;
-  }
-}
-
-
-
-
-body {
-  background-image: url("/images/main-back.png") !important;
-  background-size: cover;
-
-}
-
-
-
-.v-application {
-  background-image: url("/images/main-back.png") !important;
-  background-size: cover;
-
-}
-</style>
+<style lang="scss"></style>

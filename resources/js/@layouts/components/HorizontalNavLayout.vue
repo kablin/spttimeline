@@ -45,7 +45,7 @@ const {
         </div>
       </div>
       <!-- 👉 Navigation -->
-      <div class="layout-horizontal-nav">
+      <div class="layout-horizontal-nav" v-if="navItems">
         <div class="horizontal-nav-content-container">
           <HorizontalNav :nav-items="navItems" />
         </div>

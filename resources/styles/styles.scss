@@ -16,7 +16,10 @@ body {
 
 .fw-500 {
     font-weight: 500;
+}
 
+.fw-900 {
+font-weight: 900;
 }
 
 .fs-18 {
@@ -70,9 +73,23 @@ body {
 }
 
 
-.color-blue
-{
-  color: #7367F0;
+.color-blue {
+    color: #7367F0;
+}
 
+
+.v-btn {
+    text-transform: none;
+}
+
+
+.v-breadcrumbs-item {
+    font-family: Montserrat;
+    font-size: 9.9px;
+    font-weight: 400;
+    line-height: 14.74px;
+    letter-spacing: 0.11px;
+    text-align: left;
+    color: #7367F0;
 
 }

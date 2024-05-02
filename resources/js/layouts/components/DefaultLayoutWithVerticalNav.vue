@@ -55,7 +55,6 @@ const globalSearch = () => {
   router.push({ name: "personrezult", params: { personid: searchID.value } })
 }
 
-
 </script>
 
 <template>
