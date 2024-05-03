@@ -55,7 +55,7 @@ const props = defineProps({
           </div>
         </div>
       </VCol>
-      <VCol cols="6" class="pt-15">
+      <VCol cols="6" class="pt-15 justify-center d-flex">
 
 
         <VImg width="97" src="/images/event-pic.png" class="auth-illustration mb-2" />
