@@ -1,7 +1,13 @@
 // Write your overrides
 
+@font-face {
+    font-family: 'Panton'; 
+    src: url("/public/Panton-Regular.otf") format("opentype");
+    font-style: normal;
+}
+
 body {
-    font-family: Montserrat;
+    font-family: Panton;
     letter-spacing: 0.16px;
 }
 
@@ -19,7 +25,7 @@ body {
 }
 
 .fw-900 {
-font-weight: 900;
+    font-weight: 900;
 }
 
 .fs-18 {
@@ -32,7 +38,7 @@ font-weight: 900;
 
 .gray-color {
 
-    font-family: Montserrat;
+    
     font-size: 20px;
     font-weight: 700;
     line-height: 21px;
@@ -42,7 +48,7 @@ font-weight: 900;
 }
 
 .v-btn-700 {
-    font-family: Montserrat;
+    
     font-size: 14px;
     font-weight: 700;
     line-height: 21px;
@@ -79,12 +85,12 @@ font-weight: 900;
 
 
 .v-btn {
-    text-transform: none!important;
+    text-transform: none !important;
 }
 
 
 .v-breadcrumbs-item {
-    font-family: Montserrat;
+    
     font-size: 9.9px;
     font-weight: 400;
     line-height: 14.74px;
@@ -92,4 +98,63 @@ font-weight: 900;
     text-align: left;
     color: #7367F0;
 
+}
+
+
+
+
+
+
+
+
+
+
+
+.event-card {
+    max-width: 400px;
+    //border: 2px solid #D2D2D2;
+
+    .v-card-text {
+        
+        font-size: 13px;
+        font-weight: 600;
+        padding: 10px;
+        line-height: 12.83px;
+        letter-spacing: 0.09px;
+        text-align: center;
+
+        &_fw-900 {
+            font-weight: 900;
+        }
+    }
+
+    .v-btn__content {
+        
+        font-size: 10.39px;
+        font-weight: 600;
+        line-height: 17.82px;
+        letter-spacing: 0.13575758039951324px;
+        text-align: center;
+    }
+
+    .v-avatar {
+        border: solid 1px;
+        font-size: 12.83px;
+        font-weight: 700;
+        line-height: 15.4px;
+        letter-spacing: 0.08555514365434647px;
+        text-align: center;
+    }
+
+    .month-name {
+        font-size: 11px;
+    }
+
+    .usercount {
+        font-family: Public Sans;
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 22px;
+        text-align: left;
+    }
 }

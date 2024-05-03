@@ -44,39 +44,39 @@ const props = defineProps({
 
 
 
-
 <template>
   <v-card class="event-card">
-    <div class="d-flex justify-space-between px-3 pt-3">
-      <div v-if="usercount" class="usercount">
-        <VIcon size="20" icon="humbleicons:user-add" />{{ usercount }}
-      </div>
-      <div>
-        <VImg
-          width="97"
-          src="/images/event-pic.png"
-          class="auth-illustration mb-2"
-        />
-      </div>
-      <div>
+    <VRow>
+      <VCol cols="3" class="ps-5 pt-5">
+
+        <div v-if="usercount" class="usercount">
+          <div class=" d-flex align-center">
+            <VIcon :size="10" icon="tabler:circle-filled" class="me-0" color="info" /> +{{ usercount }}
+          </div>
+        </div>
+      </VCol>
+      <VCol cols="6" class="pt-15">
+
+
+        <VImg width="97" src="/images/event-pic.png" class="auth-illustration mb-2" />
+
+      </VCol>
+      <VCol cols="3" class="pt-5 pe-5">
         <div>
-          <VAvatar :color="color" size="large">
-            {{ date.toLocaleString("ru-Ru", { weekday: "short" }) }}<br />
-            {{ date.getDay() }}
-          </VAvatar>
+          <div>
+            <VAvatar :color="color" size="large">
+              {{ date.toLocaleString("ru-Ru", { weekday: "short" }) }}<br />
+              {{ date.getDay() }}
+            </VAvatar>
+          </div>
+          <div class="text-center month-name">
+            {{ date.toLocaleString("ru-Ru", { month: "short" }) }}
+          </div>
         </div>
-        <div class="text-center month-name">
-          {{ date.toLocaleString("ru-Ru", { month: "short" }) }}<br />
-        </div>
-      </div>
-    </div>
+      </VCol>
+    </VRow>
     <div class="d-flex mt-2">
-      <VChip
-        color="primary"
-        class="text-center mx-auto"
-        :label="true"
-        variant="outlined"
-      >
+      <VChip color="primary" class="text-center mx-auto" :label="false" variant="elevated">
         <div class="text-center">{{ time }}</div>
       </VChip>
     </div>
@@ -85,23 +85,35 @@ const props = defineProps({
       {{ title }}
     </v-card-text>
 
-    <v-card-text class="text-center v-card-text_fw-900">
+    <v-card-text class="text-center v-card-text_fw-900 text-uppercase ">
       {{ about }}
     </v-card-text>
 
-    <v-card-text>
+    <!--v-card-text>
       {{ who }}
-    </v-card-text>
+    </v-card-text-->
 
-    <v-card-actions class="pa-0">
-      <v-btn color="primary"  rounded="0"  class="w-50 mx-0">
+    <v-card-actions class="justify-center d-flex">
+
+
+
+      <v-btn color="primary"  rounded="0" class=" mx-0 rounded-s"  variant="outlined">
         <VIcon start icon="tabler-search" />
-        Подробнее</v-btn>
+        Подробнее
+      </v-btn>
 
-       <v-btn v-if="bt_type=='plus'"  rounded="0"  variant="flat" type="submit" class="w-50 mx-0">    <VIcon size="20" icon="tabler-plus" /> Регистрация</v-btn>
-       <v-btn v-else-if="bt_type=='cancel'" color="error" rounded="0"  variant="flat" type="submit" class="w-50 mx-0">    <VIcon  size="20" class="me-0" icon="tabler-circle-x" /> Отмена</v-btn>
-       <v-btn v-else-if="bt_type=='ok'" color="success" rounded="0"  variant="flat" type="submit" class="w-50 mx-0">    <VIcon    size="20" class="me-0" icon="tabler-check" /> OK</v-btn>
-       <v-btn v-else color="success" rounded="0" variant="flat" type="submit" class="w-50 mx-0">Регистрация</v-btn>
+      <v-btn v-if="bt_type == 'plus'" rounded="0" variant="outlined" type="submit" class=" mx-0 rounded-e" >
+        <VIcon size="20" icon="tabler-plus" /> Регистрация
+      </v-btn>
+      <v-btn v-else-if="bt_type == 'cancel'" color="error" rounded="0" variant="outlined" type="submit" class="mx-0 rounded-e">
+        <VIcon size="20" class="me-0" icon="tabler-circle-x" /> Отмена
+      </v-btn>
+      <v-btn v-else-if="bt_type == 'ok'" color="success" rounded="0" variant="outlined" type="submit" class="mx-0 rounded-e">
+        <VIcon size="20" class="me-0" icon="tabler-check" /> OK
+      </v-btn>
+      <v-btn v-else color="primary" rounded="0" variant="outlined" type="submit" class=" mx-0 rounded-e">Регистрация</v-btn>
+
+  
     </v-card-actions>
   </v-card>
 </template>
@@ -110,49 +122,4 @@ const props = defineProps({
 
 
 
-<style lang="scss">
-.event-card {
-  max-width: 230px;
-  border: 2px solid #D2D2D2;
-
-  .v-card-text {
-    font-family: Montserrat;
-    font-size: 10.39px;
-    font-weight: 400;
-    padding: 10px;
-    line-height: 13.4px;
-    letter-spacing: 0.09px;
-    text-align: center;
-
-    &_fw-900 {
-      font-weight: 900;
-    }
-  }
-
-  .v-btn__content {
-    font-family: Montserrat;
-    font-size: 10.39px;
-    font-weight: 600;
-    line-height: 17.82px;
-    letter-spacing: 0.13575758039951324px;
-    text-align: center;
-  }
-
-  .v-avatar {
-    border: solid 1px;
-    font-size: 12.83px;
-    font-weight: 700;
-    line-height: 15.4px;
-    letter-spacing: 0.08555514365434647px;
-    text-align: center;
-  }
-
-  .month-name {
-    font-size: 10px;
-  }
-
-  .usercount {
-    font-size: 9px;
-  }
-}
-</style>
+<style lang="scss"></style>

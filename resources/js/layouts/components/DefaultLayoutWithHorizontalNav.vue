@@ -42,50 +42,37 @@ watchEffect(getBreadcrumbs)
 </script>
 
 <template>
-  <HorizontalNavLayout :nav-items="isUserLoggedIn() ? navItems : null "  >
+  <HorizontalNavLayout :nav-items="isUserLoggedIn() ? navItems : null">
     <!-- 👉 navbar -->
     <template #navbar>
       <RouterLink to="/" class="app-logo d-flex align-center gap-x-10">
         <VImg min-width="102" min-height="102" src="/images/logo-m.svg" class="auth-illustration mb-2" />
 
         <h1 class="app-title font-weight-bold leading-normal text-xl">
-          {{ themeConfig.app.title }} 
+          {{ themeConfig.app.title }}
         </h1>
       </RouterLink>
       <VSpacer />
 
       <!--NavSearchBar trigger-btn-class="ms-lg-n3" /-->
-      <ul  v-if="isUserLoggedIn()" class="main-nav d-flex gap-5">
+      <ul v-if="isUserLoggedIn()" class="main-nav d-flex gap-3">
         <li>
-          <a href="#" class="nav-link">
-            <VIcon size="24" class="active" icon="tabler-home" color="white" />
-          </a>
+          <VBtn icon="tabler-home" size="37" rounded href="#" />
         </li>
         <li>
-          <a href="#">
-            <VIcon size="24" icon="tabler-calendar" />
-          </a>
+          <VBtn icon="tabler-calendar" size="37" rounded href="#" variant="text" />
         </li>
         <li>
-          <a href="#">
-            <VIcon size="24" icon="tabler-zoom-exclamation" />
-          </a>
+          <VBtn icon="tabler-zoom-exclamation" size="37" rounded href="#" variant="text"/>
         </li>
         <li>
-          <a href="#">
-            <VIcon size="24" icon="tabler-key" />
-          </a>
+          <VBtn icon="tabler-key" rounded size="37" href="#" variant="text" />
         </li>
         <li>
-          <a href="#">
-            <VIcon size="24" icon="tabler-checkbox" />
-          </a>
+          <VBtn icon="tabler-checkbox" size="37" rounded href="#" variant="text" />
         </li>
-
         <li>
-          <a href="#">
-            <VIcon size="24" icon="tabler-heart" />
-          </a>
+          <VBtn icon="tabler-heart" size="37" rounded href="#" variant="text" />
         </li>
 
       </ul>
@@ -94,9 +81,9 @@ watchEffect(getBreadcrumbs)
       <NavbarThemeSwitcher />
       <NavbarShortcuts />
       <NavBarNotifications class="me-2" /-->
-      <UserProfile  v-if="isUserLoggedIn()" />
+      <UserProfile v-if="isUserLoggedIn()" />
       <template v-else>
-        <VBtn href="/login" color="success" class="me-5"> 
+        <VBtn href="/login" color="success" class="me-5">
           Войти
         </VBtn>
         <VBtn href="/register">
@@ -108,7 +95,7 @@ watchEffect(getBreadcrumbs)
     </template>
 
     <v-breadcrumbs :items="breadCrumbs">
-      <template v-slot:divider >
+      <template v-slot:divider>
         <v-icon icon="tdesign:chevron-right-double-s"></v-icon>
       </template>
     </v-breadcrumbs>
@@ -139,6 +126,10 @@ watchEffect(getBreadcrumbs)
 .login-item {
   display: flex;
   align-items: center;
+}
+
+.v-btn--rounded.v-btn--icon {
+  border-radius: 6px;
 }
 
 .main-nav li {
