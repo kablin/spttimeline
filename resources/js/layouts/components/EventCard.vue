@@ -93,7 +93,7 @@ const props = defineProps({
       {{ who }}
     </v-card-text-->
 
-    <v-card-actions class="justify-center d-flex">
+    <!--v-card-actions class="justify-center d-flex">
 
 
 
@@ -114,6 +114,34 @@ const props = defineProps({
       <v-btn v-else color="primary" rounded="0" variant="outlined" type="submit" class=" mx-0 rounded-e">Регистрация</v-btn>
 
   
+    </v-card-actions-->
+
+
+    <v-card-actions class="justify-center ">
+      <v-btn color="primary" rounded="0" class=" mx-0 w-50 rounded-s">
+        Подробнее
+      </v-btn>
+
+      <v-btn v-if="bt_type == 'plus'" rounded="0" variant="flat" type="submit" class="rounded-e w-50 mx-0">
+        <VTooltip activator="parent" location="top">
+          Регистрация на мероприятие
+        </VTooltip> Регистрация
+      </v-btn>
+      <v-btn v-else-if="bt_type == 'cancel'" color="error" rounded="0" variant="flat" type="submit" class="rounded-e w-50 mx-0">
+        <VTooltip activator="parent" location="top">
+          Оменить регистрацию на мероприятие
+        </VTooltip>
+        Отмена
+      </v-btn>
+      <v-btn v-else-if="bt_type == 'ok'" color="warning" rounded="0" variant="flat" type="submit" class="rounded-e  w-50 mx-0">
+        Вы зарегистрированы
+      </v-btn>
+      <v-btn v-else color="success" rounded="0" variant="flat" type="submit" class="rounded-e w-50 mx-0">
+        <VTooltip activator="parent" location="top">
+          Регистрация на мероприятие
+        </VTooltip>
+        Регистрация
+      </v-btn>
     </v-card-actions>
   </v-card>
 </template>

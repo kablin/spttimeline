@@ -2,6 +2,7 @@
 import VueInlineCalendar from "vue-inline-calendar";
 import "vue-inline-calendar/dist/style.css";
 import EventCard from "@/layouts/components/EventCard.vue";
+import AppDateTimePicker from '@core/components/AppDateTimePicker.vue'
 
 import {
   alphaDashValidator,
@@ -27,7 +28,7 @@ const label = ref("All Courses");
 const totalCourse = ref(10);
 
 const selectedDate = ref(null);
-
+const dateCalend = ref('')
 
 
 const eventsCount = [
@@ -82,6 +83,7 @@ const resolveChipColor = (tags) => {
 
 
 <template>
+  <div>
   <VRow>
     <VCol cols="12" class="">
       <vue-inline-calendar id="calendar-line" :eventsCount="eventsCount" @update:selected-date="selectedDate = $event"
@@ -93,6 +95,15 @@ const resolveChipColor = (tags) => {
     <VCol cols="12" class="">
       <div class="d-flex gap-3">
         <VTextField type="date" label="Дата мероприятия" />
+
+        <AppDateTimePicker
+    v-model="dateCalend"
+    label="Default"
+    placeholder="Select date"
+  />
+
+
+
         <VSelect label="Направление" :items="['Туда', 'Сюда']" />
         <VSelect label="Формат" :items="['Тот', 'Этот']" />
         <VSelect label="Вид" :items="['Профиль', 'Фас']" />
@@ -347,6 +358,8 @@ const resolveChipColor = (tags) => {
       </VPagination>
     </VCardText>
   </VCard-->
+  
+</div>
 </template>
 
 <route lang="yaml">
