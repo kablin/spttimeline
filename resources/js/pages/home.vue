@@ -2,7 +2,7 @@
 import VueInlineCalendar from "vue-inline-calendar";
 import "vue-inline-calendar/dist/style.css";
 import EventCard from "@/layouts/components/EventCard.vue";
-import AppDateTimePicker from '@core/components/AppDateTimePicker.vue'
+
 
 import {
   alphaDashValidator,
@@ -84,105 +84,98 @@ const resolveChipColor = (tags) => {
 
 <template>
   <div>
-  <VRow>
-    <VCol cols="12" class="">
-      <vue-inline-calendar id="calendar-line" :eventsCount="eventsCount" @update:selected-date="selectedDate = $event"
-        :enableMousewheelScroll="true" :show-year="false" locale="ru-RU" />
-
-    </VCol>
-  </VRow>
-  <VRow>
-    <VCol cols="12" class="">
-      <div class="d-flex gap-3">
-        <VTextField type="date" label="Дата мероприятия" />
-
-        <AppDateTimePicker
-    v-model="dateCalend"
-    label="Default"
-    placeholder="Select date"
-  />
 
 
+    <VRow>
+      <VCol cols="12" class="">
+        <vue-inline-calendar id="calendar-line" :eventsCount="eventsCount" @update:selected-date="selectedDate = $event"
+          :enableMousewheelScroll="true" :show-year="false" locale="ru-RU" />
 
-        <VSelect label="Направление" :items="['Туда', 'Сюда']" />
-        <VSelect label="Формат" :items="['Тот', 'Этот']" />
-        <VSelect label="Вид" :items="['Профиль', 'Фас']" />
-        <VTextField label="Поиск" prepend-inner-icon="tabler-search" />
-      </div>
-    </VCol>
-  </VRow>
+      </VCol>
+    </VRow>
+    <VRow>
+      <VCol cols="12" class="">
+        <div class="d-flex gap-3">
+          <AppDateTimePicker v-model="dateCalend" class="w-100" placeholder="Дата" l />
+          <VSelect label="Направление" :items="['Туда', 'Сюда']" />
+          <VSelect label="Формат" :items="['Тот', 'Этот']" />
+          <VSelect label="Вид" :items="['Профиль', 'Фас']" />
+          <VTextField label="Поиск" prepend-inner-icon="tabler-search" />
+        </div>
+      </VCol>
+    </VRow>
 
-  <VRow>
-    <VCol cols="3" class="">
-      <EventCard title="Дистанционно / Региональный / День открытых дверей" time="10:00 - 18:00" :date="new Date()"
-        about="Особенности реализации адаптированных основных общеобразовательных программ на уровне основного общего образования"
-        who="педагогическим работникам" bt_type="ok" />
-    </VCol>
+    <VRow>
+      <VCol cols="3" class="">
+        <EventCard title="Дистанционно / Региональный / День открытых дверей" time="10:00 - 18:00" :date="new Date()"
+          about="Особенности реализации адаптированных основных общеобразовательных программ на уровне основного общего образования"
+          who="педагогическим работникам" bt_type="ok" />
+      </VCol>
 
-    <VCol cols="3" class="">
-      <EventCard title="Дистанционно / Региональный / День открытых дверей" time="10:00 - 18:00" usercount="999"
-        :date="new Date()"
-        about="Особенности реализации адаптированных основных общеобразовательных программ на уровне основного общего образования"
-        color="success" who="педагогическим работникам" />
-    </VCol>
+      <VCol cols="3" class="">
+        <EventCard title="Дистанционно / Региональный / День открытых дверей" time="10:00 - 18:00" usercount="999"
+          :date="new Date()"
+          about="Особенности реализации адаптированных основных общеобразовательных программ на уровне основного общего образования"
+          color="warning" who="педагогическим работникам" />
+      </VCol>
 
-    <VCol cols="3" class="">
-      <EventCard title="Дистанционно / Региональный / День открытых дверей" time="10:00 - 18:00" :date="new Date()"
-        about="Особенности реализации адаптированных основных общеобразовательных программ на уровне основного общего образования"
-        color="success" who="педагогическим работникам" />
-    </VCol>
+      <VCol cols="3" class="">
+        <EventCard title="Дистанционно / Региональный / День открытых дверей" time="10:00 - 18:00" :date="new Date()"
+          about="Особенности реализации адаптированных основных общеобразовательных программ на уровне основного общего образования"
+          color="success" who="педагогическим работникам" />
+      </VCol>
 
-    <VCol cols="3" class="">
-      <EventCard title="Дистанционно / Региональный / День открытых дверей" time="10:00 - 18:00" usercount="999"
-        :date="new Date()"
-        about="Особенности реализации адаптированных основных общеобразовательных программ на уровне основного общего образования"
-        who="педагогическим работникам" />
-    </VCol>
+      <VCol cols="3" class="">
+        <EventCard title="Дистанционно / Региональный / День открытых дверей" time="10:00 - 18:00" usercount="999"
+          :date="new Date()"
+          about="Особенности реализации адаптированных основных общеобразовательных программ на уровне основного общего образования"
+          who="педагогическим работникам" />
+      </VCol>
 
-    <VCol cols="3" class="">
-      <EventCard title="Дистанционно / Региональный / День открытых дверей" time="10:00 - 18:00" usercount="999"
-        :date="new Date()"
-        about="Особенности реализации адаптированных основных общеобразовательных программ на уровне основного общего образования"
-        color="success" who="педагогическим работникам" />
-    </VCol>
+      <VCol cols="3" class="">
+        <EventCard title="Дистанционно / Региональный / День открытых дверей" time="10:00 - 18:00" usercount="999"
+          :date="new Date()"
+          about="Особенности реализации адаптированных основных общеобразовательных программ на уровне основного общего образования"
+          color="success" who="педагогическим работникам" />
+      </VCol>
 
-    <VCol cols="3" class="">
-      <EventCard title="Дистанционно / Региональный / День открытых дверей" time="10:00 - 18:00" usercount="999"
-        :date="new Date()"
-        about="Особенности реализации адаптированных основных общеобразовательных программ на уровне основного общего образования"
-        who="педагогическим работникам" />
-    </VCol>
+      <VCol cols="3" class="">
+        <EventCard title="Дистанционно / Региональный / День открытых дверей" time="10:00 - 18:00" usercount="999"
+          :date="new Date()"
+          about="Особенности реализации адаптированных основных общеобразовательных программ на уровне основного общего образования"
+          who="педагогическим работникам" />
+      </VCol>
 
-    <VCol cols="3" class="">
-      <EventCard title="Дистанционно / Региональный / День открытых дверей" time="10:00 - 18:00" usercount="999"
-        :date="new Date()"
-        about="Особенности реализации адаптированных основных общеобразовательных программ на уровне основного общего образования"
-        color="success" who="педагогическим работникам" bt_type="plus" />
-    </VCol>
+      <VCol cols="3" class="">
+        <EventCard title="Дистанционно / Региональный / День открытых дверей" time="10:00 - 18:00" usercount="999"
+          :date="new Date()"
+          about="Особенности реализации адаптированных основных общеобразовательных программ на уровне основного общего образования"
+          color="success" who="педагогическим работникам" bt_type="plus" />
+      </VCol>
 
-    <VCol cols="3" class="">
-      <EventCard title="Дистанционно / Региональный / День открытых дверей" time="10:00 - 18:00" usercount="999"
-        :date="new Date()"
-        about="Особенности реализации адаптированных основных общеобразовательных программ на уровне основного общего образования"
-        color="success" who="педагогическим работникам" bt_type="cancel" />
-    </VCol>
-  </VRow>
+      <VCol cols="3" class="">
+        <EventCard title="Дистанционно / Региональный / День открытых дверей" time="10:00 - 18:00" usercount="999"
+          :date="new Date()"
+          about="Особенности реализации адаптированных основных общеобразовательных программ на уровне основного общего образования"
+          color="success" who="педагогическим работникам" bt_type="cancel" />
+      </VCol>
+    </VRow>
 
-  <VPagination v-model="page" class="mt-5" :length="Math.ceil(totalCourse / itemsPerPage)">
-    <template #prev="slotProps">
-      <VBtn variant="tonal" color="default" v-bind="slotProps" :icon="false">
-        Назад
-      </VBtn>
-    </template>
-    <template #next="slotProps">
-      <VBtn variant="tonal" color="default" v-bind="slotProps" :icon="false">
-        Вперед
-      </VBtn>
-    </template>
-  </VPagination>
+    <VPagination v-model="page" class="mt-5" :length="Math.ceil(totalCourse / itemsPerPage)">
+      <template #prev="slotProps">
+        <VBtn variant="tonal" color="default" v-bind="slotProps" :icon="false">
+          Назад
+        </VBtn>
+      </template>
+      <template #next="slotProps">
+        <VBtn variant="tonal" color="default" v-bind="slotProps" :icon="false">
+          Вперед
+        </VBtn>
+      </template>
+    </VPagination>
 
 
-  <!--VCol cols="3" class="">
+    <!--VCol cols="3" class="">
       Для кого
       <sup
         >?
@@ -204,7 +197,7 @@ const resolveChipColor = (tags) => {
     </VCol-->
 
 
-  <!--VCard class="mb-6 mt-15">
+    <!--VCard class="mb-6 mt-15">
     <VCardText class="mx-10">
 
       <div
@@ -358,8 +351,8 @@ const resolveChipColor = (tags) => {
       </VPagination>
     </VCardText>
   </VCard-->
-  
-</div>
+
+  </div>
 </template>
 
 <route lang="yaml">
@@ -375,63 +368,76 @@ meta:
 
 
 <style lang="scss">
-#calendar-line 
-{
+.app-picker-field {
 
-.inline-calendar__dates{
-padding-top:20px;
-
-
+  min-width: 180px;
 }
 
-
-.inline-calendar__date {
-  border: none !important;
-  height: 80px !important;
-  width: 70px !important;
-  padding: 5px;
-  position: relative;
-
-  .date-item__day {
-    font-size: 17px;
-    font-weight: 700;
-    line-height: 21.84px;
-    letter-spacing: 0.1599999964237213px;
-    text-align: center;
-  }
-
+.flat-picker-custom-style {
+  padding-block: 10px;
 
   &.active {
-    background-color: #28C76F !important;
+    background: none;
+  }
+
+}
+
+#calendar-line {
+
+  .inline-calendar__dates {
+    padding-top: 20px;
+
+
+  }
+
+
+  .inline-calendar__date {
+    border: none !important;
+    height: 80px !important;
+    width: 70px !important;
+    padding: 5px;
+    position: relative;
 
     .date-item__day {
-      color: white !important;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 21.84px;
+      letter-spacing: 0.1599999964237213px;
+      text-align: center;
+    }
+
+
+    &.active {
+      background-color: #28C76F !important;
+
+      .date-item__day {
+        color: white !important;
+      }
+    }
+
+    .date-item__count {
+      border-radius: 20px;
+      height: 25px;
+      width: 25px;
+      position: absolute;
+      background: #EA5455;
+      color: white;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.08555514365434647px;
+      text-align: center;
+      padding: 3px;
+      left: 60px;
+      top: -10px;
+
+
+    }
+
+    &.today {
+      background: #F6EAEA;
+      color: black;
+
     }
   }
-
-  .date-item__count {
-    border-radius: 20px;
-    height: 25px;
-    width: 25px;
-    position:absolute;
-    background: #EA5455;
-    color: white;
-    font-size: 15px;
-    font-weight: 700;
-    letter-spacing: 0.08555514365434647px;
-    text-align: center;
-    padding:3px;
-    left: 60px;
-    top: -10px;
-
-
-  }
-
-  &.today {
-    background: #F6EAEA;
-    color: black;
-
-  }
-}
 }
 </style>

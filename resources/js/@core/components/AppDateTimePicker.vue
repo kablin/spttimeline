@@ -1,12 +1,18 @@
 <script setup>
 import FlatPickr from 'vue-flatpickr-component'
+
+
+import {Russian as Locale} from 'flatpickr/dist/l10n/ru.js'
+
+
 import { useTheme } from 'vuetify'
 import {
- filterFieldProps,
- makeVFieldProps,
+  VField,
+  filterFieldProps,
+  makeVFieldProps,
 } from 'vuetify/lib/components/VField/VField'
 import {
-  //filterInputProps,
+  VInput,
   makeVInputProps,
 } from 'vuetify/lib/components/VInput/VInput'
 
@@ -14,6 +20,23 @@ import { filterInputAttrs } from 'vuetify/lib/util/helpers'
 import { useThemeConfig } from '@core/composable/useThemeConfig'
 
 const props = defineProps({
+  autofocus: Boolean,
+  counter: [
+    Boolean,
+    Number,
+    String,
+  ],
+  counterValue: Function,
+  prefix: String,
+  placeholder: String,
+  persistentPlaceholder: Boolean,
+  persistentCounter: Boolean,
+  suffix: String,
+  type: {
+    type: String,
+    default: 'text',
+  },
+  modelModifiers: Object,
   ...makeVInputProps({
     density: 'compact',
     hideDetails: 'auto',
@@ -25,11 +48,20 @@ const props = defineProps({
 })
 
 const emit = defineEmits([
+  'click:control',
+  'mousedown:control',
+  'update:focused',
   'update:modelValue',
   'click:clear',
 ])
 
-defineOptions({ inheritAttrs: false })
+defineOptions({
+  inheritAttrs: false,
+})
+
+const { theme } = useThemeConfig()
+
+const config = { locale: {   locale: Locale,  }   }
 
 const attrs = useAttrs()
 const [rootAttrs, compAttrs] = filterInputAttrs(attrs)
@@ -37,7 +69,7 @@ const [rootAttrs, compAttrs] = filterInputAttrs(attrs)
 const [{
   modelValue: _,
   ...inputProps
-}] = (props)
+}] = VInput.filterProps(props)
 
 const [fieldProps] = filterFieldProps(props)
 const refFlatPicker = ref()
@@ -59,10 +91,14 @@ const onClear = el => {
   })
 }
 
-const { theme } = useThemeConfig()
+
+
+
+
 const vuetifyTheme = useTheme()
 const vuetifyThemesName = Object.keys(vuetifyTheme.themes.value)
 
+// Themes class added to flat-picker component for light and dark support
 const updateThemeClassInCalendar = activeTheme => {
 
   // ℹ️ Flatpickr don't render it's instance in mobile and device simulator
@@ -82,70 +118,99 @@ onMounted(() => {
 const emitModelValue = val => {
   emit('update:modelValue', val)
 }
+
+const elementId = computed(() => {
+  const _elementIdToken = fieldProps.id || fieldProps.label
+  
+  return _elementIdToken ? `app-picker-field-${ _elementIdToken }-${ Math.random().toString(36).slice(2, 7) }` : undefined
+})
 </script>
 
 <template>
-  <!-- v-input -->
-  <VInput
-    v-bind="{ ...inputProps, ...rootAttrs }"
-    :model-value="modelValue"
-    :hide-details="props.hideDetails"
-    class="position-relative"
-  >
-    <template #default="{ isDirty, isValid, isReadonly }">
-      <!-- v-field -->
-      <VField
-        v-bind="fieldProps"
-        :active="focused || isDirty.value || isCalendarOpen"
-        :focused="focused || isCalendarOpen"
-        role="textbox"
-        :dirty="isDirty.value || props.dirty"
-        :error="isValid.value === false"
-        @click:clear="onClear"
-      >
-        <template #default="{ props: vFieldProps }">
-          <div v-bind="vFieldProps">
-            <!-- flat-picker  -->
-            <FlatPickr
-              v-if="!isInlinePicker"
-              v-bind="compAttrs"
-              ref="refFlatPicker"
-              :model-value="modelValue"
-              class="flat-picker-custom-style"
-              :disabled="isReadonly.value"
-              @on-open="isCalendarOpen = true"
-              @on-close="isCalendarOpen = false"
-              @update:model-value="emitModelValue"
-            />
+  <div class="app-picker-field">
+    <!-- v-input -->
+    <VLabel
+      v-if="fieldProps.label"
+      class="mb-1 text-body-2 text-high-emphasis"
+      :for="elementId"
+      :text="fieldProps.label"
+    />
 
-            <!-- simple input for inline prop -->
-            <input
-              v-if="isInlinePicker"
-              :value="modelValue"
-              class="flat-picker-custom-style"
-              type="text"
-            >
-          </div>
-        </template>
-      </VField>
-    </template>
-  </VInput>
+    <VInput
+      v-bind="{ ...inputProps, ...rootAttrs }"
+      :model-value="modelValue"
+      :hide-details="props.hideDetails"
+      :class="[{
+        'v-text-field--prefixed': props.prefix,
+        'v-text-field--suffixed': props.suffix,
+        'v-text-field--flush-details': ['plain', 'underlined'].includes(props.variant),
+      }, props.class]"
+      class="position-relative v-text-field"
+      :style="props.style"
+    >
+      <template #default="{ id, isDirty, isValid, isDisabled, isReadonly }">
+        <!-- v-field -->
+        <VField
+          v-bind="{ ...fieldProps, label: undefined }"
+          :id="id.value"
+          role="textbox"
+          :active="focused || isDirty.value || isCalendarOpen"
+          :focused="focused || isCalendarOpen"
+          :dirty="isDirty.value || props.dirty"
+          :error="isValid.value === false"
+          :disabled="isDisabled.value"
+          @click:clear="onClear"
+        >
+          <template #default="{ props: vFieldProps }">
+            <div v-bind="vFieldProps">
+              <!-- flat-picker  -->
+              <FlatPickr
+                v-if="!isInlinePicker"
+                v-bind="compAttrs"
+                ref="refFlatPicker"
+                :model-value="modelValue"
+                :placeholder="props.placeholder"
+                :readonly="isReadonly.value"
+                :config="config.locale"
+                class="flat-picker-custom-style"
+                :disabled="isReadonly.value"
+                @on-open="isCalendarOpen = true"
+                @on-close="isCalendarOpen = false"
+                @update:model-value="emitModelValue"
+              />
 
-  <!-- flat picker for inline props -->
-  <FlatPickr
-    v-if="isInlinePicker"
-    v-bind="compAttrs"
-    ref="refFlatPicker"
-    :model-value="modelValue"
-    @update:model-value="emitModelValue"
-    @on-open="isCalendarOpen = true"
-    @on-close="isCalendarOpen = false"
-  />
+              <!-- simple input for inline prop -->
+              <input
+                v-if="isInlinePicker"
+                :value="modelValue"
+                :placeholder="props.placeholder"
+                :readonly="isReadonly.value"
+                class="flat-picker-custom-style"
+                type="text"
+              >
+            </div>
+          </template>
+        </VField>
+      </template>
+    </VInput>
+
+    <!-- flat picker for inline props -->
+    <FlatPickr
+      v-if="isInlinePicker"
+      v-bind="compAttrs"
+      ref="refFlatPicker"
+      :model-value="modelValue"
+      @update:model-value="emitModelValue"
+      @on-open="isCalendarOpen = true"
+      @on-close="isCalendarOpen = false"
+    />
+  </div>
 </template>
 
 <style lang="scss">
 /* stylelint-disable no-descending-specificity */
 @use "flatpickr/dist/flatpickr.css";
+
 
 .flat-picker-custom-style {
   position: absolute;
@@ -166,14 +231,26 @@ input[altinputclass="inlinePicker"] {
   display: none;
 }
 
+.flatpickr-time input.flatpickr-hour {
+  font-weight: 400;
+}
+
 .flatpickr-calendar {
+  
+
   background-color: rgb(var(--v-theme-surface));
   inline-size: 16.625rem;
   margin-block-start: 0.1875rem;
 
+  .flatpickr-day:focus{
+    border-color: rgba(var(--v-border-color),var(--v-border-opacity));
+    background:  rgba(var(--v-border-color),var(--v-border-opacity));
+  }
+
   .flatpickr-rContainer {
     .flatpickr-weekdays {
-      padding-inline: 0.8rem;
+      block-size: 2.125rem;
+      padding-inline: 0.875rem;
     }
 
     .flatpickr-days {
@@ -183,11 +260,12 @@ input[altinputclass="inlinePicker"] {
         justify-content: center !important;
         inline-size: 16.625rem;
         min-inline-size: 16.625rem;
-        padding-block-end: 0.5rem;
+        padding-block-end: 0.75rem;
         padding-block-start: 0;
 
         .flatpickr-day {
           block-size: 2.125rem;
+          font-size: 0.9375rem;
           line-height: 2.125rem;
           margin-block-start: 0 !important;
           max-inline-size: 2.125rem;
@@ -214,12 +292,14 @@ input[altinputclass="inlinePicker"] {
       border-color: rgb(var(--v-theme-primary));
       background: rgb(var(--v-theme-primary));
       color: rgb(var(--v-theme-on-primary));
+
+      
     }
 
     &.inRange,
     &.inRange:hover {
       border: none;
-      background: rgba(var(--v-theme-primary), 0.1) !important;
+      background: rgba(var(--v-theme-primary), var(--v-activated-opacity)) !important;
       box-shadow: none !important;
       color: rgb(var(--v-theme-primary));
     }
@@ -254,14 +334,14 @@ input[altinputclass="inlinePicker"] {
     }
 
     &:hover {
-      border-color: rgba(var(--v-theme-surface-variant), var(--v-hover-opacity));
-      background: rgba(var(--v-theme-surface-variant), var(--v-hover-opacity));
+      border-color: transparent;
+      background: rgba(var(--v-theme-on-surface), 0.08);
     }
   }
 
   .flatpickr-weekday {
     color: $heading-color;
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
     font-weight: 500;
   }
 
@@ -293,7 +373,8 @@ input[altinputclass="inlinePicker"] {
   }
 
   &.open {
-    z-index: 1051;
+    // Open calendar above overlay
+    z-index: 2401;
   }
 
   &.hasTime.open {
@@ -301,7 +382,17 @@ input[altinputclass="inlinePicker"] {
       border-color: rgba(var(--v-border-color), var(--v-border-opacity));
       block-size: auto;
     }
+
+    .flatpickr-hour,
+    .flatpickr-minute,
+    .flatpickr-am-pm {
+      font-size: 0.9375rem;
+    }
   }
+}
+
+.v-theme--dark .flatpickr-calendar {
+  box-shadow: 0 3px 14px 0 rgb(15 20 34 / 38%);
 }
 
 // Time picker hover & focus bg color
@@ -342,12 +433,11 @@ input[altinputclass="inlinePicker"] {
 .flatpickr-input ~ .form-control[readonly],
 .flatpickr-human-friendly[readonly] {
   background-color: inherit;
-  opacity: 1 !important;
 }
 
 // week sections
 .flatpickr-weekdays {
-  margin-block-start: 8px;
+  margin-block: 12px;
 }
 
 // Month and year section
@@ -361,7 +451,7 @@ input[altinputclass="inlinePicker"] {
     padding: 2px;
     border-radius: 4px;
     color: $heading-color;
-    font-size: 1rem;
+    font-size: 0.9375rem;
     font-weight: 500;
     transition: all 0.15s ease-out;
 
@@ -384,23 +474,20 @@ input[altinputclass="inlinePicker"] {
   color: $body-color;
 }
 
-// removing box shadow of calendar in dark and added a border
-.v-theme--dark.flatpickr-calendar {
-  border: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
-  box-shadow: none;
-}
-
 .flatpickr-months {
   padding-block: 0.75rem;
   padding-inline: 1rem;
 
   .flatpickr-prev-month,
   .flatpickr-next-month {
+    display: flex;
+    align-items: center;
+    border-radius: 5rem;
     background: rgba(var(--v-theme-surface-variant), var(--v-selected-opacity));
     block-size: 1.75rem;
-    border-radius: 5rem;
     inline-size: 1.75rem;
     inset-block-start: 0.75rem !important;
+    margin-block: 0.1875rem;
     padding-block: 0.25rem;
     padding-inline: 0.4375rem;
   }
@@ -411,19 +498,28 @@ input[altinputclass="inlinePicker"] {
 
   .flatpickr-prev-month {
     /* stylelint-disable-next-line liberty/use-logical-spec */
-    right: 3.5rem;
+    right: 3.8rem;
     left: unset !important;
   }
 
   .flatpickr-month {
-    block-size: 1.75rem;
+    display: flex;
+    align-items: center;
+    block-size: 2.125rem;
 
     .flatpickr-current-month {
+      display: flex;
+      align-items: center;
+      padding: 0;
       block-size: 1.75rem;
       inset-inline-start: 0;
-      padding-block-start: 0.2rem;
       text-align: start;
     }
   }
+}
+
+// Update hour font-weight
+.flatpickr-time input.flatpickr-hour {
+  font-weight: 400;
 }
 </style>
