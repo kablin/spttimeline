@@ -61,7 +61,7 @@ const props = defineProps({
         <VImg width="97" src="/images/event-pic.png" class="auth-illustration mb-2" />
 
       </VCol>
-      <VCol cols="3" class="pt-5 pe-5">
+      <VCol cols="3" class="pt-5 pe-5 ava">
         <div>
           <div>
             <VAvatar :color="color" size="large">
@@ -127,13 +127,15 @@ const props = defineProps({
           Регистрация на мероприятие
         </VTooltip> Регистрация
       </v-btn>
-      <v-btn v-else-if="bt_type == 'cancel'" color="error" rounded="0" variant="flat" type="submit" class="rounded-e w-50 mx-0">
+      <v-btn v-else-if="bt_type == 'cancel'" color="error" rounded="0" variant="flat" type="submit"
+        class="rounded-e w-50 mx-0">
         <VTooltip activator="parent" location="top">
           Оменить регистрацию на мероприятие
         </VTooltip>
         Отмена
       </v-btn>
-      <v-btn v-else-if="bt_type == 'ok'" color="warning" rounded="0" variant="flat" type="submit" class="rounded-e  w-50 mx-0">
+      <v-btn v-else-if="bt_type == 'ok'" color="warning" rounded="0" variant="flat" type="submit"
+        class="rounded-e  w-50 mx-0">
         Вы зарегистрированы
       </v-btn>
       <v-btn v-else color="success" rounded="0" variant="flat" type="submit" class="rounded-e w-50 mx-0">
@@ -150,4 +152,13 @@ const props = defineProps({
 
 
 
-<style lang="scss"></style>
+<style lang="scss">
+.event-card {
+
+  .ava {
+    max-width: 80px;
+    ;
+
+  }
+}
+</style>
