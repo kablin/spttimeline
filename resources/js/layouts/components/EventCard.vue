@@ -61,8 +61,8 @@ const props = defineProps({
         <VImg width="97" src="/images/event-pic.png" class="auth-illustration mb-2" />
 
       </VCol>
-      <VCol cols="3" class="pt-5 pe-5 ava">
-        <div>
+      <VCol cols="3" class="pt-5 pe-5 ">
+        <div class="ava">
           <div>
             <VAvatar :color="color" size="large">
               {{ date.toLocaleString("ru-Ru", { weekday: "short" }) }}<br />
@@ -156,7 +156,7 @@ const props = defineProps({
 .event-card {
 
   .ava {
-    max-width: 80px;
+    max-width: 48px;
     ;
 
   }
