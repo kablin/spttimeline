@@ -1,0 +1,25 @@
+diff --git a/node_modules/vue-inline-calendar/dist/vue-inline-calendar.js b/node_modules/vue-inline-calendar/dist/vue-inline-calendar.js
+index 42d40e8..d765413 100644
+--- a/node_modules/vue-inline-calendar/dist/vue-inline-calendar.js
++++ b/node_modules/vue-inline-calendar/dist/vue-inline-calendar.js
+@@ -172,6 +172,10 @@ const Le = {
+     enableMousewheelScroll: {
+       type: Boolean,
+       default: !1
++    },
++    eventsCount: {
++      type: Array,
++      default: []
+     }
+   },
+   emits: ["update:selectedDate", "update:selectedRange"],
+@@ -369,6 +373,9 @@ function Me(t, e, l, n, c, s) {
+         l.showYear ? (y(), x("p", Ie, B(r.year), 1)) : R("", !0),
+         l.showMonth ? (y(), x("p", Oe, B(r.month), 1)) : R("", !0),
+         we("h2", Re, B(r.day), 1),
++        l.eventsCount.findIndex((el) => el.date == new Date(r.date).toLocaleDateString("ru-RU")) >=0 ?
++
++        we("div",{ class: "date-item__count" }, B(l.eventsCount.find((el) => el.date == new Date(r.date).toLocaleDateString("ru-RU")).count  ), 1) :'', 
+         l.showWeekday ? (y(), x("p", We, B(r.weekday), 1)) : R("", !0)
+       ], 10, ke))), 128)),
+       n.showLastObserver ? (y(), Q(f, {

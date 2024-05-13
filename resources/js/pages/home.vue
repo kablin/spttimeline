@@ -28,6 +28,25 @@ const totalCourse = ref(10);
 
 const selectedDate = ref(null);
 
+
+
+const eventsCount = [
+  {
+    date: "18.05.2024",
+    count: "44",
+  },
+
+  {
+    date: "22.05.2024",
+    count: "7",
+
+  },
+];
+
+
+
+
+
 const courses = [
   {
     tags: "Web",
@@ -65,8 +84,8 @@ const resolveChipColor = (tags) => {
 <template>
   <VRow>
     <VCol cols="12" class="">
-      <vue-inline-calendar @update:selected-date="selectedDate = $event" :enableMousewheelScroll="true" :show-year="false"
-        locale="ru-RU" />
+      <vue-inline-calendar id="calendar-line" :eventsCount="eventsCount" @update:selected-date="selectedDate = $event"
+        :enableMousewheelScroll="true" :show-year="false" locale="ru-RU" />
 
     </VCol>
   </VRow>
@@ -77,7 +96,7 @@ const resolveChipColor = (tags) => {
         <VSelect label="Направление" :items="['Туда', 'Сюда']" />
         <VSelect label="Формат" :items="['Тот', 'Этот']" />
         <VSelect label="Вид" :items="['Профиль', 'Фас']" />
-        <VTextField label="Поиск"  prepend-inner-icon="tabler-search" />
+        <VTextField label="Поиск" prepend-inner-icon="tabler-search" />
       </div>
     </VCol>
   </VRow>
@@ -342,4 +361,64 @@ meta:
 </route>
 
 
-<style lang="scss"></style>
+<style lang="scss">
+#calendar-line 
+{
+
+.inline-calendar__dates{
+padding-top:20px;
+
+
+}
+
+
+.inline-calendar__date {
+  border: none !important;
+  height: 80px !important;
+  width: 70px !important;
+  padding: 5px;
+  position: relative;
+
+  .date-item__day {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 21.84px;
+    letter-spacing: 0.1599999964237213px;
+    text-align: center;
+  }
+
+
+  &.active {
+    background-color: #28C76F !important;
+
+    .date-item__day {
+      color: white !important;
+    }
+  }
+
+  .date-item__count {
+    border-radius: 20px;
+    height: 25px;
+    width: 25px;
+    position:absolute;
+    background: #EA5455;
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.08555514365434647px;
+    text-align: center;
+    padding:3px;
+    left: 60px;
+    top: -10px;
+
+
+  }
+
+  &.today {
+    background: #F6EAEA;
+    color: black;
+
+  }
+}
+}
+</style>

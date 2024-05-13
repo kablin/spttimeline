@@ -2,10 +2,11 @@
   "name": "vuexy-vuetify-vuejs-admin-template",
   "version": "7.0.1",
   "scripts": {
-    "dev": "npm run build:icons && vite --host 0.0.0.0  --port 5183",
+    "dev": "npm run build:icons && yarn patch-package vue-inline-calendar && vite --force --host 0.0.0.0  --port 5183",
     "build": "npm run build:icons && vite build",
     "lint": "eslint . -c .eslintrc.js --fix --ext .ts,.js,.vue,.tsx,.jsx",
-    "build:icons": "node resources/js/@iconify/build-icons.js"
+    "build:icons": "node resources/js/@iconify/build-icons.js",
+    "postinstall": "npx patch-package"
   },
   "dependencies": {
     "@casl/ability": "^6.2.0",
@@ -22,6 +23,7 @@
     "crypto-js": "^4.1.1",
     "eslint-import-resolver-alias": "^1.1.2",
     "jwt-decode": "^3.1.2",
+    "patch-package": "^8.0.0",
     "pinia": "^2.0.24",
     "prismjs": "^1.29.0",
     "roboto-fontface": "^0.10.0",
