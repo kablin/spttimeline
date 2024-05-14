@@ -49,15 +49,15 @@ const paginationData = computed(() => {
 
     <VRow class="d-flex">
       <VCol cols="8">
-        <a href="#" class="fw-700 fs-20"> Skills-сессии с ГППЦ </a>
+        <a href="#" class="fw-700 fs-17"> Skills-сессии с ГППЦ </a>
       </VCol>
 
       <VCol cols="4" class="d-flex justify-end">
-        <a href="#" class="fw-500 fs-18">
+        <a href="#" class="fw-500 fs-17">
           <VIcon size="24" icon="tabler-square-rounded-arrow-left" /> назад
         </a>
         /
-        <a href="#" class="fw-500 fs-18">
+        <a href="#" class="fw-500 fs-17">
           далее <VIcon size="24" icon="tabler-square-rounded-arrow-right" />
         </a>
       </VCol>
@@ -70,17 +70,17 @@ const paginationData = computed(() => {
           различия и преимущества
         </div>
         <div class="d-flex mt-5">
-          <div class="gray-color fw-700 fs-20 me-4">
+          <div class="gray-color fw-700 fs-17 me-4">
             <VIcon size="24" icon="fa-solid:calendar-alt" color="#7367F0" />
             02-05 апреля 2021 год
           </div>
 
-          <div class="gray-color fw-700 fs-20 me-4">
+          <div class="gray-color fw-700 fs-17 me-4">
             <VIcon size="24" icon="tabler-alarm-filled" color="#7367F0" />
             10.00 (МСК)
           </div>
 
-          <div class="gray-color fw-700 fs-20 me-4">
+          <div class="gray-color fw-700 fs-17 me-4">
             <VIcon size="24" icon="tabler-map-pin-filled" color="#7367F0" />
             онлайн
           </div>
@@ -238,7 +238,7 @@ const paginationData = computed(() => {
         <VImg src="/images/logos.png" class="auth-illustration mt-10" />
       </VCol>
       <VCol cols="4" class="">
-        <VCardTitle class="fw-700 fs-20 color-blue"> Спикеры </VCardTitle>
+        <VCardTitle class="fw-700 fs-17 color-blue"> Спикеры </VCardTitle>
 
         <VCard class="shadow">
           <VCardText class="d-flex gap-5">
@@ -284,7 +284,7 @@ const paginationData = computed(() => {
           </VCardText>
         </VCard>
 
-        <VCardTitle class="fw-700 fs-20 color-blue"> Контактные лица </VCardTitle>
+        <VCardTitle class="fw-700 fs-17 color-blue"> Контактные лица </VCardTitle>
 
         <VCard class="shadow">
           <VCardText class="d-flex gap-5">

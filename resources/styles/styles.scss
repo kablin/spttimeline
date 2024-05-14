@@ -1,7 +1,7 @@
 // Write your overrides
 
 @font-face {
-    font-family: 'Panton'; 
+    font-family: 'Panton';
     src: url("/public/fonts/Panton-Regular.otf") format("opentype");
     font-style: normal;
 }
@@ -9,15 +9,21 @@
 body {
     font-family: Panton;
     letter-spacing: 0.16px;
+    font-size: 13px;
 }
+
+
+.layout-content-width-boxed .layout-page-content {
+    max-inline-size: 1660px;
+
+}
+
+
 
 .fw-700 {
     font-weight: 700;
 }
 
-.fs-20 {
-    font-size: 20px;
-}
 
 
 .fw-500 {
@@ -28,9 +34,36 @@ body {
     font-weight: 900;
 }
 
-.fs-18 {
-    font-size: 18px;
+.fs-17 {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 18px !important;
+    letter-spacing: 0.08555514365434647px;
+    text-align: center;
+
+    &.fw-600 {
+        font-weight: 600;
+        letter-spacing: 0.4300000071525574px;
+    }
+
 }
+
+
+.fs-15 {
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 22px !important;
+
+    &.fw-600 {
+        font-weight: 600;
+    }
+
+    &.lh-12 {
+        line-height: 12.83px !important;
+    }
+
+}
+
 
 .lh-34 {
     line-height: 34px;
@@ -38,7 +71,7 @@ body {
 
 .gray-color {
 
-    
+
     font-size: 20px;
     font-weight: 700;
     line-height: 21px;
@@ -48,7 +81,7 @@ body {
 }
 
 .v-btn-700 {
-    
+
     font-size: 14px;
     font-weight: 700;
     line-height: 21px;
@@ -90,14 +123,9 @@ body {
 
 
 .v-breadcrumbs-item {
-    
-    font-size: 9.9px;
-    font-weight: 400;
-    line-height: 14.74px;
-    letter-spacing: 0.11px;
     text-align: left;
     color: #7367F0;
-
+    font-family: Public Sans;
 }
 
 
@@ -113,29 +141,6 @@ body {
 .event-card {
     max-width: 400px;
     //border: 2px solid #D2D2D2;
-
-    .v-card-text {
-        
-        font-size: 13px;
-        font-weight: 600;
-        padding: 10px;
-        line-height: 12.83px;
-        letter-spacing: 0.09px;
-        text-align: center;
-
-        &_fw-900 {
-            font-weight: 900;
-        }
-    }
-
-    .v-btn__content {
-        
-        font-size: 10.39px;
-        font-weight: 600;
-        line-height: 17.82px;
-        letter-spacing: 0.13575758039951324px;
-        text-align: center;
-    }
 
     .v-avatar {
         border: solid 1px;
