@@ -45,7 +45,7 @@ const props = defineProps({
 
 
 <template>
-  <v-card class="event-card">
+  <v-card class="event-card mx-auto  ">
     <VRow>
       <VCol cols="3" class="ps-5 pt-5">
 
@@ -81,11 +81,11 @@ const props = defineProps({
       </VChip>
     </div>
 
-    <v-card-text class="text-center color-blue">
+    <v-card-text class="text-center color-blue fs-15 fw-600 lh-12 ">
       {{ title }}
     </v-card-text>
 
-    <v-card-text class="text-center v-card-text_fw-900 text-uppercase ">
+    <v-card-text class="text-center fs-17 text-uppercase ">
       {{ about }}
     </v-card-text>
 
@@ -117,28 +117,28 @@ const props = defineProps({
     </v-card-actions-->
 
 
-    <v-card-actions class="justify-center ">
-      <v-btn color="primary" rounded="0" class=" mx-0 w-50 rounded-s">
+    <v-card-actions class="justify-center  d-flex">
+      <v-btn color="primary" rounded="0" class=" me-0 rounded-s fw-600 fs-17  ">
         Подробнее
       </v-btn>
 
-      <v-btn v-if="bt_type == 'plus'" rounded="0" variant="flat" type="submit" class="rounded-e w-50 mx-0">
+      <v-btn v-if="bt_type == 'plus'" rounded="0" variant="flat" type="submit" class="rounded-e mx-0 fw-600 fs-17 ">
         <VTooltip activator="parent" location="top">
           Регистрация на мероприятие
         </VTooltip> Регистрация
       </v-btn>
       <v-btn v-else-if="bt_type == 'cancel'" color="error" rounded="0" variant="flat" type="submit"
-        class="rounded-e w-50 mx-0">
+        class="rounded-e mx-0 fw-600 fs-17 ">
         <VTooltip activator="parent" location="top">
           Оменить регистрацию на мероприятие
         </VTooltip>
         Отмена
       </v-btn>
       <v-btn v-else-if="bt_type == 'ok'" color="warning" rounded="0" variant="flat" type="submit"
-        class="rounded-e  w-50 mx-0">
+        class="rounded-e   mx-0 fw-600 fs-17 ">
         Вы зарегистрированы
       </v-btn>
-      <v-btn v-else color="success" rounded="0" variant="flat" type="submit" class="rounded-e w-50 mx-0">
+      <v-btn v-else color="success" rounded="0" variant="flat" type="submit" class="rounded-e mx-0 flex-grow-1 fw-600 fs-17 ">
         <VTooltip activator="parent" location="top">
           Регистрация на мероприятие
         </VTooltip>
@@ -154,6 +154,12 @@ const props = defineProps({
 
 <style lang="scss">
 .event-card {
+
+  .bt-card
+  {
+    max-width: 130px;
+
+  }
 
   .ava {
     max-width: 48px;

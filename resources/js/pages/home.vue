@@ -83,7 +83,7 @@ const resolveChipColor = (tags) => {
 
 
 <template>
-  <div>
+  <div class="container mx-4 main-page mt-0">
 
 
     <VRow>
@@ -94,66 +94,77 @@ const resolveChipColor = (tags) => {
       </VCol>
     </VRow>
     <VRow>
-      <VCol cols="12" class="">
-        <div class="d-flex gap-3">
+      <VCol cols="12" lg="4">
+        <div class="d-flex  gap-3">
           <AppDateTimePicker v-model="dateCalend" class="w-100" placeholder="Дата" l />
-          <VSelect label="Направление" :items="['Туда', 'Сюда']" />
-          <VSelect label="Формат" :items="['Тот', 'Этот']" />
-          <VSelect label="Вид" :items="['Профиль', 'Фас']" />
-          <VTextField label="Поиск" prepend-inner-icon="tabler-search" />
+          <VSelect label="Направление" class="w-50" :items="['Туда', 'Сюда']" />
+        </div>
+      </VCol>
+      <VCol cols="12" lg="4" class="px-lg-0">
+        <div class="d-flex gap-3">
+
+          <VSelect label="Формат" class="w-50" :items="['Тот', 'Этот']" />
+          <VSelect label="Вид" class="w-50" :items="['Профиль', 'Фас']" />
+        </div>
+      </VCol>
+
+      <VCol cols="12" lg="4">
+        <div class="d-flex gap-3">
+          <VSelect label="Сертификат" class="w-50" :items="['Росстест', 'ВСТЭК']" />
+          <VTextField label="Поиск" class="w-50" prepend-inner-icon="tabler-search" />
         </div>
       </VCol>
     </VRow>
 
-    <VRow>
-      <VCol cols="3" class="">
+    <VRow >
+      <VCol cols="12"  sm="6" md="4" lg="3" class="px-2">
         <EventCard title="Дистанционно / Региональный / День открытых дверей" time="10:00 - 18:00" :date="new Date()"
           about="Особенности реализации адаптированных основных общеобразовательных программ на уровне основного общего образования"
           who="педагогическим работникам" bt_type="ok" />
       </VCol>
 
-      <VCol cols="3" class="">
+      <VCol cols="12"   sm="6" md="4" lg="3" class="px-2">
         <EventCard title="Дистанционно / Региональный / День открытых дверей" time="10:00 - 18:00" usercount="999"
           :date="new Date()"
           about="Особенности реализации адаптированных основных общеобразовательных программ на уровне основного общего образования"
           color="warning" who="педагогическим работникам" />
       </VCol>
 
-      <VCol cols="3" class="">
+      <VCol cols="12"  sm="6" md="4" lg="3" class="px-2">
         <EventCard title="Дистанционно / Региональный / День открытых дверей" time="10:00 - 18:00" :date="new Date()"
           about="Особенности реализации адаптированных основных общеобразовательных программ на уровне основного общего образования"
           color="success" who="педагогическим работникам" />
       </VCol>
 
-      <VCol cols="3" class="">
+      <VCol cols="12"  sm="6" md="4" lg="3" class="">
         <EventCard title="Дистанционно / Региональный / День открытых дверей" time="10:00 - 18:00" usercount="999"
           :date="new Date()"
           about="Особенности реализации адаптированных основных общеобразовательных программ на уровне основного общего образования"
           who="педагогическим работникам" />
       </VCol>
 
-      <VCol cols="3" class="">
+      <VCol cols="12"  sm="6" md="4" lg="3" class="">
         <EventCard title="Дистанционно / Региональный / День открытых дверей" time="10:00 - 18:00" usercount="999"
           :date="new Date()"
           about="Особенности реализации адаптированных основных общеобразовательных программ на уровне основного общего образования"
           color="success" who="педагогическим работникам" />
       </VCol>
 
-      <VCol cols="3" class="">
+      <VCol cols="12"  sm="6" md="4" lg="3" class="">
         <EventCard title="Дистанционно / Региональный / День открытых дверей" time="10:00 - 18:00" usercount="999"
           :date="new Date()"
           about="Особенности реализации адаптированных основных общеобразовательных программ на уровне основного общего образования"
           who="педагогическим работникам" />
       </VCol>
 
-      <VCol cols="3" class="">
+      <VCol cols="12"  sm="6" md="4" lg="3" class="">
         <EventCard title="Дистанционно / Региональный / День открытых дверей" time="10:00 - 18:00" usercount="999"
           :date="new Date()"
           about="Особенности реализации адаптированных основных общеобразовательных программ на уровне основного общего образования"
           color="success" who="педагогическим работникам" bt_type="plus" />
       </VCol>
 
-      <VCol cols="3" class="">
+      <VCol cols="12"  sm="6" md="4" lg="3" class="">
         <EventCard title="Дистанционно / Региональный / День открытых дверей" time="10:00 - 18:00" usercount="999"
           :date="new Date()"
           about="Особенности реализации адаптированных основных общеобразовательных программ на уровне основного общего образования"
@@ -368,9 +379,11 @@ meta:
 
 
 <style lang="scss">
-.app-picker-field {
+.main-page {
+  .app-picker-field {
 
-  min-width: 180px;
+    width: 50%;
+  }
 }
 
 .flat-picker-custom-style {
@@ -383,6 +396,7 @@ meta:
 }
 
 #calendar-line {
+
 
   .inline-calendar__dates {
     padding-top: 20px;

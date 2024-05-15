@@ -83,6 +83,7 @@ watchEffect(getBreadcrumbs)
       <NavBarNotifications class="me-2" /-->
       <UserProfile v-if="isUserLoggedIn()" />
       <template v-else>
+        
         <VBtn href="/login" color="success" class="me-5">
           Войти
         </VBtn>
@@ -94,7 +95,7 @@ watchEffect(getBreadcrumbs)
       </template>
     </template>
 
-    <v-breadcrumbs :items="breadCrumbs">
+    <v-breadcrumbs :items="breadCrumbs" class="fs-15">
       <template v-slot:divider>
         <v-icon icon="tdesign:chevron-right-double-s"></v-icon>
       </template>

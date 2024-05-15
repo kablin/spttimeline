@@ -58,7 +58,7 @@ const globalSearch = () => {
 </script>
 
 <template>
-  <VerticalNavLayout v-if="isUserLoggedIn()" :nav-items="navItems">
+  <VerticalNavLayout v-if="isUserLoggedIn()" :nav-items="isUserLoggedIn() ? navItems : null">
     <!-- 👉 navbar -->
     <template #navbar="{ toggleVerticalOverlayNavActive }">
       <div class="d-flex h-100 align-center">
@@ -66,10 +66,10 @@ const globalSearch = () => {
           size="small" @click="toggleVerticalOverlayNavActive(true)">
           <VIcon icon="tabler-menu-2" size="24" />
         </VBtn>
-        <template v-if="can('manage','globalSearch')">
-        <VBtn prepend-icon="tabler-search" class=" " rounded="0" @click="globalSearch" variant="text" />
-        <VTextField v-model="searchID" placeholder="ID" rounded="0" v-on:keyup.enter="globalSearch" />
-      </template>
+        <template v-if="can('manage', 'globalSearch')">
+          <VBtn prepend-icon="tabler-search" class=" " rounded="0" @click="globalSearch" variant="text" />
+          <VTextField v-model="searchID" placeholder="ID" rounded="0" v-on:keyup.enter="globalSearch" />
+        </template>
         <VSpacer />
 
 
@@ -102,6 +102,11 @@ const globalSearch = () => {
   <template v-else>
     <div class="h-100">
       <Header />
+      <v-breadcrumbs :items="items" class="fs-15 mt-3">
+        <template v-slot:divider>
+          <v-icon icon="tdesign:chevron-right-double-s"></v-icon>
+        </template>
+      </v-breadcrumbs>
       <RouterView v-slot="{ Component }">
       </RouterView>
     </div>
