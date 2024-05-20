@@ -66,11 +66,12 @@ const props = defineProps({
           <div>
             <VAvatar :color="color" size="large">
               {{ date.toLocaleString("ru-Ru", { weekday: "short" }) }}<br />
-              {{ date.getDay() }}
+              {{ date.toLocaleString("ru-Ru", { day: "2-digit" }) }}<br />
+              {{ date.toLocaleString("ru-Ru", { month: "short" }) }}
             </VAvatar>
           </div>
           <div class="text-center month-name">
-            {{ date.toLocaleString("ru-Ru", { month: "short" }) }}
+            
           </div>
         </div>
       </VCol>

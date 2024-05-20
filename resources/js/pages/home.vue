@@ -115,7 +115,6 @@ const resolveChipColor = (tags) => {
         </div>
       </VCol>
     </VRow>
-
     <VRow >
       <VCol cols="12"  sm="6" md="4" lg="3" class="px-2">
         <EventCard title="Дистанционно / Региональный / День открытых дверей" time="10:00 - 18:00" :date="new Date()"
@@ -423,6 +422,7 @@ meta:
 
     &.active {
       background-color: #28C76F !important;
+      color: white !important;
 
       .date-item__day {
         color: white !important;
