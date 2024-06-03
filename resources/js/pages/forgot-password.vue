@@ -34,7 +34,7 @@ const forgot = () => {
 
   axios.post('/api/auth/forgotpassword', {
     email: email.value.toLowerCase(),
-   
+
   }).then(r => {
 
     const { info: formInfo } = r.data
@@ -59,44 +59,28 @@ const onSubmit = () => {
 </script>
 
 <template>
-  <VRow
-    class="auth-wrapper back"
-    no-gutters
-  >
-    <VCol
-      lg="7"
-      class="d-none d-lg-flex"
-    >
+  <VRow class="auth-wrapper back" no-gutters>
+    <VCol lg="7" class="d-none d-lg-flex">
       <div class="position-relative  rounded-lg rounded-lg w-100 ma-8 me-0">
         <div class="d-flex align-center justify-center w-100 h-100">
-          <VImg
-            max-width="371"
-            src="/images/login.png"
-            class="auth-illustration  mb-2"
-          />
+          <VImg max-width="371" src="/images/login.png" class="auth-illustration  mb-2" />
         </div>
 
-        <VImg
-          class="auth-footer-mask"
-          :src="authThemeMask"
-        />
+        <VImg class="auth-footer-mask" :src="authThemeMask" />
       </div>
     </VCol>
 
-    <VCol
-      cols="12"
-      lg="5"
-      class="d-flex align-center justify-center"
-    >
-      <VCard
-        flat
-        :max-width="500"
-        class="mt-12 mt-sm-0 pa-4"
-      >
+    <VCol cols="12" lg="5" class="d-flex align-center justify-center">
+      <VCard flat :max-width="500" class="mt-12 mt-sm-0 pa-4">
         <VCardText>
           <div class="d-flex align-center  r w-100 h-100">
             <RouterLink class="text-primary ms-2 mb-1" :to="{ name: 'home' }">
-              <VImg max-width="182" min-width="182" min-height="182" src="/images/logo-m.svg" class="auth-illustration  mb-2" />
+
+              <VImg v-if="themeConfig.app.light" max-width="182" min-width="182" min-height="182"
+                src="/images/logolight.svg" class="auth-illustration  mb-2" />
+              <VImg v-else max-width="182" min-width="182" min-height="182" src="/images/logo-m.svg"
+                class="auth-illustration  mb-2" />
+
             </RouterLink>
           </div>
           <h5 class="text-h5 font-weight-semibold mb-1">
@@ -112,37 +96,21 @@ const onSubmit = () => {
             <VRow>
               <!-- email -->
               <VCol cols="12">
-                <VTextField
-                  v-model="email"
-                  label="Email"
-                  type="email"
-                  placeholder="fio@edu.mos.ru"
-                  :error-messages="errors.email"
-                  :messages="info.email"
-                  :rules="[requiredValidator, emailValidator]"
-                />
+                <VTextField v-model="email" label="Email" type="email" placeholder="fio@edu.mos.ru"
+                  :error-messages="errors.email" :messages="info.email" :rules="[requiredValidator, emailValidator]" />
               </VCol>
 
               <!-- Reset link -->
               <VCol cols="12">
-                <VBtn
-                  block
-                  type="submit"
-                >
-                 Отправить ссылку
+                <VBtn block type="submit">
+                  Отправить ссылку
                 </VBtn>
               </VCol>
 
               <!-- back to login -->
               <VCol cols="12">
-                <RouterLink
-                  class="d-flex align-center justify-center"
-                  :to="{ name: 'login' }"
-                >
-                  <VIcon
-                    icon="tabler-chevron-left"
-                    class="flip-in-rtl"
-                  />
+                <RouterLink class="d-flex align-center justify-center" :to="{ name: 'login' }">
+                  <VIcon icon="tabler-chevron-left" class="flip-in-rtl" />
                   <span>Я вспомнил!</span>
                 </RouterLink>
               </VCol>
@@ -162,7 +130,6 @@ const onSubmit = () => {
 
 <style lang="scss">
 @use "@core-scss/template/pages/page-auth.scss";
-
 </style>
 
 <route lang="yaml">

@@ -24,6 +24,7 @@ export const defineThemeConfig = userConfig => {
         contentWidth: ref(userConfig.app.contentWidth),
         contentLayoutNav: ref(userConfig.app.contentLayoutNav),
         overlayNavFromBreakpoint: userConfig.app.overlayNavFromBreakpoint,
+        light: userConfig.app.light,
         enableI18n: userConfig.app.enableI18n,
         theme: ref(localStorageTheme || userConfig.app.theme),
         isRtl: ref(userConfig.app.isRtl),

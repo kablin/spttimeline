@@ -16,6 +16,7 @@ export const { themeConfig, layoutConfig } = defineThemeConfig({
     overlayNavFromBreakpoint: breakpointsVuetify.md + 16,
     enableI18n: true,
     theme: 'light',
+    light: true,
     isRtl: false,
     skin: Skins.Default,
     routeTransition: RouteTransitions.Fade,

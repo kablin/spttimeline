@@ -46,8 +46,16 @@ watchEffect(getBreadcrumbs)
     <!-- 👉 navbar -->
     <template #navbar>
       <RouterLink to="/" class="app-logo d-flex align-center gap-x-10">
-        <VImg min-width="102" min-height="102" src="/images/logo-m.svg" class="auth-illustration mb-2" />
-
+        <VImg v-if="themeConfig.app.light"
+              min-width="102" min-height="102"
+              src="/images/logolight.svg"
+              class="auth-illustration  mb-2"
+            />
+            <VImg v-else
+              min-width="102" min-height="102"
+              src="/images/logo-m.svg"
+              class="auth-illustration  mb-2"
+            />
         <h1 class="app-title font-weight-bold leading-normal text-xl">
           {{ themeConfig.app.title }}
         </h1>

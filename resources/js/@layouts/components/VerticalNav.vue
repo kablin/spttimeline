@@ -1,6 +1,7 @@
 <script setup>
 import { PerfectScrollbar } from 'vue3-perfect-scrollbar'
 import { VNodeRenderer } from './VNodeRenderer'
+
 import {
   injectionKeyIsVerticalNavHovered,
   useLayouts,
@@ -94,7 +95,12 @@ const handleNavScroll = evt => {
           to="/"
           class="app-logo d-flex align-center gap-x-3 app-title-wrapper"
         >
-        <VImg
+        <VImg v-if="config.app.light"
+              min-width="152"
+              src="/images/logolight.svg"
+              class="auth-illustration  mb-2"
+            />
+            <VImg v-else
               min-width="152"
               src="/images/logo-m.svg"
               class="auth-illustration  mb-2"

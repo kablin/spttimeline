@@ -26,6 +26,7 @@ export const createLayouts = userConfig => {
   config.app.enableI18n = userConfig.app.enableI18n
   config.app.isRtl.value = localStorageIsRtl ? JSON.parse(localStorageIsRtl) : userConfig.app.isRtl
   config.app.iconRenderer = userConfig.app.iconRenderer
+  config.app.light = userConfig.app.light
   config.navbar.type.value = userConfig.navbar.type
   config.navbar.navbarBlur.value = localStorageNavbarBlur ? JSON.parse(localStorageNavbarBlur) : userConfig.navbar.navbarBlur
   config.footer.type.value = userConfig.footer.type

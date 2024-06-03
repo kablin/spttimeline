@@ -22,12 +22,14 @@ import {
 
 const refVForm = ref()
 const username = ref('')
-const position = ref('')
+
 const email = ref('')
 const password = ref('')
-const organisation_number = ref('')
+
 const phone = ref('')
-const privacyPolicies = ref(true)
+const privacyPolicies = ref(false)
+const mailSending = ref(false)
+const eventsMeet = ref(false)
 const loading = ref(false)
 const search = ref()
 const messageShow = ref(false);
@@ -40,9 +42,8 @@ const router = useRouter()
 // Ability
 const ability = useAppAbility()
 
-const OO = ref([])
-const OO_ = ref([])
-const Dol = ref([])
+
+
 
 // Form Errors
 const errors = ref({
@@ -53,13 +54,13 @@ const errors = ref({
 const register = () => {
   axios.post('/apps/access/addRequest', {
 
-
-    oo_id: organisation_number.value,
     phone: phone.value,
     email: email.value.toLowerCase(),
     name: username.value,
-    post: position.value,
+
     spt_access_agreement: privacyPolicies.value ? 1 :0,
+    eventsMeet :  eventsMeet.value ? 1 :0,
+    mailSending : mailSending.value ? 1 :0,
 
   }).then(r => {
     /* const { accessToken, userData, userAbilities } = r.data
@@ -73,9 +74,11 @@ const register = () => {
     phone.value = ''
     email.value = ''
     username.value = ''
-    position.value = ''
+
     privacyPolicies.value = false
-    organisation_number.value = ''
+    mailSending.value = false
+    eventsMeet.value = false
+
 
     messageShow.value = true
 
@@ -94,57 +97,6 @@ const register = () => {
   })
 }
 
-
-
-
-
-const filterOO = () => {
-  if (search.value) {
-    loading.value = true
-    setTimeout(() => {
-      if (search.value.length > 2) {
-        OO_.value = []
-        var sub = OO.value.filter(v => v.name.toLowerCase().indexOf(search.value.toLowerCase()) >= 0)
-        if (sub.length < 30)
-          OO_.value = sub
-      }
-      else OO_.value = []
-
-      loading.value = false
-    }, 500)
-  }
-
-};
-
-
-
-const getOOlist = () => {
-  axios.get('/apps/spr_oo/list', {
-
-  }).then(response => {
-    OO.value = response.data;
-  }).catch(e => {
-    const { errors: formErrors } = e.response.data
-    console.error(e.response.data)
-  })
-}
-
-
-const getPostlist = () => {
-  axios.get('/apps/spr_post/list', {
-
-  }).then(response => {
-    Dol.value = response.data;
-  }).catch(e => {
-    const { errors: formErrors } = e.response.data
-    console.error(e.response.data)
-  })
-}
-
-
-getPostlist()
-
-getOOlist()
 
 const imageVariant = useGenerateImageVariant(authV2RegisterIllustrationLight, authV2RegisterIllustrationDark, authV2RegisterIllustrationBorderedLight, authV2RegisterIllustrationBorderedDark, true)
 const authThemeMask = useGenerateImageVariant(authV2MaskLight, authV2MaskDark)
@@ -189,8 +141,12 @@ const onSubmit = () => {
 
           <div class="d-flex align-center  w-100 h-100">
             <RouterLink class="text-primary ms-2 mb-1" :to="{ name: 'home' }">
-              <VImg max-width="182" min-width="182" min-height="182" src="/images/logo-m.svg"
+
+              <VImg v-if="themeConfig.app.light" max-width="182" min-width="182" min-height="182"
+                src="/images/logolight.svg" class="auth-illustration  mb-2" />
+              <VImg v-else max-width="182" min-width="182" min-height="182" src="/images/logo-m.svg"
                 class="auth-illustration  mb-2" />
+
             </RouterLink>
           </div>
 
@@ -208,30 +164,6 @@ const onSubmit = () => {
               <!-- Username -->
               <VCol cols="6">
                 <VTextField v-model="username" :rules="[requiredValidator, russianValidator]" label="ФИО" />
-              </VCol>
-
-              <VCol cols="6">
-
-                <VSelect class="" item-title="name" item-value="id" label="Должность" :items="Dol"
-                  v-model="position" variant="outlined"></VSelect>
-
-                <!--VTextField v-model="position" :rules="[requiredValidator, russianValidator]" label="Должность" /-->
-              </VCol>
-
-
-              <VCol cols="6">
-                <!--VTextField v-model="organisation_number" :rules="[requiredValidator, integerValidator]"
-                  label="№ образовательной организации" /-->
-
-
-
-                <v-autocomplete item-title="name" item-value="id" :rules="[requiredValidator]"
-                  label="№ образовательной организации" :items="OO_" :model-value="organisation_number" v-model="organisation_number" hide-no-data
-                  clearable placeholder="Начните вводить название" :loading="loading" hide-details variant="outlined"
-                  v-model:search="search" @update:search="filterOO">
-                </v-autocomplete>
-
-
               </VCol>
 
               <VCol cols="6">
@@ -256,13 +188,9 @@ const onSubmit = () => {
                 />
               </VCol-->
               <VCol cols="12">
-                <div class="d-flex align-center mt-2 mb-4">
-                  <VCheckbox id="privacy-policy" v-model="privacyPolicies" inline />
-                  <VLabel for="privacy-policy" class="pb-1" style="opacity: 1;">
-                    <span class="me-1">Даю согласие на обработку моих персональных данных</span>
-
-                  </VLabel>
-                </div>
+                  <VCheckbox  label="Даю согласие на обработку моих персональных данных" id="privacy-policy" v-model="privacyPolicies"   :rules="[requiredValidator]"/>
+                  <VCheckbox label="Подписаться на рассылки" id="mailSending" v-model="mailSending"  />
+                  <VCheckbox label="Даю согласие на посещение мероприятий" id="eventsMeet" v-model="eventsMeet" inline />
 
                 <VBtn block type="submit">
                   Отправить заявку

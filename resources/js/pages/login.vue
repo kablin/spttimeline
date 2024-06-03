@@ -177,8 +177,12 @@ const onSubmit = () => {
         <VCardText>
           <div class="d-flex  w-100 ">
             <RouterLink class="text-primary ms-2 mb-1" :to="{ name: 'home' }">
-              <VImg max-width="182" min-width="182" min-height="182" src="/images/logo-m.svg"
+         
+              <VImg v-if="themeConfig.app.light" max-width="182" min-width="182" min-height="182"
+                src="/images/logolight.svg" class="auth-illustration  mb-2" />
+              <VImg v-else max-width="182" min-width="182" min-height="182" src="/images/logo-m.svg"
                 class="auth-illustration  mb-2" />
+                
             </RouterLink>
 
           </div>

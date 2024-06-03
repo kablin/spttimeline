@@ -96,7 +96,7 @@ const resolveChipColor = (tags) => {
     <VRow>
       <VCol cols="12" lg="4">
         <div class="d-flex  gap-3">
-          <AppDateTimePicker v-model="dateCalend" class="w-100" placeholder="Дата" l />
+          <AppDateTimePicker v-model="dateCalend" class="w-100" placeholder="Дата"  />
           <VSelect label="Направление" class="w-50" :items="['Туда', 'Сюда']" />
         </div>
       </VCol>

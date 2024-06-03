@@ -67,6 +67,8 @@ export default defineConfig({
           name: 'apps-usertypes-list',
           component: '/resources/js/pages/apps/guides/index.vue',
           meta: {
+            action: 'manage',
+            subject: 'all',
             guideName: 'UserType',
             url: '/apps/usertypes/list',
             ind: 'spt_users_type_id',
@@ -81,26 +83,7 @@ export default defineConfig({
 
         },
        
-        {
-          path: '/apps/user_oo/index',
-          name: 'apps-user-oo-list',
-          component: '/resources/js/pages/apps/guides/index.vue',
 
-          meta: {
-            guideName: 'SprUser_oo',
-            url: '/apps/user_oo/list',
-            ind: 'spt_users_oo_id',
-            breadcrumb: [
-              {
-                title: 'СПТ',
-       
-
-              },
-              { title: 'Доступ пользователей' }
-            ]
-          },
-
-        },
         {
           path: '/apps/access/index',
           name: 'apps-access-list',
@@ -131,6 +114,8 @@ export default defineConfig({
           component: '/resources/js/pages/apps/guides/index.vue',
 
           meta: {
+            action: 'manage',
+            subject: 'all',
             guideName: 'SprUsers_list',
             url: '/apps/spr_users/list',
             ind: 'spt_user_id',
@@ -152,6 +137,8 @@ export default defineConfig({
           component: '/resources/js/pages/apps/service/index.vue',
 
           meta: {
+            action: 'manage',
+            subject: 'all',
               breadcrumb: [
               {
                 title: 'СПТ',
@@ -171,6 +158,8 @@ export default defineConfig({
           component: '/resources/js/pages/apps/guides/index.vue',
 
           meta: {
+            action: 'manage',
+            subject: 'all',
             guideName: 'SprLogs',
             url: '/apps/login/log',
             ind: 'id_login',
@@ -185,6 +174,30 @@ export default defineConfig({
           },
 
         },
+
+
+        {
+          path: '/apps/editevent/:event',
+          name: 'apps-logs-list',
+          component: '/resources/js/pages/apps/eventsadm/edit.vue',
+
+          meta: {
+            action: 'manage',
+            subject: 'all',
+
+            breadcrumb: [
+              {
+                title: 'Мероприятия',
+
+
+              },
+              { title: 'Редактировать мероприятие' }
+            ]
+          },
+
+        },
+
+
 
 
 
