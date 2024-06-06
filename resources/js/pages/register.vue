@@ -52,11 +52,13 @@ const errors = ref({
 })
 
 const register = () => {
-  axios.post('/apps/access/addRequest', {
+  axios.post('/apps/access/register', {
 
     phone: phone.value,
     email: email.value.toLowerCase(),
     name: username.value,
+    password: password.value,
+
 
     spt_access_agreement: privacyPolicies.value ? 1 :0,
     eventsMeet :  eventsMeet.value ? 1 :0,
@@ -177,7 +179,7 @@ const onSubmit = () => {
               </VCol>
 
               <!-- password -->
-              <!--VCol cols="6">
+              <VCol cols="6">
                 <VTextField
                   v-model="password"
                   :rules="[requiredValidator]"
@@ -186,7 +188,7 @@ const onSubmit = () => {
                   :append-inner-icon="isPasswordVisible ? 'tabler-eye-off' : 'tabler-eye'"
                   @click:append-inner="isPasswordVisible = !isPasswordVisible"
                 />
-              </VCol-->
+              </VCol>
               <VCol cols="12">
                   <VCheckbox  label="Даю согласие на обработку моих персональных данных" id="privacy-policy" v-model="privacyPolicies"   :rules="[requiredValidator]"/>
                   <VCheckbox label="Подписаться на рассылки" id="mailSending" v-model="mailSending"  />

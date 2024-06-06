@@ -143,6 +143,9 @@ Route::group(['middleware' => JWTAuthenticate::class], function () {
 
 
 Route::post('/apps/access/addRequest', [AccessController::class, 'storeNewRequest']);
+
+Route::post('/apps/access/register', [AuthController::class, 'register']);
+
 Route::get('/apps/spr_post/list', [BtnController::class, 'getSprPostList'])->name('spr_post.list');
 
 

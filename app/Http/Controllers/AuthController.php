@@ -26,19 +26,28 @@ class AuthController extends Controller
      */
     public function register(Request $request)
     {
+      
         $request->validate([
             'name' => 'required|string',
-            'email' => 'required|string|unique:users',
+            'email' => 'required|string|unique:spt_users',
             'password' => 'required|string',
-            'c_password' => 'required|same:password'
+           // 'c_password' => 'required|same:password'
         ]);
+ 
         $user_salt = mt_rand(100, 999);
+
         $user = new User([
             'name'  => $request->name,
+            'spt_user_login'=> strtolower($request->email),
+            'spt_user_email'=> strtolower($request->email),
+            'spt_user_email_confirm'=> false,
             'email' => strtolower($request->email),
             'password' => bcrypt($request->password),
-            'salt' => $user_salt,
+            'spt_user_passwd' => bcrypt($request->password),
+            'spt_user_salt' => $user_salt,
         ]);
+
+        
 
         if ($user->save()) {
             $user->notify(new NewUserNotification());
