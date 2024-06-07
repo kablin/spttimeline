@@ -1,27 +1,20 @@
 <?php
 
-
-
-
-
 use App\Http\Controllers\UserController;
-
 use App\Http\Controllers\BtnController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Middleware\JWTAuthenticate;
-
 use App\Http\Controllers\AccessController;
+use Illuminate\Support\Facades\Auth;
 
-
-use App\Http\Controllers\AuthController;
-use App\Http\Controllers\ServiceController;
+use Illuminate\Foundation\Auth\EmailVerificationRequest;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Illuminate\Auth\Events\PasswordReset;
 
-//use Illuminate\Support\Facades\Log;
+
 
 
 
@@ -29,16 +22,12 @@ Route::get('/reset-password/{token}', function (string $token) {
     return view('application');
 })->middleware('guest')->name('password.reset');
 
-
 Route::post('/reset-password', function (Request $request) {
-
     $request->validate([
         'token' => 'required',
         'email' => 'required|email',
         'password' => 'required|min:8|confirmed',
     ]);
-
-
     $status = Password::reset(
         $request->only('email', 'password', 'password_confirmation', 'token'),
         function ($user, $password) {
@@ -51,7 +40,6 @@ Route::post('/reset-password', function (Request $request) {
             event(new PasswordReset($user));
         }
     );
-
     return $status === Password::PASSWORD_RESET
                 ? response()->json([
                     'message' => 'OK', ], 200)
@@ -61,6 +49,32 @@ Route::post('/reset-password', function (Request $request) {
                     
                 ], 401);
 })->middleware('guest')->name('password.update');
+
+
+
+Route::get('/email/verify', function () {
+    return view('auth.verify-email');
+})->middleware('auth')->name('verification.notice');
+
+
+
+
+
+
+Route::get('/email/verify/{id}/{hash}', function (EmailVerificationRequest $request) {
+    $request->fulfill();
+    return redirect('registered');
+
+})->middleware([])->name('verification.verify');
+
+
+
+Route::post('/email/verification-notification', function (Request $request) {
+    $request->user()->sendEmailVerificationNotification();
+
+    return back()->with('message', 'Verification link sent!');
+})->middleware(['auth', 'throttle:6,1'])->name('verification.send');
+
 
 
 
@@ -143,10 +157,6 @@ Route::group(['middleware' => JWTAuthenticate::class], function () {
 
 
 Route::post('/apps/access/addRequest', [AccessController::class, 'storeNewRequest']);
-
-Route::post('/apps/access/register', [AuthController::class, 'register']);
-
-Route::get('/apps/spr_post/list', [BtnController::class, 'getSprPostList'])->name('spr_post.list');
 
 
 

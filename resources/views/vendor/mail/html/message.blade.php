@@ -21,7 +21,7 @@
 {{-- Footer --}}
 <x-slot:footer>
 <x-mail::footer>
-©   || 2019- 2023
+©   || 2019- {{ date("Y") }}
 </x-mail::footer>
 </x-slot:footer>
 </x-mail::layout>

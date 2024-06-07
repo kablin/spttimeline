@@ -8,9 +8,11 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
+use App\Notifications\VerifyEmail;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
 use App\Notifications\ResetPasswordNotification;
 
-class User extends Authenticatable
+class User extends Authenticatable implements MustVerifyEmail
 {
 
 
@@ -25,6 +27,12 @@ class User extends Authenticatable
      * @var array<int, string>
      */
     protected $guarded = [];
+
+    public function sendEmailVerificationNotification()
+	{
+		$this->notify(new VerifyEmail()); // my notification
+	}
+    
 
     public function setEmailAttribute($value)
     {
@@ -66,17 +74,7 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
     ];
-  /*  public function u_oo()
-    {
-return spt_users_oo::where('spt_users_oo_uid', $this['spt_user_id'])->where('spt_users_oo_status',1)->first();
-}
 
-// Accessor
-public function getUooAttribute()
-{
-    return $this->u_oo()->spt_users_oo_bd_id ?? null;
-}
-*/
 
 }
 

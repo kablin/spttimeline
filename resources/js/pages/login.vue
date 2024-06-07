@@ -31,6 +31,11 @@ const errors = ref({
   password: undefined,
 })
 
+
+route.query.to ? router.replace(route.query.to) : null
+
+
+
 const refVForm = ref()
 const email = ref('')
 const password = ref('')
@@ -52,7 +57,12 @@ const login = () => {
     //  const userAbilities = [{"action": "manage", "subject": "all"}]
 
    
-    const userAbilities = [{
+    const userAbilities = [
+     {
+            action: 'manage',
+            subject: 'register',
+      },  
+    {
       action: 'read',
       subject: 'Auth',
     },

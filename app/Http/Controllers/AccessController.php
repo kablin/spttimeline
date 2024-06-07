@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\spt_access;
-use App\Models\spt_users_oo;
+
 use App\Models\User;
 
 use App\Models\spt_login;
@@ -217,11 +217,7 @@ class AccessController extends Controller
                 $Access3->update();
 
 
-                $Access4 = new spt_users_oo;
-                $Access4->spt_users_oo_uid = $id_user;
-                $Access4->spt_users_oo_status = '1';
-                $Access4->spt_users_oo_bd_id = $a3;
-                $Access4->save();
+         
                 $data['status'] = 'Добавлен пользователь, доступ к ОО';
                 Notification::route('mail', $a2)->notify(new GrandAccessNotification($password));
                 //отправить письмо с паролем на почту доступ предоставлен + пароль
@@ -312,29 +308,6 @@ class AccessController extends Controller
                 $Access3->update();
 
 
-                $dataauo = spt_users_oo::where('spt_users_oo_uid','=',$id_user)
-                  ->where ('spt_users_oo_status','=','1')
-                    ->first();
-
-// проверка наличия записи
-                if (is_null($dataauo)){
-                    //$data['ERROR'] = 'Пользователя с таким е-майл нет.';
-                    $Access4 = new spt_users_oo;
-                    $Access4->spt_users_oo_uid = $id_user;
-                    $Access4->spt_users_oo_status = '1';
-                    $Access4->spt_users_oo_bd_id = $a3;
-                    $Access4->save();
-                    $data['status'] = 'Добавлен пользователь, доступ к ОО';
-                    Notification::route('mail', $a2)->notify(new GrandAccessNotification($password));
-                } else {
-
-                    $dataauo->spt_users_oo_uid = $id_user;
-                    $dataauo->spt_users_oo_status = '1';
-                    $dataauo->spt_users_oo_bd_id = $a3;
-                    $dataauo->update();
-                    $data['status'] = 'Добавлен доступ к ОО';
-                    Notification::route('mail', $a2)->notify(new GrandAccessNotification($password));
-                }
             }
         }else{
             $data['ERROR'] = 'Не передан параметр';

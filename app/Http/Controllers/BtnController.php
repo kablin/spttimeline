@@ -158,39 +158,6 @@ class BtnController extends Controller
 
 
 
-            if ($request->page_name == 'SprUser_oo') {
-
-                $buttons[0]['name'] = 'Редактировать';
-                $buttons[0]['icon'] = 'clarity:edit-line';
-                $buttons[0]['url'] = '/apps/user_oo/update';
-                $buttons[0]['form_definition'] = "[
-{title: 'Пользователь', field: 'spt_users_oo_uid', type: 'select2', url:'/apps/users/listsel',limit: 0,order: 1},
-{title: 'ОО', field: 'spt_users_oo_bd_id', type: 'select2', url:'/apps/spr_oo/list',limit: 0,order: 2},
-{title: 'Статус', field: 'spt_users_oo_status', type: 'select', url:'/apps/spr_status/list',limit: 0,order: 3},
-]";
-                //   {title: 'Екис', field: 'spt_users_oo_ekis', type: 'text',limit: 100,order: 3},
-                $buttons[0]['method'] = 'POST';
-                $buttons[0]['position'] = 'row';
-                $buttons[0]['parametrs'] = 'spt_users_oo_id';
-                $buttons[0]['variant'] = 'outlined';
-                $buttons[0]['color'] = 'success';
-
-
-                $buttons[1]['name'] = 'Добавить';
-                $buttons[1]['icon'] = 'ic:sharp-plus';
-                $buttons[1]['url'] = '/apps/user_oo/user_oo';
-                $buttons[1]['form_definition'] = "[
-  {title: 'Пользователь', field: 'spt_users_oo_uid', type: 'select2', url:' /apps/users/listsel',limit: 0,order: 1},
-{title: 'ОО', field: 'spt_users_oo_bd_id', type: 'select2', url:'/apps/spr_oo/list',limit: 0,order: 2},
-{title: 'Статус', field: 'spt_users_oo_status', type: 'select', url:'/apps/spr_status/list',limit: 0,order: 3},
-]";
-                //{title: 'Екис', field: 'spt_users_oo_ekis', type: 'text',limit: 100,order: 3},
-                $buttons[1]['method'] = 'POST';
-                $buttons[1]['position'] = 'top';
-                $buttons[1]['parametrs'] = '';
-                $buttons[1]['variant'] = 'flat';
-                $buttons[1]['color'] = 'primary';
-            }
 
 
             if ($request->page_name == 'SprUsers_list') {
@@ -395,36 +362,8 @@ class BtnController extends Controller
                 $col[9]['textclass'] = ' text-base';
             }
 
+ 
 
-           
-
-            if ($request->page_name == 'SprUser_oo') {
-
-                $col[0]['name'] = 'ID';
-                $col[0]['field'] = 'spt_users_oo_id';
-                $col[0]['order'] = '1';
-                $col[0]['textclass'] = ' text-base';
-
-                $col[1]['name'] = 'Пользователь';
-                $col[1]['field'] = 'spt_users_oo_uid_txt';
-                $col[1]['order'] = '2';
-                $col[1]['textclass'] = ' text-base';
-
-                $col[2]['name'] = 'ID_EKIS';
-                $col[2]['field'] = 'spt_users_oo_ekis';
-                $col[2]['order'] = '3';
-                $col[2]['textclass'] = ' text-base';
-
-                $col[3]['name'] = 'ID_OO';
-                $col[3]['field'] = 'spt_users_oo_bd_id_txt';
-                $col[3]['order'] = '4';
-                $col[3]['textclass'] = ' text-base';
-
-                $col[4]['name'] = 'Статус';
-                $col[4]['field'] = 'spt_users_oo_status_txt';
-                $col[4]['order'] = '5';
-                $col[4]['textclass'] = ' text-base';
-            }
             if ($request->page_name == 'SprUsers_list') {
                 $col[0]['name'] = 'ID';
                 $col[0]['field'] = 'spt_user_id';

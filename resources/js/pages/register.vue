@@ -12,6 +12,7 @@ import axios from '@axios'
 import { useGenerateImageVariant } from '@core/composable/useGenerateImageVariant'
 import { VNodeRenderer } from '@layouts/components/VNodeRenderer'
 import { themeConfig } from '@themeConfig'
+import CryptoJS from 'crypto-js';
 import {
   alphaDashValidator,
   emailValidator,
@@ -52,7 +53,7 @@ const errors = ref({
 })
 
 const register = () => {
-  axios.post('/apps/access/register', {
+  axios.post('/api/auth/register', {
 
     phone: phone.value,
     email: email.value.toLowerCase(),
@@ -60,9 +61,9 @@ const register = () => {
     password: password.value,
 
 
-    spt_access_agreement: privacyPolicies.value ? 1 :0,
-    eventsMeet :  eventsMeet.value ? 1 :0,
-    mailSending : mailSending.value ? 1 :0,
+    spt_access_agreement: privacyPolicies.value ? 1 : 0,
+    eventsMeet: eventsMeet.value ? 1 : 0,
+    mailSending: mailSending.value ? 1 : 0,
 
   }).then(r => {
     /* const { accessToken, userData, userAbilities } = r.data
@@ -72,7 +73,7 @@ const register = () => {
      localStorage.setItem('userData', JSON.stringify(userData))
      localStorage.setItem('accessToken', JSON.stringify(accessToken))*/
 
-    infoMessage.value = r.data.status
+    infoMessage.value = r.data.message
     phone.value = ''
     email.value = ''
     username.value = ''
@@ -85,6 +86,51 @@ const register = () => {
     messageShow.value = true
 
     refVForm.value.reset()
+
+    if (r.data.status == 'registered') {
+
+      const { accessToken, } = r.data
+      const userData_ = {
+        name: r.data.access_array['name'],
+        rolename: r.data.access_array['a_type'],
+        ooid: r.data.access_array['ooid'],
+        ooid_name: r.data.access_array['ooid_name']
+      }
+
+
+      const userAbilities = [{
+      action: 'manage',
+      subject: 'register',
+    },
+    {
+      action: 'read',
+      subject: 'Auth',
+    },
+    {
+      action: 'read',
+      subject: 'Testing',
+    },
+   ]
+
+
+      localStorage.setItem('accessToken', accessToken)
+
+      axios.defaults.headers.common = {
+        Authorization: `Bearer ${accessToken}`,
+      }
+
+      localStorage.setItem('userAbilities', CryptoJS.AES.encrypt(JSON.stringify(userAbilities), accessToken).toString())
+
+      //localStorage.setItem('userAbilities',JSON.stringify(userAbilities))
+
+
+      ability.update(userAbilities)
+      localStorage.setItem('userData', JSON.stringify(userData_))
+
+      // Redirect to `to` query if exist or redirect to index route
+    //  router.replace(route.query.to ? String(route.query.to) : '/registered')
+
+    }
 
     // Redirect to `to` query if exist or redirect to index route
     //router.replace(route.query.to ? String(route.query.to) : '/')
@@ -153,11 +199,9 @@ const onSubmit = () => {
           </div>
 
           <h5 class="text-h5 font-weight-semibold mb-1">
-            Оставить заявку
+            Регистрация
           </h5>
-          <p class="mb-0">
-            Заполните заявку на доступ к личному кабинету
-          </p>
+
         </VCardText>
 
         <VCardText>
@@ -180,19 +224,16 @@ const onSubmit = () => {
 
               <!-- password -->
               <VCol cols="6">
-                <VTextField
-                  v-model="password"
-                  :rules="[requiredValidator]"
-                  label="Password"
+                <VTextField v-model="password" :rules="[requiredValidator]" label="Password"
                   :type="isPasswordVisible ? 'text' : 'password'"
                   :append-inner-icon="isPasswordVisible ? 'tabler-eye-off' : 'tabler-eye'"
-                  @click:append-inner="isPasswordVisible = !isPasswordVisible"
-                />
+                  @click:append-inner="isPasswordVisible = !isPasswordVisible" />
               </VCol>
               <VCol cols="12">
-                  <VCheckbox  label="Даю согласие на обработку моих персональных данных" id="privacy-policy" v-model="privacyPolicies"   :rules="[requiredValidator]"/>
-                  <VCheckbox label="Подписаться на рассылки" id="mailSending" v-model="mailSending"  />
-                  <VCheckbox label="Даю согласие на посещение мероприятий" id="eventsMeet" v-model="eventsMeet" inline />
+                <VCheckbox label="Даю согласие на обработку моих персональных данных" id="privacy-policy"
+                  v-model="privacyPolicies" :rules="[requiredValidator]" />
+                <VCheckbox label="Подписаться на рассылки" id="mailSending" v-model="mailSending" />
+                <VCheckbox label="Даю согласие на посещение мероприятий" id="eventsMeet" v-model="eventsMeet" inline />
 
                 <VBtn block type="submit">
                   Отправить заявку

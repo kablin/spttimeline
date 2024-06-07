@@ -62,6 +62,22 @@ export default defineConfig({
           },
         },
 
+
+
+        {
+          path: '/registered',
+          name: 'registered',
+          component: '/resources/js/pages/mailsend.vue',
+
+          meta: {
+            action: 'manage',
+            subject: 'register',
+          },
+
+        },
+
+
+
         {
           path: '/apps/usertypes/index',
           name: 'apps-usertypes-list',
@@ -106,6 +122,8 @@ export default defineConfig({
           },
 
         },
+
+
 
 
         {
