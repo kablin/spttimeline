@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\BtnController;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Middleware\JWTAuthenticate;
@@ -41,13 +42,14 @@ Route::post('/reset-password', function (Request $request) {
         }
     );
     return $status === Password::PASSWORD_RESET
-                ? response()->json([
-                    'message' => 'OK', ], 200)
-                :response()->json([
-                    'message' => 'Unauthorized',
-                    'errors' => ['email' =>   __($status),],
-                    
-                ], 401);
+        ? response()->json([
+            'message' => 'OK',
+        ], 200)
+        : response()->json([
+            'message' => 'Unauthorized',
+            'errors' => ['email' =>   __($status),],
+
+        ], 401);
 })->middleware('guest')->name('password.update');
 
 
@@ -62,10 +64,19 @@ Route::get('/email/verify', function () {
 
 
 Route::get('/email/verify/{id}/{hash}', function (EmailVerificationRequest $request) {
-    $request->fulfill();
-    return redirect('registered');
+    //  $request->fulfill();
 
-})->middleware([])->name('verification.verify');
+    $user = User::findOrFail($request->id);
+
+    if ($user->email_verified_at) {
+        return '';
+    }
+
+    if (hash_equals((string) $request->route('hash'), sha1($user->getEmailForVerification()))) {
+        $user->markEmailAsVerified();
+        return redirect('registered');
+    }
+})->middleware(['signed'])->name('verification.verify');
 
 
 
@@ -109,10 +120,10 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
 
     Route::get('/apps/spr_type/list', [BtnController::class, 'getSprTypeList'])->name('spr_type.list');
     Route::get('/apps/spr_sex/list', [BtnController::class, 'getSprSexList'])->name('spr_sex.list');
-    
-    
+
+
     Route::get('/apps/spr_utype/list', [BtnController::class, 'getSpruTypeList'])->name('spr_utype.list');
- 
+
 
 
     Route::get('/apps/spr_buttons', [BtnController::class, 'getBTN_table'])->name('spr_buttons');
@@ -124,11 +135,11 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
     Route::get('/apps/users/listsel', [UserController::class, 'getUserListSel']);
 
 
-  Route::get('/apps/spr_users/list', [UserController::class, 'getUserlistSpr']);
+    Route::get('/apps/spr_users/list', [UserController::class, 'getUserlistSpr']);
 
     Route::get('/apps/usertypes/list', [UserController::class, 'getUserTypes'])->name('usertypes.list');
     Route::post('/apps/usertypes/usertype', [UserController::class, 'storeUserTypes']);
-    
+
 
     Route::post('/apps/usertypes/update', [UserController::class, 'UpdateUserTypes'])->name('usertypes.update');
     Route::post('/apps/usertypes/delete', [UserController::class, 'DeleteUserTypes']);
@@ -145,14 +156,10 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
     Route::post('/apps/access/rejectAccessRequest', [AccessController::class, 'rejectAccessRequest']);
     Route::post('/apps/access/sendNewAccessPass', [AccessController::class, 'sendNewAccessPass']);
     Route::post('/apps/access/getModalAccess', [AccessController::class, 'getModalAccess']);
-
-
 });
 
 //маршруты в мидлваре для процесса тестирования
 Route::group(['middleware' => JWTAuthenticate::class], function () {
-
-
 });
 
 
