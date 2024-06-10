@@ -35,20 +35,20 @@ import axios from '@axios'
             </RouterLink>
           </div>
           <h5 class="text-h5 font-weight-semibold mb-1">
-          Подтверждение почты
+         Ваша почта подтверждена.
           </h5>
           <p class="mb-0">
-            Вам на почту было отправлено письмо для подтверждения регистрации
+           
           </p>
         </VCardText>
 
       </VCard>
     </VCol>
-    <v-footer class="d-flex align-end">
+    <!--v-footer class="d-flex align-end">
       &copy; &nbsp; || 2019-
       {{ new Date().getFullYear() }}
 
-    </v-footer>
+    </v-footer-->
 
   </VRow>
 </template>

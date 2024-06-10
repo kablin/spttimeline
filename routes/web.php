@@ -63,13 +63,13 @@ Route::get('/email/verify', function () {
 
 
 
-Route::get('/email/verify/{id}/{hash}', function (EmailVerificationRequest $request) {
+Route::get('/email/verify/{id}/{hash}', function (Request $request) {
     //  $request->fulfill();
 
     $user = User::findOrFail($request->id);
 
     if ($user->email_verified_at) {
-        return '';
+        return redirect('home');
     }
 
     if (hash_equals((string) $request->route('hash'), sha1($user->getEmailForVerification()))) {

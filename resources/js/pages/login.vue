@@ -74,26 +74,19 @@ const login = () => {
 
 
     if (r.data.access_array['s1']>1) {
-      if (r.data.access_array['s1']>2) userAbilities.push({ action: "manage", subject: "waste" })
-      if (r.data.access_array['s1']==4) userAbilities.push({ action: "manage", subject: "wasteadmin" })
 
     }
 
     if (r.data.access_array['s2']>1) {
       userAbilities.push({ action: "manage", subject: "spt" })
-      userAbilities.push({ action: "manage", subject: "sptplus" })
-      userAbilities.push({ action: "manage", subject: "scoolreport" })  
-
     }
 
     if (r.data.access_array['s3']>1) {
       userAbilities.push({ action: "manage", subject: "spt" })
-      userAbilities.push({ action: "manage", subject: "globalSearch" })      
-
+  
     }
 
     if (r.data.access_array['s4']>1) {
-      userAbilities.push({ action: "manage", subject: "pmo" })
 
     }
 
@@ -102,8 +95,7 @@ const login = () => {
     }
 
     if (r.data.access_array['s6']>1) {
-      userAbilities.push({ action: "manage", subject: "instruction" })
-    }
+       }
 
 
     if (r.data.access_array['s7']>1) {
@@ -117,19 +109,15 @@ const login = () => {
 
 //tetst
     if (r.data.access_array['s9']>1) {
-      userAbilities.push({ action: "manage", subject: "requests" })
-      userAbilities.push({ action: "manage", subject: "selfmonitoring" })
-      userAbilities.push({ action: "manage", subject: "realisation" })
-      userAbilities.push({ action: "manage", subject: "fullreport" })
+
     }
 
     if (r.data.access_array['s10']>1) {
-      userAbilities.push({ action: "manage", subject: "profilact" })
+
     }
 
     if (r.data.access_array['s11']>1) {
-      userAbilities.push({ action: "manage", subject: "OO" })
-      userAbilities.push({ action: "manage", subject: "globalSearch" })
+
     }
 
 
