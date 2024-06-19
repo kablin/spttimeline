@@ -3,6 +3,9 @@ import navItems from "@/navigation/horizontal";
 import { useThemeConfig } from "@core/composable/useThemeConfig";
 import { themeConfig } from "@themeConfig";
 
+import 'vue3-carousel/dist/carousel.css'
+import { Carousel, Slide, Pagination, Navigation } from 'vue3-carousel'
+
 // Components
 import Footer from "@/layouts/components/Footer.vue";
 import NavBarI18n from "@/layouts/components/NavBarI18n.vue";
@@ -16,11 +19,19 @@ import { VNodeRenderer } from "@layouts/components/VNodeRenderer";
 import { isUserLoggedIn } from '@/router/utils'
 import { useRouter } from 'vue-router'
 
+//const store = Carousel();
+
+
+
 const { appRouteTransition } = useThemeConfig();
 const userData = JSON.parse(localStorage.getItem('userData') || 'null')
 const breadCrumbs = ref([])
 const router = useRouter()
 const route = useRoute()
+const dateCalend = ref('')
+
+
+const background = '/images/data/carousel.png'
 
 const getBreadcrumbs = () => {
   breadCrumbs.value = []
@@ -45,70 +56,174 @@ watchEffect(getBreadcrumbs)
   <HorizontalNavLayout :nav-items="isUserLoggedIn() ? navItems : null">
     <!-- 👉 navbar -->
     <template #navbar>
-      <RouterLink to="/" class="app-logo d-flex align-center gap-x-10">
-        <VImg v-if="themeConfig.app.light"
-              min-width="102" min-height="102"
-              src="/images/logolight.svg"
-              class="auth-illustration  mb-2"
-            />
-            <VImg v-else
-              min-width="102" min-height="102"
-              src="/images/logo-m.svg"
-              class="auth-illustration  mb-2"
-            />
-        <h1 class="app-title font-weight-bold leading-normal text-xl">
-          {{ themeConfig.app.title }}
-        </h1>
+
+      <RouterLink to="/" class="app-logo d-flex align-center gap-x-10 ">
+
+        <VImg v-if="themeConfig.app.light" min-width="155" max-width="155" min-height="90" src="/images/logolight.svg"
+          class="auth-illustration mb-2" />
+        <VImg v-else min-width="102" min-height="102" src="/images/logo-m.svg" class="auth-illustration  mb-2" />
+
       </RouterLink>
       <VSpacer />
 
       <!--NavSearchBar trigger-btn-class="ms-lg-n3" /-->
-      <ul v-if="isUserLoggedIn()" class="main-nav d-flex gap-3">
-        <li>
-          <VBtn icon="tabler-home" size="37" rounded href="#" />
-        </li>
-        <li>
-          <VBtn icon="tabler-calendar" size="37" rounded href="#" variant="text" />
-        </li>
-        <li>
-          <VBtn icon="tabler-zoom-exclamation" size="37" rounded href="#" variant="text"/>
-        </li>
-        <li>
-          <VBtn icon="tabler-key" rounded size="37" href="#" variant="text" />
-        </li>
-        <li>
-          <VBtn icon="tabler-checkbox" size="37" rounded href="#" variant="text" />
-        </li>
-        <li>
-          <VBtn icon="tabler-heart" size="37" rounded href="#" variant="text" />
-        </li>
 
-      </ul>
-      <VSpacer />
+
       <!--NavBarI18n />
       <NavbarThemeSwitcher />
       <NavbarShortcuts />
       <NavBarNotifications class="me-2" /-->
+
+      <div class="d-flex gap-3 ">
+
+        <VImg min-width="24" min-height="24" src="/images/icons/search.svg" class=" " />
+
+        <div class="header-input">
+          <AppDateTimePicker v-model="dateCalend" rounded="0" class="w-100" placeholder="Дата" />
+        </div>
+        <div class="header-input">
+          <VSelect label="Формат" class="w-100" rounded="0" :items="['Тот', 'Этот']" />
+        </div>
+        <div class="header-input">
+          <VSelect label="Тип мероприятия" class="w-100" rounded="0" :items="['Профиль', 'Фас']" />
+        </div>
+      </div>>
+
+
       <UserProfile v-if="isUserLoggedIn()" />
       <template v-else>
-        
-        <VBtn href="/login" color="success" class="me-5">
+
+        <VBtn href="/login" variant="outlined" color="#ffffff" rounded="0" class="ms-1 me-5">
           Войти
         </VBtn>
-        <VBtn href="/register">
-          Зарегестрироваться
-        </VBtn>
 
 
       </template>
+
     </template>
 
-    <v-breadcrumbs :items="breadCrumbs" class="fs-15">
-      <template v-slot:divider>
-        <v-icon icon="tdesign:chevron-right-double-s"></v-icon>
-      </template>
-    </v-breadcrumbs>
 
+    <div class="layout-header">
+
+
+      <div class="d-flex  ">
+        <div class="d-flex">
+          <div>
+            <div class="ms-10 d-flex flex-column gap-5">
+              <VImg max-width="22" min-width="22" min-height="22" src="/images/icons/telegramm.svg" class=" " />
+
+              <VImg max-width="22" src="/images/icons/watsup.svg" class=" " />
+              <VImg max-width="22" src="/images/icons/youtube.svg" class=" " />
+              <VImg max-width="22" src="/images/icons/vk.svg" class=" " />
+            </div>
+          </div>
+          <div class="d-flex flex-column  ms-5  align-center">
+            <p class="fw-600 vertical"> ПОДПИШИТЕСЬ</p>
+            <hr class=" mt-3">
+          </div>
+
+        </div>
+
+        <div class=" ps-15">
+          <div class="fw-700 mt-13 fs-100">Кoнтекст-клуб</div>
+          <div class="fw-600 fs-18">АФИША МЕРОПРИЯТИЙ</div>
+        </div>
+
+        <VSpacer />
+        <div class="pt-10 pb-0 px-0 middle-zone">
+          <div class="back-yellow d-flex mt-auto h-100 ">
+            <p class="mt-auto fs-18 px-5 text-420">Проект “Контекст-клуб” поле новых смыслов, масштабная творческая
+              лаборатория и сообщество созидателей</p>
+          </div>
+
+        </div>
+
+        <div class="pt-10 pb-0 px-0 right-zone">
+          <div class="back-red d-flex mt-auto h-100 ">
+            <p class="mt-auto fs-18 px-5">О проекте</p>
+          </div>
+
+        </div>
+      </div>
+
+
+
+
+    </div>
+
+
+    <div class="d-flex  ">
+
+      <div class="courusel-zone">
+
+        <Carousel :items-to-show="1" :wrapAround="true" min-height="490px">
+          <slide v-for="slide in 10" :key="slide">
+            <!--VImg   style="background-image: url('{{background}}')" src="/images/data/carousel.png" class=" " /-->
+
+            <a href="#test" :style="{ backgroundImage: 'url(' + background + ')' }" min-height="490px"
+              class=" w-100 h-100   py-12 courusel-img">
+
+              <p class="fs-64 fw-700 text-left">“Будет, что почитать”</p>
+              <div class="mt-12 d-flex gap-5">
+                <VImg max-width="22" src="/images/icons/users.svg" class=" " />
+                <VImg max-width="22" src="/images/icons/movie.svg" class=" " />
+                <VImg max-width="22" src="/images/icons/age12.svg" class=" " />
+
+                <VChip color="error" radius="20" variant="elevated" class="fw-600">
+                  cпектакль
+                </VChip>
+              </div>
+
+              <div class="mt-5 d-flex gap-5">
+                <VImg max-width="22" src="/images/icons/ticket.svg" class=" " />
+                <p class="fw-300 fs-30 mb-0 text-left">
+                  бесплатно
+                </p>
+              </div>
+
+              <p class="fw-300 mt-5 mb-0 fs-30 text-left">ПЛАСТИЧЕСКИЙ </p>
+              <p class="fs-17 mt-5 fw-600 text-left" style="max-width:660px">Мультижанровый спектакль «Будет что почитать» с участием поэтессы
+                Тины Бем и «ЭТО» русской компании современного танца Александра Могилева при участии композитора
+                Александра Муравьева.</p>
+
+
+
+            </a>
+          </slide>
+
+          <template #addons>
+            <navigation />
+            <pagination />
+          </template>
+        </Carousel>
+
+      </div>
+
+
+
+
+      <div class=" pb-0 px-0 right-zone ">
+        <div class="back-blue d-flex mt-auto h-50 ">
+          <p class="mt-auto fs-18 px-5 ">О нас</p>
+        </div>
+        <div class="back-yellow d-flex mt-auto h-50 ">
+          <p class="mt-auto fs-18 px-5">Сотрудничество</p>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div>
+      
+      <v-breadcrumbs :items="breadCrumbs" class="fs-15 fw-400 back-red my-2">
+        <!--VImg max-width="22" src="/images/icons/home.svg" class=" " /-->
+        <template v-slot:divider>
+          <v-icon icon="tabler:chevron-right" color="white"></v-icon>
+        </template>
+      </v-breadcrumbs>
+
+    </div>
     <!-- 👉 Pages -->
     <RouterView v-slot="{ Component, route }">
       <Transition :name="appRouteTransition" mode="out-in">
@@ -144,5 +259,14 @@ watchEffect(getBreadcrumbs)
 .main-nav li {
 
   display: inline;
+}
+
+.layout-navbar {
+
+  //background-color: #602699;
+
+
+
+
 }
 </style>
