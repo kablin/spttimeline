@@ -20,7 +20,28 @@ import { VNodeRenderer } from "@layouts/components/VNodeRenderer";
 import { isUserLoggedIn } from '@/router/utils'
 import { useRouter } from 'vue-router'
 
-//const store = Carousel();
+
+
+import { ref, onMounted, onUnmounted } from 'vue'
+
+
+const bottom = ref(false)
+
+const onScroll = (event) => {
+  if (window.scrollY > 110)
+  bottom.value = true
+  else bottom.value = false
+
+}
+
+onMounted(() => {
+  window.addEventListener('scroll', onScroll);
+})
+
+onUnmounted(() => {
+  window.removeEventListener('scroll', onScroll);
+})
+
 
 
 
@@ -54,20 +75,21 @@ watchEffect(getBreadcrumbs)
 </script>
 
 <template>
-  <HorizontalNavLayout :nav-items="isUserLoggedIn() ? navItems : null">
+  <HorizontalNavLayout :nav-items="isUserLoggedIn() ? navItems : null"  :class="{ 'layout-small': bottom }">
     <!-- 👉 navbar -->
     <template #navbar>
 
       <RouterLink to="/" class="app-logo d-flex align-center gap-x-10 ">
 
-        <VImg v-if="themeConfig.app.light" min-width="155" max-width="155" min-height="90" src="/images/logolight.svg"
+        <VImg :class="{ 'logo-small': bottom }"
+        v-if="themeConfig.app.light" min-width="155" max-width="155" min-height="90" src="/images/logolight.svg"
           class="auth-illustration mb-2" />
         <VImg v-else min-width="102" min-height="102" src="/images/logo-m.svg" class="auth-illustration  mb-2" />
 
       </RouterLink>
-      <VContainer>   </VContainer>
+      <VContainer> </VContainer>
       <VSpacer />
-   
+
 
       <!--NavSearchBar trigger-btn-class="ms-lg-n3" /-->
 
@@ -185,7 +207,8 @@ watchEffect(getBreadcrumbs)
               </div>
 
               <p class="fw-300 mt-5 mb-0 fs-30 text-left">ПЛАСТИЧЕСКИЙ </p>
-              <p class="fs-17 mt-5 fw-600 text-left" style="max-width:660px">Мультижанровый спектакль «Будет что почитать» с участием поэтессы
+              <p class="fs-17 mt-5 fw-600 text-left" style="max-width:660px">Мультижанровый спектакль «Будет что почитать»
+                с участием поэтессы
                 Тины Бем и «ЭТО» русской компании современного танца Александра Могилева при участии композитора
                 Александра Муравьева.</p>
 
@@ -218,7 +241,7 @@ watchEffect(getBreadcrumbs)
     </div>
 
     <div>
-      
+
       <v-breadcrumbs :items="breadCrumbs" class="fs-15 fw-400 back-red my-2">
         <!--VImg max-width="22" src="/images/icons/home.svg" class=" " /-->
         <template v-slot:divider>
@@ -264,12 +287,5 @@ watchEffect(getBreadcrumbs)
   display: inline;
 }
 
-.layout-navbar {
 
-  //background-color: #602699;
-
-
-
-
-}
 </style>

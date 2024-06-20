@@ -11,6 +11,8 @@ import router from '@/router'
 import { abilitiesPlugin } from '@casl/vue'
 import '@core-scss/template/index.scss'
 import '@styles/styles.scss'
+import '@styles/header.scss'
+import '@styles/home.scss'
 import { createPinia } from 'pinia'
 import { createApp } from 'vue'
 
