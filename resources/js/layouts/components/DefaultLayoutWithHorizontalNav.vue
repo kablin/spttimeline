@@ -2,6 +2,7 @@
 import navItems from "@/navigation/horizontal";
 import { useThemeConfig } from "@core/composable/useThemeConfig";
 import { themeConfig } from "@themeConfig";
+import { VContainer } from 'vuetify/components'
 
 import 'vue3-carousel/dist/carousel.css'
 import { Carousel, Slide, Pagination, Navigation } from 'vue3-carousel'
@@ -64,7 +65,9 @@ watchEffect(getBreadcrumbs)
         <VImg v-else min-width="102" min-height="102" src="/images/logo-m.svg" class="auth-illustration  mb-2" />
 
       </RouterLink>
+      <VContainer>   </VContainer>
       <VSpacer />
+   
 
       <!--NavSearchBar trigger-btn-class="ms-lg-n3" /-->
 

@@ -366,9 +366,13 @@ body {
 }
 
 .v-breadcrumbs-item--link {
-    color: white;
+    color: white !important;
 }
 
 .v-breadcrumbs-item--disabled {
     --v-disabled-opacity: 1
 }
+/*
+.v-spacer {
+    flex-grow: 1;
+  }*/
