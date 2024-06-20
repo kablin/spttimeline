@@ -150,8 +150,8 @@ watchEffect(getBreadcrumbs)
         </div>
 
         <div class=" ps-15">
-          <div class="fw-700 mt-13 fs-100">Кoнтекст-клуб</div>
-          <div class="fw-600 fs-18">АФИША МЕРОПРИЯТИЙ</div>
+          <div class="fw-700 mt-10 fs-100">Кoнтекст-клуб</div>
+          <div class="fw-600 mb-8 fs-18">АФИША МЕРОПРИЯТИЙ</div>
         </div>
 
         <VSpacer />
