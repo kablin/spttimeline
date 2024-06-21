@@ -185,7 +185,7 @@ watchEffect(getBreadcrumbs)
           <slide v-for="slide in 10" :key="slide">
             <!--VImg   style="background-image: url('{{background}}')" src="/images/data/carousel.png" class=" " /-->
 
-            <a href="#test" :style="{ backgroundImage: 'url(' + background + ')' }" min-height="490px"
+            <a href="#test" :style="{ backgroundImage: 'url(' + background + ')' }" 
               class=" w-100 h-100   py-12 courusel-img">
 
               <p class="fs-64 fw-700 text-left">“Будет, что почитать”</p>

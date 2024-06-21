@@ -13,6 +13,7 @@ import '@core-scss/template/index.scss'
 import '@styles/styles.scss'
 import '@styles/header.scss'
 import '@styles/home.scss'
+import '@styles/item.scss'
 import { createPinia } from 'pinia'
 import { createApp } from 'vue'
 
