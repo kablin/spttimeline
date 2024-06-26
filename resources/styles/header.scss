@@ -10,13 +10,13 @@
 
 .layout-navbar {
     transition:block-size 0.5s ease-in-out;
-    background-color: #602699;
+
     block-size: 128px !important;
 }
 
 .layout-header {
-    background-color: #602699;
-    color: white;
+   
+
 
     .v-row {
         margin: 0px;
@@ -29,7 +29,7 @@
     hr {
         width: 1px;
         height: 40px;
-        color: white;
+
         display: inline-block;
         margin-left: 18px;
     }
@@ -67,7 +67,7 @@
 
 .header-input {
     min-width: 252px;
-    color: white;
+
 
 
     .v-input__control {
@@ -106,7 +106,7 @@
         --v-field-border-opacity: 1;
 
         &.text-primary {
-            --v-theme-primaty: white !important;
+          //  --v-theme-primaty: white !important;
             color: white !important;
         }
     }

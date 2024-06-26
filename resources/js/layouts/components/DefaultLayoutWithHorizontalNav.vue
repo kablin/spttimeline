@@ -29,7 +29,7 @@ const bottom = ref(false)
 
 const onScroll = (event) => {
   if (window.scrollY > 110)
-  bottom.value = true
+    bottom.value = true
   else bottom.value = false
 
 }
@@ -75,22 +75,24 @@ watchEffect(getBreadcrumbs)
 </script>
 
 <template>
-  <HorizontalNavLayout :nav-items="isUserLoggedIn() ? navItems : null"  :class="{ 'layout-small': bottom }">
+  <HorizontalNavLayout :nav-items="isUserLoggedIn() ? navItems : null" :class="{ 'layout-small': bottom }">
     <!-- 👉 navbar -->
     <template #navbar>
 
       <RouterLink to="/" class="app-logo d-flex align-center gap-x-10 ">
 
-        <VImg :class="{ 'logo-small': bottom }"
-        v-if="themeConfig.app.light" min-width="155" max-width="155" min-height="90" src="/images/logolight.svg"
-          class="auth-illustration mb-2" />
+        <VImg :class="{ 'logo-small': bottom }" v-if="themeConfig.app.light" min-width="155" max-width="155"
+          min-height="90" src="/images/logolight.svg" class="auth-illustration mb-2" />
         <VImg v-else min-width="102" min-height="102" src="/images/logo-m.svg" class="auth-illustration  mb-2" />
 
       </RouterLink>
       <VContainer> </VContainer>
       <VSpacer />
-
-
+      <div class="gap-4 d-flex align-center me-5">
+        <VImg min-width="24" src="/images/icons/user.svg" class="cursor-pointer " />
+        <VImg min-width="24" src="/images/icons/beach.svg" class="cursor-pointer " />
+        <VImg min-width="24" src="/images/icons/calendar.svg" class="cursor-pointer " />
+      </div>
       <!--NavSearchBar trigger-btn-class="ms-lg-n3" /-->
 
 
@@ -99,26 +101,13 @@ watchEffect(getBreadcrumbs)
       <NavbarShortcuts />
       <NavBarNotifications class="me-2" /-->
 
-      <div class="d-flex gap-3 ">
-
-        <VImg min-width="24" min-height="24" src="/images/icons/search.svg" class=" " />
-
-        <div class="header-input">
-          <AppDateTimePicker v-model="dateCalend" rounded="0" class="w-100" placeholder="Дата" />
-        </div>
-        <div class="header-input">
-          <VSelect label="Формат" class="w-100" rounded="0" :items="['Тот', 'Этот']" />
-        </div>
-        <div class="header-input">
-          <VSelect label="Тип мероприятия" class="w-100" rounded="0" :items="['Профиль', 'Фас']" />
-        </div>
-      </div>>
 
 
-      <UserProfile v-if="isUserLoggedIn()" />
+
+      <UserProfile v-if="isUserLoggedIn()"  class=""/>
       <template v-else>
 
-        <VBtn href="/login" variant="outlined" color="#ffffff" rounded="0" class="ms-1 me-5">
+        <VBtn href="/login" variant="outlined"  rounded="0" class="ms-1 me-5">
           Войти
         </VBtn>
 
@@ -185,7 +174,7 @@ watchEffect(getBreadcrumbs)
           <slide v-for="slide in 10" :key="slide">
             <!--VImg   style="background-image: url('{{background}}')" src="/images/data/carousel.png" class=" " /-->
 
-            <a href="#test" :style="{ backgroundImage: 'url(' + background + ')' }" 
+            <a href="#test" :style="{ backgroundImage: 'url(' + background + ')' }"
               class=" w-100 h-100   py-12 courusel-img">
 
               <p class="fs-64 fw-700 text-left">“Будет, что почитать”</p>
@@ -286,6 +275,4 @@ watchEffect(getBreadcrumbs)
 
   display: inline;
 }
-
-
 </style>

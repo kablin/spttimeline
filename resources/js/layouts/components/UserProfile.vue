@@ -33,10 +33,11 @@ const logout = () => {
     bordered
     color="success"
   >
-
-  {{ userData?.name }}<br>
-  {{ userData?.ooid_name }}<br>
+<div class="d-flex align-center">
+  {{ userData?.name }}
+  {{ userData?.ooid_name }}
   {{ userData?.rolename }}
+  </div>
   <VAvatar
       class="cursor-pointer ms-3"
       color="primary"

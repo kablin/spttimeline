@@ -1,0 +1,248 @@
+// Write your overrides
+
+@font-face {
+    font-family: 'Panton';
+    src: url("/public/fonts/Panton-Regular.otf") format("opentype");
+    font-style: normal;
+}
+
+
+@font-face {
+    font-family: 'gothic';
+    src: url("/public/fonts/centurygothic_bold.ttf") format("truetype");
+    font-style: normal;
+}
+
+
+.gothic{
+    font-family: 'gothic';
+}
+
+body {
+    font-family: Panton;
+    letter-spacing: 0.16px;
+    font-size: 13px;
+    color:white;
+
+}
+
+p {
+    color:white;
+}
+
+
+.layout-content-width-boxed .layout-page-content {
+    max-inline-size: 1660px;
+
+}
+
+.fw-900 {
+    font-weight: 900;
+}
+
+.fw-700 {
+    font-weight: 700;
+}
+
+.fw-600 {
+    font-weight: 600;
+}
+
+.fw-500 {
+    font-weight: 500;
+}
+
+.fw-300 {
+    font-weight: 300;
+}
+
+
+
+
+.fs-100 {
+    font-size: 100px;
+    font-family: 'gothic';
+}
+
+.fs-64 {
+    font-size: 64px;
+}
+
+.fs-30 {
+    font-size: 30px;
+}
+
+
+.fs-18 {
+    font-size: 18px;
+    line-height:  18px;
+}
+
+.fs-17 {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 18px !important;
+    letter-spacing: 0.08555514365434647px;
+    text-align: center;
+
+    &.fw-600 {
+        font-weight: 600;
+        letter-spacing: 0.4300000071525574px;
+    }
+
+}
+
+.fs-15 {
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 22px !important;
+
+    &.fw-600 {
+        font-weight: 600;
+    }
+
+    &.lh-12 {
+        line-height: 12.83px !important;
+    }
+
+}
+
+
+.lh-34 {
+    line-height: 34px;
+}
+
+.gray-color {
+
+
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 21px;
+    letter-spacing: 0.16px;
+    text-align: left;
+
+}
+
+.v-btn-700 {
+
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 21px;
+    text-align: center;
+    text-transform: none;
+
+}
+
+.v-btn-500 {
+    font-family: Roboto;
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 9.5px;
+    letter-spacing: 0.16px;
+    text-align: center;
+    text-transform: none;
+
+}
+
+.fs-12 {
+
+    font-family: Roboto;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 20px;
+    letter-spacing: 0.16px;
+    text-align: left;
+}
+
+
+.color-blue {
+    color: #7367F0;
+}
+
+
+.v-btn {
+    text-transform: none !important;
+}
+
+
+.v-breadcrumbs-item {
+    text-align: left;
+    color: #7367F0;
+
+}
+
+
+
+
+
+
+
+
+
+
+
+.event-card {
+    max-width: 400px;
+    //border: 2px solid #D2D2D2;
+
+    .v-avatar {
+        border: solid 1px;
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 15.4px;
+        letter-spacing: 0.08555514365434647px;
+        text-align: center;
+    }
+
+    .month-name {
+        font-size: 11px;
+    }
+
+    .usercount {
+        font-family: Public Sans;
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 22px;
+        text-align: left;
+    }
+}
+
+
+
+.back-yellow {
+    background: #FDC043;
+}
+
+.back-blue {
+    background: #68C3CE;
+}
+
+
+.back-fiolet {
+    background: #602699;
+}
+
+.back-red {
+    background: #EA5455;
+}
+
+.back-white {
+    background: white;
+}
+
+
+.right-zone {
+    width: 10%;
+    min-width: 180px;
+    color: white;
+
+}
+
+
+.arrow-area
+{
+    width:134px;
+    min-width:134px;
+    max-height: 86px;
+    min-height: 86px;
+}
