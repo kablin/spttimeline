@@ -1,7 +1,7 @@
 <script setup>
 import VueInlineCalendar from "vue-inline-calendar";
 import "vue-inline-calendar/dist/style.css";
-import LeftSide from "@/layouts/components/LeftSide.vue";
+
 
 
 import {
@@ -40,86 +40,47 @@ const menuChange = (value) => {
 
 const background = '/images/data/item.jpg'
 
+
+
+const eventsCount = [
+  {
+    date: "30.06.2024",
+    count: "44",
+  },
+
+  {
+    date: "02.07.2024",
+    count: "7",
+
+  },
+];
+
+
+
+
 </script>
 
 
 <template>
   <div class="container  main-page mt-0 ">
+    <p class="colored fs-18 mt-5"> АФИША МЕРОПРИЯТИЙ</p>
+
 
     <VRow>
-      <LeftSide @menu-change="menuChange"></LeftSide>
+      <VCol cols="12" class="">
+        <vue-inline-calendar id="calendar-line" :eventsCount="eventsCount" @update:selected-date="selectedDate = $event"
+          :enableMousewheelScroll="true" :show-year="false" locale="ru-RU" />
+      </VCol>
+    </VRow>
+
+    <VRow>
+     
 
 
 
-      <VCol cols="8" lg="10" >
+      <VCol cols="8" lg="10">
 
-        <VRow>
-
-          <VCol cols="12" lg="4" class="px-0">
-
-            <div class="back-yellow d-flex flex-column mt-auto h-100 ">
-              <p class="my-auto fs-18 px-5 text-420">Тут будет информация об афише мероприятий “Контекст-клуба”</p>
-
-              <div class="d-flex">
-                <VSpacer />
-                <div class="back-white d-flex mt-auto h-100 cursor-pointer arrow-area px-9">
-                  <VImg src="/images/icons/arrow-left.svg" class=" " />
-                </div>
-                <div class="back-red d-flex mt-auto h-100 cursor-pointer arrow-area px-9">
-                  <VImg src="/images/icons/arrow-right.svg" class=" " />
-                </div>
-              </div>
-
-            </div>
-
-
-
-
-
-          </VCol>
-
-
-          <VCol cols="12" lg="8" class="px-lg-3 px-0">
-            <div class="back-fiolet py-10 d-flex mt-auto h-100 ">
-              <p class="mt-auto ms-7 fs-100 fw-700 px-5 text-420">{{ menu }}</p>
-            </div>
-
-          </VCol>
-        </VRow>
-
-        <VRow>
-
-          <VCol cols="12"   lg="4" xl="3" md="6" class="pa-0 ">
-            <div class="event-item ">
-              <div :style="{ backgroundImage: 'url(' + background + ')' }" 
-                class=" w-100 h-100  pa-6 event-img">
-                <div class=" d-flex gap-5 align-center " >
-                  <p class="fs-15 mb-0 fw-700">пн 12 июня 19.00</p>
-                  <VImg max-width="18" max-height="18" src="/images/icons/users.svg" class=" " />
-                  <VImg max-width="18" max-height="18" src="/images/icons/movie.svg" class=" " />
-                  <VImg max-width="18" max-height="18" src="/images/icons/age12.svg" class=" " />
-
-                  <VChip color="error" radius="20" variant="elevated" class="fw-600">
-                    cпектакль
-                  </VChip>
-                </div>
-
-              </div>
-
-            </div>
-            
-          </VCol>
-
-          <VCol cols="3">
-
-          </VCol>
-
-
-          <VCol cols="3">
-
-          </VCol>
-
-        </VRow>
+     
       </VCol>
     </VRow>
 
@@ -132,7 +93,7 @@ const background = '/images/data/item.jpg'
 meta:
   action: read
   subject: Testing
-  redirectToDashboard: true
+  #redirectToDashboard: true
   breadcrumb: 
     - title: 'Яркие люди'
     - title: 'Афиша' 

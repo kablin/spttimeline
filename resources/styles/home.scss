@@ -1,0 +1,65 @@
+
+#calendar-line {
+
+
+    .inline-calendar__dates {
+      padding-top: 20px;
+  
+  
+    }
+  
+  
+    .inline-calendar__date {
+      border: none !important;
+      height: 80px !important;
+      width: 70px !important;
+      padding: 5px;
+      position: relative;
+      color: #602699;
+
+      .date-item__day {
+        font-size: 17px;
+        color: #602699;
+        font-weight: 700;
+        line-height: 21.84px;
+        letter-spacing: 0.1599999964237213px;
+        text-align: center;
+      }
+  
+  
+      &.active {
+        background-color: white !important;
+       color: #602699 !important;
+       border: 1px solid #602699 !important;
+
+        .date-item__day {
+         // color: white !important;
+        
+        }
+      }
+  
+      .date-item__count {
+        border-radius: 20px;
+        height: 25px;
+        width: 25px;
+        position: absolute;
+        background: #EA5455;
+        color: white;
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 0.08555514365434647px;
+        text-align: center;
+        padding: 3px;
+        left: 60px;
+        top: -10px;
+  
+  
+      }
+  
+      &.today {
+        background: #F6EAEA;
+        color: #602699;
+  
+      }
+    }
+  }

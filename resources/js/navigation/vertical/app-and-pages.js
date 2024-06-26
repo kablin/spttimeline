@@ -37,11 +37,7 @@ export default [
     icon: { icon: 'ic:baseline-list' },
     to: 'apps-users-list',
   },
-  {
-    title: 'Доступ пользователя к ОО',
-    icon: { icon: 'ic:baseline-list' },
-    to: 'apps-user-oo-list',
-  },
+
 
   {
     title: 'Сервисные функции ОО',

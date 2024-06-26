@@ -3,7 +3,7 @@ import navItems from "@/navigation/horizontal";
 import { useThemeConfig } from "@core/composable/useThemeConfig";
 import { themeConfig } from "@themeConfig";
 import { VContainer } from 'vuetify/components'
-
+import axios from '@axios'
 import 'vue3-carousel/dist/carousel.css'
 import { Carousel, Slide, Pagination, Navigation } from 'vue3-carousel'
 
@@ -23,6 +23,11 @@ import { useRouter } from 'vue-router'
 
 
 import { ref, onMounted, onUnmounted } from 'vue'
+
+axios.defaults.headers.common = {
+  Authorization: `Bearer ${localStorage.accessToken}`,
+
+}
 
 
 const bottom = ref(false)
@@ -75,7 +80,8 @@ watchEffect(getBreadcrumbs)
 </script>
 
 <template>
-  <HorizontalNavLayout :nav-items="isUserLoggedIn() ? navItems : null" :class="{ 'layout-small': bottom }">
+  <HorizontalNavLayout :nav-items="isUserLoggedIn() ? navItems : null" :class="{ 'layout-small': bottom }"
+    class="container">
     <!-- 👉 navbar -->
     <template #navbar>
 
@@ -104,10 +110,10 @@ watchEffect(getBreadcrumbs)
 
 
 
-      <UserProfile v-if="isUserLoggedIn()"  class=""/>
+      <UserProfile v-if="isUserLoggedIn()" class="" />
       <template v-else>
 
-        <VBtn href="/login" variant="outlined"  rounded="0" class="ms-1 me-5">
+        <VBtn href="/login" variant="outlined" rounded="0" class="ms-1 me-5">
           Войти
         </VBtn>
 
@@ -119,6 +125,44 @@ watchEffect(getBreadcrumbs)
 
     <div class="layout-header">
 
+      <div class="d-flex justify-space-between border-menu ">
+        <div>
+
+
+        </div>
+        <div class=" border-left">
+          <RouterLink to="#" class="colored fs-18 fw-600 d-flex mb-2 ps-3">
+            <p class="mt-5  mb-0"> О проекте</p>
+            <VImg min-width="24px" src="/images/icons/arrow-up-right.svg" class="align-self-start ms-5" />
+          </RouterLink>
+        </div>
+        <div>
+          <RouterLink to="#" class="colored fs-18 fw-600 mb-2 d-flex">
+            <p class="mt-5 mb-0"> О нас</p>
+            <VImg min-width="24px" src="/images/icons/arrow-up-right.svg" class="align-self-start ms-5" />
+          </RouterLink>
+
+        </div>
+        <div>
+          <RouterLink to="#" class="colored fs-18 fw-600 mb-2 d-flex">
+            <p class="mt-5 mb-0">Сотрудничество</p>
+            <VImg min-width="24px" src="/images/icons/arrow-up-right.svg" class="align-self-start ms-5" />
+          </RouterLink>
+
+        </div>
+        <div>
+          <RouterLink to="#" class="colored fs-18 fw-600 mb-2 d-flex">
+            <p class="mt-5 mb-0">Написать пиьмо</p>
+            <VImg min-width="24px" src="/images/icons/arrow-up-right.svg" class="align-self-start ms-5" />
+          </RouterLink>
+
+        </div>
+      </div>
+
+      <div class="w-100  pinnots   ">
+
+
+      </div>
 
       <div class="d-flex  ">
         <div class="d-flex">
@@ -132,32 +176,25 @@ watchEffect(getBreadcrumbs)
             </div>
           </div>
           <div class="d-flex flex-column  ms-5  align-center">
-            <p class="fw-600 vertical"> ПОДПИШИТЕСЬ</p>
-            <hr class=" mt-3">
+            <p class="fw-600 vertical colored"> ПОДПИШИТЕСЬ</p>
+            <hr class=" colored mt-3">
           </div>
 
         </div>
 
         <div class=" ps-15">
-          <div class="fw-700 mt-10 fs-100">Кoнтекст-клуб</div>
-          <div class="fw-600 mb-8 fs-18">АФИША МЕРОПРИЯТИЙ</div>
+          <div class="fw-700  fs-100 colored" style="line-height:80px">Кoнтекст-клуб</div>
+          <div class="fw-600 mt-12 mb-3 fs-30 colored">ПОЛЕ НОВЫХ СМЫСЛОВ</div>
         </div>
 
-        <VSpacer />
-        <div class="pt-10 pb-0 px-0 middle-zone">
-          <div class="back-yellow d-flex mt-auto h-100 ">
-            <p class="mt-auto fs-18 px-5 text-420">Проект “Контекст-клуб” поле новых смыслов, масштабная творческая
-              лаборатория и сообщество созидателей</p>
-          </div>
+        <div class="pt-10 ms-12 pb-0 px-0 ">
+
+          <p class="mt-auto fs-18 px-5 colored text-480">Проект “Контекст-клуб” - масштабная творческая лаборатория и
+            сообщество созидателей</p>
+
 
         </div>
 
-        <div class="pt-10 pb-0 px-0 right-zone">
-          <div class="back-red d-flex mt-auto h-100 ">
-            <p class="mt-auto fs-18 px-5">О проекте</p>
-          </div>
-
-        </div>
       </div>
 
 
@@ -166,77 +203,59 @@ watchEffect(getBreadcrumbs)
     </div>
 
 
-    <div class="d-flex  ">
 
-      <div class="courusel-zone">
+    <div class="courusel-zone mt-6">
+      <Carousel :items-to-show="1" :wrapAround="true" min-height="490px">
+        <slide v-for="slide in 10" :key="slide">
+          <!--VImg   style="background-image: url('{{background}}')" src="/images/data/carousel.png" class=" " /-->
 
-        <Carousel :items-to-show="1" :wrapAround="true" min-height="490px">
-          <slide v-for="slide in 10" :key="slide">
-            <!--VImg   style="background-image: url('{{background}}')" src="/images/data/carousel.png" class=" " /-->
+          <a href="#test" :style="{ backgroundImage: 'url(' + background + ')' }"
+            class=" w-100 h-100   py-12 courusel-img">
 
-            <a href="#test" :style="{ backgroundImage: 'url(' + background + ')' }"
-              class=" w-100 h-100   py-12 courusel-img">
+            <p class="fs-64 fw-700 text-left">“Будет, что почитать”</p>
+            <div class="mt-12 d-flex gap-5">
+              <VImg max-width="22" src="/images/icons/users.svg" class=" " />
+              <VImg max-width="22" src="/images/icons/movie.svg" class=" " />
+              <VImg max-width="22" src="/images/icons/age12.svg" class=" " />
 
-              <p class="fs-64 fw-700 text-left">“Будет, что почитать”</p>
-              <div class="mt-12 d-flex gap-5">
-                <VImg max-width="22" src="/images/icons/users.svg" class=" " />
-                <VImg max-width="22" src="/images/icons/movie.svg" class=" " />
-                <VImg max-width="22" src="/images/icons/age12.svg" class=" " />
+              <VChip color="error" radius="20" variant="elevated" class="fw-600">
+                cпектакль
+              </VChip>
+            </div>
 
-                <VChip color="error" radius="20" variant="elevated" class="fw-600">
-                  cпектакль
-                </VChip>
-              </div>
+            <div class="mt-5 d-flex gap-5">
+              <VImg max-width="22" src="/images/icons/ticket.svg" class=" " />
+              <p class="fw-300 fs-30 mb-0 text-left">
+                бесплатно
+              </p>
+            </div>
 
-              <div class="mt-5 d-flex gap-5">
-                <VImg max-width="22" src="/images/icons/ticket.svg" class=" " />
-                <p class="fw-300 fs-30 mb-0 text-left">
-                  бесплатно
-                </p>
-              </div>
-
-              <p class="fw-300 mt-5 mb-0 fs-30 text-left">ПЛАСТИЧЕСКИЙ </p>
-              <p class="fs-17 mt-5 fw-600 text-left" style="max-width:660px">Мультижанровый спектакль «Будет что почитать»
-                с участием поэтессы
-                Тины Бем и «ЭТО» русской компании современного танца Александра Могилева при участии композитора
-                Александра Муравьева.</p>
+            <p class="fw-300 mt-5 mb-0 fs-30 text-left">ПЛАСТИЧЕСКИЙ </p>
+            <p class="fs-17 mt-5 fw-600 text-left" style="max-width:660px">Мультижанровый спектакль «Будет что почитать»
+              с участием поэтессы
+              Тины Бем и «ЭТО» русской компании современного танца Александра Могилева при участии композитора
+              Александра Муравьева.</p>
 
 
 
-            </a>
-          </slide>
+          </a>
+        </slide>
 
-          <template #addons>
-            <navigation />
-            <pagination />
-          </template>
-        </Carousel>
-
-      </div>
-
-
-
-
-      <div class=" pb-0 px-0 right-zone ">
-        <div class="back-blue d-flex mt-auto h-50 ">
-          <p class="mt-auto fs-18 px-5 ">О нас</p>
-        </div>
-        <div class="back-yellow d-flex mt-auto h-50 ">
-          <p class="mt-auto fs-18 px-5">Сотрудничество</p>
-        </div>
-
-      </div>
-
+        <template #addons>
+          <navigation />
+          <pagination />
+        </template>
+      </Carousel>
     </div>
 
     <div>
 
-      <v-breadcrumbs :items="breadCrumbs" class="fs-15 fw-400 back-red my-2">
-        <!--VImg max-width="22" src="/images/icons/home.svg" class=" " /-->
+      <!--v-breadcrumbs :items="breadCrumbs" class="fs-15 fw-400 back-red my-2">
+        <VImg max-width="22" src="/images/icons/home.svg" class=" " />
         <template v-slot:divider>
           <v-icon icon="tabler:chevron-right" color="white"></v-icon>
         </template>
-      </v-breadcrumbs>
+      </v-breadcrumbs-->
 
     </div>
     <!-- 👉 Pages -->

@@ -10,7 +10,7 @@
 
 .layout-navbar {
     transition:block-size 0.5s ease-in-out;
-
+    border-block-end: none !important;
     block-size: 128px !important;
 }
 
@@ -28,7 +28,7 @@
 
     hr {
         width: 1px;
-        height: 40px;
+        height: 35px;
 
         display: inline-block;
         margin-left: 18px;
@@ -38,23 +38,23 @@
 .layout-page-content {
     padding-block: unset !important;
     padding-inline: unset !important;;
-    max-inline-size: unset !important;
+    max-inline-size: 1780px !important;
 }
 
 .navbar-content-container {
-    max-inline-size: 1920px !important;
+    max-inline-size: 1780px !important;
 }
 
 .app-logo .v-img {
 
-    @media (min-width: 1440px) {
+  /*  @media (min-width: 1440px) {
         margin-left: 115%;
     }
 
     @media (max-width: 1439px) {
         margin-left: 30px;
-    }
-
+    }*/
+    margin-left: 30px;
     &.logo-small {
         transform: scale(0.6);
         transition:transform 0.5s ease-in-out;
@@ -64,64 +64,31 @@
 
 }
 
+.border-menu{
 
-.header-input {
-    min-width: 252px;
+    border-block-end: 2px solid #602699;
+}
 
+.border-left{
 
+    border-left : 2px solid #602699;
+}
 
-    .v-input__control {
-        opacity: 1;
-        max-height: 38px;
-
-
-    }
-
-    .v-icon {
-        --v-medium-emphasis-opacity: 1
-    }
-
-    .v-field--variant-outlined {
-        --v-field-padding-bottom: 0px;
-    }
-
-
-
-    .flatpickr-input {
-        --v-input-chips-margin-top: 5px !important;
-
-    }
-
-
-    .v-field__input {
-        min-height: 38px;
-        opacity: 1;
-    }
-
-    input::placeholder {
-        opacity: 1;
-    }
-
-    .v-field__outline {
-        --v-field-border-opacity: 1;
-
-        &.text-primary {
-          //  --v-theme-primaty: white !important;
-            color: white !important;
-        }
-    }
-
-    .v-field-label {
-        opacity: 1;
-    }
+.pinnots{
+    border-left : 2px solid #602699;
+    border-right : 2px solid #602699;
+    height: 37px;
 
 }
 
 
+.text-480 {
+    max-width: 480px;
+
+}
+
 
 .courusel-zone {
-
-    width: 90%;
     --vc-pgn-width: 30px;
     --vc-pgn-height: 6px;
     --vc-pgn-background-color: rgba(255, 255, 255, 0.5);
@@ -159,18 +126,7 @@
 
 }
 
-.middle-zone {
-    width: 30%;
 
-
-}
-
-
-
-.text-420 {
-    max-width: 420px;
-
-}
 
 .v-breadcrumbs-item--link {
     color: white !important;

@@ -196,7 +196,7 @@ export default defineConfig({
 
         {
           path: '/apps/editevent/:event',
-          name: 'apps-logs-list',
+          name: 'editevent',
           component: '/resources/js/pages/apps/eventsadm/edit.vue',
 
           meta: {

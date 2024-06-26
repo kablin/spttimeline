@@ -14,7 +14,7 @@
 }
 
 
-.gothic{
+.gothic {
     font-family: 'gothic';
 }
 
@@ -22,17 +22,15 @@ body {
     font-family: Panton;
     letter-spacing: 0.16px;
     font-size: 13px;
-   
+
 
 }
 
-p {
-  
-}
+
 
 
 .layout-content-width-boxed .layout-page-content {
-    max-inline-size: 1660px;
+  //  max-inline-size: 1660px;
 
 }
 
@@ -75,7 +73,7 @@ p {
 
 .fs-18 {
     font-size: 18px;
-    line-height:  18px;
+    line-height: 18px;
 }
 
 .fs-17 {
@@ -107,6 +105,9 @@ p {
 
 }
 
+.colored {
+    color: #602699;
+}
 
 .lh-34 {
     line-height: 34px;
@@ -224,19 +225,3 @@ p {
     background: white;
 }
 
-
-.right-zone {
-    width: 10%;
-    min-width: 180px;
-
-
-}
-
-
-.arrow-area
-{
-    width:134px;
-    min-width:134px;
-    max-height: 86px;
-    min-height: 86px;
-}

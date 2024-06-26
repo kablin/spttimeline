@@ -14,10 +14,10 @@ const router = createRouter({
       redirect: to => {
         const userData = JSON.parse(localStorage.getItem('userData') || '{}')
         const userRole = userData && userData.role ? userData.role : null
-        if (userRole === 'admin')
+      /* if (userRole === 'admin')
           return { name: 'apps-access-list' }
         if (userRole === 'client')
-          return { name: 'access-control' }
+          return { name: 'access-control' }*/
 
         return { name: 'home' }
       },
