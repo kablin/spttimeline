@@ -24,9 +24,15 @@ body {
     font-size: 13px;
 
 
+
 }
 
 
+.v-application{
+    --v-theme-on-background: black !important;
+    --v-medium-emphasis-opacity:0 !important;
+
+}
 
 
 .layout-content-width-boxed .layout-page-content {
@@ -225,3 +231,15 @@ body {
     background: white;
 }
 
+
+
+footer
+{
+    background-color: #602699;
+    .footer-content-container
+    {
+        padding-inline:unset !important;
+        block-size: unset !important;
+    }
+
+}
