@@ -162,11 +162,7 @@ const globalSearch = () => {
 
       </VCol>
     </VRow>
-
-
   </div>
-
-   
 </template>
 
 <route lang="yaml">

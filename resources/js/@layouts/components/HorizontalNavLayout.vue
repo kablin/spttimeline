@@ -66,6 +66,12 @@ const {
       </template>
     </main>
 
+    <div class="">
+        <slot name="navigate" />
+    </div>
+
+
+
     <!-- 👉 Footer -->
     <footer class="layout-footer">
       <div class="footer-content-container">
