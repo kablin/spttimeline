@@ -4,8 +4,7 @@ import { useThemeConfig } from "@core/composable/useThemeConfig";
 import { themeConfig } from "@themeConfig";
 import { VContainer } from 'vuetify/components'
 import axios from '@axios'
-import 'vue3-carousel/dist/carousel.css'
-import { Carousel, Slide, Pagination, Navigation } from 'vue3-carousel'
+
 
 // Components
 import Footer from "@/layouts/components/Footer.vue";
@@ -58,7 +57,6 @@ const route = useRoute()
 const dateCalend = ref('')
 
 
-const background = '/images/data/carousel.png'
 
 const getBreadcrumbs = () => {
   breadCrumbs.value = []
@@ -204,49 +202,7 @@ watchEffect(getBreadcrumbs)
 
 
 
-    <div class="courusel-zone mt-6">
-      <Carousel :items-to-show="1" :wrapAround="true" min-height="490px">
-        <slide v-for="slide in 10" :key="slide">
-          <!--VImg   style="background-image: url('{{background}}')" src="/images/data/carousel.png" class=" " /-->
 
-          <a href="#test" :style="{ backgroundImage: 'url(' + background + ')' }"
-            class=" w-100 h-100   py-12 courusel-img">
-
-            <p class="fs-64 fw-700 text-left">“Будет, что почитать”</p>
-            <div class="mt-12 d-flex gap-5">
-              <VImg max-width="22" src="/images/icons/users.svg" class=" " />
-              <VImg max-width="22" src="/images/icons/movie.svg" class=" " />
-              <VImg max-width="22" src="/images/icons/age12.svg" class=" " />
-
-              <VChip color="error" radius="20" variant="elevated" class="fw-600">
-                cпектакль
-              </VChip>
-            </div>
-
-            <div class="mt-5 d-flex gap-5">
-              <VImg max-width="22" src="/images/icons/ticket.svg" class=" " />
-              <p class="fw-300 fs-30 mb-0 text-left">
-                бесплатно
-              </p>
-            </div>
-
-            <p class="fw-300 mt-5 mb-0 fs-30 text-left">ПЛАСТИЧЕСКИЙ </p>
-            <p class="fs-17 mt-5 fw-600 text-left" style="max-width:660px">Мультижанровый спектакль «Будет что почитать»
-              с участием поэтессы
-              Тины Бем и «ЭТО» русской компании современного танца Александра Могилева при участии композитора
-              Александра Муравьева.</p>
-
-
-
-          </a>
-        </slide>
-
-        <template #addons>
-          <navigation />
-          <pagination />
-        </template>
-      </Carousel>
-    </div>
 
     <div>
 

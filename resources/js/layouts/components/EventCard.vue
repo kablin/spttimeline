@@ -1,6 +1,8 @@
 <script setup>
+const router = useRouter()
+
 const props = defineProps({
-  title: {
+  /*title: {
     type: String,
     required: false,
   },
@@ -38,115 +40,72 @@ const props = defineProps({
   bt_type: {
     type: String,
     required: false,
-  },
+  },*/
 });
+
+
+function uRouter() {
+  router.push({ name: 'MyComponent', query: { p: myArr[i], r: rangeInput.value } });
+}
+
+
+
 </script>
 
 
 
 <template>
-  <v-card class="event-card mx-auto  ">
-    <VRow>
-      <VCol cols="3" class="ps-5 pt-5">
-
-        <div v-if="usercount" class="usercount">
-          <div class=" d-flex align-center">
-            <VIcon :size="10" icon="tabler:circle-filled" class="me-0" color="info" /> +{{ usercount }}
-          </div>
-        </div>
-      </VCol>
-      <VCol cols="6" class="pt-15 justify-center d-flex">
-
-
-        <VImg width="97" src="/images/event-pic.png" class="auth-illustration mb-2" />
-
-      </VCol>
-      <VCol cols="3" class="pt-5 pe-5 ">
-        <div class="ava">
+    <div class="event-item my-2">
           <div>
-            <VAvatar :color="color" size="large">
-              {{ date.toLocaleString("ru-Ru", { weekday: "short" }) }}<br />
-              {{ date.toLocaleString("ru-Ru", { day: "2-digit" }) }}<br />
-              {{ date.toLocaleString("ru-Ru", { month: "short" }) }}
-            </VAvatar>
+            <div class="d-flex align-center">
+              <div>
+                <p class="fs-20 fw-600 mb-0">ПЛАСТИЧЕСКИЙ ТЕАТР</p>
+                <p class="fs-25 fw-900 panton-bold mb-0">“Будет, что почитать”</p>
+              </div>
+              <div class="ms-auto">
+                <VImg min-width="50px" src="/images/icons/arrow-up-circle.svg" class="  " />
+              </div>
+            </div>
+            <div class="  mt-3 align-center ">
+              <p class="fs-15 mb-0 fw-700">пн 12 июня 19.00</p>
+              <div class="d-flex gap-3 align-center">
+                <VImg max-width="18" max-height="18" src="/images/icons/users.svg" class=" invert " />
+                <VImg max-width="18" max-height="18" src="/images/icons/movie.svg" class=" invert" />
+                <VImg max-width="18" max-height="18" src="/images/icons/age12.svg" class=" invert" />
+                <div class="d-flex align-center gap-3 ">
+                  <VImg min-width="25" max-width="25" src="/images/bages/f.svg" class="mx-auto " />
+                  <div class="">Фестивали</div>
+                </div>
+              </div>
+              <div class="d-flex align-center gap-3 ">
+                <VImg max-width="18" max-height="18" src="/images/icons/ticket.svg" class=" invert " />
+                от 2400 ₽
+              </div>
+              <p class="fs-17 mt-4 fw-600">Мы познакомимся со святынями Покровского собора. Это настоящий музей
+                древнерусской иконописи! Побываем на уникальной выставке в Христорождественском соборе и в других
+                интерьерах.</p>
+            </div>
+
           </div>
-          <div class="text-center month-name">
-            
+          <VImg src="/images/data/item.jpg" class="  " />
+          <p class="fs-17 mt-2 fw-600">
+            Музей Михаила Афанасьевича Булгакова
+            Большая Садовая улица, 10
+          </p>
+          <div>
+            <v-btn color="white" rounded="0" variant="flat"  @click="router.push({ name: 'event', params: { event: '1' } })"
+              class=" mx-0 w-50 fw-600 fs-17 ">
+              Подробнее
+            </v-btn>
+            <v-btn color="#602699" rounded="0" variant="flat" 
+              class=" mx-0  w-50 fw-600 fs-17 ">
+              Регистрация
+            </v-btn>
+
           </div>
+
+
         </div>
-      </VCol>
-    </VRow>
-    <div class="d-flex mt-2">
-      <VChip color="primary" class="text-center mx-auto" :label="false" variant="elevated">
-        <div class="text-center">{{ time }}</div>
-      </VChip>
-    </div>
-
-    <v-card-text class="text-center color-blue fs-15 fw-600 lh-12 ">
-      {{ title }}
-    </v-card-text>
-
-    <v-card-text class="text-center fs-17 text-uppercase ">
-      {{ about }}
-    </v-card-text>
-
-    <!--v-card-text>
-      {{ who }}
-    </v-card-text-->
-
-    <!--v-card-actions class="justify-center d-flex">
-
-
-
-      <v-btn color="primary"  rounded="0" class=" mx-0 rounded-s"  variant="outlined">
-        <VIcon start icon="tabler-search" />
-        Подробнее
-      </v-btn>
-
-      <v-btn v-if="bt_type == 'plus'" rounded="0" variant="outlined" type="submit" class=" mx-0 rounded-e" >
-        <VIcon size="20" icon="tabler-plus" /> Регистрация
-      </v-btn>
-      <v-btn v-else-if="bt_type == 'cancel'" color="error" rounded="0" variant="outlined" type="submit" class="mx-0 rounded-e">
-        <VIcon size="20" class="me-0" icon="tabler-circle-x" /> Отмена
-      </v-btn>
-      <v-btn v-else-if="bt_type == 'ok'" color="success" rounded="0" variant="outlined" type="submit" class="mx-0 rounded-e">
-        <VIcon size="20" class="me-0" icon="tabler-check" /> OK
-      </v-btn>
-      <v-btn v-else color="primary" rounded="0" variant="outlined" type="submit" class=" mx-0 rounded-e">Регистрация</v-btn>
-
-  
-    </v-card-actions-->
-
-
-    <v-card-actions class="justify-center  d-flex">
-      <v-btn color="primary" rounded="0" class=" me-0 rounded-s fw-600 fs-17  ">
-        Подробнее
-      </v-btn>
-
-      <v-btn v-if="bt_type == 'plus'" rounded="0" variant="flat" type="submit" class="rounded-e mx-0 fw-600 fs-17 ">
-        <VTooltip activator="parent" location="top">
-          Регистрация на мероприятие
-        </VTooltip> Регистрация
-      </v-btn>
-      <v-btn v-else-if="bt_type == 'cancel'" color="error" rounded="0" variant="flat" type="submit"
-        class="rounded-e mx-0 fw-600 fs-17 ">
-        <VTooltip activator="parent" location="top">
-          Оменить регистрацию на мероприятие
-        </VTooltip>
-        Отмена
-      </v-btn>
-      <v-btn v-else-if="bt_type == 'ok'" color="warning" rounded="0" variant="flat" type="submit"
-        class="rounded-e   mx-0 fw-600 fs-17 ">
-        Вы зарегистрированы
-      </v-btn>
-      <v-btn v-else color="success" rounded="0" variant="flat" type="submit" class="rounded-e mx-0 flex-grow-1 fw-600 fs-17 ">
-        <VTooltip activator="parent" location="top">
-          Регистрация на мероприятие
-        </VTooltip>
-        Регистрация
-      </v-btn>
-    </v-card-actions>
-  </v-card>
 </template>
 
 
@@ -154,18 +113,5 @@ const props = defineProps({
 
 
 <style lang="scss">
-.event-card {
 
-  .bt-card
-  {
-    max-width: 130px;
-
-  }
-
-  .ava {
-    max-width: 48px;
-    ;
-
-  }
-}
 </style>

@@ -1,7 +1,9 @@
 <script setup>
 import VueInlineCalendar from "vue-inline-calendar";
 import "vue-inline-calendar/dist/style.css";
-
+import EventCard from "@/layouts/components/EventCard.vue";
+import 'vue3-carousel/dist/carousel.css'
+import { Carousel, Slide, Pagination, Navigation } from 'vue3-carousel'
 
 
 import {
@@ -42,6 +44,7 @@ const menuChange = (value) => {
 }
 
 const background = '/images/data/item.jpg'
+const background2 = '/images/data/carousel.png'
 
 const search = ref('')
 
@@ -72,6 +75,52 @@ const globalSearch = () => {
 
 
 <template>
+
+
+<div class="courusel-zone mt-6">
+      <Carousel :items-to-show="1" :wrapAround="true" min-height="490px">
+        <slide v-for="slide in 10" :key="slide">
+          <!--VImg   style="background-image: url('{{background}}')" src="/images/data/carousel.png" class=" " /-->
+
+          <a href="#test" :style="{ backgroundImage: 'url(' + background2 + ')' }"
+            class=" w-100 h-100   py-12 courusel-img">
+
+            <p class="fs-64 fw-700 text-left">“Будет, что почитать”</p>
+            <div class="mt-12 d-flex gap-5">
+              <VImg max-width="22" src="/images/icons/users.svg" class=" " />
+              <VImg max-width="22" src="/images/icons/movie.svg" class=" " />
+              <VImg max-width="22" src="/images/icons/age12.svg" class=" " />
+
+              <VChip color="error" radius="20" variant="elevated" class="fw-600">
+                cпектакль
+              </VChip>
+            </div>
+
+            <div class="mt-5 d-flex gap-5">
+              <VImg max-width="22" src="/images/icons/ticket.svg" class=" " />
+              <p class="fw-300 fs-30 mb-0 text-left">
+                бесплатно
+              </p>
+            </div>
+
+            <p class="fw-300 mt-5 mb-0 fs-30 text-left">ПЛАСТИЧЕСКИЙ </p>
+            <p class="fs-17 mt-5 fw-600 text-left" style="max-width:660px">Мультижанровый спектакль «Будет что почитать»
+              с участием поэтессы
+              Тины Бем и «ЭТО» русской компании современного танца Александра Могилева при участии композитора
+              Александра Муравьева.</p>
+          </a>
+        </slide>
+
+        <template #addons>
+          <navigation />
+          <pagination />
+        </template>
+      </Carousel>
+    </div>
+
+
+
+
   <div class="container  main-page mt-0 ">
     <p class="colored fs-18 mt-5"> АФИША МЕРОПРИЯТИЙ</p>
 
@@ -117,12 +166,12 @@ const globalSearch = () => {
         </div>
 
 
-        <div class="d-xl-flex fs-18 fw-600 align-center gap-3">
+        <!--div class="d-xl-flex fs-18 fw-600 align-center gap-3">
           <VImg min-width="25" max-width="25" src="/images/bages/g.svg" class="mx-auto">
 
           </VImg>
           <div class="bage ">Городские мероприятия</div>
-        </div>
+        </div-->
 
 
         <div class="d-xl-flex fs-18 fw-600 align-center gap-3">
@@ -162,6 +211,49 @@ const globalSearch = () => {
 
       </VCol>
     </VRow>
+
+
+
+    <VRow>
+
+      <VCol cols="12" lg="4" xl="3" md="6" class=" ">
+        <EventCard/>
+      </VCol>
+
+      <VCol cols="12" lg="4" xl="3" md="6" class=" ">
+        <EventCard/>
+      </VCol>
+
+      <VCol cols="12" lg="4" xl="3" md="6" class=" ">
+        <EventCard/>
+      </VCol>
+
+      <VCol cols="12" lg="4" xl="3" md="6" class=" ">
+        <EventCard/>
+      </VCol>
+
+      <VCol cols="12" lg="4" xl="3" md="6" class=" ">
+        <EventCard/>
+      </VCol>
+
+      <VCol cols="12" lg="4" xl="3" md="6" class=" ">
+        <EventCard/>
+      </VCol>
+
+      <VCol cols="12" lg="4" xl="3" md="6" class=" ">
+        <EventCard/>
+      </VCol>
+
+      <VCol cols="12" lg="4" xl="3" md="6" class=" ">
+        <EventCard/>
+      </VCol>
+
+   
+
+
+    </VRow>
+
+
   </div>
 </template>
 

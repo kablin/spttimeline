@@ -236,6 +236,26 @@ export default defineConfig({
 
         },
 
+
+        {
+          path: '/event/:event',
+          name: 'event',
+          component: '/resources/js/pages/apps/events/event.vue',
+          meta: {
+            action: 'read',
+            subject: 'Testing',
+            breadcrumb: [
+              {
+                title: 'Календарь мероприятий',
+              },
+              { title: 'Направление' }
+            ]
+          },
+
+        },
+
+
+
         {
           path: '/course',
           name: 'course',
@@ -245,17 +265,6 @@ export default defineConfig({
             subject: 'Testing',
           },
 
-        },
-       // Email label
-        {
-          path: '/apps/email/label/:label',
-          name: 'apps-email-label',
-          component: '/resources/js/pages/apps/email/index.vue',
-          meta: {
-            // contentClass: 'email-application',
-            navActiveLink: 'apps-email',
-            layoutWrapperClasses: 'layout-content-height-fixed',
-          },
         },
 
         //-----------------------------------------------------------------------------

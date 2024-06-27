@@ -8,6 +8,13 @@
 
 
 @font-face {
+    font-family: 'PantonBold';
+    src: url("/public/fonts/Panton-Bold.otf") format("opentype");
+    font-style: normal;
+}
+
+
+@font-face {
     font-family: 'gothic';
     src: url("/public/fonts/centurygothic_bold.ttf") format("truetype");
     font-style: normal;
@@ -18,10 +25,15 @@
     font-family: 'gothic';
 }
 
+
+.panton-bold {
+    font-family: 'PantonBold';
+}
+
 body {
     font-family: Panton;
     letter-spacing: 0.16px;
-    font-size: 13px;
+    font-size: 15px;
 
 
 
@@ -76,6 +88,16 @@ body {
     font-size: 30px;
 }
 
+.fs-25 {
+    font-size: 25px;
+    
+}
+
+.fs-20 {
+    font-size: 20px;
+    
+}
+
 
 .fs-18 {
     font-size: 18px;
@@ -84,10 +106,9 @@ body {
 
 .fs-17 {
     font-size: 17px;
-    font-weight: 700;
+   // font-weight: 700;
     line-height: 18px !important;
-    letter-spacing: 0.08555514365434647px;
-    text-align: center;
+
 
     &.fw-600 {
         font-weight: 600;
@@ -231,6 +252,9 @@ body {
     background: white;
 }
 
+.invert{
+    filter:invert(1);
+}
 
 
 footer

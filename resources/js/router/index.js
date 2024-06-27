@@ -74,7 +74,6 @@ router.beforeEach(to => {
   
 
   if (canNavigate(to)) {
- 
     if (to.meta.redirectIfLoggedIn && isLoggedIn) {
       return '/'
     }
@@ -82,7 +81,7 @@ router.beforeEach(to => {
       return { name: 'apps-access-list' }
     }
 
-
+ 
     
   }
   else {
