@@ -335,6 +335,7 @@ const paginationData = computed(() => {
 </template>
 
 <style lang="scss">
+/*
 .page {
   .app-user-search-filter {
     inline-size: 31.6rem;
@@ -373,4 +374,5 @@ const paginationData = computed(() => {
     }
   }
 }
+*/
 </style>

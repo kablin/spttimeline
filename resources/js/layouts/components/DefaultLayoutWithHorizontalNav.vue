@@ -215,10 +215,8 @@ watchEffect(getBreadcrumbs)
 
     </div>
     <!-- 👉 Pages -->
-    <RouterView v-slot="{ Component, route }">
-      <Transition :name="appRouteTransition" mode="out-in">
-        <Component :is="Component" :key="route.path" />
-      </Transition>
+    <RouterView v-slot="{ Component }">
+
     </RouterView>
 
 

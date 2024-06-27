@@ -5,340 +5,150 @@ const serviceStore = useServiceStore();
 const searchQuery = ref("");
 
 const router = useRouter();
+const background2 = '/images/data/carousel.png'
 
-const messageShow = ref(false);
-const infoMessage = ref("");
-const titleMessage = ref("");
-const totalRows = ref(0);
-const rowPerPage = ref(30);
-const currentPage = ref(1);
-const totalPage = ref(1);
-const rows = ref([]);
+const breadCrumbs = ref([])
+
+const route = useRoute()
+
+const getBreadcrumbs = () => {
+  breadCrumbs.value = []
+  if (route.meta.breadcrumb) {
+    route.meta.breadcrumb.forEach(element => {
+      const item = element
+      item['to'] = router.resolve({
+        name: element['name']
+      }).path
+      breadCrumbs.value.push(item)
+    })
+  }
+}
 
 
-alert(router.currentRoute.value.params.event)
 
-watchEffect(() => {
-  if (currentPage.value > totalPage.value) currentPage.value = totalPage.value;
-});
+watchEffect(getBreadcrumbs)
 
-// 👉 Computing pagination data
-const paginationData = computed(() => {
-  const firstIndex = rows.value.length
-    ? (currentPage.value - 1) * rowPerPage.value + 1
-    : 0;
-  const lastIndex = rows.value.length + (currentPage.value - 1) * rowPerPage.value;
 
-  return `Показано с ${firstIndex} по ${lastIndex} строки из ${totalRows.value}`;
-});
 </script>
 
 <template>
-  <section class="page container">
-    <v-dialog v-model="messageShow" width="auto">
-      <DialogCloseBtn @click="messageShow = !messageShow" />
-      <v-card class="px-4">
-        <v-card-title>
-          {{ titleMessage }}
-        </v-card-title>
-        <v-card-text v-html="infoMessage"> </v-card-text>
-        <v-card-actions>
-          <v-btn color="primary" class="me-auto" @click="messageShow = false"
-            >Закрыть</v-btn
-          >
-        </v-card-actions>
-      </v-card>
-    </v-dialog>
+  <section class="page event-page container">
 
-    <VRow class="d-flex">
-      <VCol cols="8">
-        <a href="#" class="fw-700 fs-17"> Skills-сессии с ГППЦ </a>
-      </VCol>
 
-      <VCol cols="4" class="d-flex justify-end">
-        <a href="#" class="fw-500 fs-17">
-          <VIcon size="24" icon="tabler-square-rounded-arrow-left" /> назад
-        </a>
-        /
-        <a href="#" class="fw-500 fs-17">
-          далее <VIcon size="24" icon="tabler-square-rounded-arrow-right" />
-        </a>
-      </VCol>
-    </VRow>
+    <div class="courusel-zone">
+      <div :style="{ backgroundImage: 'url(' + background2 + ')' }" class=" w-100 h-100 pe-10 py-12 courusel-img">
+        <VRow>
+          <VCol cols="12" lg="6" xl="7" md="12" class=" ">
 
-    <VRow>
-      <VCol cols="8" class="text-h4 lh-34">
-        {{ router.currentRoute.value.params.event }}
-        <div @click="router.push({ name: 'event', params: { event: '2' } })">
-          Вариативные маршруты обучения детей с расстройствами аутистического спектра:
-          различия и преимущества
-        </div>
-        <div class="d-flex mt-5">
-          <div class="gray-color fw-700 fs-17 me-4">
-            <VIcon size="24" icon="fa-solid:calendar-alt" color="#7367F0" />
-            02-05 апреля 2021 год
-          </div>
+            <p class="fs-64 fw-700 text-left">“Будет, что почитать”</p>
+            <div class="mt-12 d-flex gap-5">
+              <VImg max-width="22" src="/images/icons/users.svg" class=" " />
+              <VImg max-width="22" src="/images/icons/movie.svg" class=" " />
+              <VImg max-width="22" src="/images/icons/age12.svg" class=" " />
 
-          <div class="gray-color fw-700 fs-17 me-4">
-            <VIcon size="24" icon="tabler-alarm-filled" color="#7367F0" />
-            10.00 (МСК)
-          </div>
-
-          <div class="gray-color fw-700 fs-17 me-4">
-            <VIcon size="24" icon="tabler-map-pin-filled" color="#7367F0" />
-            онлайн
-          </div>
-        </div>
-      </VCol>
-
-      <VCol cols="4">
-        <div class="d-flex justify-end">
-          <ul class="main-nav d-flex gap-5">
-            <li>
-              <a href="#">
-                <VIcon size="24" icon="tabler-share" />
-                <VTooltip
-                  id="tooltip-share"
-                  open-on-click
-                  :open-on-hover="false"
-                  location="bottom"
-                  activator="parent"
-                >
-                  Поделиться
-
-                  <ul>
-                    <li class="my-3">
-                      <a href="ya.ru">
-                        <VIcon
-                          size="24"
-                          icon="ic:round-facebook"
-                          class="me-2"
-                        />FaceBook</a
-                      >
-                    </li>
-
-                    <li class="my-3">
-                      <a href="#">
-                        <VIcon
-                          size="24"
-                          icon="entypo-social:vk-with-circle"
-                          class="me-2"
-                        />ВКонтакте</a
-                      >
-                    </li>
-                    <li class="my-3">
-                      <a href="#">
-                        <VIcon size="24" icon="quill:link" class="me-2" />Копировать
-                        ссылку</a
-                      >
-                    </li>
-                  </ul>
-                </VTooltip>
-              </a>
-            </li>
-            <li>
-              <a href="#">
-                <VIcon size="24" icon="tabler-bookmark" />
-              </a>
-            </li>
-          </ul>
-        </div>
-      </VCol>
-    </VRow>
-
-    <VRow>
-      <VCol cols="8" class="mt-5">
-        <div class="d-flex gap-5">
-          <v-btn class="v-btn-700" color="success" variant="flat" type=""
-            >Зарегистрироваться</v-btn
-          >
-          <v-btn class="v-btn-700" color="error" variant="flat" type=""
-            >Опубликовать</v-btn
-          >
-          <v-btn class="v-btn-700" color="error" variant="flat" type=""
-            >Отправить на доработку</v-btn
-          >
-          <v-btn class="v-btn-700" color="error" variant="flat" type="">
-            <VIcon icon="clarity:pencil-solid"
-          /></v-btn>
-        </div>
-        <div class="mt-10">
-          <VImg
-            min-width="102"
-            min-height="102"
-            src="/images/demo.png"
-            class="auth-illustration mb-2"
-          />
-        </div>
-
-        <div class="mt-10 d-flex justify-space-around">
-          <div>
-            <VImg
-              max-height="80"
-              src="/images/room-avatar-1.png"
-              class="auth-illustration mb-2 mx-auto"
-            />
-            <p class="text-center">Комната №1</p>
-            <v-btn color="primary" class="v-btn-500" variant="flat" type=""
-              >ссылка на подключение</v-btn
-            >
-          </div>
-
-          <div>
-            <VImg
-              max-height="80"
-              src="/images/room-avatar-2.png"
-              class="auth-illustration mb-2 mx-auto"
-            />
-            <p class="text-center">Комната №2</p>
-            <v-btn color="primary" class="v-btn-500" variant="flat" type=""
-              >ссылка на подключение</v-btn
-            >
-          </div>
-
-          <div>
-            <VImg
-              max-height="80"
-              src="/images/room-avatar-3.png"
-              class="auth-illustration mb-2 mx-auto"
-            />
-            <p class="text-center">Комната №3</p>
-            <v-btn color="primary" class="v-btn-500" variant="flat" type=""
-              >ссылка на подключение</v-btn
-            >
-          </div>
-        </div>
-
-        <div class="mt-10">
-          <p>Уважаемые коллеги!</p>
-          <p>
-            В рамках проекта «Взаимообучение городов» Городской психолого-педагогический
-            центр и Московский центр развития кадрового потенциала образования приглашают
-            принять участие в очередной Skills-сессии «Вариативные маршруты обучения детей
-            с расстройствами аутистического спектра: различия и преимущества».
-          </p>
-          <p>
-            В ходе сессии вы: познакомитесь с тремя наиболее распространенными
-            образовательными моделями при организации обучения детей с аутизмом; совместно
-            с экспертами выделите наиболее значимые критерии для определения специальных
-            образовательных условий, актуальных для обучающегося с РАС; узнаете об
-            основных факторах, влияющих на решение о выборе наиболее эффективной
-            образовательной модели на основе обобщенной характеристики обучающихся по
-            разных вариантам АООП НОО для детей с РАС; составите алгоритм организации
-            образовательного процесса для обучающегося с РАС.
-          </p>
-          <p>
-            Свой опыт представят эксперты из школ-участниц проекта «Ресурсная школа»: ГБОУ
-            Школа №1540, ГБОУ Школа №2009 и ГБОУ Школа №285.
-          </p>
-          <p>
-            Регистрация и участие в Skills-сессии: Для тех, кто зарегистрируется на
-            встречу на сайте МЦРКПО (в разделе «Взаимообучение городов»)
-            https://mcrkpo.ru/депозитарий/#check_in), предусмотрена выдача сертификата
-            участника.
-          </p>
-        </div>
-
-        <VImg src="/images/logos.png" class="auth-illustration mt-10" />
-      </VCol>
-      <VCol cols="4" class="">
-        <VCardTitle class="fw-700 fs-17 color-blue"> Спикеры </VCardTitle>
-
-        <VCard class="shadow">
-          <VCardText class="d-flex gap-5">
-            <div>
-              <VImg src="/images/ava1.png" min-width="60" />
+              <VChip color="error" radius="20" variant="elevated" class="fw-600">
+                cпектакль
+              </VChip>
             </div>
 
-            <div>
-              <b>Иванов Иван Иванович</b><br />
-              <span class="fs-12"
-                >старший методист, ГБУ ГППЦ ДОНМ <br />Email: ZagladinVS@edu.mos.ru<br />
-                Тел.: +7(903)595-81-66
-              </span>
-            </div>
-          </VCardText>
-          <VCardText class="d-flex gap-5">
-            <div>
-              <VImg src="/images/ava2.png" min-width="60" />
+            <div class="mt-5 d-flex gap-5">
+              <VImg max-width="22" src="/images/icons/ticket.svg" class=" " />
+              <p class="fw-300 fs-30 mb-0 text-left">
+                бесплатно
+              </p>
             </div>
 
-            <div>
-              <b> Иванова Ивана Ивановна</b><br />
-              <span class="fs-12"
-                >сначальник отдела, ГБУ ГППЦ ДОНМ<br />
-                Email: ZagladinVS@edu.mos.ru<br />
-                Тел.: +7(903)595-81-66
-              </span>
-            </div>
-          </VCardText>
-          <VCardText class="d-flex gap-5">
-            <div>
-              <VImg src="/images/ava3.png" min-width="60" />
+            <p class="fw-300 mt-5 mb-0 fs-30 text-left">ПЛАСТИЧЕСКИЙ ТЕАТР</p>
+            <p class="fs-17 mt-5 fw-600 text-left" style="max-width:660px">Мультижанровый спектакль «Будет что почитать»
+              с участием поэтессы
+              Тины Бем и «ЭТО» русской компании современного танца Александра Могилева при участии композитора
+              Александра Муравьева.</p>
+          </VCol>
+
+          <VCol cols="6" lg="4" xl="3" md="6" class=" ">
+
+            <div class="register pa-5 mt-10">
+              <p class="fs-24 gray-color ">
+                Дата и время
+              </p>
+              <p class="fs-18 gray-color ">
+                пн 12 июня 2024 года в 19.00
+              </p>
+              <div class=" d-flex gap-4 align-center">
+                <p class="fs-18 colored mb-0"> Добавить в календарь</p>
+                <VImg max-width="24" src="/images/icons/circle-plus.svg" class=" " />
+              </div>
+
+              <v-btn color="#602699" block variant="flat" class=" mx-0 mt-5 w-50 fw-600 fs-17 ">
+                Зарегистрироваться
+              </v-btn>
+
+              <RouterLink to="#" class=" mt-5 d-flex ">
+                <p class="gray-color2 fs-16 fw-300 mx-auto"> правила посещения</p>
+
+              </RouterLink>
             </div>
 
-            <div>
-              <b>Иванов Иван Иванович</b><br />
-              <span class="fs-12"
-                >старший методист, ГБУ ГППЦ ДОНМ<br />
-                Email: ZagladinVS@edu.mos.ru<br />
-                Тел.: +7(903)595-81-66
-              </span>
-            </div>
-          </VCardText>
-        </VCard>
 
-        <VCardTitle class="fw-700 fs-17 color-blue"> Контактные лица </VCardTitle>
 
-        <VCard class="shadow">
-          <VCardText class="d-flex gap-5">
-            <div>
-              <VImg src="/images/ava1.png" min-width="60" />
-            </div>
 
-            <div>
-              <b>Иванов Иван Иванович</b><br />
-              <span class="fs-12"
-                >старший методист, ГБУ ГППЦ ДОНМ <br />Email: ZagladinVS@edu.mos.ru<br />
-                Тел.: +7(903)595-81-66
-              </span>
-            </div>
-          </VCardText>
-          <VCardText class="d-flex gap-5">
-            <div>
-              <VImg src="/images/ava2.png" min-width="60" />
-            </div>
+          </VCol>
 
-            <div>
-              <b> Иванова Ивана Ивановна</b><br />
-              <span class="fs-12"
-                >сначальник отдела, ГБУ ГППЦ ДОНМ<br />
-                Email: ZagladinVS@edu.mos.ru<br />
-                Тел.: +7(903)595-81-66
-              </span>
-            </div>
-          </VCardText>
-          <VCardText class="d-flex gap-5">
-            <div>
-              <VImg src="/images/ava3.png" min-width="60" />
-            </div>
+          <VCol cols="6" lg="2" xl="2" md="6" class="d-flex ">
 
-            <div>
-              <b>Иванов Иван Иванович</b><br />
-              <span class="fs-12"
-                >старший методист, ГБУ ГППЦ ДОНМ<br />
-                Email: ZagladinVS@edu.mos.ru<br />
-                Тел.: +7(903)595-81-66
-              </span>
+            <div class="ms-auto cursor-pointer" style="max-height: 24px;">
+              <VIcon size="24" icon="tabler-share" class="invert" />
+              <VTooltip id="tooltip-share" open-on-click :open-on-hover="false" location="bottom" activator="parent">
+                Поделиться
+
+                <ul>
+                  <li class="my-3">
+                    <a href="ya.ru">
+                      <VIcon size="24" icon="ic:round-facebook" class="me-2" />FaceBook
+                    </a>
+                  </li>
+
+                  <li class="my-3">
+                    <a href="#">
+                      <VIcon size="24" icon="entypo-social:vk-with-circle" class="me-2" />ВКонтакте
+                    </a>
+                  </li>
+                  <li class="my-3">
+                    <a href="#">
+                      <VIcon size="24" icon="quill:link" class="me-2" />Копировать
+                      ссылку
+                    </a>
+                  </li>
+                </ul>
+              </VTooltip>
             </div>
-          </VCardText>
-        </VCard>
-      </VCol>
-    </VRow>
+          </VCol>
+        </VRow>
+      </div>
+    </div>
+
+
+
+    <v-breadcrumbs :items="breadCrumbs" class="fs-15 fw-600 colored  my-2">
+      <template v-slot:prepend>
+        <RouterLink to="/">
+        <VImg max-width="22"  min-width="22"  src="/images/icons/home.svg" class=" "   to="/"/>
+        </RouterLink>
+        <v-icon icon="tabler:chevron-right" class="colored"></v-icon>
+      </template>
+
+
+      <template v-slot:divider>
+        <v-icon icon="tabler:chevron-right" class="colored"></v-icon>
+      </template>
+    </v-breadcrumbs>
+
+
   </section>
 </template>
 
 <style lang="scss">
+/*
 .page {
   .app-user-search-filter {
     inline-size: 31.6rem;
@@ -368,10 +178,13 @@ const paginationData = computed(() => {
     margin-bottom: 40px;
   }
 }
+*/
 #tooltip-share {
   .v-overlay__content {
     pointer-events: initial;
-    opacity: 0.8;
+    //opacity: 0.8;
+    background-color: #626262;
+
     a {
       color: white;
     }

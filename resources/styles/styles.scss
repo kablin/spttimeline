@@ -40,15 +40,15 @@ body {
 }
 
 
-.v-application{
+.v-application {
     --v-theme-on-background: black !important;
-    --v-medium-emphasis-opacity:0 !important;
+    --v-medium-emphasis-opacity: 0 !important;
 
 }
 
 
 .layout-content-width-boxed .layout-page-content {
-  //  max-inline-size: 1660px;
+    //  max-inline-size: 1660px;
 
 }
 
@@ -90,12 +90,18 @@ body {
 
 .fs-25 {
     font-size: 25px;
-    
+
 }
+
+.fs-24 {
+    font-size: 24px;
+
+}
+
 
 .fs-20 {
     font-size: 20px;
-    
+
 }
 
 
@@ -106,7 +112,7 @@ body {
 
 .fs-17 {
     font-size: 17px;
-   // font-weight: 700;
+    // font-weight: 700;
     line-height: 18px !important;
 
 
@@ -116,6 +122,13 @@ body {
     }
 
 }
+
+
+.fs-16 {
+    font-size: 16px;
+    line-height: 16px;
+}
+
 
 .fs-15 {
     font-size: 15px;
@@ -133,7 +146,7 @@ body {
 }
 
 .colored {
-    color: #602699;
+    color: #602699 !important;
 }
 
 .lh-34 {
@@ -141,14 +154,11 @@ body {
 }
 
 .gray-color {
+    color: #565656 !important;
+}
 
-
-    font-size: 20px;
-    font-weight: 700;
-    line-height: 21px;
-    letter-spacing: 0.16px;
-    text-align: left;
-
+.gray-color2 {
+    color: #7E7E7E !important;
 }
 
 .v-btn-700 {
@@ -252,18 +262,48 @@ body {
     background: white;
 }
 
-.invert{
-    filter:invert(1);
+.invert {
+    filter: invert(1);
 }
 
 
-footer
-{
+footer {
     background-color: #602699;
-    .footer-content-container
-    {
-        padding-inline:unset !important;
+
+    .footer-content-container {
+        padding-inline: unset !important;
         block-size: unset !important;
     }
 
 }
+
+
+a {
+    --v-theme-primary: white;
+}
+
+
+.event-page {
+    .v-breadcrumbs-item--link
+    {
+       color: #602699 !important;
+    }
+
+
+    .register {
+        background-color: white;
+        color: black;
+        width: 385px;
+
+        p {
+            //color: black;
+        }
+
+    }
+
+}
+
+.v-overlay__content {
+    pointer-events: initial;
+}
+

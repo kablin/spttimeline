@@ -246,9 +246,10 @@ export default defineConfig({
             subject: 'Testing',
             breadcrumb: [
               {
-                title: 'Календарь мероприятий',
+                title: 'Спектакли',
+                to: 'home',
               },
-              { title: 'Направление' }
+              { title: 'Будет что почитать' }
             ]
           },
 
