@@ -55,7 +55,7 @@ function uRouter() {
 
 
 <template>
-    <div class="event-item my-2">
+    <div class="event-item my-2 mx-2 mx-sm-2">
           <div>
             <div class="d-flex align-center">
               <div>

@@ -1,11 +1,12 @@
 <script setup>
 import { useServiceStore } from "@/views/apps/service/serviceStore";
+import EventCard from "@/layouts/components/EventCard.vue";
 
 const serviceStore = useServiceStore();
 const searchQuery = ref("");
 
 const router = useRouter();
-const background2 = '/images/data/carousel.png'
+
 
 const breadCrumbs = ref([])
 
@@ -25,6 +26,14 @@ const getBreadcrumbs = () => {
 }
 
 
+const backgroundc = '/images/data/carousel.png'
+
+const background1 = '/images/data/photo1.png'
+const background2 = '/images/data/photo2.png'
+const background3 = '/images/data/photo3.png'
+const background4 = '/images/data/photo4.png'
+const background5 = '/images/data/photo5.png'
+
 
 watchEffect(getBreadcrumbs)
 
@@ -36,7 +45,8 @@ watchEffect(getBreadcrumbs)
 
 
     <div class="courusel-zone">
-      <div :style="{ backgroundImage: 'url(' + background2 + ')' }" class=" w-100 h-100 pe-10 py-12 courusel-img">
+      <div :style="{ backgroundImage: 'url(' + backgroundc + ')' }"
+        class=" w-100 h-100 pe-10 py-12 courusel-img grayscale">
         <VRow>
           <VCol cols="12" lg="6" xl="7" md="12" class=" ">
 
@@ -132,7 +142,7 @@ watchEffect(getBreadcrumbs)
     <v-breadcrumbs :items="breadCrumbs" class="fs-15 fw-600 colored  my-2">
       <template v-slot:prepend>
         <RouterLink to="/">
-        <VImg max-width="22"  min-width="22"  src="/images/icons/home.svg" class=" "   to="/"/>
+          <VImg max-width="22" min-width="22" src="/images/icons/home.svg" class=" " to="/" />
         </RouterLink>
         <v-icon icon="tabler:chevron-right" class="colored"></v-icon>
       </template>
@@ -144,7 +154,190 @@ watchEffect(getBreadcrumbs)
     </v-breadcrumbs>
 
 
+
+    <div class="px-5 ">
+      <VRow>
+        <VCol cols="12" md="3">
+          <div class="d-flex">
+            <div class="colored align-self-center me-3" min-width="72px">
+              <hr class="colored line-72">
+            </div>
+            <div class="colored letter">АНОНС</div>
+          </div>
+
+        </VCol>
+        <VCol cols="12" md="9" class="photo-col">
+          <div>
+
+            <VRow class="images-zone">
+              <VCol cols="6" class="">
+                <div class="square_inner">
+                  <div :style="{ backgroundImage: 'url(' + background1 + ')  ' }"
+                    class="square ms-auto courusel-img grayscale "></div>
+                </div>
+              </VCol>
+              <VCol cols="6" class="d-flex">
+                <div class="square_inner">
+                  <div :style="{ backgroundImage: 'url(' + background2 + ')  ' }" style="margin-bottom:1vw"
+                    class="square square__small courusel-img grayscale"></div>
+
+                  <div :style="{ backgroundImage: 'url(' + background3 + ')  ' }"
+                    class="square square__small  courusel-img grayscale"></div>
+
+
+                </div>
+
+                <div class="square_inner">
+                  <div :style="{ backgroundImage: 'url(' + background4 + ')  ' }" style="margin-bottom:1vw"
+                    class="square square__small courusel-img grayscale"></div>
+
+                  <div :style="{ backgroundImage: 'url(' + background5 + ')  ' }"
+                    class="square square__small courusel-img grayscale"></div>
+
+
+                </div>
+              </VCol>
+            </VRow>
+
+            <p class="mt-4">Мультижанровый спектакль «Будет что почитать» с участием поэтессы Тины Бем и «ЭТО» русской
+              компании
+              современного танца Александра Могилева при участии композитора Александра Муравьева.
+              «Будет что почитать» – современный пластичный спектакль дивертисмент из двух отделений. Первое посвящено
+              теме
+              любви и одиночества, а второе – литературным классикам.
+              Постановка Александра Могилева, российского хореографа и танцовщика, рекордсмена мира с 32-часовым
+              перфомансом, представляет собой уникальный синтез жанров: танца, музыки и слова, объединенных в симбиоз,
+              который наполнен глубоким содержанием и символикой.
+              Молодая, талантливая, смелая и позитивная Тина Бем – новое имя в мире литературы очень тонко и четко
+              наставляет нужные акценты в сценическом замысле постановки</p>
+
+            <div class="d-flex">
+              <div class="cursor-pointer fs-18 fw-700 mt-5 d-flex align-center red-color">
+                читать дальше
+                <VImg max-width="22" min-width="22" src="/images/icons/arrow_red.svg" class=" ms-6 " />
+              </div>
+
+            </div>
+
+          </div>
+
+        </VCol>
+      </VRow>
+
+      <VRow class="mt-8 ">
+        <VCol cols="12" md="3">
+          <div class="d-flex">
+            <div class="colored align-self-center me-3" min-width="72px">
+              <hr class="colored line-72">
+            </div>
+            <div class="colored letter">с участием</div>
+          </div>
+
+        </VCol>
+        <VCol cols="12" md="9" class="photo-col">
+          <div class="d-flex ">
+            <v-avatar size="68">
+              <v-img src="/images/ava2.png"></v-img>
+            </v-avatar>
+            <div class="ps-5">
+              <p class="fs-14 fw-700 mb-0">АЛЕКСАНДР МОГИЛЁВ
+
+              </p>
+              <ul>
+                <li>Танцовщик и хореограф</li>
+                <li>Основатель школы и системы обучения танцу •ЭТО ЛЮДИ•</li>
+              </ul>
+            </div>
+          </div>
+
+
+          <div class="d-flex mt-7">
+            <v-avatar size="68">
+              <v-img src="/images/ava2.png"></v-img>
+            </v-avatar>
+            <div class="ps-5">
+              <p class="fs-14 fw-700 mb-0">АЛЕКСАНДР МУРАВЬЕВ
+
+              </p>
+              <ul>
+                <li>Композитр</li>
+              </ul>
+            </div>
+          </div>
+        </VCol>
+      </VRow>
+
+
+
+      <VRow class="mt-8 ">
+        <VCol cols="12" md="3">
+          <div class="d-flex">
+            <div class="colored align-self-center me-3" min-width="72px">
+              <hr class="colored line-72">
+            </div>
+            <div class="colored letter">трансляция</div>
+          </div>
+
+        </VCol>
+        <VCol cols="12" md="9" class="photo-col">
+          <div class="d-flex">
+            <iframe width="600" height="315" src="https://www.youtube.com/embed/YHDansdSzrE?si=Hr4nXUj6Cg139XTL"
+              title="YouTube video player" frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+        </VCol>
+      </VRow>
+
+
+      <VRow class="mt-8 ">
+        <VCol cols="12" md="3">
+          <div class="d-flex">
+            <div class="colored align-self-center me-3" min-width="72px">
+              <hr class="colored line-72">
+            </div>
+            <div class="colored letter">место проведения</div>
+          </div>
+
+        </VCol>
+        <VCol cols="12" md="9" class="photo-col">
+          <div class="d-flex">
+            <iframe
+              src="https://yandex.ru/map-widget/v1/?um=constructor%3A3204a36567f5cc9ab68e85e079f2934f4b652da1827c06d7cc81e15904369d65&amp;source=constructor"
+              width="600" height="450" frameborder="0"></iframe>
+          </div>
+        </VCol>
+      </VRow>
+
+
+
+
+
+    </div>
+
   </section>
+  <div class="back-blue fs-100 white-color  text-center" style="margin-top:300px"> Вам может понравиться </div>
+
+  <VRow class="mb-5">
+
+    <VCol cols="12" lg="4" xl="3" md="6" class=" ">
+      <EventCard />
+    </VCol>
+
+    <VCol cols="12" lg="4" xl="3" md="6" class=" ">
+      <EventCard />
+    </VCol>
+
+    <VCol cols="12" lg="4" xl="3" md="6" class=" ">
+      <EventCard />
+    </VCol>
+
+    <VCol cols="12" lg="4" xl="3" md="6" class=" ">
+      <EventCard />
+    </VCol>
+
+
+  </VRow>
 </template>
 
 <style lang="scss">

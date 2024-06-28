@@ -247,7 +247,7 @@ export default defineConfig({
             breadcrumb: [
               {
                 title: 'Спектакли',
-                to: 'home',
+                name: 'home',
               },
               { title: 'Будет что почитать' }
             ]

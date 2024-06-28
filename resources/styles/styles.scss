@@ -161,6 +161,15 @@ body {
     color: #7E7E7E !important;
 }
 
+.red-color{
+    color: #FC373E; 
+}
+
+.white-color{
+    color: white; 
+}
+
+
 .v-btn-700 {
 
     font-size: 14px;
@@ -211,36 +220,6 @@ body {
 
 
 
-
-
-.event-card {
-    max-width: 400px;
-    //border: 2px solid #D2D2D2;
-
-    .v-avatar {
-        border: solid 1px;
-        font-size: 13px;
-        font-weight: 600;
-        line-height: 15.4px;
-        letter-spacing: 0.08555514365434647px;
-        text-align: center;
-    }
-
-    .month-name {
-        font-size: 11px;
-    }
-
-    .usercount {
-        font-family: Public Sans;
-        font-size: 15px;
-        font-weight: 600;
-        line-height: 22px;
-        text-align: left;
-    }
-}
-
-
-
 .back-yellow {
     background: #FDC043;
 }
@@ -283,27 +262,22 @@ a {
 }
 
 
-.event-page {
-    .v-breadcrumbs-item--link
-    {
-       color: #602699 !important;
-    }
 
-
-    .register {
-        background-color: white;
-        color: black;
-        width: 385px;
-
-        p {
-            //color: black;
-        }
-
-    }
-
+.grayscale {
+    background-blend-mode: luminosity;
+    background-color: #fff;
 }
 
 .v-overlay__content {
     pointer-events: initial;
 }
 
+.letter
+{
+    letter-spacing: 6px;
+    font-size: 18px;
+    font-weight: 800;
+    text-transform: uppercase;
+
+
+}

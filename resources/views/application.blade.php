@@ -20,7 +20,7 @@
     
     <div id="loading-bg">
       <div class="loading-logo">
-        <img src="/images/logosmall.svg" alt="Logo" />
+        <img src="/images/logolight.svg" alt="Logo" />
       </div>
       <div class="loading">
         <div class="effect-1 effects"></div>
