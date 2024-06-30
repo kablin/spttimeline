@@ -38,6 +38,9 @@ const menu = ref('')
 const month = ref('')
 
 
+const setSelectedDate = ref(new Date())
+const componentKey = ref(0);
+
 
 const menuChange = (value) => {
   menu.value = value
@@ -62,8 +65,21 @@ const eventsCount = [
 ];
 
 watchEffect(() => {
-  if (month.value) selectedDate.value = new Date(new Date().getFullYear() + '-' + month.value + '-01')
-  else selectedDate.value = new Date()
+  if (month.value) setSelectedDate.value = new Date(new Date().getFullYear() + '-' + month.value + '-01')
+  else setSelectedDate.value = new Date()
+
+  nextTick().then(() => {
+    componentKey.value += 1;
+
+})
+
+
+
+})
+
+watchEffect(() => {
+   console.log(selectedDate.value)
+
 })
 
 const globalSearch = () => {
@@ -77,13 +93,13 @@ const globalSearch = () => {
 <template>
 
 
-<div class="courusel-zone mt-6">
+<div class="courusel-zone mt-6 ">
       <Carousel :items-to-show="1" :wrapAround="true" min-height="490px">
-        <slide v-for="slide in 10" :key="slide">
+        <slide v-for="slide in 10" :key="slide" class="">
           <!--VImg   style="background-image: url('{{background}}')" src="/images/data/carousel.png" class=" " /-->
 
           <a href="#test" :style="{ backgroundImage: 'url(' + background2 + ')' }"
-            class=" w-100 h-100   py-12 courusel-img">
+            class=" w-100 h-100 py-12 courusel-img">
 
             <p class="fs-64 fw-700 text-left">“Будет, что почитать”</p>
             <div class="mt-12 d-flex gap-5">
@@ -121,21 +137,20 @@ const globalSearch = () => {
 
 
 
-  <div class="container  main-page mt-0 ">
+
+
     <p class="colored fs-18 mt-5"> АФИША МЕРОПРИЯТИЙ</p>
 
-    <VRow>
-      <VCol cols="12" class="">
-        <vue-inline-calendar id="calendar-line" :eventsCount="eventsCount" @update:selected-date="selectedDate = $event"
-          :enableMousewheelScroll="true" :show-year="false" locale="ru-RU" class="" :selectedDate="selectedDate" />
-      </VCol>
-    </VRow>
+        <vue-inline-calendar :key="componentKey"  id="calendar-line" :eventsCount="eventsCount" @update:selected-date="selectedDate = $event"
+          :enableMousewheelScroll="true" :show-year="false" locale="ru-RU"  :selectedDate="setSelectedDate" />
 
+
+    <div class="container  main-page mt-0 ">
     <VRow>
 
       <VCol cols="12" class="d-flex gap-5 justify-space-between">
         <div id="month">
-          <VSelect v-model="month" item-color='#602699' base-color='#602699' color='#602699' label="Месяц" class="w-100"
+          <VSelect v-model="month" label="Месяц" class="w-100"
             :items="[{ 'value': '01', 'title': 'Январь' },
             { 'value': '02', 'title': 'Февраль' },
             { 'value': '03', 'title': 'Март' },
@@ -165,13 +180,6 @@ const globalSearch = () => {
           <div class="bage">Спектакли</div>
         </div>
 
-
-        <!--div class="d-xl-flex fs-18 fw-600 align-center gap-3">
-          <VImg min-width="25" max-width="25" src="/images/bages/g.svg" class="mx-auto">
-
-          </VImg>
-          <div class="bage ">Городские мероприятия</div>
-        </div-->
 
 
         <div class="d-xl-flex fs-18 fw-600 align-center gap-3">

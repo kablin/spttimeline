@@ -1,21 +1,21 @@
-.layout-small{
+.layout-small {
 
     .layout-navbar {
-      
+
         block-size: 85px !important;
-       
+
     }
 
 }
 
 .layout-navbar {
-    transition:block-size 0.5s ease-in-out;
+    transition: block-size 0.5s ease-in-out;
     border-block-end: none !important;
     block-size: 128px !important;
 }
 
 .layout-header {
-   
+
 
 
     .v-row {
@@ -45,9 +45,9 @@
     max-inline-size: 1780px !important;
 }
 
-.app-logo .v-img {
+.app-logo {
 
-  /*  @media (min-width: 1440px) {
+    /*  @media (min-width: 1440px) {
         margin-left: 115%;
     }
 
@@ -55,28 +55,32 @@
         margin-left: 30px;
     }*/
     margin-left: 30px;
+
     &.logo-small {
         transform: scale(0.6);
-        transition:transform 0.5s ease-in-out;
-      }
-    transition:transform 0.5s ease-in-out;
+        transition: transform 0.5s ease-in-out, margin-left 0.5s ease-in-out;
+        margin-left: 0px;
+    }
+
+    transition:transform 0.5s ease-in-out,
+    margin-left 0.5s ease-in-out;
 
 
 }
 
-.border-menu{
+.border-menu {
 
     border-block-end: 2px solid #602699;
 }
 
-.border-left{
+.border-left {
 
-    border-left : 2px solid #602699;
+    border-left: 2px solid #602699;
 }
 
-.pinnots{
-    border-left : 2px solid #602699;
-    border-right : 2px solid #602699;
+.pinnots {
+    border-left: 2px solid #602699;
+    border-right: 2px solid #602699;
     height: 37px;
 
 }
@@ -99,7 +103,7 @@
 
         min-height: 490px;
         background-size: cover;
-        padding-left: 140px;
+        padding-left: 170px;
     }
 
     .carousel__pagination {
@@ -125,7 +129,7 @@
     }
 
 
-    p{
+    p {
         color: white;
     }
 
@@ -140,13 +144,30 @@
 .v-breadcrumbs-item--disabled {
     --v-disabled-opacity: 1
 }
+
 /*
 .v-spacer {
     flex-grow: 1;
   }*/
 
-  .layout-navbar-and-nav-container 
-  {
+.layout-navbar-and-nav-container {
 
-    box-shadow:unset !important;
-  }
+    box-shadow: unset !important;
+}
+
+
+.menu-button {
+    visibility: visible;
+    opacity: 1;
+    transition: visibility 0.5s, opacity 0.5s linear;
+
+    &.hidden {
+
+        visibility: hidden;
+        opacity: 0;
+        transition: visibility 0.5s, opacity 0.5s linear;
+
+    }
+
+
+}

@@ -372,15 +372,5 @@ watchEffect(getBreadcrumbs)
   }
 }
 */
-#tooltip-share {
-  .v-overlay__content {
-    pointer-events: initial;
-    //opacity: 0.8;
-    background-color: #626262;
 
-    a {
-      color: white;
-    }
-  }
-}
 </style>

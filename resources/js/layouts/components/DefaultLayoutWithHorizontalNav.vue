@@ -19,7 +19,7 @@ import { VNodeRenderer } from "@layouts/components/VNodeRenderer";
 import { isUserLoggedIn } from '@/router/utils'
 import { useRouter } from 'vue-router'
 
-
+const mainMenu= ref(false)
 
 import { ref, onMounted, onUnmounted } from 'vue'
 
@@ -34,7 +34,12 @@ const bottom = ref(false)
 const onScroll = (event) => {
   if (window.scrollY > 110)
     bottom.value = true
-  else bottom.value = false
+
+  else 
+  {
+  bottom.value = false
+  mainMenu.value = false
+  }
 
 }
 
@@ -75,6 +80,7 @@ const getBreadcrumbs = () => {
 watchEffect(getBreadcrumbs)
 
 
+
 </script>
 
 <template>
@@ -83,20 +89,89 @@ watchEffect(getBreadcrumbs)
     <!-- 👉 navbar -->
     <template #navbar>
 
-      <RouterLink to="/" class="app-logo d-flex align-center gap-x-10 ">
 
-        <VImg :class="{ 'logo-small': bottom }" v-if="themeConfig.app.light" min-width="155" max-width="155"
+      <VMenu v-model="mainMenu" transition="slide-y-transition">
+      <template #activator="{ props }">
+        <VBtn v-bind="props" :class="{ 'hidden': !bottom }" icon variant="text" color="default" class="menu-button"
+          size="small">
+          <VIcon icon="tabler-menu-2" size="24" />
+        </VBtn>
+      </template>
+
+      <v-list>
+        <v-list-item >
+          <a href="ya.ru" class="d-flex">
+             <VImg max-width="24px" min-width="24px"  src="/images/icons/arrow-up-right.svg" class="me-2 "  />О проекте
+          </a>
+        </v-list-item>
+        <v-list-item >
+          <a href="ya.ru" class="d-flex">
+             <VImg max-width="24px" min-width="24px"  src="/images/icons/arrow-up-right.svg" class="me-2 "  />О нас
+          </a>
+        </v-list-item>
+        <v-list-item >
+          <a href="ya.ru" class="d-flex">
+             <VImg max-width="24px" min-width="24px"  src="/images/icons/arrow-up-right.svg" class="me-2 "  />Сотрудничество
+          </a>
+        </v-list-item>
+        <v-list-item >
+          <a href="ya.ru" class="d-flex">
+             <VImg max-width="24px" min-width="24px"  src="/images/icons/arrow-up-right.svg" class="me-2 "  />Написать письмо
+          </a>
+        </v-list-item>
+      </v-list>
+
+    </VMenu>
+
+
+
+
+
+      <!--VBtn  :class="{ 'hidden': !bottom }" icon variant="text" color="default" class="menu-button"
+          size="small">
+          <VIcon icon="tabler-menu-2" size="24" />
+
+           
+          <VTooltip id="tooltip-menu"  open-on-click :open-on-hover="false" location="bottom" activator="parent">
+               
+
+                <ul>
+                  <li class="my-3">
+                    <a href="ya.ru" class="d-flex">
+                      <VImg max-width="24px" min-width="24px"  src="/images/icons/arrow-up-right.svg" class="me-2 svg-white"  />О проекте
+                    </a>
+                  </li>
+
+                  <li class="my-3">
+                    <a href="ya.ru" class="d-flex">
+                      <VImg max-width="24px" min-width="24px" src="/images/icons/arrow-up-right.svg" class="me-2 svg-white"  />О нас
+                    </a>
+                  </li>
+                  <li class="my-3">
+                    <a href="ya.ru" class="d-flex">
+                      <VImg max-width="24px" min-width="24px" src="/images/icons/arrow-up-right.svg" class="me-2 svg-white"  />Сотрудничество
+                    </a>
+                  </li>
+                  <li class="my-3">
+                    <a href="ya.ru" class="d-flex">
+                      <VImg max-width="24px" min-width="24px" src="/images/icons/arrow-up-right.svg" class="me-2 svg-white"  />Написать письмо
+                    </a>
+                  </li>
+                </ul>
+              </VTooltip>
+      </VBtn-->
+
+      <RouterLink  :class="{ 'logo-small': bottom }" to="/" class="app-logo d-flex align-center gap-x-10 ">
+
+        <VImg  v-if="themeConfig.app.light" min-width="155" max-width="155"
           min-height="90" src="/images/logolight.svg" class="auth-illustration mb-2" />
         <VImg v-else min-width="102" min-height="102" src="/images/logo-m.svg" class="auth-illustration  mb-2" />
 
       </RouterLink>
+
       <VContainer> </VContainer>
       <VSpacer />
-      <div class="gap-4 d-flex align-center me-5">
-        <VImg min-width="24" src="/images/icons/user.svg" class="cursor-pointer " />
-        <VImg min-width="24" src="/images/icons/beach.svg" class="cursor-pointer " />
-        <VImg min-width="24" src="/images/icons/calendar.svg" class="cursor-pointer " />
-      </div>
+
       <!--NavSearchBar trigger-btn-class="ms-lg-n3" /-->
 
 
@@ -104,18 +179,18 @@ watchEffect(getBreadcrumbs)
       <NavbarThemeSwitcher />
       <NavbarShortcuts />
       <NavBarNotifications class="me-2" /-->
-
-
-
-
-      <UserProfile v-if="isUserLoggedIn()" class="" />
+      <template v-if="isUserLoggedIn()" >
+        <div class="gap-4 d-flex align-center me-5">
+        <VImg min-width="24" src="/images/icons/user.svg" class="cursor-pointer " />
+        <VImg min-width="24" src="/images/icons/beach.svg" class="cursor-pointer " />
+        <VImg min-width="24" src="/images/icons/calendar.svg" class="cursor-pointer " />
+      </div>
+      <UserProfile  class="" />
+      </template>
       <template v-else>
-
         <VBtn href="/login" variant="outlined" rounded="0" class="ms-1 me-5">
           Войти
         </VBtn>
-
-
       </template>
 
     </template>
@@ -162,7 +237,9 @@ watchEffect(getBreadcrumbs)
 
       </div>
 
-      <div class="d-flex  ">
+      <VRow>
+        <VCol cols="12" md="8">
+      <div class="d-flex ">
         <div class="d-flex">
           <div>
             <div class="ms-10 d-flex flex-column gap-5">
@@ -182,20 +259,23 @@ watchEffect(getBreadcrumbs)
 
         <div class=" ps-15">
           <div class="fw-700  fs-100 colored" style="line-height:80px">Кoнтекст-клуб</div>
-          <div class="fw-600 mt-12 mb-3 fs-30 colored">ПОЛЕ НОВЫХ СМЫСЛОВ</div>
+          <div class="fw-600 ps-1 mt-12 mb-3 fs-30 colored">ПОЛЕ НОВЫХ СМЫСЛОВ</div>
         </div>
-
-        <div class="pt-10 ms-12 pb-0 px-0 ">
+      </div>
+      </VCol>
+      <VCol cols="12" md="4"  class="mt-auto  ps-15 ps-md-0">
+        <div class=" pb-0 px-0 ">
 
           <p class="mt-auto fs-18 px-5 colored text-480">Проект “Контекст-клуб” - масштабная творческая лаборатория и
             сообщество созидателей</p>
 
 
         </div>
+      </Vcol>
+      </VRow>
 
-      </div>
 
-
+      
 
 
     </div>

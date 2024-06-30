@@ -100,7 +100,7 @@ const globalSearch = () => {
 
   </VerticalNavLayout>
   <template v-else>
-    <div class="h-100">
+
       <Header />
       <v-breadcrumbs :items="items" class="fs-15 mt-3">
         <template v-slot:divider>
@@ -109,7 +109,7 @@ const globalSearch = () => {
       </v-breadcrumbs>
       <RouterView v-slot="{ Component }">
       </RouterView>
-    </div>
+
 
     <div class=" d-flex align-center justify-space-between">
       <!-- 👉 Footer: left content -->

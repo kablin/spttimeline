@@ -17,7 +17,7 @@ const { width: windowWidth } = useWindowSize()
 const { appContentLayoutNav, switchToVerticalNavOnLtOverlayNavBreakpoint } = useThemeConfig()
 
 // Remove below composable usage if you are not using horizontal nav layout in your app
-switchToVerticalNavOnLtOverlayNavBreakpoint(windowWidth)
+//switchToVerticalNavOnLtOverlayNavBreakpoint(windowWidth)
 
 const { layoutAttrs, injectSkinClasses } = useSkins()
 

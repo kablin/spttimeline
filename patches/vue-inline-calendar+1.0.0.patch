@@ -1,25 +1,45 @@
 diff --git a/node_modules/vue-inline-calendar/dist/vue-inline-calendar.js b/node_modules/vue-inline-calendar/dist/vue-inline-calendar.js
-index 42d40e8..0239b8f 100644
+index 42d40e8..7615c3f 100644
 --- a/node_modules/vue-inline-calendar/dist/vue-inline-calendar.js
 +++ b/node_modules/vue-inline-calendar/dist/vue-inline-calendar.js
-@@ -172,6 +172,10 @@ const Le = {
+@@ -172,7 +172,11 @@ const Le = {
      enableMousewheelScroll: {
        type: Boolean,
        default: !1
+-    }
 +    },
 +    eventsCount: {
 +      type: Array,
 +      default: []
-     }
++    },
    },
    emits: ["update:selectedDate", "update:selectedRange"],
+   components: {
+@@ -223,7 +227,7 @@ const Le = {
+           behavior: "smooth"
+         });
+       }), window.addEventListener("resize", T), S(), J(() => {
+-        l.value.querySelector(".date-item.today").scrollIntoView({
++       if(l.value.querySelector(".date-item.today")) l.value.querySelector(".date-item.today").scrollIntoView({
+           inline: "start"
+         });
+       });
+@@ -237,7 +241,7 @@ const Le = {
+     const S = () => {
+       s.value.length && (s.value = []);
+       const a = Math.ceil(i.value / ((t.itemWidth - t.itemsGap) * 2));
+-      M(new Date(), a, !1), W(new Date(), a, !0);
++      M(new Date(t.selectedDate), a, !1), W(new Date(t.selectedDate), a, !0);
+     }, W = (a, u, k = !1) => {
+       const d = new Date(a.getTime());
+       k && d.setDate(d.getDate() - 1);
 @@ -369,6 +373,10 @@ function Me(t, e, l, n, c, s) {
          l.showYear ? (y(), x("p", Ie, B(r.year), 1)) : R("", !0),
          l.showMonth ? (y(), x("p", Oe, B(r.month), 1)) : R("", !0),
          we("h2", Re, B(r.day), 1),
 +        l.eventsCount.findIndex((el) => el.date == new Date(r.date).toLocaleDateString("ru-RU")) >=0 ?
 +
-+        we("div",{ class: "date-item__count" }, B(l.eventsCount.find((el) => el.date == new Date(r.date).toLocaleDateString("ru-RU")).count  ), 1) :
++        we("div",{ class: "date-item__count" }, B(l.eventsCount.find((el) => el.date == new Date(r.date).toLocaleDateString("ru-RU")).count ), 1) :
 +        we("span",{ class: "" }, B(""), 1), 
          l.showWeekday ? (y(), x("p", We, B(r.weekday), 1)) : R("", !0)
        ], 10, ke))), 128)),

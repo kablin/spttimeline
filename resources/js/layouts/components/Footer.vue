@@ -21,7 +21,7 @@
     </div>
 
 
-    <div class="ps-15">
+    <div class="ps-15 mt-auto">
 
       <p class="color-white fs-15  mt-5">КОНТАКТЫ<br>
         ООО «Компания «Брайт пипл»<br>ИНН 772382011<br>ОГРН 1117746957426
