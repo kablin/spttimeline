@@ -247,7 +247,7 @@ watchEffect(getBreadcrumbs)
         <VCol cols="12" md="9" class="photo-col ">
           <div>
 
-            <VRow class="images-zone d-none d-sm-block">
+            <VRow class="images-zone d-none d-sm-flex">
               <VCol cols="6" class="">
                 <div class="square_inner">
                   <div :style="{ backgroundImage: 'url(' + background1 + ')  ' }"
