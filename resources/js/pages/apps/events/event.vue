@@ -46,15 +46,27 @@ watchEffect(getBreadcrumbs)
 
     <div class="courusel-zone">
       <div :style="{ backgroundImage: 'url(' + backgroundc + ')' }"
-        class=" w-100 h-100 pe-10 py-12 courusel-img grayscale">
+        class=" w-100 h-100 pe-10 py-12 courusel-img grayscale d-none d-sm-block">
         <VRow>
           <VCol cols="12" lg="6" xl="7" md="12" class=" ">
 
             <p class="fs-64 fw-700 text-left">“Будет, что почитать”</p>
             <div class="mt-12 d-flex gap-5">
-              <VImg max-width="22" src="/images/icons/users.svg" class=" " />
-              <VImg max-width="22" src="/images/icons/movie.svg" class=" " />
-              <VImg max-width="22" src="/images/icons/age12.svg" class=" " />
+              <VImg max-width="22" src="/images/icons/users.svg" class=" ">
+                <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent" class="tooltip-menu">
+                  очное
+                </VTooltip>
+              </VImg>
+              <VImg max-width="22" src="/images/icons/movie.svg" class=" ">
+                <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent" class="tooltip-menu">
+                  онлайн
+                </VTooltip>
+              </VImg>
+              <VImg max-width="22" src="/images/icons/age12.svg" class=" ">
+                <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent" class="tooltip-menu">
+                  рекомендованный возраст
+                </VTooltip>
+              </VImg>
 
               <VChip color="error" radius="20" variant="elevated" class="fw-600">
                 cпектакль
@@ -135,6 +147,72 @@ watchEffect(getBreadcrumbs)
           </VCol>
         </VRow>
       </div>
+
+
+
+      <div :style="{ backgroundImage: 'url(' + backgroundc + ')' }"
+        class=" w-100 h-100 pe-10 py-12 courusel-img grayscale ps-3 d-sm-none">
+
+        <p class="fw-600 mt-5 mb-0 fs-20 text-left">ПЛАСТИЧЕСКИЙ ТЕАТР</p>
+        <p class="fs-25 fw-900 panton-bold text-left">“Будет, что почитать”</p>
+
+
+
+        <div class="mt-4 d-flex gap-5">
+          <VImg max-width="22" src="/images/icons/ticket.svg" class=" " />
+          <p class="fw-300 fs-30 mb-0 text-left">
+            бесплатно
+          </p>
+        </div>
+
+        <div class=" d-flex gap-5">
+          <VImg max-width="22" src="/images/icons/users.svg" class=" ">
+            <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent" class="tooltip-menu">
+              очное
+            </VTooltip>
+          </VImg>
+          <VImg max-width="22" src="/images/icons/movie.svg" class=" ">
+            <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent" class="tooltip-menu">
+              онлайн
+            </VTooltip>
+          </VImg>
+          <VImg max-width="22" src="/images/icons/age12.svg" class=" ">
+            <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent" class="tooltip-menu">
+              рекомендованный возраст
+            </VTooltip>
+          </VImg>
+
+          <VChip color="error" radius="20" variant="elevated" class="fw-600">
+            cпектакль
+          </VChip>
+        </div>
+
+      </div>
+
+      <div class="register pa-5 w-100 mt-3 d-sm-none">
+        <p class="fs-24 gray-color fw-900 panton-bold">
+          Дата и время
+        </p>
+        <p class="fs-20 fw-700 gray-color ">
+          пн 12 июня 2024 года в 19.00
+        </p>
+        <div class=" d-flex gap-4 align-center">
+          <p class="fs-16 fw-700 colored mb-0"> Добавить в календарь</p>
+          <VImg max-width="24" src="/images/icons/circle-plus.svg" class=" " />
+        </div>
+
+        <v-btn color="#602699" block variant="flat" class=" mx-0 mt-5 w-50 fw-900 fs-18 panton-bold py-8 ">
+          Зарегистрироваться
+        </v-btn>
+
+        <RouterLink to="#" class=" mt-5 d-flex ">
+          <p class="gray-color2 fs-16 fw-300 mx-auto"> правила посещения</p>
+
+        </RouterLink>
+      </div>
+
+
+
     </div>
 
 
@@ -166,10 +244,10 @@ watchEffect(getBreadcrumbs)
           </div>
 
         </VCol>
-        <VCol cols="12" md="9" class="photo-col">
+        <VCol cols="12" md="9" class="photo-col ">
           <div>
 
-            <VRow class="images-zone">
+            <VRow class="images-zone d-none d-sm-block">
               <VCol cols="6" class="">
                 <div class="square_inner">
                   <div :style="{ backgroundImage: 'url(' + background1 + ')  ' }"
@@ -199,7 +277,8 @@ watchEffect(getBreadcrumbs)
               </VCol>
             </VRow>
 
-            <p class="mt-4">Мультижанровый спектакль «Будет что почитать» с участием поэтессы Тины Бем и «ЭТО» русской
+            <p class="mt-0 mt-sm-4">Мультижанровый спектакль «Будет что почитать» с участием поэтессы Тины Бем и «ЭТО»
+              русской
               компании
               современного танца Александра Могилева при участии композитора Александра Муравьева.
               «Будет что почитать» – современный пластичный спектакль дивертисмент из двух отделений. Первое посвящено
@@ -212,10 +291,14 @@ watchEffect(getBreadcrumbs)
               наставляет нужные акценты в сценическом замысле постановки</p>
 
             <div class="d-flex">
-              <div class="cursor-pointer fs-18 fw-700 mt-5 d-flex align-center red-color">
+              <div class="cursor-pointer fs-18 fw-700 mt-5  align-center red-color d-none d-sm-flex">
                 читать дальше
                 <VImg max-width="22" min-width="22" src="/images/icons/arrow_red.svg" class=" ms-6 " />
               </div>
+
+              <v-btn color="#602699"  variant="flat" class=" mx-0 mt-4 w-50 fw-500 fs-15  d-sm-none">
+                ВИДЕО-АНОНС
+              </v-btn>
 
             </div>
 
@@ -316,9 +399,9 @@ watchEffect(getBreadcrumbs)
     </div>
 
   </section>
-  <div class="back-blue fs-100 white-color  text-center" style="margin-top:300px"> Вам может понравиться </div>
+  <div class="back-blue fs-100 white-color related text-center "> Вам может понравиться </div>
 
-  <VRow class="mb-5">
+  <VRow class="mb-5 mt-4">
 
     <VCol cols="12" lg="4" xl="3" md="6" class=" ">
       <EventCard />
@@ -372,5 +455,4 @@ watchEffect(getBreadcrumbs)
   }
 }
 */
-
 </style>

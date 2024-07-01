@@ -16,26 +16,19 @@ import {
 import { VRow } from "vuetify/lib/components/index.mjs";
 
 
-const code = ref("");
-const messageShow = ref(false);
-const infoMessage = ref("");
-const router = useRouter();
-const isValidForm = ref(true);
 
-const itemsPerPage = ref(6);
-const page = ref(1);
-const sortBy = ref();
-const orderBy = ref();
-const hideCompleted = ref(false);
-const label = ref("All Courses");
+const router = useRouter();
+
 
 const totalCourse = ref(10);
 
 const selectedDate = ref(null);
 const dateCalend = ref('')
 
+
 const menu = ref('')
 const month = ref('')
+const filter = ref('')
 
 
 const setSelectedDate = ref(new Date())
@@ -93,7 +86,7 @@ const globalSearch = () => {
 <template>
   <div class="courusel-zone mt-6 ">
     <Carousel :items-to-show="1" :wrapAround="true" min-height="490px">
-      <slide v-for="slide in 10" :key="slide" class="">
+      <slide v-for="slide in 5" :key="slide" class="">
         <!--VImg   style="background-image: url('{{background}}')" src="/images/data/carousel.png" class=" " /-->
 
         <a href="#test" :style="{ backgroundImage: 'url(' + background2 + ')' }"
@@ -140,8 +133,8 @@ const globalSearch = () => {
           class=" w-100 h-100 py-12 courusel-img d-sm-none courusel-img__small">
 
 
-          <p class="fs-20 fw-600"> пн 12 июня 19.00 </p>
-          <p class="fw-600 mt-5 mb-0 fs-20 text-left">ПЛАСТИЧЕСКИЙ ТЕАТР</p>
+          <p class="fs-20 fw-600 text-left mb-0"> пн 12 июня 19.00 </p>
+          <p class="fw-600 mt-2 mb-0 fs-20 text-left">ПЛАСТИЧЕСКИЙ ТЕАТР</p>
 
           <p class="fs-25 fw-900 panton-bold  text-left">“Будет, что почитать”</p>
           <div class="mt-5 d-flex gap-5">
@@ -189,7 +182,7 @@ const globalSearch = () => {
 
 
 
-  <p class="colored fs-18 mt-5"> АФИША МЕРОПРИЯТИЙ</p>
+  <p class="colored fs-18 mt-5"> АФИША МЕРОПРИЯТИЙ    </p>
 
   <vue-inline-calendar :key="componentKey" id="calendar-line" :eventsCount="eventsCount"
     @update:selected-date="selectedDate = $event" :enableMousewheelScroll="true" :show-year="false" locale="ru-RU"
@@ -287,6 +280,38 @@ const globalSearch = () => {
       </VCol>
     </VRow>
 
+    <VRow class="d-sm-none">
+
+      <VCol cols="6" class="">
+        <div id="month">
+          <VSelect v-model="month" label="Месяц" class="w-100" :items="[{ 'value': '01', 'title': 'Январь' },
+          { 'value': '02', 'title': 'Февраль' },
+          { 'value': '03', 'title': 'Март' },
+          { 'value': '04', 'title': 'Апрель' },
+          { 'value': '05', 'title': 'Май' },
+          { 'value': '06', 'title': 'Июнь' },
+          { 'value': '07', 'title': 'Июль' },
+          { 'value': '08', 'title': 'Август' },
+          { 'value': '09', 'title': 'Сентябрь' },
+          { 'value': '10', 'title': 'Октябрь' },
+          { 'value': '11', 'title': 'Ноябрь' },
+          { 'value': '12', 'title': 'Декабрь' }
+          ]" />
+        </div>
+      </VCol>
+      <VCol cols="6">
+        <div id="filter">
+          <VSelect v-model="filter" label="Фильтр" class="w-100" :items="[{ 'value': '1', 'title': 'Все мероприятия' },
+          { 'Экскурсии': '2', 'title': 'Экскурсии' },
+          { 'value': '3', 'title': 'Спектакли' },
+          { 'value': '4', 'title': 'Фестивали' },
+          { 'value': '5', 'title': 'Лекции' },
+          { 'value': '6', 'title': 'Концерты' },
+          { 'value': '7', 'title': 'Выставки' },
+          ]" />
+        </div>
+      </VCol>
+    </VRow>
 
 
     <VRow>

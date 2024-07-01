@@ -87,6 +87,7 @@ watchEffect(getBreadcrumbs)
 <template>
   <HorizontalNavLayout :nav-items="isUserLoggedIn() ? navItems : null" :class="{ 'layout-small': bottom }"
     class="container ">
+
     <!-- 👉 navbar -->
     <template #navbar>
 
@@ -204,10 +205,10 @@ watchEffect(getBreadcrumbs)
       <NavbarShortcuts />
       <NavBarNotifications class="me-2" /-->
       
-        <div class="d-flex fs-18 fw-600 align-center gap-3" id="search">
+        <!--div class="d-flex fs-18 fw-600 align-center gap-3" id="search">
           <VTextField append-inner-icon="tabler-search" base-color="#602699" v-model="search" color='#602699'
             placeholder="поиск" rounded="0" v-on:keyup.enter="globalSearch" />
-        </div>
+        </div-->
 
         <template v-if="isUserLoggedIn()">
           <div class="gap-4 d-flex align-center ">
@@ -332,7 +333,7 @@ watchEffect(getBreadcrumbs)
 
     <template #navigate>
       <div class="back-red color-white d-flex justify-center align-center gap-10 py-3 cursor-pointer">
-        <div class="fs-18 fw-600 ">загрузить еще</div>
+        <div class="fs-18 fw-600 ">загрузить еще</div>      {{ windowWidth }}
         <VImg max-width="80px" src="/images/icons/arrow-right.svg" class=" " />
       </div>
 
