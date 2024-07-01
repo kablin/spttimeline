@@ -71,14 +71,14 @@ watchEffect(() => {
   nextTick().then(() => {
     componentKey.value += 1;
 
-})
+  })
 
 
 
 })
 
 watchEffect(() => {
-   console.log(selectedDate.value)
+  console.log(selectedDate.value)
 
 })
 
@@ -91,125 +91,192 @@ const globalSearch = () => {
 
 
 <template>
+  <div class="courusel-zone mt-6 ">
+    <Carousel :items-to-show="1" :wrapAround="true" min-height="490px">
+      <slide v-for="slide in 10" :key="slide" class="">
+        <!--VImg   style="background-image: url('{{background}}')" src="/images/data/carousel.png" class=" " /-->
+
+        <a href="#test" :style="{ backgroundImage: 'url(' + background2 + ')' }"
+          class=" w-100 h-100 py-12 courusel-img d-none d-sm-block">
+
+          <p class="fs-64 fw-700 text-left">“Будет, что почитать”</p>
+          <div class="mt-12 d-flex gap-5">
+            <VImg max-width="22" src="/images/icons/users.svg" class=" ">
+              <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent" class="tooltip-menu">
+                очное
+              </VTooltip>
+            </VImg>
+            <VImg max-width="22" src="/images/icons/movie.svg" class=" ">
+              <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent" class="tooltip-menu">
+                онлайн
+              </VTooltip>
+            </VImg>
+            <VImg max-width="22" src="/images/icons/age12.svg" class=" ">
+              <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent" class="tooltip-menu">
+                рекомендованный возраст
+              </VTooltip>
+            </VImg>
+
+            <VChip color="error" radius="20" variant="elevated" class="fw-600">
+              cпектакль
+            </VChip>
+          </div>
+
+          <div class="mt-5 d-flex gap-5">
+            <VImg max-width="22" src="/images/icons/ticket.svg" class=" " />
+            <p class="fw-300 fs-30 mb-0 text-left">
+              бесплатно
+            </p>
+          </div>
+
+          <p class="fw-300 mt-5 mb-0 fs-30 text-left">ПЛАСТИЧЕСКИЙ ТЕАТР</p>
+          <p class="fs-17 mt-5 fw-600 text-left" style="max-width:660px">Мультижанровый спектакль «Будет что почитать»
+            с участием поэтессы
+            Тины Бем и «ЭТО» русской компании современного танца Александра Могилева при участии композитора
+            Александра Муравьева.</p>
+        </a>
+
+        <a href="#test" :style="{ backgroundImage: 'url(' + background2 + ')' }"
+          class=" w-100 h-100 py-12 courusel-img d-sm-none courusel-img__small">
 
 
-<div class="courusel-zone mt-6 ">
-      <Carousel :items-to-show="1" :wrapAround="true" min-height="490px">
-        <slide v-for="slide in 10" :key="slide" class="">
-          <!--VImg   style="background-image: url('{{background}}')" src="/images/data/carousel.png" class=" " /-->
+          <p class="fs-20 fw-600"> пн 12 июня 19.00 </p>
+          <p class="fw-600 mt-5 mb-0 fs-20 text-left">ПЛАСТИЧЕСКИЙ ТЕАТР</p>
 
-          <a href="#test" :style="{ backgroundImage: 'url(' + background2 + ')' }"
-            class=" w-100 h-100 py-12 courusel-img">
-
-            <p class="fs-64 fw-700 text-left">“Будет, что почитать”</p>
-            <div class="mt-12 d-flex gap-5">
-              <VImg max-width="22" src="/images/icons/users.svg" class=" " />
-              <VImg max-width="22" src="/images/icons/movie.svg" class=" " />
-              <VImg max-width="22" src="/images/icons/age12.svg" class=" " />
-
-              <VChip color="error" radius="20" variant="elevated" class="fw-600">
-                cпектакль
-              </VChip>
-            </div>
-
-            <div class="mt-5 d-flex gap-5">
-              <VImg max-width="22" src="/images/icons/ticket.svg" class=" " />
-              <p class="fw-300 fs-30 mb-0 text-left">
-                бесплатно
-              </p>
-            </div>
-
-            <p class="fw-300 mt-5 mb-0 fs-30 text-left">ПЛАСТИЧЕСКИЙ ТЕАТР</p>
-            <p class="fs-17 mt-5 fw-600 text-left" style="max-width:660px">Мультижанровый спектакль «Будет что почитать»
-              с участием поэтессы
-              Тины Бем и «ЭТО» русской компании современного танца Александра Могилева при участии композитора
-              Александра Муравьева.</p>
-          </a>
-        </slide>
-
-        <template #addons>
-          <navigation />
-          <pagination />
-        </template>
-      </Carousel>
-    </div>
+          <p class="fs-25 fw-900 panton-bold  text-left">“Будет, что почитать”</p>
+          <div class="mt-5 d-flex gap-5">
+            <VImg max-width="22" src="/images/icons/ticket.svg" class=" " />
+            <p class="fw-300 fs-30 mb-0 text-left">
+              бесплатно
+            </p>
+          </div>
 
 
+          <div class=" d-flex gap-5">
+            <VImg max-width="22" src="/images/icons/users.svg" class=" ">
+              <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent" class="tooltip-menu">
+                очное
+              </VTooltip>
+            </VImg>
+            <VImg max-width="22" src="/images/icons/movie.svg" class=" ">
+              <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent" class="tooltip-menu">
+                онлайн
+              </VTooltip>
+            </VImg>
+            <VImg max-width="22" src="/images/icons/age12.svg" class=" ">
+              <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent" class="tooltip-menu">
+                рекомендованный возраст
+              </VTooltip>
+            </VImg>
+
+            <VChip color="error" radius="20" variant="elevated" class="fw-600">
+              cпектакль
+            </VChip>
+          </div>
+
+        </a>
+      </slide>
+
+      <template #addons>
+        <navigation />
+        <pagination />
+      </template>
+    </Carousel>
+  </div>
 
 
 
 
-    <p class="colored fs-18 mt-5"> АФИША МЕРОПРИЯТИЙ</p>
-
-        <vue-inline-calendar :key="componentKey"  id="calendar-line" :eventsCount="eventsCount" @update:selected-date="selectedDate = $event"
-          :enableMousewheelScroll="true" :show-year="false" locale="ru-RU"  :selectedDate="setSelectedDate" />
 
 
-    <div class="container  main-page mt-0 ">
-    <VRow>
+  <p class="colored fs-18 mt-5"> АФИША МЕРОПРИЯТИЙ</p>
 
-      <VCol cols="12" class="d-flex gap-5 justify-space-between">
+  <vue-inline-calendar :key="componentKey" id="calendar-line" :eventsCount="eventsCount"
+    @update:selected-date="selectedDate = $event" :enableMousewheelScroll="true" :show-year="false" locale="ru-RU"
+    :selectedDate="setSelectedDate" />
+
+
+  <div class="container  main-page mt-0 ">
+    <VRow class="d-none d-sm-block">
+
+      <VCol cols="12" class="d-flex gap-3 justify-space-between">
         <div id="month">
-          <VSelect v-model="month" label="Месяц" class="w-100"
-            :items="[{ 'value': '01', 'title': 'Январь' },
-            { 'value': '02', 'title': 'Февраль' },
-            { 'value': '03', 'title': 'Март' },
-            { 'value': '04', 'title': 'Апрель' },
-            { 'value': '05', 'title': 'Май' },
-            { 'value': '06', 'title': 'Июнь' },
-            { 'value': '07', 'title': 'Июль' },
-            { 'value': '08', 'title': 'Август' },
-            { 'value': '09', 'title': 'Сентябрь' },
-            { 'value': '10', 'title': 'Октябрь' },
-            { 'value': '11', 'title': 'Ноябрь' },
-            { 'value': '12', 'title': 'Декабрь' }
-            ]" />
+          <VSelect v-model="month" label="Месяц" class="w-100" :items="[{ 'value': '01', 'title': 'Январь' },
+          { 'value': '02', 'title': 'Февраль' },
+          { 'value': '03', 'title': 'Март' },
+          { 'value': '04', 'title': 'Апрель' },
+          { 'value': '05', 'title': 'Май' },
+          { 'value': '06', 'title': 'Июнь' },
+          { 'value': '07', 'title': 'Июль' },
+          { 'value': '08', 'title': 'Август' },
+          { 'value': '09', 'title': 'Сентябрь' },
+          { 'value': '10', 'title': 'Октябрь' },
+          { 'value': '11', 'title': 'Ноябрь' },
+          { 'value': '12', 'title': 'Декабрь' }
+          ]" />
         </div>
-        <div class="d-xl-flex fs-18 fw-600 align-center gap-3">
+        <div class="d-xl-flex fs-18 fw-600 align-center gap-3 cursor-pointer">
           <VImg min-width="25" max-width="25" src="/images/bages/e.svg" class="mx-auto ">
-
+            <VTooltip class="tooltip-menu d-lg-none" open-on-click :open-on-hover="true" location="bottom"
+              activator="parent">
+              Экскурсии
+            </VTooltip>
           </VImg>
-          <div class="bage">Экскурсии</div>
+          <div class="bage d-none d-lg-block">Экскурсии</div>
         </div>
 
-        <div class="d-xl-flex fs-18 fw-600 align-center gap-3">
+        <div class="d-xl-flex fs-18 fw-600 align-center gap-3 cursor-pointer">
           <VImg min-width="25" max-width="25" src="/images/bages/s.svg" class="mx-auto ">
-
-
+            <VTooltip class="tooltip-menu d-lg-none" open-on-click :open-on-hover="true" location="bottom"
+              activator="parent">
+              Спектакли
+            </VTooltip>
           </VImg>
-          <div class="bage">Спектакли</div>
+          <div class="bage d-none d-lg-block">Спектакли</div>
         </div>
 
 
 
-        <div class="d-xl-flex fs-18 fw-600 align-center gap-3">
+        <div class="d-xl-flex fs-18 fw-600 align-center gap-3 cursor-pointer">
           <VImg min-width="25" max-width="25" src="/images/bages/f.svg" class="mx-auto ">
-
+            <VTooltip class="tooltip-menu d-lg-none" open-on-click :open-on-hover="true" location="bottom"
+              activator="parent">
+              Фестивали
+            </VTooltip>
           </VImg>
-          <div class="bage">Фестивали</div>
+          <div class="bage d-none d-lg-block">Фестивали</div>
         </div>
 
-        <div class="d-xl-flex fs-18 fw-600 align-center gap-3">
+        <div class="d-xl-flex fs-18 fw-600 align-center gap-3 cursor-pointer">
           <VImg min-width="25" max-width="25" src="/images/bages/l.svg" class="mx-auto">
-
+            <VTooltip class="tooltip-menu d-lg-none" open-on-click :open-on-hover="true" location="bottom"
+              activator="parent">
+              Лекции
+            </VTooltip>
           </VImg>
-          <div class="bage">Лекции</div>
+          <div class="bage d-none d-lg-block">Лекции</div>
         </div>
 
 
-        <div class="d-xl-flex fs-18 fw-600 align-center gap-3">
+        <div class="d-xl-flex fs-18 fw-600 align-center gap-3 cursor-pointer">
           <VImg min-width="25" max-width="25" src="/images/bages/k.svg" class=" mx-auto">
-
+            <VTooltip class="tooltip-menu d-lg-none" open-on-click :open-on-hover="true" location="bottom"
+              activator="parent">
+              Концерты
+            </VTooltip>
           </VImg>
-          <div class="bage">Концерты</div>
+          <div class="bage d-none d-lg-block">Концерты</div>
         </div>
 
 
-        <div class="d-xl-flex fs-18 fw-600 align-center gap-3">
+        <div class="d-xl-flex fs-18 fw-600 align-center gap-3 cursor-pointer">
           <VImg min-width="25" max-width="25" src="/images/bages/v.svg" class=" mx-auto">
-
+            <VTooltip class="tooltip-menu d-lg-none" open-on-click :open-on-hover="true" location="bottom"
+              activator="parent">
+              Выставки
+            </VTooltip>
           </VImg>
-          <div class="bage">Выставки</div>
+          <div class="bage d-none d-lg-block">Выставки</div>
         </div>
         <div class="d-flex fs-18 fw-600 align-center gap-3" id="search">
           <VTextField append-inner-icon="tabler-search" base-color="#602699" v-model="search" color='#602699'
@@ -225,38 +292,38 @@ const globalSearch = () => {
     <VRow>
 
       <VCol cols="12" lg="4" xl="3" md="6" class=" ">
-        <EventCard/>
+        <EventCard />
       </VCol>
 
       <VCol cols="12" lg="4" xl="3" md="6" class=" ">
-        <EventCard/>
+        <EventCard />
       </VCol>
 
       <VCol cols="12" lg="4" xl="3" md="6" class=" ">
-        <EventCard/>
+        <EventCard />
       </VCol>
 
       <VCol cols="12" lg="4" xl="3" md="6" class=" ">
-        <EventCard/>
+        <EventCard />
       </VCol>
 
       <VCol cols="12" lg="4" xl="3" md="6" class=" ">
-        <EventCard/>
+        <EventCard />
       </VCol>
 
       <VCol cols="12" lg="4" xl="3" md="6" class=" ">
-        <EventCard/>
+        <EventCard />
       </VCol>
 
       <VCol cols="12" lg="4" xl="3" md="6" class=" ">
-        <EventCard/>
+        <EventCard />
       </VCol>
 
       <VCol cols="12" lg="4" xl="3" md="6" class=" ">
-        <EventCard/>
+        <EventCard />
       </VCol>
 
-   
+
 
 
     </VRow>

@@ -70,18 +70,18 @@ function uRouter() {
               <p class="fs-15 mb-0 fw-700">пн 12 июня 19.00</p>
               <div class="d-flex gap-3 align-center">
                 <VImg max-width="18" max-height="18" src="/images/icons/users.svg" class=" invert " >
-                  <VTooltip id="tooltip-menu"  open-on-click :open-on-hover="true" location="bottom" activator="parent">
+                  <VTooltip  open-on-click :open-on-hover="true" location="bottom" activator="parent" class="tooltip-menu">
                        очное
                  </VTooltip>
                 </VImg>
                 <VImg max-width="18" max-height="18" src="/images/icons/movie.svg" class=" invert" >
-                  <VTooltip id="tooltip-menu"  open-on-click :open-on-hover="true" location="bottom" activator="parent">
+                  <VTooltip class="tooltip-menu" open-on-click :open-on-hover="true" location="bottom" activator="parent">
                        онлайн
                  </VTooltip>
 
                 </VImg>
                 <VImg max-width="18" max-height="18" src="/images/icons/age12.svg" class=" invert" >
-                  <VTooltip id="tooltip-menu"  open-on-click :open-on-hover="true" location="bottom" activator="parent">
+                  <VTooltip class="tooltip-menu"  open-on-click :open-on-hover="true" location="bottom" activator="parent">
                        рекомендованный возраст
                  </VTooltip>
 

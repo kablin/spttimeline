@@ -78,6 +78,11 @@ body {
 .fs-100 {
     font-size: 100px;
     font-family: 'gothic';
+    &.size-800{
+        @media (max-width: 800px) {
+            font-size: 64px;
+        }
+    }
 }
 
 .fs-64 {
@@ -282,7 +287,7 @@ a {
 
 }
 
-#tooltip-share, #tooltip-menu {
+#tooltip-share, .tooltip-menu {
     .v-overlay__content {
       pointer-events: initial;
       //opacity: 0.8;

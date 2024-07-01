@@ -19,7 +19,8 @@ import { VNodeRenderer } from "@layouts/components/VNodeRenderer";
 import { isUserLoggedIn } from '@/router/utils'
 import { useRouter } from 'vue-router'
 
-const mainMenu= ref(false)
+const mainMenu = ref(false)
+const mainMenusmall = ref(false)
 
 import { ref, onMounted, onUnmounted } from 'vue'
 
@@ -30,15 +31,15 @@ axios.defaults.headers.common = {
 
 
 const bottom = ref(false)
+const windowWidth = ref(window.innerWidth)
 
 const onScroll = (event) => {
   if (window.scrollY > 110)
     bottom.value = true
 
-  else 
-  {
-  bottom.value = false
-  mainMenu.value = false
+  else {
+    bottom.value = false
+    mainMenu.value = false
   }
 
 }
@@ -85,118 +86,147 @@ watchEffect(getBreadcrumbs)
 
 <template>
   <HorizontalNavLayout :nav-items="isUserLoggedIn() ? navItems : null" :class="{ 'layout-small': bottom }"
-    class="container">
+    class="container ">
     <!-- 👉 navbar -->
     <template #navbar>
 
+      <div class="navbar-content-container d-none d-sm-flex">
+        <VMenu v-model="mainMenu" transition="slide-y-transition">
+          <template #activator="{ props }">
+            <VBtn v-bind="props" :class="{ 'hidden': !bottom }" icon variant="text" color="default" class="menu-button"
+              size="small">
+              <VImg min-width="24" src="/images/icons/menu.svg" class="cursor-pointer " />
+            </VBtn>
+          </template>
+          <v-list>
+            <v-list-item>
+              <a href="ya.ru" class="d-flex">
+                <VImg max-width="24px" min-width="24px" src="/images/icons/arrow-up-right.svg" class="me-2 " />О проекте
+              </a>
+            </v-list-item>
+            <v-list-item>
+              <a href="ya.ru" class="d-flex">
+                <VImg max-width="24px" min-width="24px" src="/images/icons/arrow-up-right.svg" class="me-2 " />О нас
+              </a>
+            </v-list-item>
+            <v-list-item>
+              <a href="ya.ru" class="d-flex">
+                <VImg max-width="24px" min-width="24px" src="/images/icons/arrow-up-right.svg" class="me-2 " />
+                Сотрудничество
+              </a>
+            </v-list-item>
+            <v-list-item>
+              <a href="ya.ru" class="d-flex">
+                <VImg max-width="24px" min-width="24px" src="/images/icons/arrow-up-right.svg" class="me-2 " />Написать
+                письмо
+              </a>
+            </v-list-item>
+          </v-list>
+        </VMenu>
 
-      <VMenu v-model="mainMenu" transition="slide-y-transition">
-      <template #activator="{ props }">
-        <VBtn v-bind="props" :class="{ 'hidden': !bottom }" icon variant="text" color="default" class="menu-button"
-          size="small">
-          <VIcon icon="tabler-menu-2" size="24" />
-        </VBtn>
-      </template>
+        <RouterLink :class="{ 'logo-small': bottom }" to="/" class="app-logo d-flex align-center gap-x-10 ">
+          <VImg min-width="155" max-width="155" min-height="90" src="/images/logolight.svg"
+            class="auth-illustration mb-2" />
+        </RouterLink>
 
-      <v-list>
-        <v-list-item >
-          <a href="ya.ru" class="d-flex">
-             <VImg max-width="24px" min-width="24px"  src="/images/icons/arrow-up-right.svg" class="me-2 "  />О проекте
-          </a>
-        </v-list-item>
-        <v-list-item >
-          <a href="ya.ru" class="d-flex">
-             <VImg max-width="24px" min-width="24px"  src="/images/icons/arrow-up-right.svg" class="me-2 "  />О нас
-          </a>
-        </v-list-item>
-        <v-list-item >
-          <a href="ya.ru" class="d-flex">
-             <VImg max-width="24px" min-width="24px"  src="/images/icons/arrow-up-right.svg" class="me-2 "  />Сотрудничество
-          </a>
-        </v-list-item>
-        <v-list-item >
-          <a href="ya.ru" class="d-flex">
-             <VImg max-width="24px" min-width="24px"  src="/images/icons/arrow-up-right.svg" class="me-2 "  />Написать письмо
-          </a>
-        </v-list-item>
-      </v-list>
+        <VContainer> </VContainer>
+        <VSpacer />
 
-    </VMenu>
-
-
-
-
-
-      <!--VBtn  :class="{ 'hidden': !bottom }" icon variant="text" color="default" class="menu-button"
-          size="small">
-          <VIcon icon="tabler-menu-2" size="24" />
-
-           
-          <VTooltip id="tooltip-menu"  open-on-click :open-on-hover="false" location="bottom" activator="parent">
-               
-
-                <ul>
-                  <li class="my-3">
-                    <a href="ya.ru" class="d-flex">
-                      <VImg max-width="24px" min-width="24px"  src="/images/icons/arrow-up-right.svg" class="me-2 svg-white"  />О проекте
-                    </a>
-                  </li>
-
-                  <li class="my-3">
-                    <a href="ya.ru" class="d-flex">
-                      <VImg max-width="24px" min-width="24px" src="/images/icons/arrow-up-right.svg" class="me-2 svg-white"  />О нас
-                    </a>
-                  </li>
-                  <li class="my-3">
-                    <a href="ya.ru" class="d-flex">
-                      <VImg max-width="24px" min-width="24px" src="/images/icons/arrow-up-right.svg" class="me-2 svg-white"  />Сотрудничество
-                    </a>
-                  </li>
-                  <li class="my-3">
-                    <a href="ya.ru" class="d-flex">
-                      <VImg max-width="24px" min-width="24px" src="/images/icons/arrow-up-right.svg" class="me-2 svg-white"  />Написать письмо
-                    </a>
-                  </li>
-                </ul>
-              </VTooltip>
-      </VBtn-->
-
-      <RouterLink  :class="{ 'logo-small': bottom }" to="/" class="app-logo d-flex align-center gap-x-10 ">
-
-        <VImg  v-if="themeConfig.app.light" min-width="155" max-width="155"
-          min-height="90" src="/images/logolight.svg" class="auth-illustration mb-2" />
-        <VImg v-else min-width="102" min-height="102" src="/images/logo-m.svg" class="auth-illustration  mb-2" />
-
-      </RouterLink>
-
-      <VContainer> </VContainer>
-      <VSpacer />
-
-      <!--NavSearchBar trigger-btn-class="ms-lg-n3" /-->
-
-
-      <!--NavBarI18n />
+        <!--NavSearchBar trigger-btn-class="ms-lg-n3" /-->
+        <!--NavBarI18n />
       <NavbarThemeSwitcher />
       <NavbarShortcuts />
       <NavBarNotifications class="me-2" /-->
-      <template v-if="isUserLoggedIn()" >
-        <div class="gap-4 d-flex align-center me-5">
-        <VImg min-width="24" src="/images/icons/user.svg" class="cursor-pointer " />
-        <VImg min-width="24" src="/images/icons/beach.svg" class="cursor-pointer " />
-        <VImg min-width="24" src="/images/icons/calendar.svg" class="cursor-pointer " />
-      </div>
-      <UserProfile  class="" />
-      </template>
-      <template v-else>
-        <VBtn href="/login" variant="outlined" rounded="0" class="ms-1 me-5">
-          Войти
-        </VBtn>
-      </template>
 
+        <template v-if="isUserLoggedIn()">
+          <div class="gap-4 d-flex align-center me-5">
+            <VImg min-width="24" src="/images/icons/user.svg" class="cursor-pointer " />
+            <VImg min-width="24" src="/images/icons/beach.svg" class="cursor-pointer " />
+            <VImg min-width="24" src="/images/icons/calendar.svg" class="cursor-pointer " />
+          </div>
+          <UserProfile class="" />
+        </template>
+        <template v-else>
+          <VBtn href="/login" variant="outlined" rounded="0" class="ms-1 me-5">
+            Войти
+          </VBtn>
+        </template>
+      </div>
+
+
+
+      <div class="navbar-content-container px-0 d-sm-none" id="logo-mobile">
+        <VMenu  transition="slide-y-transition">
+          <template #activator="{ props }">
+            <VBtn v-bind="props"  icon variant="text" color="default" class="menu-button"
+              size="small">
+              <VImg min-width="24" src="/images/icons/menu.svg" class="cursor-pointer " />
+             
+            </VBtn>
+          </template>
+          <v-list>
+            <v-list-item>
+              <a href="ya.ru" class="d-flex">
+                <VImg max-width="24px" min-width="24px" src="/images/icons/arrow-up-right.svg" class="me-2 " />О проекте
+              </a>
+            </v-list-item>
+            <v-list-item>
+              <a href="ya.ru" class="d-flex">
+                <VImg max-width="24px" min-width="24px" src="/images/icons/arrow-up-right.svg" class="me-2 " />О нас
+              </a>
+            </v-list-item>
+            <v-list-item>
+              <a href="ya.ru" class="d-flex">
+                <VImg max-width="24px" min-width="24px" src="/images/icons/arrow-up-right.svg" class="me-2 " />
+                Сотрудничество
+              </a>
+            </v-list-item>
+            <v-list-item>
+              <a href="ya.ru" class="d-flex">
+                <VImg max-width="24px" min-width="24px" src="/images/icons/arrow-up-right.svg" class="me-2 " />Написать
+                письмо
+              </a>
+            </v-list-item>
+          </v-list>
+        </VMenu>
+
+
+        <RouterLink to="/" class="app-logo d-flex align-center mx-auto gap-x-10 ">
+          <VImg min-width="99" max-width="99" min-height="90" src="/images/logolight.svg"
+            class="auth-illustration " />
+        </RouterLink>
+
+        
+
+        <!--NavSearchBar trigger-btn-class="ms-lg-n3" /-->
+        <!--NavBarI18n />
+      <NavbarThemeSwitcher />
+      <NavbarShortcuts />
+      <NavBarNotifications class="me-2" /-->
+      
+        <div class="d-flex fs-18 fw-600 align-center gap-3" id="search">
+          <VTextField append-inner-icon="tabler-search" base-color="#602699" v-model="search" color='#602699'
+            placeholder="поиск" rounded="0" v-on:keyup.enter="globalSearch" />
+        </div>
+
+        <template v-if="isUserLoggedIn()">
+          <div class="gap-4 d-flex align-center ">
+            <VImg min-width="24" src="/images/icons/user.svg" class="cursor-pointer " />
+            <VImg min-width="24" src="/images/icons/beach.svg" class="cursor-pointer " />
+            <VImg min-width="24" src="/images/icons/calendar.svg" class="cursor-pointer " />
+          </div>
+          <UserProfile class="" />
+        </template>
+        <template v-else>
+          <VBtn href="/login" variant="text"  class="ms-3 px-0 login-btn">
+            <VImg min-width="24" src="/images/icons/door-enter.svg" class="cursor-pointer " />
+          </VBtn>
+        </template>
+      </div>
     </template>
 
 
-    <div class="layout-header">
+    <div class="layout-header d-none d-sm-block">
 
       <div class="d-flex justify-space-between border-menu ">
         <div>
@@ -239,43 +269,43 @@ watchEffect(getBreadcrumbs)
 
       <VRow>
         <VCol cols="12" md="8">
-      <div class="d-flex ">
-        <div class="d-flex">
-          <div>
-            <div class="ms-10 d-flex flex-column gap-5">
-              <VImg max-width="22" min-width="22" min-height="22" src="/images/icons/telegramm.svg" class=" " />
+          <div class="d-flex ">
+            <div class="d-flex">
+              <div>
+                <div class="ms-10 d-flex flex-column gap-5">
+                  <VImg max-width="22" min-width="22" min-height="22" src="/images/icons/telegramm.svg" class=" " />
 
-              <VImg max-width="22" src="/images/icons/watsup.svg" class=" " />
-              <VImg max-width="22" src="/images/icons/youtube.svg" class=" " />
-              <VImg max-width="22" src="/images/icons/vk.svg" class=" " />
+                  <VImg max-width="22" src="/images/icons/watsup.svg" class=" " />
+                  <VImg max-width="22" src="/images/icons/youtube.svg" class=" " />
+                  <VImg max-width="22" src="/images/icons/vk.svg" class=" " />
+                </div>
+              </div>
+              <div class="d-flex flex-column  ms-5  align-center">
+                <p class="fw-600 vertical colored"> ПОДПИШИТЕСЬ</p>
+                <hr class=" colored mt-3">
+              </div>
+
+            </div>
+
+            <div class=" ps-15">
+              <div class="fw-700 size-800 fs-100 colored" style="line-height:80px">Кoнтекст-клуб</div>
+              <div class="fw-600 ps-1 mt-12 mb-3 fs-30 colored">ПОЛЕ НОВЫХ СМЫСЛОВ</div>
             </div>
           </div>
-          <div class="d-flex flex-column  ms-5  align-center">
-            <p class="fw-600 vertical colored"> ПОДПИШИТЕСЬ</p>
-            <hr class=" colored mt-3">
+        </VCol>
+        <VCol cols="12" md="4" class="mt-auto  ps-15 ps-md-0">
+          <div class=" pb-0 px-0 ">
+
+            <p class="mt-auto fs-18 px-5 colored text-480">Проект “Контекст-клуб” - масштабная творческая лаборатория и
+              сообщество созидателей</p>
+
+
           </div>
-
-        </div>
-
-        <div class=" ps-15">
-          <div class="fw-700  fs-100 colored" style="line-height:80px">Кoнтекст-клуб</div>
-          <div class="fw-600 ps-1 mt-12 mb-3 fs-30 colored">ПОЛЕ НОВЫХ СМЫСЛОВ</div>
-        </div>
-      </div>
-      </VCol>
-      <VCol cols="12" md="4"  class="mt-auto  ps-15 ps-md-0">
-        <div class=" pb-0 px-0 ">
-
-          <p class="mt-auto fs-18 px-5 colored text-480">Проект “Контекст-клуб” - масштабная творческая лаборатория и
-            сообщество созидателей</p>
-
-
-        </div>
-      </Vcol>
+        </Vcol>
       </VRow>
 
 
-      
+
 
 
     </div>

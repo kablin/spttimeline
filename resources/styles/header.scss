@@ -1,18 +1,26 @@
 .layout-small {
 
     .layout-navbar {
-
-        block-size: 85px !important;
-
+        @media (min-width: 599px) {
+            block-size: 85px !important;
+        }
     }
 
 }
 
-.layout-navbar {
-    transition: block-size 0.5s ease-in-out;
-    border-block-end: none !important;
-    block-size: 128px !important;
+.login-btn
+{
+    min-width: 24px;
 }
+
+.layout-navbar {
+    border-block-end: none !important;
+    @media (min-width: 600px) {
+        transition: block-size 0.5s ease-in-out;
+        block-size: 128px !important;
+    }
+}
+
 
 .layout-header {
 
@@ -91,49 +99,6 @@
 
 }
 
-
-.courusel-zone {
-    --vc-pgn-width: 30px;
-    --vc-pgn-height: 6px;
-    --vc-pgn-background-color: rgba(255, 255, 255, 0.5);
-    --vc-pgn-active-color: white;
-    --vc-pgn-border-radius: 5px;
-
-    .courusel-img {
-
-        min-height: 490px;
-        background-size: cover;
-        padding-left: 170px;
-    }
-
-    .carousel__pagination {
-        position: relative;
-        margin: -15px 0 0;
-
-        svg {
-            filter: invert(100%)
-        }
-
-
-    }
-
-    .carousel__prev,
-    .carousel__next {
-        svg {
-            filter: invert(100%)
-        }
-    }
-
-    a {
-        color: white;
-    }
-
-
-    p {
-        color: white;
-    }
-
-}
 
 
 
