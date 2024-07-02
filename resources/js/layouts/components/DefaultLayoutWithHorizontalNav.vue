@@ -21,6 +21,8 @@ import { useRouter } from 'vue-router'
 
 const mainMenu = ref(false)
 const mainMenusmall = ref(false)
+const search = ref('')
+
 
 import { ref, onMounted, onUnmounted } from 'vue'
 
@@ -75,6 +77,11 @@ const getBreadcrumbs = () => {
       breadCrumbs.value.push(item)
     })
   }
+}
+
+
+const globalSearch = () => {
+
 }
 
 
@@ -141,9 +148,13 @@ watchEffect(getBreadcrumbs)
 
         <template v-if="isUserLoggedIn()">
           <div class="gap-4 d-flex align-center me-5">
-            <VImg min-width="24" src="/images/icons/user.svg" class="cursor-pointer " />
+            <RouterLink  :to="{name:'apps-logs-list'}" >
+            <VImg min-width="24" src="/images/icons/user.svg" class="cursor-pointer "  />
+            </RouterLink>
             <VImg min-width="24" src="/images/icons/beach.svg" class="cursor-pointer " />
-            <VImg min-width="24" src="/images/icons/calendar.svg" class="cursor-pointer " />
+            <RouterLink  :to="{name:'editevent',params:{event:'1'}}" >
+                <VImg min-width="24" src="/images/icons/calendar.svg" class="cursor-pointer " />
+            </RouterLink>
           </div>
           <UserProfile class="" />
         </template>
@@ -227,7 +238,7 @@ watchEffect(getBreadcrumbs)
     </template>
 
 
-    <div class="layout-header d-none d-sm-block"  v-if="!isUserLoggedIn()">
+    <div class="layout-header d-none d-sm-block" >
 
       <div class="d-flex justify-space-between border-menu ">
         <div>
