@@ -33,7 +33,7 @@ const logout = () => {
     bordered
     color="success"
   >
-<div class="d-flex align-center">
+<div class="d-sm-flex  d-none align-center">
   {{ userData?.name }}
   {{ userData?.ooid_name }}
   {{ userData?.rolename }}

@@ -148,7 +148,7 @@ watchEffect(getBreadcrumbs)
           <UserProfile class="" />
         </template>
         <template v-else>
-          <VBtn href="/login" variant="outlined" rounded="0" class="ms-1 me-5">
+          <VBtn href="/login" variant="outlined" base-color="#602699"  color='#602699' rounded="0" class="ms-1 ">
             Войти
           </VBtn>
         </template>
@@ -205,10 +205,10 @@ watchEffect(getBreadcrumbs)
       <NavbarShortcuts />
       <NavBarNotifications class="me-2" /-->
       
-        <!--div class="d-flex fs-18 fw-600 align-center gap-3" id="search">
+        <div class="d-flex fs-18 fw-600 align-center gap-3" id="search">
           <VTextField append-inner-icon="tabler-search" base-color="#602699" v-model="search" color='#602699'
             placeholder="поиск" rounded="0" v-on:keyup.enter="globalSearch" />
-        </div-->
+        </div>
 
         <template v-if="isUserLoggedIn()">
           <div class="gap-4 d-flex align-center ">
@@ -295,9 +295,9 @@ watchEffect(getBreadcrumbs)
           </div>
         </VCol>
         <VCol cols="12" md="4" class="mt-auto  ps-15 ps-md-0">
-          <div class=" pb-0 px-0 ">
+          <div class=" pb-0 pe-0 ps-15 ps-md-0">
 
-            <p class="mt-auto fs-18 px-5 colored text-480">Проект “Контекст-клуб” - масштабная творческая лаборатория и
+            <p class="mt-auto fs-18 pe-5 ps-15 ps-md-5 colored text-480">Проект “Контекст-клуб” - масштабная творческая лаборатория и
               сообщество созидателей</p>
 
 

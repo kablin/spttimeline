@@ -27,7 +27,7 @@ const dateCalend = ref('')
 
 
 const menu = ref('')
-const month = ref('')
+const month = ref( ("0" + (new Date().getMonth() + 1)).slice(-2) )
 const filter = ref('')
 
 
@@ -40,7 +40,7 @@ const menuChange = (value) => {
 }
 
 const background = '/images/data/item.jpg'
-const background2 = '/images/data/carousel.png'
+const background2 = '/images/data/carousel.jpg'
 
 const search = ref('')
 
@@ -87,7 +87,7 @@ const globalSearch = () => {
   <div class="courusel-zone mt-6 ">
     <Carousel :items-to-show="1" :wrapAround="true" min-height="490px">
       <slide v-for="slide in 5" :key="slide" class="">
-        <!--VImg   style="background-image: url('{{background}}')" src="/images/data/carousel.png" class=" " /-->
+        
 
         <a href="#test" :style="{ backgroundImage: 'url(' + background2 + ')' }"
           class=" w-100 h-100 py-12 courusel-img d-none d-sm-block">

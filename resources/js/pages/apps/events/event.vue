@@ -26,7 +26,7 @@ const getBreadcrumbs = () => {
 }
 
 
-const backgroundc = '/images/data/carousel.png'
+const backgroundc = '/images/data/carousel.jpg'
 
 const background1 = '/images/data/photo1.png'
 const background2 = '/images/data/photo2.png'

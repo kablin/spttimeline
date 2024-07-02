@@ -315,3 +315,13 @@ a {
     }
 
 }
+
+.navbar-content-container
+{
+    padding-inline: 10px !important;
+
+    .navbar-content-container
+    {
+        padding:0px !important;
+    }
+}
