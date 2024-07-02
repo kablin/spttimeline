@@ -227,7 +227,7 @@ watchEffect(getBreadcrumbs)
     </template>
 
 
-    <div class="layout-header d-none d-sm-block">
+    <div class="layout-header d-none d-sm-block"  v-if="!isUserLoggedIn()">
 
       <div class="d-flex justify-space-between border-menu ">
         <div>

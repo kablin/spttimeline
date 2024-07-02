@@ -45,11 +45,11 @@ const {
         </div>
       </div>
       <!-- 👉 Navigation -->
-      <!--div class="layout-horizontal-nav" v-if="navItems">
+      <div class="layout-horizontal-nav" v-if="navItems">
         <div class="horizontal-nav-content-container">
           <HorizontalNav :nav-items="navItems" />
         </div>
-      </div-->
+      </div>
     </div>
 
     <main class="layout-page-content">

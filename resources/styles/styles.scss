@@ -78,7 +78,8 @@ body {
 .fs-100 {
     font-size: 100px;
     font-family: 'gothic';
-    &.size-800{
+
+    &.size-800 {
         @media (max-width: 800px) {
             font-size: 64px;
         }
@@ -166,12 +167,12 @@ body {
     color: #7E7E7E !important;
 }
 
-.red-color{
-    color: #FC373E; 
+.red-color {
+    color: #FC373E;
 }
 
-.white-color{
-    color: white; 
+.white-color {
+    color: white;
 }
 
 
@@ -277,8 +278,7 @@ a {
     pointer-events: initial;
 }
 
-.letter
-{
+.letter {
     letter-spacing: 6px;
     font-size: 18px;
     font-weight: 800;
@@ -287,23 +287,31 @@ a {
 
 }
 
-#tooltip-share, .tooltip-menu {
+#tooltip-share,
+.tooltip-menu {
     .v-overlay__content {
-      pointer-events: initial;
-      //opacity: 0.8;
-      background-color: #626262;
-  
-      a {
-        color: white;
-      }
+        pointer-events: initial;
+        //opacity: 0.8;
+        background-color: #626262;
+
+        a {
+            color: white;
+        }
     }
-  }
+}
 
-  .svg-white
-  {
+.svg-white {
     filter: brightness(0) invert(1);
-  }
+}
 
-  .vertical {
+.vertical {
     writing-mode: tb-rl;
+}
+
+.popper-content {
+
+    .nav-item-title {
+        color: black;
+    }
+
 }
