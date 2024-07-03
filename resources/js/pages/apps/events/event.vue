@@ -388,7 +388,10 @@ watchEffect(getBreadcrumbs)
             <iframe
               src="https://yandex.ru/map-widget/v1/?um=constructor%3A3204a36567f5cc9ab68e85e079f2934f4b652da1827c06d7cc81e15904369d65&amp;source=constructor"
               width="600" height="450" frameborder="0"></iframe>
+
+
           </div>
+          <p class="mt-3">Музей Михаила Афанасьевича Булгакова Большая Садовая улица, 10, Москва, 125047</p>
         </VCol>
       </VRow>
 
