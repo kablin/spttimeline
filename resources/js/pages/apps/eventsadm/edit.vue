@@ -142,7 +142,7 @@ const onSubmit = () => {
           </VRow>
 
 
-          <VRow class="">
+          <VRow class="mb-5">
             <VCol cols="12" class="">
               <VBtn   variant="outlined" class="me-4">
                 К списку мероприятий

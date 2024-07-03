@@ -13,10 +13,12 @@ import NavBarNotifications from "@/layouts/components/NavBarNotifications.vue";
 import NavbarShortcuts from "@/layouts/components/NavbarShortcuts.vue";
 import NavbarThemeSwitcher from "@/layouts/components/NavbarThemeSwitcher.vue";
 import NavSearchBar from "@/layouts/components/NavSearchBar.vue";
+import BtnMenu from "@/layouts/components/BtnMenu.vue";
+import MainMenu from "@/layouts/components/MainMenu.vue";
 import UserProfile from "@/layouts/components/UserProfile.vue";
 import { HorizontalNavLayout } from "@layouts";
 import { VNodeRenderer } from "@layouts/components/VNodeRenderer";
-import { isUserLoggedIn } from '@/router/utils'
+  import { isUserLoggedIn } from '@/router/utils'
 import { useRouter } from 'vue-router'
 
 const mainMenu = ref(false)
@@ -101,37 +103,13 @@ watchEffect(getBreadcrumbs)
       <div class="navbar-content-container d-none d-sm-flex">
         <VMenu v-model="mainMenu" transition="slide-y-transition">
           <template #activator="{ props }">
-            <VBtn v-bind="props" :class="{ 'hidden': !bottom }" icon variant="text" color="default" class="menu-button"
+            <VBtn v-bind="props" :class="{ 'hidden': !bottom && (route.meta.variant == 'outer')}" icon variant="text" color="default" class="menu-button"
               size="small">
               <VImg min-width="24" src="/images/icons/menu.svg" class="cursor-pointer " />
             </VBtn>
           </template>
-          <v-list>
-            <v-list-item>
-              <a href="ya.ru" class="d-flex">
-                <VImg max-width="24px" min-width="24px" src="/images/icons/arrow-up-right.svg" class="me-2 " />О проекте
-              </a>
-            </v-list-item>
-            <v-list-item>
-              <a href="ya.ru" class="d-flex">
-                <VImg max-width="24px" min-width="24px" src="/images/icons/arrow-up-right.svg" class="me-2 " />О нас
-              </a>
-            </v-list-item>
-            <v-list-item>
-              <a href="ya.ru" class="d-flex">
-                <VImg max-width="24px" min-width="24px" src="/images/icons/arrow-up-right.svg" class="me-2 " />
-                Сотрудничество
-              </a>
-            </v-list-item>
-            <v-list-item>
-              <a href="ya.ru" class="d-flex">
-                <VImg max-width="24px" min-width="24px" src="/images/icons/arrow-up-right.svg" class="me-2 " />Написать
-                письмо
-              </a>
-            </v-list-item>
-          </v-list>
-        </VMenu>
-
+        <MainMenu  />
+      </VMenu>
         <RouterLink :class="{ 'logo-small': bottom }" to="/" class="app-logo d-flex align-center gap-x-10 ">
           <VImg min-width="155" max-width="155" min-height="90" src="/images/logolight.svg"
             class="auth-illustration mb-2" />
@@ -148,23 +126,16 @@ watchEffect(getBreadcrumbs)
 
         <template v-if="isUserLoggedIn()">
           <div class="gap-4 d-flex align-center me-5">
-            <RouterLink  :to="{name:'apps-logs-list'}" >
-            <VImg min-width="24" src="/images/icons/user.svg" class="cursor-pointer "  />
-            </RouterLink>
-            <VImg min-width="24" src="/images/icons/beach.svg" class="cursor-pointer " />
-            <RouterLink  :to="{name:'editevent',params:{event:'1'}}" >
-                <VImg min-width="24" src="/images/icons/calendar.svg" class="cursor-pointer " />
-            </RouterLink>
+            <BtnMenu />
           </div>
           <UserProfile class="" />
         </template>
         <template v-else>
-          <VBtn href="/login" variant="outlined" base-color="#602699"  color='#602699' rounded="0" class="ms-1 ">
+          <VBtn href="/login" variant="outlined" base-color="#602699" color='#602699' rounded="0" class="ms-1 ">
             Войти
           </VBtn>
         </template>
       </div>
-
 
 
       <div class="navbar-content-container px-0 d-sm-none" id="logo-mobile">
@@ -173,76 +144,40 @@ watchEffect(getBreadcrumbs)
             <VBtn v-bind="props"  icon variant="text" color="default" class="menu-button"
               size="small">
               <VImg min-width="24" src="/images/icons/menu.svg" class="cursor-pointer " />
-             
             </VBtn>
           </template>
-          <v-list>
-            <v-list-item>
-              <a href="ya.ru" class="d-flex">
-                <VImg max-width="24px" min-width="24px" src="/images/icons/arrow-up-right.svg" class="me-2 " />О проекте
-              </a>
-            </v-list-item>
-            <v-list-item>
-              <a href="ya.ru" class="d-flex">
-                <VImg max-width="24px" min-width="24px" src="/images/icons/arrow-up-right.svg" class="me-2 " />О нас
-              </a>
-            </v-list-item>
-            <v-list-item>
-              <a href="ya.ru" class="d-flex">
-                <VImg max-width="24px" min-width="24px" src="/images/icons/arrow-up-right.svg" class="me-2 " />
-                Сотрудничество
-              </a>
-            </v-list-item>
-            <v-list-item>
-              <a href="ya.ru" class="d-flex">
-                <VImg max-width="24px" min-width="24px" src="/images/icons/arrow-up-right.svg" class="me-2 " />Написать
-                письмо
-              </a>
-            </v-list-item>
-          </v-list>
-        </VMenu>
-
+        <MainMenu  />
+      </VMenu>
 
         <RouterLink to="/" class="app-logo d-flex align-center mx-auto gap-x-10 ">
-          <VImg min-width="99" max-width="99" min-height="90" src="/images/logolight.svg"
-            class="auth-illustration " />
+          <VImg min-width="99" max-width="99" min-height="90" src="/images/logolight.svg" class="auth-illustration " />
         </RouterLink>
-
-        
 
         <!--NavSearchBar trigger-btn-class="ms-lg-n3" /-->
         <!--NavBarI18n />
       <NavbarThemeSwitcher />
       <NavbarShortcuts />
       <NavBarNotifications class="me-2" /-->
-      
+
         <div class="d-flex fs-18 fw-600 align-center gap-3" id="search">
           <VTextField append-inner-icon="tabler-search" base-color="#602699" v-model="search" color='#602699'
             placeholder="поиск" rounded="0" v-on:keyup.enter="globalSearch" />
         </div>
 
         <template v-if="isUserLoggedIn()">
-          <div class="gap-4 d-flex align-center ">
-            <VImg min-width="24" src="/images/icons/user.svg" class="cursor-pointer " />
-            <VImg min-width="24" src="/images/icons/beach.svg" class="cursor-pointer " />
-            <VImg min-width="24" src="/images/icons/calendar.svg" class="cursor-pointer " />
-          </div>
+    
           <UserProfile class="" />
         </template>
         <template v-else>
-          <VBtn href="/login" variant="text"  class="ms-3 px-0 login-btn">
+          <VBtn href="/login" variant="text" class="ms-3 px-0 login-btn">
             <VImg min-width="24" src="/images/icons/door-enter.svg" class="cursor-pointer " />
           </VBtn>
         </template>
       </div>
     </template>
-
-
-    <div class="layout-header d-none d-sm-block" >
-
+    <div class="layout-header d-none d-sm-block" v-if="route.meta.variant == 'outer'">
       <div class="d-flex justify-space-between border-menu ">
         <div>
-
 
         </div>
         <div class=" border-left">
@@ -276,7 +211,6 @@ watchEffect(getBreadcrumbs)
 
       <div class="w-100  pinnots   ">
 
-
       </div>
 
       <VRow>
@@ -308,23 +242,15 @@ watchEffect(getBreadcrumbs)
         <VCol cols="12" md="4" class="mt-auto  ps-15 ps-md-0">
           <div class=" pb-0 pe-0 ps-15 ps-md-0">
 
-            <p class="mt-auto fs-18 pe-5 ps-15 ps-md-5 colored text-480">Проект “Контекст-клуб” - масштабная творческая лаборатория и
+            <p class="mt-auto fs-18 pe-5 ps-15 ps-md-5 colored text-480">Проект “Контекст-клуб” - масштабная творческая
+              лаборатория и
               сообщество созидателей</p>
-
-
           </div>
         </Vcol>
       </VRow>
 
 
-
-
-
     </div>
-
-
-
-
 
     <div>
 
@@ -341,16 +267,17 @@ watchEffect(getBreadcrumbs)
 
     </RouterView>
 
-
-    <template #navigate>
+    <template #navigate v-if="route.meta.variant == 'outer'">
       <div class="back-red color-white d-flex justify-center align-center gap-10 py-3 cursor-pointer">
-        <div class="fs-18 fw-600 ">загрузить еще</div>      {{ windowWidth }}
+        <div class="fs-18 fw-600 ">загрузить еще</div> {{ windowWidth }}
         <VImg max-width="80px" src="/images/icons/arrow-right.svg" class=" " />
       </div>
 
     </template>
 
     <!-- 👉 Footer -->
+
+
     <template #footer>
       <Footer />
     </template>

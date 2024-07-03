@@ -1,3 +1,6 @@
+<script setup>
+import { isUserLoggedIn } from '@/router/utils'
+</script>
 <template>
   <div class=" pa-10 d-none d-sm-flex">
     <div class=" d-flex flex-column">
@@ -34,7 +37,7 @@
   </div>
 
 
-  <div class="d-flex d-sm-none py-8">
+  <div class="d-sm-none py-8" :class="isUserLoggedIn() ? 'd-none' : 'd-flex '">
 
     <div class="d-flex">
       <div>
@@ -52,13 +55,57 @@
 
     </div>
     <div class=" mx-auto ">
-        <RouterLink to="/" class="app-logo ">
-          <VImg min-width="150" max-width="190" min-height="90" src="/images/logowhite.svg"
-            class="auth-illustration mb-2" />
-        </RouterLink>
-        <p class="color-white fs-15  mt-5">© 2023-{{ new Date().getFullYear() }} Bright People<br>Агентство "Яркие люди"</p>
+      <RouterLink to="/" class="app-logo ">
+        <VImg min-width="150" max-width="190" min-height="90" src="/images/logowhite.svg"
+          class="auth-illustration mb-2" />
+      </RouterLink>
+      <p class="color-white fs-15  mt-5">© 2023-{{ new Date().getFullYear() }} Bright People<br>Агентство "Яркие люди"</p>
 
-      </div>
+    </div>
+
+
+  </div>
+
+
+  <div class="d-sm-none  py-5 align-center justify-space-around d-flex" style="background-color:white" :v-if="isUserLoggedIn()">
+
+    <RouterLink to="/">
+      <VImg min-width="24" src="/images/icons/home.svg" class="cursor-pointer " />
+    </RouterLink>
+
+    <RouterLink :to="{ name: 'apps-logs-list' }">
+      <VImg min-width="24" src="/images/icons/user.svg" class="cursor-pointer " />
+    </RouterLink>
+
+    <RouterLink :to="{ name: 'editevent', params: { event: '1' } }">
+      <VImg min-width="53" src="/images/icons/addevent.svg" class="cursor-pointer " />
+    </RouterLink>
+
+    <VMenu transition="slide-y-transition">
+      <template #activator="{ props }">
+        <VBtn v-bind="props" icon variant="text" color="default" class="menu-button" size="small">
+          <VImg min-width="24" src="/images/icons/beach.svg" class="cursor-pointer " />
+        </VBtn>
+      </template>
+      <v-list>
+        <v-list-item>
+          <RouterLink :to="{ name: 'apps-usertypes-list' }">
+            Уровни доступа
+          </RouterLink>
+        </v-list-item>
+        <v-list-item>
+          <RouterLink :to="{ name: 'apps-service-functions' }">
+            Сервисные функции
+          </RouterLink>
+        </v-list-item>
+      </v-list>
+    </VMenu>
+
+
+    <RouterLink :to="{ name: 'editevent', params: { event: '1' } }">
+      <VImg min-width="24" src="/images/icons/calendar.svg" class="cursor-pointer " />
+    </RouterLink>
+
 
 
   </div>

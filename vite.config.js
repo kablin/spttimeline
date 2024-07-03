@@ -226,6 +226,7 @@ export default defineConfig({
           meta: {
             action: 'read',
             subject: 'Testing',
+            variant: 'outer',
             breadcrumb: [
               {
                 title: 'Календарь мероприятий',
@@ -242,6 +243,7 @@ export default defineConfig({
           name: 'event',
           component: '/resources/js/pages/apps/events/event.vue',
           meta: {
+            variant: 'outer',
             action: 'read',
             subject: 'Testing',
             breadcrumb: [

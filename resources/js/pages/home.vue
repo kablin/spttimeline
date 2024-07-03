@@ -15,14 +15,12 @@ import {
 } from "@validators";
 import { VRow } from "vuetify/lib/components/index.mjs";
 
+const router = useRouter()
 
 
-const router = useRouter();
+const totalCourse = ref(10)
 
-
-const totalCourse = ref(10);
-
-const selectedDate = ref(null);
+const selectedDate = ref(null)
 const dateCalend = ref('')
 
 
@@ -32,7 +30,7 @@ const filter = ref('')
 
 
 const setSelectedDate = ref(new Date())
-const componentKey = ref(0);
+const componentKey = ref(0)
 
 
 const menuChange = (value) => {
@@ -361,6 +359,7 @@ const globalSearch = () => {
 meta:
   action: read
   subject: Testing
+  variant: 'outer'
   redirectToDashboard: false
   breadcrumb: 
     - title: 'Яркие люди'
