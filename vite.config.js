@@ -124,6 +124,50 @@ export default defineConfig({
         },
 
 
+        {
+          path: '/apps/spr_action_types/index',
+          name: 'apps-spr-action-types-list',
+          component: '/resources/js/pages/apps/guides/index.vue',
+
+          meta: {
+            action: 'manage',
+            subject: 'all',
+            guideName: 'Spr_action_types_list',
+            url: '/apps/spr_action_types/list',
+            ind: 'spr_action_types_id',
+            breadcrumb: [
+              {
+                title: 'Справочник',
+
+
+              },
+              { title: 'Типы' }
+            ]
+          },
+
+        },
+        {
+          path: '/apps/spr_action_forms/index',
+          name: 'apps-spr-action-forms-list',
+          component: '/resources/js/pages/apps/guides/index.vue',
+
+          meta: {
+            action: 'manage',
+            subject: 'all',
+            guideName: 'Spr_action_forms_list',
+            url: '/apps/spr_action_forms/list',
+            ind: 'spr_action_forms_id',
+            breadcrumb: [
+              {
+                title: 'Справочник',
+
+
+              },
+              { title: 'Форматы' }
+            ]
+          },
+
+        },
 
 
         {
