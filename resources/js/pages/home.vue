@@ -26,7 +26,7 @@ const dateCalend = ref('')
 
 const menu = ref('')
 const month = ref( ("0" + (new Date().getMonth() + 1)).slice(-2) )
-const filter = ref('')
+const filter = ref('1')
 
 
 const setSelectedDate = ref(new Date())
@@ -299,7 +299,7 @@ const globalSearch = () => {
       </VCol>
       <VCol cols="6">
         <div id="filter">
-          <VSelect v-model="filter" label="Фильтр" class="w-100" :items="[{ 'value': '1', 'title': 'Все мероприятия' },
+          <VSelect v-model="filter" label="Тип мероприятия" class="w-100" :items="[{ 'value': '1', 'title': 'Все мероприятия' },
           { 'Экскурсии': '2', 'title': 'Экскурсии' },
           { 'value': '3', 'title': 'Спектакли' },
           { 'value': '4', 'title': 'Фестивали' },

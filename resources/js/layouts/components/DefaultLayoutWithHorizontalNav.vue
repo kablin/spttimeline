@@ -3,6 +3,7 @@ import navItems from "@/navigation/horizontal";
 import { useThemeConfig } from "@core/composable/useThemeConfig";
 import { themeConfig } from "@themeConfig";
 import { VContainer } from 'vuetify/components'
+import { useConstStore } from "@/views/apps/useConstStore"
 import axios from '@axios'
 
 
@@ -15,16 +16,18 @@ import NavbarThemeSwitcher from "@/layouts/components/NavbarThemeSwitcher.vue";
 import NavSearchBar from "@/layouts/components/NavSearchBar.vue";
 import BtnMenu from "@/layouts/components/BtnMenu.vue";
 import MainMenu from "@/layouts/components/MainMenu.vue";
+import MailForm from "@/layouts/components/MailForm.vue";
+import DialogForm from "@/layouts/components/DialogForm.vue";
 import UserProfile from "@/layouts/components/UserProfile.vue";
 import { HorizontalNavLayout } from "@layouts";
 import { VNodeRenderer } from "@layouts/components/VNodeRenderer";
-  import { isUserLoggedIn } from '@/router/utils'
+import { isUserLoggedIn } from '@/router/utils'
 import { useRouter } from 'vue-router'
 
 const mainMenu = ref(false)
 const mainMenusmall = ref(false)
 const search = ref('')
-
+const constStore = useConstStore()
 
 import { ref, onMounted, onUnmounted } from 'vue'
 
@@ -32,6 +35,13 @@ axios.defaults.headers.common = {
   Authorization: `Bearer ${localStorage.accessToken}`,
 
 }
+
+
+const mailActive = ref(false)
+
+const dialogActive = ref(false)
+const dialogTitle = ref('')
+const dialogText = ref('')
 
 
 const bottom = ref(false)
@@ -86,8 +96,36 @@ const globalSearch = () => {
 
 }
 
+const openmodal = (val) => {
+  if (val==1)
+  {
+    dialogTitle.value = 'О проекте'
+    dialogText.value = constStore.aboutform
+    dialogActive.value = true
+  }
+  else if (val==2)
+  {
+    dialogTitle.value = 'О нас'
+    dialogText.value = constStore.aboutus
+    dialogActive.value = true
+  }
+  else if (val==3)
+  {
+    dialogTitle.value = 'Сотрудничество'
+    dialogText.value = constStore.construct
+    dialogActive.value = true
+  }
+  else if (val==4)
+  {
+    mailActive.value = true
+  }
+
+}
+
+
 
 watchEffect(getBreadcrumbs)
+
 
 
 
@@ -97,19 +135,21 @@ watchEffect(getBreadcrumbs)
   <HorizontalNavLayout :nav-items="isUserLoggedIn() ? navItems : null" :class="{ 'layout-small': bottom }"
     class="container ">
 
+    <DialogForm :formActive="dialogActive" @closeform="dialogActive = false" :title="dialogTitle" :text="dialogText" />
+
     <!-- 👉 navbar -->
     <template #navbar>
 
       <div class="navbar-content-container d-none d-sm-flex">
         <VMenu v-model="mainMenu" transition="slide-y-transition">
           <template #activator="{ props }">
-            <VBtn v-bind="props" :class="{ 'hidden': !bottom && (route.meta.variant == 'outer')}" icon variant="text" color="default" class="menu-button"
-              size="small">
+            <VBtn v-bind="props" :class="{ 'hidden': !bottom && (route.meta.variant == 'outer') }" icon variant="text"
+              color="default" class="menu-button" size="small">
               <VImg min-width="24" src="/images/icons/menu.svg" class="cursor-pointer " />
             </VBtn>
           </template>
-        <MainMenu  />
-      </VMenu>
+          <MainMenu  @select="openmodal"/>
+        </VMenu>
         <RouterLink :class="{ 'logo-small': bottom }" to="/" class="app-logo d-flex align-center gap-x-10 ">
           <VImg min-width="155" max-width="155" min-height="90" src="/images/logolight.svg"
             class="auth-illustration mb-2" />
@@ -139,15 +179,14 @@ watchEffect(getBreadcrumbs)
 
 
       <div class="navbar-content-container px-0 d-sm-none" id="logo-mobile">
-        <VMenu  transition="slide-y-transition">
+        <VMenu transition="slide-y-transition">
           <template #activator="{ props }">
-            <VBtn v-bind="props"  icon variant="text" color="default" class="menu-button"
-              size="small">
+            <VBtn v-bind="props" icon variant="text" color="default" class="menu-button" size="small">
               <VImg min-width="24" src="/images/icons/menu.svg" class="cursor-pointer " />
             </VBtn>
           </template>
-        <MainMenu  />
-      </VMenu>
+          <MainMenu  @select="openmodal"/>
+        </VMenu>
 
         <RouterLink to="/" class="app-logo d-flex align-center mx-auto gap-x-10 ">
           <VImg min-width="99" max-width="99" min-height="90" src="/images/logolight.svg" class="auth-illustration " />
@@ -165,7 +204,7 @@ watchEffect(getBreadcrumbs)
         </div>
 
         <template v-if="isUserLoggedIn()">
-    
+
           <UserProfile class="" />
         </template>
         <template v-else>
@@ -181,33 +220,36 @@ watchEffect(getBreadcrumbs)
 
         </div>
         <div class=" border-left">
-          <RouterLink to="#" class="colored fs-18 fw-600 d-flex mb-2 ps-3">
+          <div class="colored fs-18 fw-600 d-flex mb-2 ps-3 cursor-pointer "
+            @click="openmodal(1)">
             <p class="mt-5  mb-0"> О проекте</p>
             <VImg min-width="24px" src="/images/icons/arrow-up-right.svg" class="align-self-start ms-5" />
-          </RouterLink>
+          </div>
         </div>
-        <div>
-          <RouterLink to="#" class="colored fs-18 fw-600 mb-2 d-flex">
-            <p class="mt-5 mb-0"> О нас</p>
-            <VImg min-width="24px" src="/images/icons/arrow-up-right.svg" class="align-self-start ms-5" />
-          </RouterLink>
 
+        <div class="colored fs-18 fw-600 mb-2 d-flex cursor-pointer"
+          @click="openmodal(2)">
+          <p class="mt-5 mb-0"> О нас</p>
+          <VImg min-width="24px" src="/images/icons/arrow-up-right.svg" class="align-self-start ms-5" />
         </div>
-        <div>
-          <RouterLink to="#" class="colored fs-18 fw-600 mb-2 d-flex">
-            <p class="mt-5 mb-0">Сотрудничество</p>
-            <VImg min-width="24px" src="/images/icons/arrow-up-right.svg" class="align-self-start ms-5" />
-          </RouterLink>
 
+        <div class="colored fs-18 fw-600 mb-2 d-flex cursor-pointer"
+          @click="openmodal(3)">
+          <p class=" mt-5 mb-0">Сотрудничество</p>
+          <VImg min-width="24px" src="/images/icons/arrow-up-right.svg" class="align-self-start ms-5" />
         </div>
-        <div>
-          <RouterLink to="#" class="colored fs-18 fw-600 mb-2 d-flex">
-            <p class="mt-5 mb-0">Написать пиьмо</p>
-            <VImg min-width="24px" src="/images/icons/arrow-up-right.svg" class="align-self-start ms-5" />
-          </RouterLink>
 
+        <div class="colored fs-18 fw-600 mb-2 d-flex cursor-pointer" @click="openmodal(4)">
+          <p class="mt-5 mb-0">Написать письмо</p>
+          <VImg min-width="24px" src="/images/icons/arrow-up-right.svg" class="align-self-start ms-5" />
         </div>
+        <MailForm :mailActive_="mailActive" @closeform="mailActive = false"
+          @sended="dialogTitle = 'Сообщение отправлено'; dialogText = 'Благодарим за ваше обращение, ответим вам ближайшее время'; dialogActive = true" />
+
+
+
       </div>
+
 
       <div class="w-100  pinnots   ">
 
