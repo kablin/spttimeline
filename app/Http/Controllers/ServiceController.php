@@ -4,13 +4,74 @@ namespace App\Http\Controllers;
 
 
 use Illuminate\Http\Request;
-
+use App\Models\spr_action_formats;
+use App\Models\spr_action_types;
 
 use Illuminate\Support\Facades\DB;
 use SoapClient;
 
 class ServiceController extends Controller
 {
+
+    public function SpractionformatsAdd(Request $request)
+    {
+
+            $Useru = new spr_action_formats;
+            $Useru->spr_action_formats_name = $request->spr_action_formats_name;
+            $Useru->spr_action_formats_status = $request->spr_action_formats_status;
+            $Useru->save();
+            $data['status'] = 'Данные сохранены успешно';
+
+        return json_encode($data);
+    }
+    public function SpractiontypesAdd(Request $request)
+    {
+
+        $Useru = new spr_action_types;
+        $Useru->spr_action_types_name = $request->spr_action_types_name;
+        $Useru->spr_action_types_status = $request->spr_action_types_status;
+        $Useru->save();
+        $data['status'] = 'Данные сохранены успешно';
+
+        return json_encode($data);
+    }
+    public function updateactiontypes(Request $request)//, $id
+    {
+        $UserType = spr_action_types::find($request->input('spr_action_types_id'));
+        $UserType->spr_action_types_name = $request->input('spr_action_types_name');
+        $UserType->spr_action_types_status = $request->input('spr_action_types_status');
+        $UserType->update();
+        $data['status'] = 'Запись обновлена успешно';
+        return json_encode($data);
+    }
+    public function updateactionformats(Request $request)//, $id
+    {
+        $UserType = spr_action_formats::find($request->input('spr_action_formats_id'));
+        $UserType->spr_action_formats_name = $request->input('spr_action_formats_name');
+        $UserType->spr_action_formats_status = $request->input('spr_action_formats_status');
+        $UserType->update();
+        $data['status'] = 'Запись обновлена успешно';
+        return json_encode($data);
+    }
+
+    public function getSprActionTypesList(Request $request)
+    {
+        $data = DB::table('spr_action_types')
+            ->select('spr_action_types_name as name', 'spr_action_types_id as id')
+            ->where('spr_action_types_status','1')
+            ->orderby('spr_action_types_id')
+                       ->get();
+        return json_encode($data);
+    }
+    public function getSprActionFormatsList(Request $request)
+    {
+        $data = DB::table('spr_action_formats')
+            ->select('spr_action_formats_name as name', 'spr_action_formats_id as id')
+            ->where('spr_action_formats_status','1')
+            ->orderby('spr_action_formats_id')
+            ->get();
+        return json_encode($data);
+    }
     //
    public function myCmpS($a, $b)
     {

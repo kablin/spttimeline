@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\BtnController;
+use App\Http\Controllers\ServiceController;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -119,6 +120,10 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
     Route::get('/apps/spr_access/list', [BtnController::class, 'getSprAccessList'])->name('spr_access.list');
 
     Route::get('/apps/spr_type/list', [BtnController::class, 'getSprTypeList'])->name('spr_type.list');
+    Route::get('/apps/spr_action_type/list', [ServiceController::class, 'getSprActionTypesList']);
+    Route::get('/apps/spr_action_format/list', [ServiceController::class, 'getSprActionFormatsList']);
+
+
     Route::get('/apps/spr_sex/list', [BtnController::class, 'getSprSexList'])->name('spr_sex.list');
 
 
@@ -144,7 +149,10 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
     Route::post('/apps/usertypes/update', [UserController::class, 'UpdateUserTypes'])->name('usertypes.update');
     Route::post('/apps/usertypes/delete', [UserController::class, 'DeleteUserTypes']);
 
-
+    Route::post(' /apps/spractiontypes/update', [ServiceController::class, 'updateactiontypes']);
+    Route::post('/apps/spractiontypes/add', [ServiceController::class, 'SpractiontypesAdd']);
+    Route::post(' /apps/spractionformats/update', [ServiceController::class, 'updateactionformats']);
+    Route::post('/apps/spractionformats/add', [ServiceController::class, 'SpractionformatsAdd']);
 
     Route::post('/apps/access/update', [AccessController::class, 'updateRequest']);
     Route::get('/apps/access/Requestlist', [AccessController::class, 'getRequestList']);
