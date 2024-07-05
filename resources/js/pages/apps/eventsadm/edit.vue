@@ -222,7 +222,7 @@ function onDrop(acceptFiles, rejectReasons) {
 
 
           <VRow class="">
-            <VCol cols="12" class=" h-100">3
+            <VCol cols="12" class=" h-100">
               {{ form.fulldesk }}
               <VLabel> Анонс длинный<span class="red-color"><strong> * </strong></span></VLabel>
               <QuillEditor :rules="[requiredValidator]" content-type="html" toolbar="full"
