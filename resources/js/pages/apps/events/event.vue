@@ -1,12 +1,18 @@
 <script setup>
 import { useServiceStore } from "@/views/apps/service/serviceStore";
 import EventCard from "@/layouts/components/EventCard.vue";
-
+import DialogForm from "@/layouts/components/DialogForm.vue";
+import { useConstStore } from "@/views/apps/useConstStore"
 const serviceStore = useServiceStore();
 const searchQuery = ref("");
 
-const router = useRouter();
 
+const router = useRouter();
+const constStore = useConstStore()
+
+const dialogActive = ref(false)
+const dialogTitle = ref('')
+const dialogText = ref('')
 
 const breadCrumbs = ref([])
 
@@ -42,7 +48,7 @@ watchEffect(getBreadcrumbs)
 
 <template>
   <section class="page event-page container">
-
+    <DialogForm :formActive="dialogActive" @closeform="dialogActive = false" :title="dialogTitle" :text="dialogText" />
 
     <div class="courusel-zone">
       <div :style="{ backgroundImage: 'url(' + backgroundc + ')' }"
@@ -105,10 +111,12 @@ watchEffect(getBreadcrumbs)
                 Зарегистрироваться
               </v-btn>
 
-              <RouterLink to="#" class=" mt-5 d-flex ">
-                <p class="gray-color2 fs-16 fw-300 mx-auto"> правила посещения</p>
+              <div class=" mt-5 d-flex ">
+                <p class="gray-color2 fs-16 cursor-pointer fw-300 mx-auto"
+                  @click=" dialogTitle = 'Правила посещения'; dialogText = constStore.rules;  dialogActive = true">
+                  правила посещения</p>
 
-              </RouterLink>
+              </div>
             </div>
 
 
@@ -204,11 +212,11 @@ watchEffect(getBreadcrumbs)
         <v-btn color="#602699" block variant="flat" class=" mx-0 mt-5 w-50 fw-900 fs-18 panton-bold py-8 ">
           Зарегистрироваться
         </v-btn>
-
-        <RouterLink to="#" class=" mt-5 d-flex ">
-          <p class="gray-color2 fs-16 fw-300 mx-auto"> правила посещения</p>
-
-        </RouterLink>
+        <div class=" mt-5 d-flex ">
+          <p class="gray-color2 fs-16 fw-300 mx-auto cursor-pointer"
+            @click=" dialogTitle = 'Правила посещения'; dialogText = constStore.rules; dialogActive = true">
+            правила посещения</p>
+        </div>
       </div>
 
 
@@ -296,7 +304,7 @@ watchEffect(getBreadcrumbs)
                 <VImg max-width="22" min-width="22" src="/images/icons/arrow_red.svg" class=" ms-6 " />
               </div>
 
-              <v-btn color="#602699"  variant="flat" class=" mx-0 mt-4 w-50 fw-500 fs-15  d-sm-none">
+              <v-btn color="#602699" variant="flat" class=" mx-0 mt-4 w-50 fw-500 fs-15  d-sm-none">
                 ВИДЕО-АНОНС
               </v-btn>
 
@@ -457,5 +465,4 @@ watchEffect(getBreadcrumbs)
     margin-bottom: 40px;
   }
 }
-*/
-</style>
+*/</style>

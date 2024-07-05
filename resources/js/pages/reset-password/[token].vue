@@ -118,7 +118,7 @@ const onSubmit = () => {
                   v-model="email"
                   label="Email"
                   type="email"
-                  placeholder="fio@edu.mos.ru"
+                  placeholder="fio@mail.ru"
                   :error-messages="errors.email"
                   :rules="[requiredValidator, emailValidator]"
                 />

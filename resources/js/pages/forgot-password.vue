@@ -96,7 +96,7 @@ const onSubmit = () => {
             <VRow>
               <!-- email -->
               <VCol cols="12">
-                <VTextField v-model="email" label="Email" type="email" placeholder="fio@edu.mos.ru"
+                <VTextField v-model="email" label="Email" type="email" placeholder="fio@mail.ru"
                   :error-messages="errors.email" :messages="info.email" :rules="[requiredValidator, emailValidator]" />
               </VCol>
 

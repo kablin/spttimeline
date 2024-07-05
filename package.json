@@ -39,6 +39,7 @@
     "vue-router": "^4.1.5",
     "vue3-apexcharts": "^1.4.1",
     "vue3-carousel": "^0.3.3",
+    "vue3-dropzone": "^2.2.1",
     "vue3-perfect-scrollbar": "^1.6.0",
     "vuetify": "3.3.22",
     "webfontloader": "^1.6.28"

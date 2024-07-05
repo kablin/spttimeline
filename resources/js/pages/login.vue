@@ -199,7 +199,7 @@ const onSubmit = () => {
               <!-- email -->
               <VCol cols="12">
                 <VTextField v-model="email" label="Логин (адрес электронной почты)" type="email"
-                  placeholder="fio@edu.mos.ru" :rules="[requiredValidator, emailValidator]"
+                  placeholder="fio@mail.u" :rules="[requiredValidator, emailValidator]"
                   :error-messages="errors.email" />
               </VCol>
 

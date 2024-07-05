@@ -42,7 +42,7 @@ body {
 
 .v-application {
     --v-theme-on-background: black !important;
-    --v-medium-emphasis-opacity: 0 !important;
+ //   --v-medium-emphasis-opacity: 0 !important;
 
 }
 
@@ -336,4 +336,15 @@ a {
     {
         color:white;
     }
+}
+
+.hide-field{
+    .v-input__control{
+        display:none
+    }
+}
+
+.drag-files
+{
+    border: 2px #DBDADE dashed ;
 }

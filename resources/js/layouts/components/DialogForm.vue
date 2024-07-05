@@ -33,15 +33,13 @@ watchEffect(() => {
  <v-dialog max-width="800" v-model="formActive" >
           
               <v-card :title="props.title">
-                <v-card-text v-html="props.text" />
+                <v-card-text class="dialog-text" v-html="props.text" />
                 <v-card-actions>
                   <v-spacer></v-spacer>
                  
                   <v-btn text="Закрыть" @click="formActive = false;  emit('closeform', false);"></v-btn>
                 </v-card-actions>
               </v-card>
-           
-
           </v-dialog>
 
 </template>
@@ -50,4 +48,13 @@ watchEffect(() => {
 
 
 
-<style lang="scss"></style>
+<style lang="scss">
+.dialog-text
+{
+   li {
+   
+    padding-left:40px;
+   }
+
+}
+</style>

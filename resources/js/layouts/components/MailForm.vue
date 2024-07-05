@@ -60,7 +60,7 @@ watchEffect(() => {
                         placeholder="Контактный номер телефона" />
                     </VCol>
                     <VCol cols="12">
-                      <VTextField v-model="mailemail" label="Эл. почта" type="email" placeholder="fio@edu.mos.ru"
+                      <VTextField v-model="mailemail" label="Эл. почта" type="email" placeholder="fio@mail.ru"
                         :rules="[requiredValidator, emailValidator]" />
                     </VCol>
                     <VCol cols="12">

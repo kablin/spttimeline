@@ -1,12 +1,20 @@
 <script setup>
 import { useServiceStore } from "@/views/apps/service/serviceStore";
+import { useDropzone } from "vue3-dropzone";
+
 
 const serviceStore = useServiceStore();
 const router = useRouter();
-
+const refVForm = ref()
 const messageShow = ref(false);
 const infoMessage = ref("");
 const titleMessage = ref("");
+const form = ref({})
+
+
+
+const { getRootProps, getInputProps, ...rest } = useDropzone({ onDrop });
+
 
 import {
   alphaDashValidator,
@@ -15,15 +23,30 @@ import {
   russianValidator,
   integerValidator
 } from '@validators'
+import { VRow } from "vuetify/lib/components/index.mjs";
 
 const onSubmit = () => {
   refVForm.value?.validate().then(({ valid: isValid }) => {
     if (isValid) {
-
+      console.log(form.value)
     }
 
   })
 }
+
+const formData = new FormData()
+const files = ref([])
+
+
+function onDrop(acceptFiles, rejectReasons) {
+  console.log(acceptFiles); // saveFiles as callback
+  for (var x = 0; x < acceptFiles.length; x++) {
+    formData.append("files[]", acceptFiles[x]);
+    files.value.push(acceptFiles[x].name)
+  }
+  console.log(formData); // saveFiles as callback*/
+}
+
 
 
 </script>
@@ -45,64 +68,130 @@ const onSubmit = () => {
 
     <VForm ref="refVForm" @submit.prevent="onSubmit">
 
-      <VRow class="">
-        <VCol cols="7" class="">
+      <VRow class="mt-3">
+        <VCol cols="12" lg="7" class="">
+
+          <VRow class="">
+            <VCol cols="12" sm="6" class="d-flex gap-4">
+              <VSelect :rules="[requiredValidator]" class="" :items="['Тот', 'Этот']" v-model="form.format">
+                <template #label>
+                  Формат <span class="red-color"><strong> * </strong></span>
+                </template>
+              </VSelect>
+
+              <VSelect class="" :rules="[requiredValidator]" :items="['Профиль', 'Фас']" v-model="form.type">
+                <template #label>
+                  Тип <span class="red-color"><strong> * </strong></span>
+                </template>
+              </VSelect>
+
+            </VCol>
+            <VCol cols="12" sm="6" class="d-flex gap-4">
+              <VSelect label="Возраст" class="" :items="['18+', '6+']" v-model="form.age" />
+              <VTextField clearable class="" placeholder="от..." label="Стоимость" variant="outlined"
+                v-model="form.price" />
+            </VCol>
+          </VRow>
+
+
+          <VRow class="">
+            <VCol cols="12" md="6" class="d-flex gap-4">
+              <VTextField clearable class="" type="date" :rules="[requiredValidator]" variant="outlined"
+                v-model="form.datebegin">
+                <template #label>
+                  Дата начала <span class="red-color"><strong> * </strong></span>
+                </template>
+              </VTextField>
+
+              <VTextField clearable class="" type="time" :rules="[requiredValidator]" variant="outlined"
+                v-model="form.timebegin">
+                <template #label>
+                  Время начала <span class="red-color"><strong> * </strong></span>
+                </template>
+              </VTextField>
+
+            </VCol>
+            <VCol cols="12" md="6" class="d-flex gap-4">
+              <VTextField clearable class="" type="date" label="Дата завершения" variant="outlined"
+                v-model="form.dateend" />
+              <VTextField clearable class="" type="time" label="Время завершения" variant="outlined"
+                v-model="form.timeend" />
+
+            </VCol>
+          </VRow>
 
           <VRow class="">
             <VCol cols="12" class="d-flex gap-4">
-              <VSelect label="Формат*" :rules="[requiredValidator]" class="" :items="['Тот', 'Этот']" />
-              <VSelect label="Тип*" class="" :rules="[requiredValidator]" :items="['Профиль', 'Фас']" />
-              <VSelect label="Возраст" class="" :items="['18+', '6+']" />
-              <VTextField clearable class="" label="Стоимость" variant="outlined" />
+              <VSelect label="Адрес проведения мероприятия" class="" :items="['Москва', 'Петербург']"
+                v-model="form.address" />
+            </VCol>
+          </VRow>
+
+          <VRow class="">
+            <VCol cols="12" sm="6" class="d-flex gap-4">
+              <VTextField clearable class="" placeholder="Дом Булгакова" label="Название места проведения"
+                variant="outlined" v-model="form.place" />
+            </VCol>
+            <VCol cols="12" sm="6" class="d-flex gap-4">
+              <VTextField clearable class="" placeholder="https://..." label="Ссылка на сайт" variant="outlined"
+                v-model="form.site" />
+            </VCol>
+          </VRow>
+
+
+
+          <VRow class="">
+            <VCol cols="12" sm="6" class="d-flex gap-4">
+              <VTextField clearable class="" placeholder="https://..." label="Ссылка на билетного оператора"
+                variant="outlined" v-model="form.tickets" />
+            </VCol>
+            <VCol cols="12" sm="6" class="d-flex gap-4">
+              <VTextField clearable class="" placeholder="https://..." label="Ссылка на видео" variant="outlined"
+                v-model="form.video" />
+            </VCol>
+          </VRow>
+
+
+
+          <VRow class="">
+            <VCol cols="12" class="d-flex gap-4">
+              <VSelect label="С участием (множественный выбор)" multiple class="" :items="['Загладин', 'Иванов']"
+                v-model="form.participants" />
             </VCol>
           </VRow>
 
 
           <VRow class="">
             <VCol cols="12" class="d-flex gap-4">
-              <VTextField clearable class="" type="date" :rules="[requiredValidator]" label="Дата начала"
-                variant="outlined" />
-              <VTextField clearable class="" type="time" :rules="[requiredValidator]" label="Время начала"
-                variant="outlined" />
-              <VTextField clearable class="" type="date" label="Дата завершения" variant="outlined" />
-              <VTextField clearable class="" type="time" label="Время завершения" variant="outlined" />
+              <VSelect multiple label="Партнеры" class="" :items="['Загладин', 'Иванов', 'Петров', 'Сидоров']"
+                v-model="form.partners" />
             </VCol>
           </VRow>
 
           <VRow class="">
-            <VCol cols="12" class="d-flex gap-4">
-              <VSelect label="Адрес провеедния мероприятия" class="" :items="['Москва', 'Петербург']" />
+            <VCol cols="6" class="">
+              <VCheckbox label="Карусель" inline v-model="form.carousel" />
+            </VCol>
+
+            <VCol cols="6" class="d-flex gap-4">
+              <VTextField label="Количество участников" type="number" class="" v-model="form.userscout" />
             </VCol>
           </VRow>
 
 
+          <VRow>
+            <VCol cols="12">
+              <div v-bind="getRootProps()" class="drag-files pa-5">
+                <input v-bind="getInputProps()" />
 
-          <VRow class="">
-            <VCol cols="12" class="d-flex gap-4">
-              <VTextField clearable class="" label="Ссылка на билетного оператора" variant="outlined" />
-              <VTextField clearable class="" label="Ссылка на видео" variant="outlined" />
+                <p v-if="rest.isDragActive.value" class="text-center">Бросьте сюда ...</p>
+                <p v-else class="text-center">Перетащите сюда файлы или выберите их на устройстве</p>
+                <VBtn variant="outlined" @click="rest.open" class="d-flex mx-auto">Открыть</VBtn>
+                {{ files }}
+              </div>
+
             </VCol>
-          </VRow>
 
-
-
-          <VRow class="">
-            <VCol cols="12" class="d-flex gap-4">
-              <VSelect label="Спикер" class="" :items="['Загладин', 'Иванов']" />
-            </VCol>
-          </VRow>
-
-
-          <VRow class="">
-            <VCol cols="12" class="d-flex gap-4">
-              <VSelect multiple label="Партнеры" class="" :items="['Загладин', 'Иванов', 'Петров', 'Сидоров']" />
-            </VCol>
-          </VRow>
-
-          <VRow class="">
-            <VCol cols="12" class="d-flex gap-4">
-              <VSelect label="Количество участников" class="" :items="['Не огарничено', '1', '5', '50']" />
-            </VCol>
           </VRow>
 
 
@@ -110,55 +199,85 @@ const onSubmit = () => {
 
 
 
-        <VCol cols="5">
+        <VCol cols="12" lg="5">
 
           <VRow class="">
             <VCol cols="12" class="d-flex gap-4">
-              <VTextField clearable class="" :rules="[requiredValidator]" label="Название мероприятия*" />
-
+              <VTextField clearable class="" :rules="[requiredValidator]" v-model="form.name">
+                <template #label>
+                  Название мероприятия <span class="red-color"><strong> * </strong></span>
+                </template>
+              </VTextField>
             </VCol>
           </VRow>
 
           <VRow class="">
-            <VCol cols="12" class="htmledit" >
-              <VLabel> Анонс короткий*</VLabel>
-              <QuillEditor style="max-height: 180px;" :rules="[requiredValidator]"  content-type="html" toolbar="full" label="Название мероприятия*" />
-            </VCol>
-          </VRow>
-
-
-          <VRow class="">
-            <VCol cols="12" class="htmledit" >
-              <VLabel> Анонс длинный*</VLabel>
-              <QuillEditor style="max-height: 180px;" :rules="[requiredValidator]"  content-type="html" toolbar="full" label="Название мероприятия*" />
+            <VCol cols="12" class=" h-100">
+              <VLabel> Анонс короткий<span class="red-color"><strong> * </strong></span></VLabel>
+              <QuillEditor :rules="[requiredValidator]" content-type="html" toolbar="full"
+                v-model:content="form.shortdesc" />
+              <VTextField class="hide-field" :rules="[requiredValidator]" v-model="form.shortdesc" />
             </VCol>
           </VRow>
 
 
           <VRow class="">
+            <VCol cols="12" class=" h-100">3
+              {{ form.fulldesk }}
+              <VLabel> Анонс длинный<span class="red-color"><strong> * </strong></span></VLabel>
+              <QuillEditor :rules="[requiredValidator]" content-type="html" toolbar="full"
+                v-model:content="form.fulldesk" />
+              <VTextField class="hide-field" :rules="[requiredValidator]" v-model="form.fulldesk" />
+            </VCol>
+          </VRow>
+
+
+          <!--VRow class="">
             <VCol cols="12" class="">
-              <VCheckbox label="Рассылка приглашений"  inline />
+              <VCheckbox label="Рассылка приглашений" inline />
             </VCol>
-          </VRow>
+          </VRow-->
 
 
-          <VRow class="mb-5">
-            <VCol cols="12" class="">
-              <VBtn   variant="outlined" class="me-4">
-                К списку мероприятий
-              </VBtn>
 
-              <VBtn type="submit" color="success">
-                Отправить заявку
-              </VBtn>
-
-            </VCol>
-          </VRow>
 
 
         </VCol>
 
       </VRow>
+
+
+      <VRow class="mb-5 ">
+        <VCol cols="12" md="6" class="d-flex">
+          <span class="red-color"><strong> * Поля обязательные для заполнения </strong></span>
+
+        </VCol>
+        <VCol cols="12" md="6" class="d-flex">
+
+          <VRow>
+            <VCol cols="12" sm="4">
+              <VBtn variant="outlined" block class="mx-auto">
+                К списку мероприятий
+              </VBtn>
+            </VCol>
+            <VCol cols="12" sm="4">
+              <VBtn type="submit" block color="success" class="mx-auto">
+                Предпросмотр
+              </VBtn>
+            </VCol>
+            <VCol cols="12" sm="4">
+              <VBtn type="submit" block color="success" class="mx-auto">
+                Сохранить
+              </VBtn>
+            </VCol>
+          </VRow>
+        </VCol>
+
+      </VRow>
+
+
+
+
     </VForm>
   </section>
 </template>
@@ -173,11 +292,11 @@ const onSubmit = () => {
     text-transform: capitalize;
   }
 
-  .htmledit
-  {
-     min-height: 310px;
+  .htmledit {
+    min-height: 310px;
 
   }
+
   .user-list-name:not(:hover) {
     color: rgba(var(--v-theme-on-background), var(--v-high-emphasis-opacity));
   }
