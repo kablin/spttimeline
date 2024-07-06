@@ -75,8 +75,8 @@ watchEffect(() => {
                 </v-card-text>
                 <v-card-actions>
                   <v-spacer></v-spacer>
-                  <VBtn type="submit"> Отправить </VBtn>
-                  <v-btn text="Закрыть" @click="mailActive = false;  emit('closeform', false);"></v-btn>
+                  <VBtn type="submit" variant="flat" color="#602699" rounded="0"> Отправить </VBtn>
+                  <v-btn text="Закрыть" variant="flat" color="#602699" rounded="0" @click="mailActive = false;  emit('closeform', false);"></v-btn>
                 </v-card-actions>
               </v-card>
             </VForm>

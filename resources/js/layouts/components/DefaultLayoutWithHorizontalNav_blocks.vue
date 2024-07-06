@@ -135,11 +135,16 @@ watchEffect(getBreadcrumbs)
         <div class="d-flex">
           <div>
             <div class="ms-10 d-flex flex-column gap-5">
+              <a href="https://t.me/bright_people_agency" target="_blank">
               <VImg max-width="22" min-width="22" min-height="22" src="/images/icons/telegramm.svg" class=" " />
-
+              </a>
               <VImg max-width="22" src="/images/icons/watsup.svg" class=" " />
+              <a href="https://www.youtube.com/channel/UCnJPK_HUOXWQjQjsLx4_6XA" target="_blank">
               <VImg max-width="22" src="/images/icons/youtube.svg" class=" " />
+              </a>
+              <a href="https://vk.com/bright_people_agency" target="_blank">
               <VImg max-width="22" src="/images/icons/vk.svg" class=" " />
+              </a>
             </div>
           </div>
           <div class="d-flex flex-column  ms-5  align-center">

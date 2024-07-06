@@ -211,6 +211,14 @@ function onDrop(acceptFiles, rejectReasons) {
             </VCol>
           </VRow>
 
+
+          <VRow class="">
+            <VCol cols="12" class="d-flex gap-4">
+              <VTextarea clearable class="" v-model="form.subline" label="Подстрочник"/>
+            </VCol>
+          </VRow>
+
+
           <VRow class="">
             <VCol cols="12" class=" h-100">
               <VLabel> Анонс короткий<span class="red-color"><strong> * </strong></span></VLabel>

@@ -239,7 +239,7 @@ const onSubmit = () => {
 
 
     <v-footer class="d-flex align-end">
-      &copy; &nbsp; || 2019-
+      &copy; &nbsp; Яркие люди /
       {{ new Date().getFullYear() }}
 
     </v-footer>

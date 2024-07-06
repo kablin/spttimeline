@@ -1,6 +1,6 @@
 -- Adminer 4.8.1 PostgreSQL 15.3 dump
 
-\connect "spt";
+
 
 DROP TABLE IF EXISTS "failed_jobs";
 DROP SEQUENCE IF EXISTS failed_jobs_id_seq;

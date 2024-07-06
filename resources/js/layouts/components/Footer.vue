@@ -12,11 +12,19 @@ import { isUserLoggedIn } from '@/router/utils'
 
       </div>
       <div class="d-flex justify-space-between mt-4">
+        <a href="https://t.me/bright_people_agency" target="_blank">
         <VImg max-width="22" min-width="22" min-height="22" src="/images/icons/telegrammw.svg" class=" " />
+        </a>
+        <a href="https://ru.pinterest.com/Bright_people_agency/" target="_blank">
         <VImg max-width="22" src="/images/icons/hzw.svg" class=" " />
+        </a>
         <VImg max-width="22" src="/images/icons/watsupw.svg" class=" " />
+        <a href="https://www.youtube.com/channel/UCnJPK_HUOXWQjQjsLx4_6XA" target="_blank">
         <VImg max-width="22" src="/images/icons/youtubew.svg" class=" " />
+        </a>
+        <a href="https://vk.com/bright_people_agency" target="_blank">
         <VImg max-width="22" src="/images/icons/vkw.svg" class=" " />
+        </a>
       </div>
       <p class="color-white fs-15  mt-5">© 2023-{{ new Date().getFullYear() }} Bright People<br>Агентство "Яркие люди"</p>
 
@@ -37,15 +45,21 @@ import { isUserLoggedIn } from '@/router/utils'
   </div>
 
 
-  <div class="d-sm-none py-8" :class="isUserLoggedIn() ? 'd-none' : 'd-flex '">
+  <div class="d-sm-none py-8 d-flex" v-if="!isUserLoggedIn() ">
 
     <div class="d-flex">
       <div>
         <div class="ms-10 d-flex flex-column gap-8 me-3">
+          <a href="https://t.me/bright_people_agency" target="_blank">
           <VImg max-width="22" min-width="22" min-height="22" src="/images/icons/telegrammw.svg" class=" " />
+          </a>
           <VImg max-width="22" src="/images/icons/watsupw.svg" class=" " />
+          <a href="https://www.youtube.com/channel/UCnJPK_HUOXWQjQjsLx4_6XA" target="_blank">
           <VImg max-width="22" src="/images/icons/youtubew.svg" class=" " />
+          </a>
+          <a href="https://vk.com/bright_people_agency" target="_blank">          
           <VImg max-width="22" src="/images/icons/vkw.svg" class=" " />
+          </a>
         </div>
       </div>
       <div class="d-flex flex-column  ms-5  align-center">
@@ -67,7 +81,7 @@ import { isUserLoggedIn } from '@/router/utils'
   </div>
 
 
-  <div class="d-sm-none  py-5 align-center justify-space-around d-flex" style="background-color:white" :v-if="isUserLoggedIn()">
+  <div v-if="isUserLoggedIn()" class="d-sm-none  py-5 align-center justify-space-around d-flex" style="background-color:white" :v-if="isUserLoggedIn()">
 
     <RouterLink to="/">
       <VImg min-width="24" src="/images/icons/home.svg" class="cursor-pointer " />

@@ -37,7 +37,7 @@ watchEffect(() => {
                 <v-card-actions>
                   <v-spacer></v-spacer>
                  
-                  <v-btn text="Закрыть" @click="formActive = false;  emit('closeform', false);"></v-btn>
+                  <v-btn text="Закрыть" variant="flat" color="#602699" rounded="0"  @click="formActive = false;   emit('closeform', false);"></v-btn>
                 </v-card-actions>
               </v-card>
           </v-dialog>

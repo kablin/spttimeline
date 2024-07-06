@@ -24,7 +24,7 @@ const authThemeMask = useGenerateImageVariant(miscMaskLight, miscMaskDark)
 
 
     <v-footer class="d-flex align-end justify-start w-100">
-      &copy; &nbsp; || 2019-
+      &copy; &nbsp; Яркие люди /
       {{ new Date().getFullYear() }}
 
     </v-footer>

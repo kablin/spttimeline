@@ -114,7 +114,7 @@ const globalSearch = () => {
     <div class=" d-flex align-center justify-space-between">
       <!-- 👉 Footer: left content -->
       <span class="d-flex align-center">
-        &copy; &nbsp; || 2019-
+        &copy; &nbsp; || Яркие люди /
         {{ new Date().getFullYear() }}
 
       </span>

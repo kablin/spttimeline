@@ -44,11 +44,6 @@ import axios from '@axios'
 
       </VCard>
     </VCol>
-    <!--v-footer class="d-flex align-end">
-      &copy; &nbsp; || 2019-
-      {{ new Date().getFullYear() }}
-
-    </v-footer-->
 
   </VRow>
 </template>
