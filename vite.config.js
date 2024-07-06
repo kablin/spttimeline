@@ -260,6 +260,27 @@ export default defineConfig({
         },
 
 
+        {
+          path: '/apps/eventslistadm',
+          name: 'eventslistadm',
+          component: '/resources/js/pages/apps/eventsadm/eventslistadm.vue',
+
+          meta: {
+            action: 'manage',
+            subject: 'all',
+
+            breadcrumb: [
+              {
+                title: 'Мероприятия',
+
+
+              },
+              { title: 'Редактировать мероприятие' }
+            ]
+          },
+
+        },
+
 
 
 

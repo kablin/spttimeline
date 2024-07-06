@@ -87,7 +87,7 @@ function onDrop(acceptFiles, rejectReasons) {
 
             </VCol>
             <VCol cols="12" sm="6" class="d-flex gap-4">
-              <VSelect label="Возраст" class="" :items="['18+', '6+']" v-model="form.age" />
+              <VSelect label="Возраст" class="" :items="['0+','6+' ,'12+','16+','18+']" v-model="form.age" />
               <VTextField clearable class="" placeholder="от..." label="Стоимость" variant="outlined"
                 v-model="form.price" />
             </VCol>

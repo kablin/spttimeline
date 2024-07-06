@@ -31,7 +31,7 @@ const router = useRouter()
   </VMenu>
 
 
-  <RouterLink :to="{ name: 'editevent', params: { event: '1' } }">
+  <RouterLink :to="{ name: 'eventslistadm', }">
     <VImg min-width="24" src="/images/icons/calendar.svg" class="cursor-pointer " />
   </RouterLink>
 </template>

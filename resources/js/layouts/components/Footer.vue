@@ -81,7 +81,10 @@ import { isUserLoggedIn } from '@/router/utils'
   </div>
 
 
-  <div v-if="isUserLoggedIn()" class="d-sm-none  py-5 align-center justify-space-around d-flex" style="background-color:white" :v-if="isUserLoggedIn()">
+
+
+  <div  v-if="isUserLoggedIn()" class='d-sm-none w-100' style="position: fixed; bottom:0px ">
+  <div v-if="isUserLoggedIn()" class="d-sm-none page-footer   py-5 align-center justify-space-around d-flex" style="  background-color:white; " :v-if="isUserLoggedIn()">
 
     <RouterLink to="/">
       <VImg min-width="24" src="/images/icons/home.svg" class="cursor-pointer " />
@@ -116,11 +119,10 @@ import { isUserLoggedIn } from '@/router/utils'
     </VMenu>
 
 
-    <RouterLink :to="{ name: 'editevent', params: { event: '1' } }">
+    <RouterLink :to="{ name: 'eventslistadm',  }">
       <VImg min-width="24" src="/images/icons/calendar.svg" class="cursor-pointer " />
     </RouterLink>
 
-
-
+  </div>
   </div>
 </template>
