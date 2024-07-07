@@ -6,6 +6,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\spr_action_formats;
 use App\Models\spr_action_types;
+use App\Models\spr_ages;
 
 use Illuminate\Support\Facades\DB;
 use SoapClient;
@@ -39,6 +40,18 @@ class ServiceController extends Controller
 
         return json_encode($data);
     }
+    public function SpragesAdd(Request $request)
+    {
+
+        $Useru = new spr_ages;
+        if(!$request->spr_ages_status) $st=2; else  $st=$request->spr_ages_status;
+        $Useru->spr_ages_name = $request->spr_ages_name;
+        $Useru->spr_ages_status = $st;
+        $Useru->save();
+        $data['status'] = 'Данные сохранены успешно';
+
+        return json_encode($data);
+    }
     public function updateactiontypes(Request $request)//, $id
     {
         $UserType = spr_action_types::find($request->input('spr_action_types_id'));
@@ -58,6 +71,15 @@ class ServiceController extends Controller
         return json_encode($data);
     }
 
+    public function updateages(Request $request)//, $id
+    {
+        $UserType = spr_ages::find($request->input('spr_ages_id'));
+        $UserType->spr_ages_name = $request->input('spr_ages_name');
+        $UserType->spr_ages_status = $request->input('spr_ages_status');
+        $UserType->update();
+        $data['status'] = 'Запись обновлена успешно';
+        return json_encode($data);
+    }
     public function getSprActionTypesListAdm(Request $request)
     {
         $currentPage = $request->get('currentPage');
@@ -74,6 +96,24 @@ class ServiceController extends Controller
             ->select('spr_action_types_id as id','spr_action_types_name as name')
             ->where('spr_action_types_status','1')
             ->get();
+        return json_encode($data);
+    }
+    public function getSprAgesListAdm(Request $request)
+    {
+        $currentPage = $request->get('currentPage');
+        $perPage = $request->get('perPage');
+        $data = DB::table('spr_ages')
+            ->select('spr_ages_name', 'spr_ages_id','spr_ages_status','spt_spr_status_name as spr_ages_status_txt')
+            ->leftJoin('spt_spr_status', 'spr_ages.spr_ages_status', '=', 'spt_spr_status.spt_spr_status_id')
+            ->orderby('spr_ages_id')->paginate($perPage,['*'],null,$currentPage);
+
+        return json_encode($data);
+    }
+    public function getSprAgesList(Request $request)
+    {     $data = DB::table('spr_ages')
+        ->select('spr_ages_id as id','spr_ages_name as name')
+        ->where('spr_ages_status','1')
+        ->get();
         return json_encode($data);
     }
     public function getSprActionFormatsListAdm(Request $request)

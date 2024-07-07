@@ -19,6 +19,10 @@ export const useServiceStore = defineStore('serviceStore', {
       const x = await axios.get('/apps/spr_action_types/list')
       return x
     },
+    async getAgesList() {
+      const x = await axios.get('/apps/spr_ages/list')
+      return x
+    },
 
   },
 })

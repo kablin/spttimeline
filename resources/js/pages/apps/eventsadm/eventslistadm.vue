@@ -49,6 +49,11 @@ const fetchGuides = () => {
   }).catch(error => {
     console.error(error)
   })
+  serviceStore.getAgesList({}).then(response => {
+    guidesList.value['ages'] = response.data
+  }).catch(error => {
+    console.error(error)
+  })
 }
 fetchGuides()
 function onDrop(acceptFiles, rejectReasons) {
@@ -100,7 +105,7 @@ function onDrop(acceptFiles, rejectReasons) {
 
             </VCol>
             <VCol cols="12" sm="6" class="d-flex gap-4">
-              <VSelect label="Возраст" class="" :items="['0+','6+' ,'12+','16+','18+']" v-model="form.age" />
+              <VSelect label="Возраст" class="" :items="guidesList['ages']" v-model="form.age"  item-value="id" item-title="name"  />
               <VTextField clearable class="" placeholder="от..." label="Стоимость" variant="outlined"
                 v-model="form.price" />
             </VCol>

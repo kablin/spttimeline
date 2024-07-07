@@ -123,7 +123,29 @@ export default defineConfig({
 
         },
 
+//Spr_ages_list
+        {
+          path: '/apps/sprages/index',
+          name: 'apps-spr-ages-list',
+          component: '/resources/js/pages/apps/guides/index.vue',
 
+          meta: {
+            action: 'manage',
+            subject: 'all',
+            guideName: 'Spr_ages_list',
+            url: '/apps/spr_ages_adm/list',
+            ind: 'spr_ages_id',
+            breadcrumb: [
+              {
+                title: 'Справочник',
+
+
+              },
+              { title: 'Возраста' }
+            ]
+          },
+
+        },
         {
           path: '/apps/spractiontypes/index',
           name: 'apps-spr-action-types-list',

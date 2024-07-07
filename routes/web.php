@@ -123,6 +123,8 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
 
     Route::get('/apps/spr_action_types/list', [ServiceController::class, 'getSprActionTypesList']);
     Route::get('/apps/spr_action_formats/list', [ServiceController::class, 'getSprActionFormatsList']);
+    Route::get('/apps/spr_ages/list', [ServiceController::class, 'getSprAgesList']);
+    Route::get('/apps/spr_ages_adm/list', [ServiceController::class, 'getSprAgesListAdm']);
     Route::get('/apps/spr_action_types_adm/list', [ServiceController::class, 'getSprActionTypesListAdm']);
     Route::get('/apps/spr_action_formats_adm/list', [ServiceController::class, 'getSprActionFormatsListAdm']);
 
@@ -155,6 +157,8 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
 
     Route::post('/apps/spractiontypes/update', [ServiceController::class, 'updateactiontypes']);
     Route::post('/apps/spractiontypes/add', [ServiceController::class, 'SpractiontypesAdd']);
+    Route::post('/apps/sprages/add', [ServiceController::class, 'SpragesAdd']);
+    Route::post('/apps/sprages/update', [ServiceController::class, 'updateages']);
     Route::post('/apps/spractionformats/update', [ServiceController::class, 'updateactionformats']);
     Route::post('/apps/spractionformats/add', [ServiceController::class, 'SpractionformatsAdd']);
 
