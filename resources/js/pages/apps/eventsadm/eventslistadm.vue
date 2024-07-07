@@ -9,6 +9,7 @@ const refVForm = ref()
 const messageShow = ref(false);
 const infoMessage = ref("");
 const titleMessage = ref("");
+const guidesList = ref({})
 const form = ref({})
 
 
@@ -37,7 +38,19 @@ const onSubmit = () => {
 const formData = new FormData()
 const files = ref([])
 
-
+const fetchGuides = () => {
+  serviceStore.getFormatsList({}).then(response => {
+    guidesList.value['formats'] = response.data
+  }).catch(error => {
+    console.error(error)
+  })
+  serviceStore.getTypesList({}).then(response => {
+    guidesList.value['types'] = response.data
+  }).catch(error => {
+    console.error(error)
+  })
+}
+fetchGuides()
 function onDrop(acceptFiles, rejectReasons) {
   console.log(acceptFiles); // saveFiles as callback
   for (var x = 0; x < acceptFiles.length; x++) {
@@ -73,13 +86,13 @@ function onDrop(acceptFiles, rejectReasons) {
 
           <VRow class="">
             <VCol cols="12" sm="6" class="d-flex gap-4">
-              <VSelect :rules="[requiredValidator]" class="" :items="['Тот', 'Этот']" v-model="form.format">
+              <VSelect   :rules="[requiredValidator]" class="" v-model="form.format" :items="guidesList['formats']" item-value="id" item-title="name" >
                 <template #label>
                   Формат <span class="red-color"><strong> * </strong></span>
                 </template>
               </VSelect>
 
-              <VSelect class="" :rules="[requiredValidator]" :items="['Профиль', 'Фас']" v-model="form.type">
+              <VSelect class="" :rules="[requiredValidator]" :items="guidesList['types']" v-model="form.type" item-value="id" item-title="name" >
                 <template #label>
                   Тип <span class="red-color"><strong> * </strong></span>
                 </template>

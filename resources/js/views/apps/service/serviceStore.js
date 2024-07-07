@@ -11,7 +11,14 @@ export const useServiceStore = defineStore('serviceStore', {
       return x
     },
 */
-
+    async getFormatsList() {
+      const x = await axios.get('/apps/spr_action_formats/list')
+      return x
+    },
+    async getTypesList() {
+      const x = await axios.get('/apps/spr_action_types/list')
+      return x
+    },
 
   },
 })

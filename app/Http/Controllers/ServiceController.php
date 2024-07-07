@@ -71,7 +71,7 @@ class ServiceController extends Controller
     }
     public function getSprActionTypesList(Request $request)
     {     $data = DB::table('spr_action_types')
-            ->select('spr_action_types_name as name', 'spr_action_types_id as id')
+            ->select('spr_action_types_id as id','spr_action_types_name as name')
             ->where('spr_action_types_status','1')
             ->get();
         return json_encode($data);
@@ -90,8 +90,8 @@ class ServiceController extends Controller
     public function getSprActionFormatsList(Request $request)
     {
         $data = DB::table('spr_action_formats')
-            //->select('spr_action_formats_name as name', 'spr_action_formats_id as id')
-            ->select('spr_action_formats_name', 'spr_action_formats_id')
+            ->select( 'spr_action_formats_id as id','spr_action_formats_name as name')
+            //->select('spr_action_formats_name', 'spr_action_formats_id')
             ->where('spr_action_formats_status','1')
             ->orderby('spr_action_formats_id')
             ->get();
