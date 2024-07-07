@@ -29,11 +29,17 @@ import { VRow } from "vuetify/lib/components/index.mjs";
 const onSubmit = () => {
   refVForm.value?.validate().then(({ valid: isValid }) => {
     if (isValid) {
+      serviceStore.storeEvent(form.value).then(
+      ).catch(error => {
+        console.error(error)
+      })
       console.log(form.value)
     }
 
   })
 }
+
+
 
 const formData = new FormData()
 const files = ref([])

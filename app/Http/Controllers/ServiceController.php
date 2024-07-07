@@ -52,6 +52,20 @@ class ServiceController extends Controller
 
         return json_encode($data);
     }
+
+
+    public function storeEvent(Request $request)
+    {
+/*
+        $Useru = new spr_ages;
+        if(!$request->spr_ages_status) $st=2; else  $st=$request->spr_ages_status;
+        $Useru->spr_ages_name = $request->spr_ages_name;
+        $Useru->spr_ages_status = $st;
+        $Useru->save();*/
+        $data['status'] = 'Данные сохранены успешно';
+        $data['data'] =  $request;
+        return json_encode($data);
+    }
     public function updateactiontypes(Request $request)//, $id
     {
         $UserType = spr_action_types::find($request->input('spr_action_types_id'));
