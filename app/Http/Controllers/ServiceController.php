@@ -17,8 +17,11 @@ class ServiceController extends Controller
     {
 
             $Useru = new spr_action_formats;
+        if(!$request->spr_action_formats_status) $st=2; else $st=$request->spr_action_formats_status;
+        //if($request->spr_action_formats_status) $st=$request->spr_action_formats_status;
             $Useru->spr_action_formats_name = $request->spr_action_formats_name;
-            $Useru->spr_action_formats_status = $request->spr_action_formats_status;
+            //$Useru->spr_action_formats_status = $request->spr_action_formats_status;
+        $Useru->spr_action_types_status = $st;
             $Useru->save();
             $data['status'] = 'Данные сохранены успешно';
 
@@ -28,8 +31,9 @@ class ServiceController extends Controller
     {
 
         $Useru = new spr_action_types;
+        if(!$request->spr_action_types_status) $st=2; else  $st=$request->spr_action_types_status;
         $Useru->spr_action_types_name = $request->spr_action_types_name;
-        $Useru->spr_action_types_status = $request->spr_action_types_status;
+        $Useru->spr_action_types_status = $st;
         $Useru->save();
         $data['status'] = 'Данные сохранены успешно';
 
@@ -54,19 +58,40 @@ class ServiceController extends Controller
         return json_encode($data);
     }
 
-    public function getSprActionTypesList(Request $request)
+    public function getSprActionTypesListAdm(Request $request)
     {
+        $currentPage = $request->get('currentPage');
+        $perPage = $request->get('perPage');
         $data = DB::table('spr_action_types')
+            ->select('spr_action_types_name', 'spr_action_types_id','spr_action_types_status','spt_spr_status_name as spr_action_types_status_txt')
+            ->leftJoin('spt_spr_status', 'spr_action_types.spr_action_types_status', '=', 'spt_spr_status.spt_spr_status_id')
+            ->orderby('spr_action_types_id')->paginate($perPage,['*'],null,$currentPage);
+                       //->get();
+        return json_encode($data);
+    }
+    public function getSprActionTypesList(Request $request)
+    {     $data = DB::table('spr_action_types')
             ->select('spr_action_types_name as name', 'spr_action_types_id as id')
             ->where('spr_action_types_status','1')
-            ->orderby('spr_action_types_id')
-                       ->get();
+            ->get();
+        return json_encode($data);
+    }
+    public function getSprActionFormatsListAdm(Request $request)
+    {
+        $currentPage = $request->get('currentPage');
+        $perPage = $request->get('perPage');
+        $data = DB::table('spr_action_formats')
+            ->select('spr_action_formats_name', 'spr_action_formats_id','spr_action_formats_status','spt_spr_status_name as spr_action_formats_status_txt')
+            ->leftJoin('spt_spr_status', 'spr_action_formats.spr_action_formats_status', '=', 'spt_spr_status.spt_spr_status_id')
+            ->orderby('spr_action_formats_id')->paginate($perPage,['*'],null,$currentPage);
+        //->get();
         return json_encode($data);
     }
     public function getSprActionFormatsList(Request $request)
     {
         $data = DB::table('spr_action_formats')
-            ->select('spr_action_formats_name as name', 'spr_action_formats_id as id')
+            //->select('spr_action_formats_name as name', 'spr_action_formats_id as id')
+            ->select('spr_action_formats_name', 'spr_action_formats_id')
             ->where('spr_action_formats_status','1')
             ->orderby('spr_action_formats_id')
             ->get();

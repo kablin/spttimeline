@@ -125,7 +125,7 @@ export default defineConfig({
 
 
         {
-          path: '/apps/spr_action_types/index',
+          path: '/apps/spractiontypes/index',
           name: 'apps-spr-action-types-list',
           component: '/resources/js/pages/apps/guides/index.vue',
 
@@ -133,7 +133,7 @@ export default defineConfig({
             action: 'manage',
             subject: 'all',
             guideName: 'Spr_action_types_list',
-            url: '/apps/spr_action_types/list',
+            url: '/apps/spr_action_types_adm/list',
             ind: 'spr_action_types_id',
             breadcrumb: [
               {
@@ -147,16 +147,16 @@ export default defineConfig({
 
         },
         {
-          path: '/apps/spr_action_forms/index',
+          path: '/apps/spractionforms/index',
           name: 'apps-spr-action-forms-list',
           component: '/resources/js/pages/apps/guides/index.vue',
 
           meta: {
             action: 'manage',
             subject: 'all',
-            guideName: 'Spr_action_forms_list',
-            url: '/apps/spr_action_forms/list',
-            ind: 'spr_action_forms_id',
+            guideName: 'Spr_action_formats_list',
+            url: '/apps/spr_action_formats_adm/list',
+            ind: 'spr_action_formats_id',
             breadcrumb: [
               {
                 title: 'Справочник',

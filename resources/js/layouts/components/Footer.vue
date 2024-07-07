@@ -111,6 +111,16 @@ import { isUserLoggedIn } from '@/router/utils'
           </RouterLink>
         </v-list-item>
         <v-list-item>
+          <RouterLink :to="{ name: 'apps-spr-action-types-list' }">
+            Типы мероприятий
+          </RouterLink>
+        </v-list-item>
+        <v-list-item>
+          <RouterLink :to="{ name: 'apps-spr-action-forms-list' }">
+            Форматы мероприятий
+          </RouterLink>
+        </v-list-item>
+        <v-list-item>
           <RouterLink :to="{ name: 'apps-service-functions' }">
             Сервисные функции
           </RouterLink>
