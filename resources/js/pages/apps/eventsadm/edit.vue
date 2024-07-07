@@ -1,6 +1,9 @@
 <script setup>
 import { useServiceStore } from "@/views/apps/service/serviceStore";
 import { useDropzone } from "vue3-dropzone";
+import { Cropper } from 'vue-advanced-cropper'
+import 'vue-advanced-cropper/dist/style.css';
+
 
 
 const serviceStore = useServiceStore();
@@ -11,9 +14,11 @@ const infoMessage = ref("");
 const titleMessage = ref("");
 const form = ref({})
 
+const cropp = ref(null);
 
+const img = ref('/images/data/carousel.jpg')
 
-const { getRootProps, getInputProps, ...rest } = useDropzone({ onDrop });
+const { getRootProps, getInputProps, ...rest } = useDropzone({ onDrop ,accept:'image/jpeg, image/png',});
 
 
 import {
@@ -37,16 +42,90 @@ const onSubmit = () => {
 const formData = new FormData()
 const files = ref([])
 
+function getBase64(file) {
+   var reader = new FileReader();
+   reader.readAsDataURL(file);
+   reader.onload = function () {
+    // console.log(reader.result);
+   };
+   reader.onerror = function (error) {
+     console.log('Error: ', error);
+   };
+}
 
 function onDrop(acceptFiles, rejectReasons) {
-  console.log(acceptFiles); // saveFiles as callback
+ // console.log(acceptFiles); // saveFiles as callback
   for (var x = 0; x < acceptFiles.length; x++) {
     formData.append("files[]", acceptFiles[x]);
+
+    console.log(acceptFiles[x])
+
+    const blob = URL.createObjectURL(acceptFiles[x]);
+    const reader = new FileReader();
+    reader.onload = (e) => {
+					
+      img.value = blob
+//						type: getMimeType(e.target.result, files[0].type),
+					
+				};
+				// Start the reader job - read file as a data url (base64 format)
+				reader.readAsArrayBuffer(acceptFiles[x]);
+
     files.value.push(acceptFiles[x].name)
   }
   console.log(formData); // saveFiles as callback*/
+
+ 
+
+
 }
 
+function readFile(event) {
+  
+  console.log(event.target.result);
+  img.value=event.target.result
+}
+
+const change = ({coordinates, canvas}) => {
+ /*// console.log( canvas)
+ canvas.toBlob(function(blob) {
+   formData.append('files[]', blob, 'filename.png');
+
+  files.value.push('filename.png')
+  //console.log(formData)
+  for (var pair of formData.entries())
+    {
+      var reader = new FileReader();
+  reader.addEventListener('load', readFile);
+  reader.readAsText(pair[1]);
+    //console.log(pair[1].toBlob())
+    }
+
+
+});
+**/
+
+}
+
+
+
+
+const crop = () => {
+  const { coordinates, canvas, } = cropp.value.getResult();
+
+  img.value = canvas.toDataURL();
+
+ /* canvas.toBlob(function(blob) {
+   formData('files[]', blob, 'filename.png');
+
+ // files.value.push('filename.png')
+ //console.log(formData)
+    });*/
+
+
+		
+
+}
 
 
 </script>
@@ -186,13 +265,36 @@ function onDrop(acceptFiles, rejectReasons) {
 
                 <p v-if="rest.isDragActive.value" class="text-center">Бросьте сюда ...</p>
                 <p v-else class="text-center">Перетащите сюда файлы или выберите их на устройстве</p>
-                <VBtn variant="outlined" @click="rest.open" class="d-flex mx-auto">Открыть</VBtn>
+                <VBtn @click="rest.open" variant="flat" color="#602699" rounded="0"  class="d-flex mx-auto">Открыть</VBtn>
                 {{ files }}
               </div>
 
             </VCol>
 
           </VRow>
+
+
+          <VRow>
+            <VCol cols="12" class="d-flex flex-column">
+              <div>
+              <cropper ref="cropp"
+                     class="h-100"
+                      :src="img"
+                         :stencil-props="{
+                            aspectRatio: 500/147
+                           }"
+                  @change="change"
+  ></cropper>
+              </div>
+
+  <VBtn  variant="flat" color="#602699" rounded="0" class="mx-auto mt-5 " @click="crop">
+    Обрезать
+  </VBtn>
+            </VCol>
+
+          </VRow>
+
+
 
 
         </VCol>

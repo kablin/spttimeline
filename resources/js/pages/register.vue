@@ -16,6 +16,7 @@ import CryptoJS from 'crypto-js';
 import {
   alphaDashValidator,
   emailValidator,
+  confirmedValidator,
   requiredValidator,
   russianValidator,
   integerValidator
@@ -26,11 +27,12 @@ const username = ref('')
 
 const email = ref('')
 const password = ref('')
+const password_ = ref('')
 
 const phone = ref('')
 const privacyPolicies = ref(false)
 const mailSending = ref(false)
-const eventsMeet = ref(false)
+
 const loading = ref(false)
 const search = ref()
 const messageShow = ref(false);
@@ -59,6 +61,7 @@ const register = () => {
     email: email.value.toLowerCase(),
     name: username.value,
     password: password.value,
+    password_: password_.value,
 
 
     spt_access_agreement: privacyPolicies.value ? 1 : 0,
@@ -224,16 +227,25 @@ const onSubmit = () => {
 
               <!-- password -->
               <VCol cols="6">
-                <VTextField v-model="password" :rules="[requiredValidator]" label="Password"
+                <VTextField v-model="password" :rules="[requiredValidator]" label="Пароль"
                   :type="isPasswordVisible ? 'text' : 'password'"
                   :append-inner-icon="isPasswordVisible ? 'tabler-eye-off' : 'tabler-eye'"
                   @click:append-inner="isPasswordVisible = !isPasswordVisible" />
               </VCol>
+
+              <VCol cols="6">
+                <VTextField v-model="password_" :rules="[requiredValidator,confirmedValidator(password_, password)]" label="Повторить пароль"
+                  :type="isPasswordVisible ? 'text' : 'password'"
+                  :append-inner-icon="isPasswordVisible ? 'tabler-eye-off' : 'tabler-eye'"
+                  @click:append-inner="isPasswordVisible = !isPasswordVisible" />
+              </VCol>
+
+
               <VCol cols="12">
                 <VCheckbox label="Даю согласие на обработку моих персональных данных" id="privacy-policy"
                   v-model="privacyPolicies" :rules="[requiredValidator]" />
                 <VCheckbox label="Подписаться на рассылки" id="mailSending" v-model="mailSending" />
-                <VCheckbox label="Даю согласие на посещение мероприятий" id="eventsMeet" v-model="eventsMeet" inline />
+                
 
                 <VBtn block type="submit">
                   Отправить заявку
