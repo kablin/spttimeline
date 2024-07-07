@@ -165,11 +165,11 @@ class BtnController extends Controller
                 $buttons[0]['url'] = '/apps/spractiontypes/update';
                 // type: 'select', url:'/apps/userss/list',limit: 0,order: 1},
                 $buttons[0]['form_definition'] = "[
-{title: 'Тип мероприятия', field: 'name',type: 'text',limit: 255,order: 1}, 
-{title: 'Статус', field: 'spt_action_types_status', type: 'select', url:'/apps/spr_status/list',limit: 0,order: 2},
-
+{title: 'Тип мероприятия', field: 'spr_action_types_name',type: 'text',limit: 255,order: 1}, 
+{title: 'Статус', field: 'spr_action_types_status', type: 'select', url:'/apps/spr_status/list',limit: 0,order: 2},
 ]";
-                $buttons[0]['method'] = 'POST';
+
+                $buttons[0]['method'] = 'post';
                 $buttons[0]['position'] = 'row';
                 $buttons[0]['parametrs'] = 'spr_action_types_id';
                 $buttons[0]['variant'] = 'outlined';
@@ -180,8 +180,40 @@ class BtnController extends Controller
                 $buttons[1]['icon'] = 'ic:sharp-plus';
                 $buttons[1]['url'] = '/apps/spractiontypes/add';
                 $buttons[1]['form_definition'] = "[
-  {title: 'Тип мероприятия', field: 'name',type: 'text',limit: 255,order: 1}, 
+  {title: 'Тип мероприятия', field: 'spr_action_types_name',type: 'text',limit: 255,order: 1}, 
   {title: 'Статус', field: 'spr_action_types_status', type: 'select', url:'/apps/spr_status/list',limit: 0,order: 2},
+
+]";
+                $buttons[1]['method'] = 'post';
+                $buttons[1]['position'] = 'top';
+                $buttons[1]['parametrs'] = '';
+                $buttons[1]['variant'] = 'flat';
+                $buttons[1]['color'] = 'primary';
+            }
+
+            if ($request->page_name == 'Spr_action_formats_list') {
+
+                $buttons[0]['name'] = 'Редактировать';
+                $buttons[0]['icon'] = 'clarity:edit-line';
+                $buttons[0]['url'] = '/apps/spractionformats/update';
+                $buttons[0]['form_definition'] = "[
+{title: 'Формат мероприятия', field: 'spr_action_formats_name',type: 'text',limit: 255,order: 1}, 
+{title: 'Статус', field: 'spr_action_formats_status', type: 'select', url:'/apps/spr_status/list',limit: 0,order: 2},
+
+]";
+                $buttons[0]['method'] = 'POST';
+                $buttons[0]['position'] = 'row';
+                $buttons[0]['parametrs'] = 'spr_action_formats_id';
+                $buttons[0]['variant'] = 'outlined';
+                $buttons[0]['color'] = 'success';
+
+
+                $buttons[1]['name'] = 'Добавить';
+                $buttons[1]['icon'] = 'ic:sharp-plus';
+                $buttons[1]['url'] = '/apps/spractionformats/add';
+                $buttons[1]['form_definition'] = "[
+  {title: 'Формат мероприятия', field: 'spr_action_formats_name',type: 'text',limit: 255,order: 1}, 
+  {title: 'Статус', field: 'spr_action_formats_status', type: 'select', url:'/apps/spr_status/list',limit: 0,order: 2},
 
 ]";
                 $buttons[1]['method'] = 'POST';
@@ -191,29 +223,29 @@ class BtnController extends Controller
                 $buttons[1]['color'] = 'primary';
             }
 
-            if ($request->page_name == 'Spr_action_forms_list') {
+            if ($request->page_name == 'Spr_ages_list') {
 
                 $buttons[0]['name'] = 'Редактировать';
                 $buttons[0]['icon'] = 'clarity:edit-line';
-                $buttons[0]['url'] = '/apps/spractionforms/update';
+                $buttons[0]['url'] = '/apps/sprages/update';
                 $buttons[0]['form_definition'] = "[
-{title: 'Формат мероприятия', field: 'name',type: 'text',limit: 255,order: 1}, 
-{title: 'Статус', field: 'spt_action_forms_status', type: 'select', url:'/apps/spr_status/list',limit: 0,order: 2},
+{title: 'Возрастной промежуток', field: 'spr_ages_name',type: 'text',limit: 255,order: 1}, 
+{title: 'Статус', field: 'spr_ages_status', type: 'select', url:'/apps/spr_status/list',limit: 0,order: 2},
 
 ]";
                 $buttons[0]['method'] = 'POST';
                 $buttons[0]['position'] = 'row';
-                $buttons[0]['parametrs'] = 'spr_action_forms_id';
+                $buttons[0]['parametrs'] = 'spr_ages_id';
                 $buttons[0]['variant'] = 'outlined';
                 $buttons[0]['color'] = 'success';
 
 
                 $buttons[1]['name'] = 'Добавить';
                 $buttons[1]['icon'] = 'ic:sharp-plus';
-                $buttons[1]['url'] = '/apps/spractionforms/add';
+                $buttons[1]['url'] = '/apps/sprages/add';
                 $buttons[1]['form_definition'] = "[
-  {title: 'Формат мероприятия', field: 'name',type: 'text',limit: 255,order: 1}, 
-  {title: 'Статус', field: 'spr_action_forms_status', type: 'select', url:'/apps/spr_status/list',limit: 0,order: 2},
+  {title: 'Возрастной промежуток', field: 'spr_ages_name',type: 'text',limit: 255,order: 1}, 
+  {title: 'Статус', field: 'spr_ages_status', type: 'select', url:'/apps/spr_status/list',limit: 0,order: 2},
 
 ]";
                 $buttons[1]['method'] = 'POST';
@@ -503,6 +535,46 @@ class BtnController extends Controller
                 $col[7]['field'] = 'id_user_log';
                 $col[7]['order'] = '8';
                 $col[7]['textclass'] = ' text-base';
+            }
+
+            if ($request->page_name == 'Spr_action_types_list') {
+
+                $col[0]['name'] = 'Тип мероприятия';
+                $col[0]['field'] = 'spr_action_types_name';
+                $col[0]['order'] = '1';
+                $col[0]['textclass'] = ' text-base';
+
+                $col[1]['name'] = 'Статус';
+                $col[1]['field'] = 'spr_action_types_status_txt';
+                $col[1]['order'] = '2';
+                $col[1]['textclass'] = ' text-base';
+
+            }
+            if ($request->page_name == 'Spr_action_formats_list') {
+
+                $col[0]['name'] = 'Форма мероприятия';
+                $col[0]['field'] = 'spr_action_formats_name';
+                $col[0]['order'] = '1';
+                $col[0]['textclass'] = ' text-base';
+
+                $col[1]['name'] = 'Статус';
+                $col[1]['field'] = 'spr_action_formats_status_txt';
+                $col[1]['order'] = '2';
+                $col[1]['textclass'] = ' text-base';
+
+            }
+            if ($request->page_name == 'Spr_ages_list') {
+
+                $col[0]['name'] = 'Возрастной промежуток';
+                $col[0]['field'] = 'spr_ages_name';
+                $col[0]['order'] = '1';
+                $col[0]['textclass'] = ' text-base';
+
+                $col[1]['name'] = 'Статус';
+                $col[1]['field'] = 'spr_ages_status_txt';
+                $col[1]['order'] = '2';
+                $col[1]['textclass'] = ' text-base';
+
             }
             return json_encode($col);
         }

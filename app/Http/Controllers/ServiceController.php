@@ -6,6 +6,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\spr_action_formats;
 use App\Models\spr_action_types;
+use App\Models\spr_ages;
 
 use Illuminate\Support\Facades\DB;
 use SoapClient;
@@ -17,8 +18,11 @@ class ServiceController extends Controller
     {
 
             $Useru = new spr_action_formats;
+        if(!$request->spr_action_formats_status) $st=2; else $st=$request->spr_action_formats_status;
+        //if($request->spr_action_formats_status) $st=$request->spr_action_formats_status;
             $Useru->spr_action_formats_name = $request->spr_action_formats_name;
-            $Useru->spr_action_formats_status = $request->spr_action_formats_status;
+            //$Useru->spr_action_formats_status = $request->spr_action_formats_status;
+        $Useru->spr_action_types_status = $st;
             $Useru->save();
             $data['status'] = 'Данные сохранены успешно';
 
@@ -28,11 +32,38 @@ class ServiceController extends Controller
     {
 
         $Useru = new spr_action_types;
+        if(!$request->spr_action_types_status) $st=2; else  $st=$request->spr_action_types_status;
         $Useru->spr_action_types_name = $request->spr_action_types_name;
-        $Useru->spr_action_types_status = $request->spr_action_types_status;
+        $Useru->spr_action_types_status = $st;
         $Useru->save();
         $data['status'] = 'Данные сохранены успешно';
 
+        return json_encode($data);
+    }
+    public function SpragesAdd(Request $request)
+    {
+
+        $Useru = new spr_ages;
+        if(!$request->spr_ages_status) $st=2; else  $st=$request->spr_ages_status;
+        $Useru->spr_ages_name = $request->spr_ages_name;
+        $Useru->spr_ages_status = $st;
+        $Useru->save();
+        $data['status'] = 'Данные сохранены успешно';
+
+        return json_encode($data);
+    }
+
+
+    public function storeEvent(Request $request)
+    {
+/*
+        $Useru = new spr_ages;
+        if(!$request->spr_ages_status) $st=2; else  $st=$request->spr_ages_status;
+        $Useru->spr_ages_name = $request->spr_ages_name;
+        $Useru->spr_ages_status = $st;
+        $Useru->save();*/
+        $data['status'] = 'Данные сохранены успешно';
+        $data['data'] =  $request;
         return json_encode($data);
     }
     public function updateactiontypes(Request $request)//, $id
@@ -54,19 +85,67 @@ class ServiceController extends Controller
         return json_encode($data);
     }
 
-    public function getSprActionTypesList(Request $request)
+    public function updateages(Request $request)//, $id
     {
+        $UserType = spr_ages::find($request->input('spr_ages_id'));
+        $UserType->spr_ages_name = $request->input('spr_ages_name');
+        $UserType->spr_ages_status = $request->input('spr_ages_status');
+        $UserType->update();
+        $data['status'] = 'Запись обновлена успешно';
+        return json_encode($data);
+    }
+    public function getSprActionTypesListAdm(Request $request)
+    {
+        $currentPage = $request->get('currentPage');
+        $perPage = $request->get('perPage');
         $data = DB::table('spr_action_types')
-            ->select('spr_action_types_name as name', 'spr_action_types_id as id')
+            ->select('spr_action_types_name', 'spr_action_types_id','spr_action_types_status','spt_spr_status_name as spr_action_types_status_txt')
+            ->leftJoin('spt_spr_status', 'spr_action_types.spr_action_types_status', '=', 'spt_spr_status.spt_spr_status_id')
+            ->orderby('spr_action_types_id')->paginate($perPage,['*'],null,$currentPage);
+                       //->get();
+        return json_encode($data);
+    }
+    public function getSprActionTypesList(Request $request)
+    {     $data = DB::table('spr_action_types')
+            ->select('spr_action_types_id as id','spr_action_types_name as name')
             ->where('spr_action_types_status','1')
-            ->orderby('spr_action_types_id')
-                       ->get();
+            ->get();
+        return json_encode($data);
+    }
+    public function getSprAgesListAdm(Request $request)
+    {
+        $currentPage = $request->get('currentPage');
+        $perPage = $request->get('perPage');
+        $data = DB::table('spr_ages')
+            ->select('spr_ages_name', 'spr_ages_id','spr_ages_status','spt_spr_status_name as spr_ages_status_txt')
+            ->leftJoin('spt_spr_status', 'spr_ages.spr_ages_status', '=', 'spt_spr_status.spt_spr_status_id')
+            ->orderby('spr_ages_id')->paginate($perPage,['*'],null,$currentPage);
+
+        return json_encode($data);
+    }
+    public function getSprAgesList(Request $request)
+    {     $data = DB::table('spr_ages')
+        ->select('spr_ages_id as id','spr_ages_name as name')
+        ->where('spr_ages_status','1')
+        ->get();
+        return json_encode($data);
+    }
+    public function getSprActionFormatsListAdm(Request $request)
+    {
+        $currentPage = $request->get('currentPage');
+        $perPage = $request->get('perPage');
+        $data = DB::table('spr_action_formats')
+            ->select('spr_action_formats_name', 'spr_action_formats_id','spr_action_formats_status','spt_spr_status_name as spr_action_formats_status_txt')
+            ->leftJoin('spt_spr_status', 'spr_action_formats.spr_action_formats_status', '=', 'spt_spr_status.spt_spr_status_id')
+            ->orderby('spr_action_formats_id')->paginate($perPage,['*'],null,$currentPage);
+        //->get();
         return json_encode($data);
     }
     public function getSprActionFormatsList(Request $request)
     {
         $data = DB::table('spr_action_formats')
-            ->select('spr_action_formats_name as name', 'spr_action_formats_id as id')
+            ->select( 'spr_action_formats_id as id','spr_action_formats_name as name')
+            //->select('spr_action_formats_name', 'spr_action_formats_id')
             ->where('spr_action_formats_status','1')
             ->orderby('spr_action_formats_id')
             ->get();

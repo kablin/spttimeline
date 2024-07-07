@@ -9,6 +9,7 @@ const refVForm = ref()
 const messageShow = ref(false);
 const infoMessage = ref("");
 const titleMessage = ref("");
+const guidesList = ref({})
 const form = ref({})
 
 
@@ -28,16 +29,39 @@ import { VRow } from "vuetify/lib/components/index.mjs";
 const onSubmit = () => {
   refVForm.value?.validate().then(({ valid: isValid }) => {
     if (isValid) {
+      serviceStore.storeEvent(form.value).then(
+      ).catch(error => {
+        console.error(error)
+      })
       console.log(form.value)
     }
 
   })
 }
 
+
+
 const formData = new FormData()
 const files = ref([])
 
-
+const fetchGuides = () => {
+  serviceStore.getFormatsList({}).then(response => {
+    guidesList.value['formats'] = response.data
+  }).catch(error => {
+    console.error(error)
+  })
+  serviceStore.getTypesList({}).then(response => {
+    guidesList.value['types'] = response.data
+  }).catch(error => {
+    console.error(error)
+  })
+  serviceStore.getAgesList({}).then(response => {
+    guidesList.value['ages'] = response.data
+  }).catch(error => {
+    console.error(error)
+  })
+}
+fetchGuides()
 function onDrop(acceptFiles, rejectReasons) {
   console.log(acceptFiles); // saveFiles as callback
   for (var x = 0; x < acceptFiles.length; x++) {
@@ -73,13 +97,13 @@ function onDrop(acceptFiles, rejectReasons) {
 
           <VRow class="">
             <VCol cols="12" sm="6" class="d-flex gap-4">
-              <VSelect :rules="[requiredValidator]" class="" :items="['Тот', 'Этот']" v-model="form.format">
+              <VSelect   :rules="[requiredValidator]" class="" v-model="form.format" :items="guidesList['formats']" item-value="id" item-title="name" >
                 <template #label>
                   Формат <span class="red-color"><strong> * </strong></span>
                 </template>
               </VSelect>
 
-              <VSelect class="" :rules="[requiredValidator]" :items="['Профиль', 'Фас']" v-model="form.type">
+              <VSelect class="" :rules="[requiredValidator]" :items="guidesList['types']" v-model="form.type" item-value="id" item-title="name" >
                 <template #label>
                   Тип <span class="red-color"><strong> * </strong></span>
                 </template>
@@ -87,7 +111,7 @@ function onDrop(acceptFiles, rejectReasons) {
 
             </VCol>
             <VCol cols="12" sm="6" class="d-flex gap-4">
-              <VSelect label="Возраст" class="" :items="['0+','6+' ,'12+','16+','18+']" v-model="form.age" />
+              <VSelect label="Возраст" class="" :items="guidesList['ages']" v-model="form.age"  item-value="id" item-title="name"  />
               <VTextField clearable class="" placeholder="от..." label="Стоимость" variant="outlined"
                 v-model="form.price" />
             </VCol>
