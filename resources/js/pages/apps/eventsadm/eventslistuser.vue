@@ -1,0 +1,170 @@
+<script setup>
+import { useServiceStore } from "@/views/apps/service/serviceStore";
+//import rate from 'vue-rate'
+//import 'vue-rate/dist/vue-rate.css'
+
+const serviceStore = useServiceStore();
+
+
+const searchQuery = ref("")
+const router = useRouter()
+
+const rowPerPage = ref(30)
+const currentPage = ref(1)
+const totalPage = ref(1)
+const totalClasses = ref(0)
+
+const rowsdata = ref({})
+
+
+
+const rowMenu = ref([])
+
+const myRate = ref(0);
+
+
+const fetchRows = () => {
+  rowsdata.value = []
+  serviceStore
+    .fetchRows({
+      q: searchQuery.value,
+      perPage: rowPerPage.value,
+      currentPage: currentPage.value,
+    })
+    .then((response) => {
+      totalPage.value = response.data.last_page
+      totalClasses.value = response.data.total
+      rowsdata.value = response.data.data
+    })
+    .catch((error) => {
+      console.error(error)
+    })
+}
+
+
+//watchEffect(fetchRows)
+
+// 👉 watching current page
+watchEffect(() => {
+  if (currentPage.value > totalPage.value) currentPage.value = totalPage.value
+})
+
+
+// 👉 Computing pagination data
+const paginationData = computed(() => {
+  const firstIndex = rowsdata.value.length
+    ? (currentPage.value - 1) * rowPerPage.value + 1
+    : 0
+  const lastIndex =
+    rowsdata.value.length + (currentPage.value - 1) * rowPerPage.value
+
+  return `Показано с ${firstIndex} по ${lastIndex} строки из ${totalClasses.value}`
+})
+
+
+
+
+
+</script>
+
+<template>
+  <section>
+
+    <VRow>
+      <VCol cols="12">
+        <VCard title="Мои мероприятия">
+
+          <VCardText class="d-flex flex-wrap py-4 gap-4">
+            <VSelect v-model="rowPerPage" density="compact" variant="outlined" :items="[10, 20, 30, 50]" />
+            <VSpacer />
+            <VTextField v-model="searchQuery" placeholder="Поиск" density="compact" />
+          </VCardText>
+          <VDivider />
+
+          <VTable class="text-no-wrap ">
+            <!-- 👉 table head -->
+            <thead>
+              <tr>
+                <th scope="col">ДАТА</th>
+                <th scope="col">НАЗВАНИЕ</th>
+                <th scope="col">ТИП</th>
+                <th scope="col">ФОРМАТ</th>
+                <th scope="col">ОЦЕНИТЕ МЕРОПРИЯТИЕ
+                  <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent"
+                      class="tooltip-menu">
+                      Оценить можно только прошедшее мероприятие
+                    </VTooltip>
+                </th>
+              </tr>
+            </thead>
+            <!-- 👉 table body -->
+            <tbody>
+              <!--tr v-for="(row, index) in rowsdata" style="height: 3.75rem" :key="index" -->
+              <tr style="height: 3.75rem" >
+                <td>
+                  14.12.2020
+                </td>
+
+                <td>
+                  Будет, что почитать
+                </td>
+
+                <td>
+                  <VChip color="primary" variant="elevated" rounded="20">
+                    Спектакль
+                  </VChip>
+                </td>
+
+                <td class="d-flex">
+                  <VImg max-width="24" src="/images/icons/users.svg" class="invert60 ">
+                    <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent"
+                      class="tooltip-menu">
+                      очное
+                    </VTooltip>
+                  </VImg>
+                  <VImg max-width="24" src="/images/icons/movie.svg" class="invert60 ">
+                    <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent"
+                      class="tooltip-menu">
+                      онлайн
+                    </VTooltip>
+                  </VImg>
+                </td>
+
+                <td>
+                  <rate :length="5" v-model="myRate"/>
+                </td>
+
+              
+
+              </tr>
+            </tbody>
+
+            <!-- 👉 table footer  -->
+            <tfoot v-show="!rowsdata.length">
+              <tr>
+                <td colspan="5" class="text-center">Загрузка
+                  <VProgressCircular indeterminate color="info" />
+                </td>
+              </tr>
+            </tfoot>
+          </VTable>
+
+          <VDivider />
+
+          <VCardText class="d-flex align-center flex-wrap justify-space-between gap-4 py-3 px-5">
+            <span class="text-sm text-disabled">
+              {{ paginationData }}
+            </span>
+
+            <VPagination v-model="currentPage" size="small" :total-visible="5" :length="totalPage"
+              @input="handlePageChange()" />
+          </VCardText>
+        </VCard>
+      </VCol>
+    </VRow>
+  </section>
+</template>
+
+<style lang="scss"></style>
+
+

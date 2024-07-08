@@ -16,14 +16,14 @@ import { isUserLoggedIn } from '@/router/utils'
         <VImg max-width="22" min-width="22" min-height="22" src="/images/icons/telegrammw.svg" class=" " />
         </a>
         <a href="https://ru.pinterest.com/Bright_people_agency/" target="_blank">
-        <VImg max-width="22" src="/images/icons/hzw.svg" class=" " />
+        <VImg max-width="22"  min-width="22" min-height="22"  src="/images/icons/hzw.svg" class=" " />
         </a>
-        <VImg max-width="22" src="/images/icons/watsupw.svg" class=" " />
+        <VImg max-width="22"  min-width="22" min-height="22"  src="/images/icons/watsupw.svg" class=" " />
         <a href="https://www.youtube.com/channel/UCnJPK_HUOXWQjQjsLx4_6XA" target="_blank">
-        <VImg max-width="22" src="/images/icons/youtubew.svg" class=" " />
+        <VImg max-width="22"  min-width="22" min-height="22"  src="/images/icons/youtubew.svg" class=" " />
         </a>
         <a href="https://vk.com/bright_people_agency" target="_blank">
-        <VImg max-width="22" src="/images/icons/vkw.svg" class=" " />
+        <VImg max-width="22"  min-width="22" min-height="22"  src="/images/icons/vkw.svg" class=" " />
         </a>
       </div>
       <p class="color-white fs-15  mt-5">© 2023-{{ new Date().getFullYear() }} Bright People<br>Агентство "Яркие люди"</p>
@@ -53,12 +53,12 @@ import { isUserLoggedIn } from '@/router/utils'
           <a href="https://t.me/bright_people_agency" target="_blank">
           <VImg max-width="22" min-width="22" min-height="22" src="/images/icons/telegrammw.svg" class=" " />
           </a>
-          <VImg max-width="22" src="/images/icons/watsupw.svg" class=" " />
+          <VImg max-width="22"  min-width="22" min-height="22"  src="/images/icons/watsupw.svg" class=" " />
           <a href="https://www.youtube.com/channel/UCnJPK_HUOXWQjQjsLx4_6XA" target="_blank">
-          <VImg max-width="22" src="/images/icons/youtubew.svg" class=" " />
+          <VImg max-width="22"  min-width="22" min-height="22"  src="/images/icons/youtubew.svg" class=" " />
           </a>
           <a href="https://vk.com/bright_people_agency" target="_blank">          
-          <VImg max-width="22" src="/images/icons/vkw.svg" class=" " />
+          <VImg max-width="22"  min-width="22" min-height="22"  src="/images/icons/vkw.svg" class=" " />
           </a>
         </div>
       </div>

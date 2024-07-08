@@ -283,9 +283,57 @@ export default defineConfig({
 
 
         {
+          path: '/apps/editevent/new',
+          name: 'newevent',
+          component: '/resources/js/pages/apps/eventsadm/edit.vue',
+
+          meta: {
+            action: 'manage',
+            subject: 'all',
+            newevent: true,
+
+            breadcrumb: [
+              {
+                title: 'Мероприятия',
+
+
+              },
+              { title: 'Создать мероприятие' }
+            ]
+          },
+
+        },
+
+
+
+
+        {
           path: '/apps/eventslistadm',
           name: 'eventslistadm',
           component: '/resources/js/pages/apps/eventsadm/eventslistadm.vue',
+
+          meta: {
+            action: 'manage',
+            subject: 'all',
+
+            breadcrumb: [
+              {
+                title: 'Мероприятия',
+
+
+              },
+              { title: 'Редактировать мероприятие' }
+            ]
+          },
+
+        },
+
+
+
+        {
+          path: '/apps/eventslistuser',
+          name: 'eventslistuser',
+          component: '/resources/js/pages/apps/eventsadm/eventslistuser.vue',
 
           meta: {
             action: 'manage',

@@ -1,363 +1,313 @@
 <script setup>
 import { useServiceStore } from "@/views/apps/service/serviceStore";
-import { useDropzone } from "vue3-dropzone";
-
+import { VDataTable } from 'vuetify/labs/VDataTable'
 
 const serviceStore = useServiceStore();
-const router = useRouter();
-const refVForm = ref()
-const messageShow = ref(false);
-const infoMessage = ref("");
-const titleMessage = ref("");
-const guidesList = ref({})
-const form = ref({})
+
+
+const searchQuery = ref("")
+const router = useRouter()
+
+const rowPerPage = ref(30)
+const currentPage = ref(1)
+const totalPage = ref(1)
+const totalClasses = ref(0)
+
+const rowsdata = ref({})
+
+const datebegin = ref('')
+const eventtype = ref('')
+const eventformat = ref('')
+
+const rowMenu = ref([])
 
 
 
-const { getRootProps, getInputProps, ...rest } = useDropzone({ onDrop });
-
-
-import {
-  alphaDashValidator,
-  emailValidator,
-  requiredValidator,
-  russianValidator,
-  integerValidator
-} from '@validators'
-import { VRow } from "vuetify/lib/components/index.mjs";
-
-const onSubmit = () => {
-  refVForm.value?.validate().then(({ valid: isValid }) => {
-    if (isValid) {
-      serviceStore.storeEvent(form.value).then(
-      ).catch(error => {
-        console.error(error)
-      })
-      console.log(form.value)
-    }
-
-  })
+const fetchRows = () => {
+  rowsdata.value = []
+  serviceStore
+    .fetchRows({
+      q: searchQuery.value,
+      perPage: rowPerPage.value,
+      currentPage: currentPage.value,
+    })
+    .then((response) => {
+      totalPage.value = response.data.last_page
+      totalClasses.value = response.data.total
+      rowsdata.value = response.data.data
+    })
+    .catch((error) => {
+      console.error(error)
+    })
 }
 
 
+//watchEffect(fetchRows)
 
-const formData = new FormData()
-const files = ref([])
+// 👉 watching current page
+watchEffect(() => {
+  if (currentPage.value > totalPage.value) currentPage.value = totalPage.value
+})
 
-const fetchGuides = () => {
-  serviceStore.getFormatsList({}).then(response => {
-    guidesList.value['formats'] = response.data
-  }).catch(error => {
-    console.error(error)
-  })
-  serviceStore.getTypesList({}).then(response => {
-    guidesList.value['types'] = response.data
-  }).catch(error => {
-    console.error(error)
-  })
-  serviceStore.getAgesList({}).then(response => {
-    guidesList.value['ages'] = response.data
-  }).catch(error => {
-    console.error(error)
-  })
-}
-fetchGuides()
-function onDrop(acceptFiles, rejectReasons) {
-  console.log(acceptFiles); // saveFiles as callback
-  for (var x = 0; x < acceptFiles.length; x++) {
-    formData.append("files[]", acceptFiles[x]);
-    files.value.push(acceptFiles[x].name)
-  }
-  console.log(formData); // saveFiles as callback*/
-}
+
+// 👉 Computing pagination data
+const paginationData = computed(() => {
+  const firstIndex = rowsdata.value.length
+    ? (currentPage.value - 1) * rowPerPage.value + 1
+    : 0
+  const lastIndex =
+    rowsdata.value.length + (currentPage.value - 1) * rowPerPage.value
+
+  return `Показано с ${firstIndex} по ${lastIndex} строки из ${totalClasses.value}`
+})
+
+
+
+const headers = [
+  {
+    title: 'Дата',
+    key: 'date',
+  },
+  {
+    title: 'Название',
+    key: 'name',
+  },
+  {
+    title: 'Тип',
+    key: 'type',
+  },
+  {
+    title: 'Формат',
+    key: 'format',
+  },
+  {
+    title: 'Статус',
+    key: 'status',
+  },
+  {
+    title: 'Действие',
+    key: 'action',
+  },
+]
 
 
 
 </script>
 
 <template>
-  <section class="page container">
-    <v-dialog v-model="messageShow" width="auto">
-      <DialogCloseBtn @click="messageShow = !messageShow" />
-      <v-card class="px-4">
-        <v-card-title>
-          {{ titleMessage }}
-        </v-card-title>
-        <v-card-text v-html="infoMessage"> </v-card-text>
-        <v-card-actions>
-          <v-btn color="primary" class="me-auto" @click="messageShow = false">Закрыть</v-btn>
-        </v-card-actions>
-      </v-card>
-    </v-dialog>
+  <section>
 
-    <VForm ref="refVForm" @submit.prevent="onSubmit">
-
-      <VRow class="mt-3">
-        <VCol cols="12" lg="7" class="">
-
-          <VRow class="">
-            <VCol cols="12" sm="6" class="d-flex gap-4">
-              <VSelect   :rules="[requiredValidator]" class="" v-model="form.format" :items="guidesList['formats']" item-value="id" item-title="name" >
-                <template #label>
-                  Формат <span class="red-color"><strong> * </strong></span>
-                </template>
-              </VSelect>
-
-              <VSelect class="" :rules="[requiredValidator]" :items="guidesList['types']" v-model="form.type" item-value="id" item-title="name" >
-                <template #label>
-                  Тип <span class="red-color"><strong> * </strong></span>
-                </template>
-              </VSelect>
-
-            </VCol>
-            <VCol cols="12" sm="6" class="d-flex gap-4">
-              <VSelect label="Возраст" class="" :items="guidesList['ages']" v-model="form.age"  item-value="id" item-title="name"  />
-              <VTextField clearable class="" placeholder="от..." label="Стоимость" variant="outlined"
-                v-model="form.price" />
-            </VCol>
-          </VRow>
-
-
-          <VRow class="">
-            <VCol cols="12" md="6" class="d-flex gap-4">
-              <VTextField clearable class="" type="date" :rules="[requiredValidator]" variant="outlined"
-                v-model="form.datebegin">
-                <template #label>
-                  Дата начала <span class="red-color"><strong> * </strong></span>
-                </template>
-              </VTextField>
-
-              <VTextField clearable class="" type="time" :rules="[requiredValidator]" variant="outlined"
-                v-model="form.timebegin">
-                <template #label>
-                  Время начала <span class="red-color"><strong> * </strong></span>
-                </template>
-              </VTextField>
-
-            </VCol>
-            <VCol cols="12" md="6" class="d-flex gap-4">
-              <VTextField clearable class="" type="date" label="Дата завершения" variant="outlined"
-                v-model="form.dateend" />
-              <VTextField clearable class="" type="time" label="Время завершения" variant="outlined"
-                v-model="form.timeend" />
-
-            </VCol>
-          </VRow>
-
-          <VRow class="">
-            <VCol cols="12" class="d-flex gap-4">
-              <VSelect label="Адрес проведения мероприятия" class="" :items="['Москва', 'Петербург']"
-                v-model="form.address" />
-            </VCol>
-          </VRow>
-
-          <VRow class="">
-            <VCol cols="12" sm="6" class="d-flex gap-4">
-              <VTextField clearable class="" placeholder="Дом Булгакова" label="Название места проведения"
-                variant="outlined" v-model="form.place" />
-            </VCol>
-            <VCol cols="12" sm="6" class="d-flex gap-4">
-              <VTextField clearable class="" placeholder="https://..." label="Ссылка на сайт" variant="outlined"
-                v-model="form.site" />
-            </VCol>
-          </VRow>
-
-
-
-          <VRow class="">
-            <VCol cols="12" sm="6" class="d-flex gap-4">
-              <VTextField clearable class="" placeholder="https://..." label="Ссылка на билетного оператора"
-                variant="outlined" v-model="form.tickets" />
-            </VCol>
-            <VCol cols="12" sm="6" class="d-flex gap-4">
-              <VTextField clearable class="" placeholder="https://..." label="Ссылка на видео" variant="outlined"
-                v-model="form.video" />
-            </VCol>
-          </VRow>
-
-
-
-          <VRow class="">
-            <VCol cols="12" class="d-flex gap-4">
-              <VSelect label="С участием (множественный выбор)" multiple class="" :items="['Загладин', 'Иванов']"
-                v-model="form.participants" />
-            </VCol>
-          </VRow>
-
-
-          <VRow class="">
-            <VCol cols="12" class="d-flex gap-4">
-              <VSelect multiple label="Партнеры" class="" :items="['Загладин', 'Иванов', 'Петров', 'Сидоров']"
-                v-model="form.partners" />
-            </VCol>
-          </VRow>
-
-          <VRow class="">
-            <VCol cols="6" class="">
-              <VCheckbox label="Карусель" inline v-model="form.carousel" />
-            </VCol>
-
-            <VCol cols="6" class="d-flex gap-4">
-              <VTextField label="Количество участников" type="number" class="" v-model="form.userscout" />
-            </VCol>
-          </VRow>
-
-
-          <VRow>
-            <VCol cols="12">
-              <div v-bind="getRootProps()" class="drag-files pa-5">
-                <input v-bind="getInputProps()" />
-
-                <p v-if="rest.isDragActive.value" class="text-center">Бросьте сюда ...</p>
-                <p v-else class="text-center">Перетащите сюда файлы или выберите их на устройстве</p>
-                <VBtn variant="outlined" @click="rest.open" class="d-flex mx-auto">Открыть</VBtn>
-                {{ files }}
-              </div>
-
-            </VCol>
-
-          </VRow>
-
-
-        </VCol>
-
-
-
-        <VCol cols="12" lg="5">
-
-          <VRow class="">
-            <VCol cols="12" class="d-flex gap-4">
-              <VTextField clearable class="" :rules="[requiredValidator]" v-model="form.name">
-                <template #label>
-                  Название мероприятия <span class="red-color"><strong> * </strong></span>
-                </template>
-              </VTextField>
-            </VCol>
-          </VRow>
-
-
-          <VRow class="">
-            <VCol cols="12" class="d-flex gap-4">
-              <VTextarea clearable class="" v-model="form.subline" label="Подстрочник"/>
-            </VCol>
-          </VRow>
-
-
-          <VRow class="">
-            <VCol cols="12" class=" h-100">
-              <VLabel> Анонс короткий<span class="red-color"><strong> * </strong></span></VLabel>
-              <QuillEditor :rules="[requiredValidator]" content-type="html" toolbar="full"
-                v-model:content="form.shortdesc" />
-              <VTextField class="hide-field" :rules="[requiredValidator]" v-model="form.shortdesc" />
-            </VCol>
-          </VRow>
-
-
-          <VRow class="">
-            <VCol cols="12" class=" h-100">
-              {{ form.fulldesk }}
-              <VLabel> Анонс длинный<span class="red-color"><strong> * </strong></span></VLabel>
-              <QuillEditor :rules="[requiredValidator]" content-type="html" toolbar="full"
-                v-model:content="form.fulldesk" />
-              <VTextField class="hide-field" :rules="[requiredValidator]" v-model="form.fulldesk" />
-            </VCol>
-          </VRow>
-
-
-          <!--VRow class="">
-            <VCol cols="12" class="">
-              <VCheckbox label="Рассылка приглашений" inline />
-            </VCol>
-          </VRow-->
+    <VRow>
+      <VCol cols="12">
+        <VCard title="Мои мероприятия">
 
 
 
 
 
-        </VCol>
-
-      </VRow>
-
-
-      <VRow class="mb-5 ">
-        <VCol cols="12" md="6" class="d-flex">
-          <span class="red-color"><strong> * Поля обязательные для заполнения </strong></span>
-
-        </VCol>
-        <VCol cols="12" md="6" class="d-flex">
-
-          <VRow>
-            <VCol cols="12" sm="4">
-              <VBtn variant="outlined" block class="mx-auto">
-                К списку мероприятий
-              </VBtn>
-            </VCol>
-            <VCol cols="12" sm="4">
-              <VBtn type="submit" block color="success" class="mx-auto">
-                Предпросмотр
-              </VBtn>
-            </VCol>
-            <VCol cols="12" sm="4">
-              <VBtn type="submit" block color="success" class="mx-auto">
-                Сохранить
-              </VBtn>
-            </VCol>
-          </VRow>
-        </VCol>
-
-      </VRow>
+          <!-- 👉 Filters -->
+          <VCardText class="d-flex align-center">
 
 
+            <VSpacer />
+            <VBtn :to="{ name: 'newevent' }" class="me-5">
+              Запланировать
+            </VBtn>
+            <VTextField v-model="searchQuery" placeholder="Поиск" density="compact" />
 
 
-    </VForm>
+          </VCardText>
+
+          <VDivider />
+
+          <VCardText class="d-flex flex-wrap py-4 gap-4">
+
+            <VRow>
+
+              <VCol cols="12" sm="4" lg="1">
+                <VSelect v-model="rowPerPage" density="compact" variant="outlined" :items="[10, 20, 30, 50]" />
+              </VCol>
+
+
+              <VCol cols="12" sm="4" lg="3">
+                <VTextField clearable class="" type="date" label="Дата начала" variant="outlined" v-model="datebegin" />
+              </VCol>
+
+
+              <VCol cols="12" sm="4" lg="3">
+                <VSelect v-model="eventformat" label="Формат" class="w-100" :items="[{ 'value': '1', 'title': 'Очный' },
+                { 'Экскурсии': '2', 'title': 'Заочный' },
+                ]" />
+              </VCol>
+
+
+              <VCol cols="12" sm="4" lg="3">
+
+                <VSelect v-model="eventtype" label="Тип мероприятия" class="w-100" :items="[{ 'value': '1', 'title': 'Все мероприятия' },
+                { 'Экскурсии': '2', 'title': 'Экскурсии' },
+                { 'value': '3', 'title': 'Спектакли' },
+                { 'value': '4', 'title': 'Фестивали' },
+                { 'value': '5', 'title': 'Лекции' },
+                { 'value': '6', 'title': 'Концерты' },
+                { 'value': '7', 'title': 'Выставки' },
+                ]" />
+
+              </VCol>
+
+              <VCol cols="12" sm="4" lg="2" class="">
+                <VBtn class="" color="success" prepend-icon="tabler-screen-share ">
+                  Экспорт
+                </VBtn>
+              </VCol>
+            </VRow>
+
+          </VCardText>
+
+          <VDivider />
+
+
+          <!--VDataTable    :headers="headers"   :items-per-page="5"   show-select ></VDataTable-->
+
+
+
+          <VTable class="text-no-wrap " >
+            <!-- 👉 table head -->
+            <thead>
+              <tr>
+
+                <th scope="col">ДАТА</th>
+                <th scope="col">НАЗВАНИЕ</th>
+                <th scope="col">ТИП</th>
+                <th scope="col">ФОРМАТ</th>
+                <th scope="col">СТАТУС</th>
+                <th scope="col">ДЕЙСТВИЕ</th>
+              </tr>
+            </thead>
+            <!-- 👉 table body -->
+            <tbody>
+              <!--tr v-for="(row, index) in rowsdata" style="height: 3.75rem" :key="index" -->
+              <tr style="height: 3.75rem" :key="index">
+                <td>
+                  14.12.2020
+                </td>
+
+                <td>
+                  Будет, что почитать
+                </td>
+
+                <td>
+                  <VChip color="primary" variant="elevated" rounded="20">
+                    Спектакль
+                  </VChip>
+                </td>
+
+                <td class="d-flex">
+                  <VImg max-width="24" src="/images/icons/users.svg" class="invert60 ">
+                    <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent"
+                      class="tooltip-menu">
+                      очное
+                    </VTooltip>
+                  </VImg>
+                  <VImg max-width="24" src="/images/icons/movie.svg" class="invert60 ">
+                    <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent"
+                      class="tooltip-menu">
+                      онлайн
+                    </VTooltip>
+                  </VImg>
+                </td>
+
+                <td>
+                  <VImg max-width="24" src="/images/icons/eye.svg" class="invert60 ">
+                    <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent"
+                      class="tooltip-menu">
+                      опубликовано
+                    </VTooltip>
+                  </VImg>
+                </td>
+
+                <td class="d-flex ">
+
+                  <VImg max-width="24" src="/images/icons/heart.svg" class="invert60  me-5">
+                    <VTooltip open-on-click  location="bottom" activator="parent" 
+                      class="tooltip-menu admin-table">
+                      <div class="d-flex align-center">
+                      <VImg min-width="15" src="/images/icons/heart.svg" class="svg-white me-1"/> 
+                      <span class="me-5"> 20</span>
+                      <VIcon icon="tabler-user-plus" size="15" class="me-1" />
+                      <span>1000</span>
+                      </div>
+
+                      
+                    </VTooltip>
+                  </VImg>
+
+
+
+                  <VMenu v-model="rowMenu[0]" transition="slide-y-transition">
+                    <template #activator="{ props }">
+                        <VImg  v-bind="props" max-width="6" src="/images/icons/points.svg" class="cursor-pointer " />
+                    </template>
+                    <v-list>
+                      <v-list-item>
+                        <div class="d-flex cursor-pointer " >
+                          <VImg max-width="24px" min-width="24px" src="/images/icons/eye.svg" class="me-2 " />
+                          Предпросмотр
+                        </div>
+                      </v-list-item>
+                      <v-list-item>
+
+                        <div class="d-flex cursor-pointer ">
+                          <VImg max-width="24px" min-width="24px" src="/images/icons/send.svg" class="me-2 " />
+                          Сделать рассылку
+                        </div>
+                      </v-list-item>
+                      <v-list-item>
+                        <div class="d-flex cursor-pointer " >
+                          <VImg max-width="24px" min-width="24px" src="/images/icons/list.svg" class="me-2 " />
+                          Редактировать
+                        </div>
+                      </v-list-item>
+                      <v-list-item>
+                        <div class="d-flex cursor-pointer " >
+                          <VImg max-width="24px" min-width="24px" src="/images/icons/delete.svg" class="me-2 " />
+                          Аннулировать
+                        </div>
+                      </v-list-item>
+                    </v-list>
+                  </VMenu>
+
+
+                </td>
+
+              </tr>
+            </tbody>
+
+            <!-- 👉 table footer  -->
+            <tfoot v-show="!rowsdata.length">
+              <tr>
+                <td colspan="6" class="text-center">Загрузка
+                  <VProgressCircular indeterminate color="info" />
+                </td>
+              </tr>
+            </tfoot>
+          </VTable>
+
+          <VDivider />
+
+          <VCardText class="d-flex align-center flex-wrap justify-space-between gap-4 py-3 px-5">
+            <span class="text-sm text-disabled">
+              {{ paginationData }}
+            </span>
+
+            <VPagination v-model="currentPage" size="small" :total-visible="5" :length="totalPage"
+              @input="handlePageChange()" />
+          </VCardText>
+        </VCard>
+      </VCol>
+    </VRow>
   </section>
 </template>
 
-<style lang="scss">
-.page {
-  .app-user-search-filter {
-    inline-size: 31.6rem;
-  }
+<style lang="scss"></style>
 
-  .text-capitalize {
-    text-transform: capitalize;
-  }
 
-  .htmledit {
-    min-height: 310px;
-
-  }
-
-  .user-list-name:not(:hover) {
-    color: rgba(var(--v-theme-on-background), var(--v-high-emphasis-opacity));
-  }
-
-  .gray-color {
-    font-family: Montserrat;
-    font-size: 20px;
-    font-weight: 700;
-    line-height: 21px;
-    letter-spacing: 0.16px;
-    text-align: left;
-    color: #999999;
-  }
-
-  .shadow {
-    box-shadow: 20px 20px 0 #f1f1f1, 20px -20px 0 0 #f1f1f1, 0px 4px 20px 0px #0000000d;
-    margin-top: 20px;
-    margin-bottom: 40px;
-  }
-}
-
-#tooltip-share {
-  .v-overlay__content {
-    pointer-events: initial;
-    opacity: 0.8;
-
-    a {
-      color: white;
-    }
-  }
-}
-</style>

@@ -36,6 +36,8 @@ import VueFroala from 'vue-froala-wysiwyg';*/
 
 import { QuillEditor } from '@vueup/vue-quill'
 import '@vueup/vue-quill/dist/vue-quill.snow.css';
+import rate from 'vue-rate'
+import 'vue-rate/dist/vue-rate.css'
 
 loadFonts()
 
@@ -49,6 +51,7 @@ app.use(vuetify)
 
 app.use(createPinia())
 app.use(router)
+app.use(rate)
 app.use(layoutsPlugin)
 app.use(i18n)
 app.use(abilitiesPlugin, ability, {
