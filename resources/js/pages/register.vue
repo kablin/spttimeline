@@ -32,6 +32,7 @@ const password_ = ref('')
 const phone = ref('')
 const privacyPolicies = ref(false)
 const mailSending = ref(false)
+const rules = ref(false)
 
 const loading = ref(false)
 const search = ref()
@@ -45,7 +46,7 @@ const router = useRouter()
 // Ability
 const ability = useAppAbility()
 
-
+const background = '/images/login-back.png'
 
 
 // Form Errors
@@ -65,8 +66,8 @@ const register = () => {
 
 
     spt_access_agreement: privacyPolicies.value ? 1 : 0,
-    eventsMeet: eventsMeet.value ? 1 : 0,
     mailSending: mailSending.value ? 1 : 0,
+    rules: rules.value ? 1 : 0,
 
   }).then(r => {
     /* const { accessToken, userData, userAbilities } = r.data
@@ -83,7 +84,7 @@ const register = () => {
 
     privacyPolicies.value = false
     mailSending.value = false
-    eventsMeet.value = false
+    rules.value = false
 
 
     messageShow.value = true
@@ -102,18 +103,18 @@ const register = () => {
 
 
       const userAbilities = [{
-      action: 'manage',
-      subject: 'register',
-    },
-    {
-      action: 'read',
-      subject: 'Auth',
-    },
-    {
-      action: 'read',
-      subject: 'Testing',
-    },
-   ]
+        action: 'manage',
+        subject: 'register',
+      },
+      {
+        action: 'read',
+        subject: 'Auth',
+      },
+      {
+        action: 'read',
+        subject: 'Testing',
+      },
+      ]
 
 
       localStorage.setItem('accessToken', accessToken)
@@ -131,7 +132,7 @@ const register = () => {
       localStorage.setItem('userData', JSON.stringify(userData_))
 
       // Redirect to `to` query if exist or redirect to index route
-    //  router.replace(route.query.to ? String(route.query.to) : '/registered')
+      //  router.replace(route.query.to ? String(route.query.to) : '/registered')
 
     }
 
@@ -179,31 +180,34 @@ const onSubmit = () => {
 
   <VRow no-gutters class="auth-wrapper ">
     <VCol lg="5" class="d-none d-lg-flex">
-      <div class="position-relative auth-bg  rounded-lg w-100 ma-8 me-0 ">
-        <div class="d-flex align-center justify-center w-100 h-100">
-          <VImg max-width="371" src="/images/logo-register.png" class="auth-illustration mt-16 mb-2" />
+      <div class="  h-100  w-100  " :style="{ backgroundImage: 'url(' + background + ')' }">
+        <div class="d-flex align-center mt-15 pt-15 justify-center  flex-column">
+          <RouterLink class="text-primary mt-15" :to="{ name: 'home' }">
+            <VImg max-width="182" min-width="182" min-height="182" src="/images/logowhite.svg"
+              class="auth-illustration  mb-2" />
+          </RouterLink>
+          <p class="fs-40 fw-700 color-white"> Добро пожаловать</p>
+          <p class="fw-18 fs-18 color-white text-center">Проект “Контекст-клуб” поле новых смыслов, масштабная творческая лаборатория и сообщество
+            созидателей</p>
+            <p class="fs-16 fw-700 mt-5 color-white"> Оставайтесь на связи </p>
+
+            <VBtn class=" mt-10" base-color="white" color="#ffffff" variant="outlined" :to="{ name: 'login' }">
+                  Войти
+                </VBtn>
         </div>
       </div>
     </VCol>
+
+
+
 
     <VCol cols="12" lg="7" class="d-flex align-center justify-center">
       <VCard flat :max-width="700" class="mt-12 mt-sm-0 pa-4">
         <VCardText>
 
-          <div class="d-flex align-center  w-100 h-100">
-            <RouterLink class="text-primary ms-2 mb-1" :to="{ name: 'home' }">
-
-              <VImg v-if="themeConfig.app.light" max-width="182" min-width="182" min-height="182"
-                src="/images/logolight.svg" class="auth-illustration  mb-2" />
-              <VImg v-else max-width="182" min-width="182" min-height="182" src="/images/logo-m.svg"
-                class="auth-illustration  mb-2" />
-
-            </RouterLink>
-          </div>
-
-          <h5 class="text-h5 font-weight-semibold mb-1">
-            Регистрация
-          </h5>
+          <p class="text-center fs-36 fw-700 colored mb-1">
+            Зарегистрироваться
+          </p>
 
         </VCardText>
 
@@ -211,11 +215,11 @@ const onSubmit = () => {
           <VForm ref="refVForm" @submit.prevent="onSubmit">
             <VRow>
               <!-- Username -->
-              <VCol cols="6">
+              <VCol cols="12">
                 <VTextField v-model="username" :rules="[requiredValidator, russianValidator]" label="ФИО" />
               </VCol>
 
-              <VCol cols="6">
+              <VCol cols="12">
                 <VTextField pattern="[1-4]{5}" v-model="phone" :rules="[requiredValidator]" label="Телефон" />
               </VCol>
 
@@ -226,16 +230,16 @@ const onSubmit = () => {
               </VCol>
 
               <!-- password -->
-              <VCol cols="6">
+              <VCol cols="12">
                 <VTextField v-model="password" :rules="[requiredValidator]" label="Пароль"
                   :type="isPasswordVisible ? 'text' : 'password'"
                   :append-inner-icon="isPasswordVisible ? 'tabler-eye-off' : 'tabler-eye'"
                   @click:append-inner="isPasswordVisible = !isPasswordVisible" />
               </VCol>
 
-              <VCol cols="6">
-                <VTextField v-model="password_" :rules="[requiredValidator,confirmedValidator(password_, password)]" label="Повторить пароль"
-                  :type="isPasswordVisible ? 'text' : 'password'"
+              <VCol cols="12">
+                <VTextField v-model="password_" :rules="[requiredValidator, confirmedValidator(password_, password)]"
+                  label="Повторить пароль" :type="isPasswordVisible ? 'text' : 'password'"
                   :append-inner-icon="isPasswordVisible ? 'tabler-eye-off' : 'tabler-eye'"
                   @click:append-inner="isPasswordVisible = !isPasswordVisible" />
               </VCol>
@@ -245,11 +249,13 @@ const onSubmit = () => {
                 <VCheckbox label="Даю согласие на обработку моих персональных данных" id="privacy-policy"
                   v-model="privacyPolicies" :rules="[requiredValidator]" />
                 <VCheckbox label="Подписаться на рассылки" id="mailSending" v-model="mailSending" />
-                
+                <VCheckbox label="Правила посещения" id="rules" v-model="rules" />
 
-                <VBtn block type="submit">
-                  Отправить заявку
+                   <div class="w-100 d-flex">
+                <VBtn  type="submit" class="mt-5 fw-16 fs-700 mx-auto px-15" color="#602699" rounded="0">
+                  Отправить 
                 </VBtn>
+                </div>
               </VCol>
 
               <!-- create account -->
@@ -265,17 +271,19 @@ const onSubmit = () => {
         </VCardText>
       </VCard>
     </VCol>
-    <v-footer class="d-flex align-end">
+    <!--v-footer class="d-flex align-end">
       &copy; &nbsp; Яркие люди /
       {{ new Date().getFullYear() }}
 
-    </v-footer>
+    </v-footer-->
 
   </VRow>
 </template>
 
 <style lang="scss">
 @use "@core-scss/template/pages/page-auth.scss";
+
+$button-border-color : white;
 </style>
 
 
