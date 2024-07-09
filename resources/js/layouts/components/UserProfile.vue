@@ -91,7 +91,7 @@ const logout = () => {
 
 
 
-          <!--VListItem :to="{ name: 'pages-account-settings-tab', params: { tab: 'account' } }">
+          <VListItem :to="{ name: 'profile', params: { tab: 'account' } }">
             <template #prepend>
               <VIcon
                 class="me-2"
@@ -100,11 +100,11 @@ const logout = () => {
               />
             </template>
 
-            <VListItemTitle>Settings</VListItemTitle>
+            <VListItemTitle>Профиль</VListItemTitle>
           </VListItem>
 
 
-          <VListItem :to="{ name: 'pages-pricing' }">
+          <!--VListItem :to="{ name: 'pages-pricing' }">
             <template #prepend>
               <VIcon
                 class="me-2"
