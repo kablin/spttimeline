@@ -114,7 +114,7 @@ const sendForm = Form => {
 </script>
 
 <template>
-  <v-dialog v-model="show" width="auto">
+  <v-dialog v-model="show" width="auto" scrollable>
     <v-form @submit.prevent="sendForm" :method="formMethod" :action="formAction">
       <v-card width="400px" class="px-4">
         <v-card-title> </v-card-title>
