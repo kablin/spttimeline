@@ -201,8 +201,8 @@ const onSubmit = () => {
 
 
 
-    <VCol cols="12" lg="7" class="d-flex align-center justify-center">
-      <VCard flat :max-width="700" class="mt-12 mt-sm-0 pa-4">
+    <VCol cols="12" lg="7" class="d-flex align-center justify-center" style="background-color: #F8F8FA;">
+      <VCard flat :max-width="700" class="mt-12 mt-sm-0 pa-4" style="background-color: #F8F8FA;">
         <VCardText>
 
           <p class="text-center fs-36 fw-700 colored mb-1">
@@ -212,33 +212,38 @@ const onSubmit = () => {
         </VCardText>
 
         <VCardText>
-          <VForm ref="refVForm" @submit.prevent="onSubmit">
+          <VForm ref="refVForm" @submit.prevent="onSubmit" class="register-form">
             <VRow>
               <!-- Username -->
               <VCol cols="12">
-                <VTextField v-model="username" :rules="[requiredValidator, russianValidator]" label="ФИО" />
+                <p class="color-black fs-16 fw-700 text-uppercase">Ваше имя </p>
+                <VTextField v-model="username" :rules="[requiredValidator, russianValidator]" label="Ваше имя" class="no-border"/>
               </VCol>
 
               <VCol cols="12">
-                <VTextField pattern="[1-4]{5}" v-model="phone" :rules="[requiredValidator]" label="Телефон" />
+                <p class="color-black fs-16 fw-700 text-uppercase">МОБИЛЬНЫЙ ТЕЛЕФОН </p>
+                <VTextField pattern="[1-4]{5}" v-model="phone" :rules="[requiredValidator]" label="МОБИЛЬНЫЙ ТЕЛЕФОН" class="no-border"/>
               </VCol>
 
               <!-- email -->
               <VCol cols="12">
-                <VTextField v-model="email" :rules="[requiredValidator, emailValidator]" label="Адрес электронной почты"
+                <p class="color-black fs-16 fw-700 text-uppercase">ЭЛЕКТРОННАЯ ПОЧТА </p>
+                <VTextField v-model="email" :rules="[requiredValidator, emailValidator]" label="ЭЛЕКТРОННАЯ ПОЧТА" class="no-border"
                   type="email" />
               </VCol>
 
               <!-- password -->
               <VCol cols="12">
-                <VTextField v-model="password" :rules="[requiredValidator]" label="Пароль"
+                <p class="color-black fs-16 fw-700 text-uppercase">ПАРОЛЬ </p>
+                <VTextField v-model="password" :rules="[requiredValidator]" label="Пароль" class="no-border"
                   :type="isPasswordVisible ? 'text' : 'password'"
                   :append-inner-icon="isPasswordVisible ? 'tabler-eye-off' : 'tabler-eye'"
                   @click:append-inner="isPasswordVisible = !isPasswordVisible" />
               </VCol>
 
               <VCol cols="12">
-                <VTextField v-model="password_" :rules="[requiredValidator, confirmedValidator(password_, password)]"
+                <p class="color-black fs-16 fw-700 text-uppercase">Повторить пароль </p>
+                <VTextField v-model="password_" :rules="[requiredValidator, confirmedValidator(password_, password)]" class="no-border"
                   label="Повторить пароль" :type="isPasswordVisible ? 'text' : 'password'"
                   :append-inner-icon="isPasswordVisible ? 'tabler-eye-off' : 'tabler-eye'"
                   @click:append-inner="isPasswordVisible = !isPasswordVisible" />
@@ -259,7 +264,7 @@ const onSubmit = () => {
               </VCol>
 
               <!-- create account -->
-              <VCol cols="12" class="text-center text-base">
+              <VCol cols="12" class="text-center text-base  d-block d-lg-none">
                 <span>У вас есть аккаунт? </span>
                 <RouterLink class="text-primary ms-2" :to="{ name: 'login' }">
                   Войти

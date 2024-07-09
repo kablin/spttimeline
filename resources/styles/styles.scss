@@ -188,6 +188,15 @@ body {
 }
 
 
+.color-blue {
+    color: #7367F0;
+}
+
+
+.color-black {
+    color:black;
+}
+
 .v-btn-700 {
 
     font-size: 14px;
@@ -220,9 +229,6 @@ body {
 }
 
 
-.color-blue {
-    color: #7367F0;
-}
 
 
 .v-btn {
@@ -370,4 +376,12 @@ a {
 
 .drag-files {
     border: 2px #DBDADE dashed;
+}
+
+.register-form{
+--initial-loader-color :red; 
+}
+
+.v-text-field--outlined fieldset {
+    color: red !important;
 }

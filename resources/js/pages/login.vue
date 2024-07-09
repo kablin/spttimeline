@@ -34,7 +34,7 @@ const errors = ref({
 
 route.query.to ? router.replace(route.query.to) : null
 
-
+const background = '/images/login-back.png'
 
 const refVForm = ref()
 const email = ref('')
@@ -160,54 +160,53 @@ const onSubmit = () => {
 
 <template>
   <VRow no-gutters class="auth-wrapper ">
-    <VCol lg="7" class="d-none d-lg-flex">
-      <div class="position-relative  rounded-lg lauth-bg  w-100 ma-8 me-0">
-        <div class="d-flex align-center justify-center w-100 h-100">
-          <VImg max-width="371" src="/images/login.png" class="auth-illustration  mb-2" />
+    <VCol lg="5" class="d-none d-lg-flex">
+      <div class="  h-100  w-100  " :style="{ backgroundImage: 'url(' + background + ')' }">
+        <div class="d-flex align-center mt-15 pt-15 justify-center  flex-column">
+          <RouterLink class="text-primary mt-15" :to="{ name: 'home' }">
+            <VImg max-width="182" min-width="182" min-height="182" src="/images/logowhite.svg"
+              class="auth-illustration  mb-2" />
+          </RouterLink>
+          <p class="fs-40 fw-700 color-white"> Добро пожаловать</p>
+          <p class="fw-18 fs-18 color-white text-center">Проект “Контекст-клуб” поле новых смыслов, масштабная творческая лаборатория и сообщество
+            созидателей</p>
+            <p class="fs-16 fw-700 mt-5 color-white"> Оставайтесь на связи </p>
+
+            <VBtn class=" mt-10" base-color="white" color="#ffffff" variant="outlined" :to="{ name: 'register' }">
+                  Регистрация
+                </VBtn>
         </div>
-
-
       </div>
     </VCol>
 
-    <VCol cols="12" lg="5" class="d-flex align-center justify-center">
-      <VCard flat :max-width="500" class="mt-12 mt-sm-0 pa-4 ">
+    <VCol cols="12" lg="7" class="d-flex align-center justify-center" style="background-color: #F8F8FA;">
+      <VCard flat :max-width="500" class="mt-12 mt-sm-0 pa-4 " style="background-color: #F8F8FA;">
         <VCardText>
-          <div class="d-flex  w-100 ">
-            <RouterLink class="text-primary ms-2 mb-1" :to="{ name: 'home' }">
-         
-              <VImg v-if="themeConfig.app.light" max-width="182" min-width="182" min-height="182"
-                src="/images/logolight.svg" class="auth-illustration  mb-2" />
-              <VImg v-else max-width="182" min-width="182" min-height="182" src="/images/logo-m.svg"
-                class="auth-illustration  mb-2" />
-                
-            </RouterLink>
-
-          </div>
-
-          <h5 class="text-h5  font-weight-semibold mb-1 ">
+          <p class="text-center fs-36 fw-700 colored mb-1">
             Авторизация
-          </h5>
-          <p class="mb-0 ">
+          </p>
+          <p class="text-center fs-20 fw-700 colored mb-1">
             Добро пожаловать, пожалуйста авторизуйтесь
           </p>
         </VCardText>
 
         <VCardText>
-          <VForm ref="refVForm" @submit.prevent="onSubmit">
+          <VForm ref="refVForm" @submit.prevent="onSubmit" class="register-form">
             <VRow>
               <!-- email -->
               <VCol cols="12">
-                <VTextField v-model="email" label="Логин (адрес электронной почты)" type="email"
+                <p class="color-black fs-16 fw-700 text-uppercase">Логин (адрес электронной почты) </p>
+                <VTextField v-model="email" label="Логин (адрес электронной почты)" type="email"  class="no-border"
                   placeholder="fio@mail.u" :rules="[requiredValidator, emailValidator]"
                   :error-messages="errors.email" />
               </VCol>
 
               <!-- password -->
               <VCol cols="12">
+                <p class="color-black fs-16 fw-700 text-uppercase">Пароль </p>
                 <VTextField v-model="password" label="Пароль" :rules="[requiredValidator]"
                   :type="isPasswordVisible ? 'text' : 'password'" :error-messages="errors.password"
-                  :append-inner-icon="isPasswordVisible ? 'tabler-eye-off' : 'tabler-eye'"
+                  :append-inner-icon="isPasswordVisible ? 'tabler-eye-off' : 'tabler-eye'"  class="no-border"
                   @click:append-inner="isPasswordVisible = !isPasswordVisible" />
 
                 <div class="d-flex align-center flex-wrap justify-space-between mt-2 mb-4">
@@ -217,7 +216,7 @@ const onSubmit = () => {
                   </RouterLink>
                 </div>
 
-                <VBtn block type="submit">
+                <VBtn block type="submit" color="#602699" rounded="0">
                   Войти
                 </VBtn>
               </VCol>
@@ -238,11 +237,11 @@ const onSubmit = () => {
 
 
 
-    <v-footer class="d-flex align-end">
+    <!--v-footer class="d-flex align-end">
       &copy; &nbsp; Яркие люди /
       {{ new Date().getFullYear() }}
 
-    </v-footer>
+    </v-footer-->
 
 
   </VRow>
