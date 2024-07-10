@@ -3,7 +3,7 @@ import { useServiceStore } from "@/views/apps/service/serviceStore";
 import { useDropzone } from "vue3-dropzone";
 import { Cropper } from 'vue-advanced-cropper'
 import 'vue-advanced-cropper/dist/style.css';
-
+import axios from '@axios'
 
 
 const serviceStore = useServiceStore();
@@ -104,6 +104,23 @@ const crop = () => {
   });
 
 }
+
+
+
+const save = () => {
+  axios.post(`/apps/event/store `,
+        { files: formData , form:form.value}, { headers: { 'Content-Type': 'multipart/form-data' } },
+      ).then(r => {
+        infoMessage.value = r.data.ok
+        messageShow.value = true
+
+      }).catch(e => {
+        console.error(e)
+      })
+
+}
+
+
 
 
 </script>
@@ -349,7 +366,7 @@ const crop = () => {
               </VBtn>
             </VCol>
             <VCol cols="12" sm="4">
-              <VBtn type="submit" block color="success" class="mx-auto">
+              <VBtn type="submit" block color="success" class="mx-auto" @click="save">
                 Сохранить
               </VBtn>
             </VCol>
