@@ -18,10 +18,27 @@ const rowsdata = ref({})
 const datebegin = ref('')
 const eventtype = ref('')
 const eventformat = ref('')
-
+const guidesList = ref({})
 const rowMenu = ref([])
 
-
+const fetchGuides = () => {
+  serviceStore.getFormatsList({}).then(response => {
+    guidesList.value['formats'] = response.data
+  }).catch(error => {
+    console.error(error)
+  })
+  serviceStore.getTypesList({}).then(response => {
+    guidesList.value['types'] = response.data
+  }).catch(error => {
+    console.error(error)
+  })
+  serviceStore.getAgesList({}).then(response => {
+    guidesList.value['ages'] = response.data
+  }).catch(error => {
+    console.error(error)
+  })
+}
+fetchGuides()
 
 const fetchRows = () => {
   rowsdata.value = []
@@ -135,22 +152,12 @@ const headers = [
 
 
               <VCol cols="12" sm="4" lg="3">
-                <VSelect v-model="eventformat" label="Формат" class="w-100" :items="[{ 'value': '1', 'title': 'Очный' },
-                { 'Экскурсии': '2', 'title': 'Заочный' },
-                ]" />
+                               <VSelect   class="w-100" v-model="eventformat" label="Формат" :items="guidesList['formats']" item-value="id" item-title="name" />
               </VCol>
 
 
               <VCol cols="12" sm="4" lg="3">
-
-                <VSelect v-model="eventtype" label="Тип мероприятия" class="w-100" :items="[{ 'value': '1', 'title': 'Все мероприятия' },
-                { 'Экскурсии': '2', 'title': 'Экскурсии' },
-                { 'value': '3', 'title': 'Спектакли' },
-                { 'value': '4', 'title': 'Фестивали' },
-                { 'value': '5', 'title': 'Лекции' },
-                { 'value': '6', 'title': 'Концерты' },
-                { 'value': '7', 'title': 'Выставки' },
-                ]" />
+                <VSelect v-model="eventtype" label="Тип мероприятия" class="w-100"  :items="guidesList['types']"  item-value="id" item-title="name" />
 
               </VCol>
 

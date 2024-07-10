@@ -13,7 +13,7 @@ const messageShow = ref(false);
 const infoMessage = ref("");
 const titleMessage = ref("");
 const form = ref({})
-
+const guidesList = ref({})
 const cropp = ref(null);
 
 const img = ref('/images/data/carousel.jpg')
@@ -88,7 +88,24 @@ const change = ({ coordinates, canvas }) => {
 }
 
 
-
+const fetchGuides = () => {
+  serviceStore.getFormatsList({}).then(response => {
+    guidesList.value['formats'] = response.data
+  }).catch(error => {
+    console.error(error)
+  })
+  serviceStore.getTypesList({}).then(response => {
+    guidesList.value['types'] = response.data
+  }).catch(error => {
+    console.error(error)
+  })
+  serviceStore.getAgesList({}).then(response => {
+    guidesList.value['ages'] = response.data
+  }).catch(error => {
+    console.error(error)
+  })
+}
+fetchGuides()
 
 const crop = () => {
   const { coordinates, canvas, } = cropp.value.getResult();
@@ -147,13 +164,14 @@ const save = () => {
 
           <VRow class="">
             <VCol cols="12" sm="6" class="d-flex gap-4">
-              <VSelect :rules="[requiredValidator]" class="" :items="['Тот', 'Этот']" v-model="form.format">
+              <VSelect :rules="[requiredValidator]" class="" :items="guidesList['formats']" item-value="id" item-title="name" v-model="form.format">
+
                 <template #label>
                   Формат <span class="red-color"><strong> * </strong></span>
                 </template>
               </VSelect>
 
-              <VSelect class="" :rules="[requiredValidator]" :items="['Профиль', 'Фас']" v-model="form.type">
+              <VSelect class="" :rules="[requiredValidator]" :items="guidesList['types']"  item-value="id" item-title="name"  v-model="form.type">
                 <template #label>
                   Тип <span class="red-color"><strong> * </strong></span>
                 </template>
@@ -161,7 +179,7 @@ const save = () => {
 
             </VCol>
             <VCol cols="12" sm="6" class="d-flex gap-4">
-              <VSelect label="Возраст" class="" :items="['0+', '6+', '12+', '16+', '18+']" v-model="form.age" />
+              <VSelect label="Возраст" class=""  :rules="[requiredValidator]"  :items="guidesList['ages']" item-value="id" item-title="name"  v-model="form.age" />
               <VTextField clearable class="" placeholder="от..." label="Стоимость" variant="outlined"
                 v-model="form.price" />
             </VCol>

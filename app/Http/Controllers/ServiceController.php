@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\spr_action_formats;
 use App\Models\spr_action_types;
 use App\Models\spr_ages;
+use App\Models\events;
 
 use Illuminate\Support\Facades\DB;
 use SoapClient;
@@ -56,12 +57,32 @@ class ServiceController extends Controller
 
     public function storeEvent(Request $request)
     {
-/*
-        $Useru = new spr_ages;
-        if(!$request->spr_ages_status) $st=2; else  $st=$request->spr_ages_status;
-        $Useru->spr_ages_name = $request->spr_ages_name;
-        $Useru->spr_ages_status = $st;
-        $Useru->save();*/
+
+        $event = new events;
+        $event->events_type = $request->form['type'];
+        $event->events_format = $request->form['format'];
+        $event->events_age = $request->form['age'];
+        $event->events_price = $request->form['price'];
+        if ($request->form['datebegin'])$event->events_dt_start = $request->form['datebegin'];
+        if (isset($request->form['timebegin'])) $event->events_start_time = $request->form['timebegin'];
+        if (isset($request->form['dateend'])) $event->events_dt_end = $request->form['dateend'];
+        if (isset($request->form['timeend'])) $event->events_end_time = $request->form['timeend'];
+        if (isset($request->form['subline'])) $event->events_desc = $request->form['subline'];
+        if (isset($request->form['name'])) $event->events_name = $request->form['name'];
+        if (isset($request->form['userscout'])) $event->events_users = $request->form['userscout'];
+        if (isset($request->form['shortdesc'])) $event->events_anons_short = $request->form['shortdesc'];
+        if (isset($request->form['fulldesk'])) $event->events_anons_long = $request->form['fulldesk'];
+        if (isset($request->form['carousel'])) $event->events_carusel = $request->form['carousel'];
+        if (isset($request->form['partners'])) $event->events_partners = json_encode($request->form['partners']);
+        if (isset($request->form['participants'])) $event->events_participants = json_encode($request->form['participants']);
+        if (isset($request->form['video'])) $event->events_video_www = $request->form['video'];
+        if (isset($request->form['tickets'])) $event->events_tickets_www = $request->form['tickets'];
+        if (isset($request->form['site']))  $event->events_local_www = $request->form['site'];
+        if (isset($request->form['place'])) $event->events_local_name = $request->form['place'];
+        if (isset($request->form['address'])) $event->events_adress = $request->form['address'];
+         //$event->events_ = $request->form[''];
+
+        $event->save();
         $data['status'] = 'Данные сохранены успешно';
         $data['data'] =  $request;
         return json_encode($data);
@@ -94,6 +115,16 @@ class ServiceController extends Controller
         $data['status'] = 'Запись обновлена успешно';
         return json_encode($data);
     }
+    public function getEventlistadm(Request $request){
+        $currentPage = $request->get('currentPage');
+        $perPage = $request->get('perPage');
+        $data = DB::table('events')
+            ->leftJoin('spt_spr_status', 'events.events_status', '=', 'spt_spr_status.spt_spr_status_id')
+            ->orderby('events_id')->paginate($perPage,['*'],null,$currentPage);
+        //->get();
+        return json_encode($data);
+    }
+
     public function getSprActionTypesListAdm(Request $request)
     {
         $currentPage = $request->get('currentPage');
