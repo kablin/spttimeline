@@ -116,12 +116,25 @@ class ServiceController extends Controller
         return json_encode($data);
     }
     public function getEventlistadm(Request $request){
-        $currentPage = $request->get('currentPage');
+        $currentPage = $request->get('currentPage');//??1
         $perPage = $request->get('perPage');
+        $q = $request->get('q');
+        $eventformat =$request->eventformat;
+        $eventtype =$request->eventtype;
+        $datebegin =$request->datebegin;
         $data = DB::table('events')
-            ->leftJoin('spt_spr_status', 'events.events_status', '=', 'spt_spr_status.spt_spr_status_id')
-            ->orderby('events_id')->paginate($perPage,['*'],null,$currentPage);
-        //->get();
+            ->leftJoin('spt_spr_status', 'events.events_status', '=', 'spt_spr_status.spt_spr_status_id');
+             if ($eventformat)   $data = $data->where('events_format', $eventformat);
+             if ($eventtype)   $data = $data->where('events_type', $eventtype);
+             if ($datebegin)   $data = $data->where('events_dt_start', $datebegin);
+             if (!is_null($q)) $data =  $data->where(function ($query) use ($q) {
+             $query->where('events_name', 'ILIKE', "%{$q}%")
+                   ->orWhere('events_desc', 'ILIKE', "%{$q}%")
+                   ->orWhere('events_anons_short', 'ILIKE', "%{$q}%");
+        });
+
+           $data = $data   ->orderby('events_id')->paginate($perPage,['*'],null,$currentPage);
+
         return json_encode($data);
     }
 
