@@ -282,6 +282,30 @@ export default defineConfig({
         },
 
 
+
+        {
+          path: '/apps/profile/:tab',
+          name: 'profile',
+          component: '/resources/js/pages/apps/profile/[tab].vue',
+
+          meta: {
+            action: 'manage',
+            subject: 'all',
+
+            breadcrumb: [
+              {
+                title: 'Профиль',
+
+
+              },
+              
+            ]
+          },
+
+        },
+
+
+
         {
           path: '/apps/editevent/new',
           name: 'newevent',
