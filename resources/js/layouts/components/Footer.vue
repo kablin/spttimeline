@@ -2,7 +2,7 @@
 import { isUserLoggedIn } from '@/router/utils'
 </script>
 <template>
-  <div class=" pa-10 d-none d-sm-flex">
+  <div class=" pa-10 d-none d-sm-flex" v-if="!isUserLoggedIn() ">
     <div class=" d-flex flex-column">
       <div class=" me-auto">
         <RouterLink to="/" class="app-logo ">
