@@ -88,6 +88,44 @@ class ServiceController extends Controller
         $data['data'] =  $request;
         return json_encode($data);
     }
+    public function updateEvent(Request $request)
+    {
+
+        $event_id = $request->event_id;
+        if (isset($event_id)) {
+            $event =  events::find($event_id);
+            $event->spt_users_type_name = $request->input('spt_users_type_name');
+            $event->events_type = $request->form['type'];
+            $event->events_format = $request->form['format'];
+            if (isset($request->form['age'])) $event->events_age = $request->form['age'];
+            if (isset($request->form['price'])) $event->events_price = $request->form['price'];
+            if ($request->form['datebegin']) $event->events_dt_start = $request->form['datebegin'];
+            if (isset($request->form['timebegin'])) $event->events_start_time = $request->form['timebegin'];
+            if (isset($request->form['dateend'])) $event->events_dt_end = $request->form['dateend'];
+            if (isset($request->form['timeend'])) $event->events_end_time = $request->form['timeend'];
+            if (isset($request->form['subline'])) $event->events_desc = $request->form['subline'];
+            if (isset($request->form['name'])) $event->events_name = $request->form['name'];
+            if (isset($request->form['userscout'])) $event->events_users = $request->form['userscout'];
+            if (isset($request->form['shortdesc'])) $event->events_anons_short = $request->form['shortdesc'];
+            if (isset($request->form['fulldesk'])) $event->events_anons_long = $request->form['fulldesk'];
+            if (isset($request->form['carousel'])) $event->events_carusel = $request->form['carousel'];
+            if (isset($request->form['partners'])) $event->events_partners = json_encode($request->form['partners']);
+            if (isset($request->form['participants'])) $event->events_participants = json_encode($request->form['participants']);
+            if (isset($request->form['video'])) $event->events_video_www = $request->form['video'];
+            if (isset($request->form['tickets'])) $event->events_tickets_www = $request->form['tickets'];
+            if (isset($request->form['site'])) $event->events_local_www = $request->form['site'];
+            if (isset($request->form['place'])) $event->events_local_name = $request->form['place'];
+            if (isset($request->form['address'])) $event->events_adress = $request->form['address'];
+            $event->update();
+
+            $data['status'] = 'Данные успешно обновлены';
+        } else {
+            $data['status'] = 'Ошибка.Не передан параметр';
+
+        }
+        $data['data'] =  $request;
+        return json_encode($data);
+    }
     public function updateactiontypes(Request $request)//, $id
     {
         $UserType = spr_action_types::find($request->input('spr_action_types_id'));
