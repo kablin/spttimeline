@@ -34,7 +34,11 @@ import { VRow } from "vuetify/lib/components/index.mjs";
 const onSubmit = () => {
   refVForm.value?.validate().then(({ valid: isValid }) => {
     if (isValid) {
+
+      if (route.meta.newevent)
       save()
+      else
+      update()
     }
 
   })
@@ -63,7 +67,7 @@ const getData = () => {
 
       form.value.timebegin = response.data.events_start_time
       form.value.dateend = moment(new Date( response.data.events_dt_end) ).format('YYYY-MM-DD')
-      
+
       form.value.timeend = response.data.events_end_time
 
       form.value.address = response.data.events_adress
@@ -182,8 +186,24 @@ const crop = () => {
 
 
 const save = () => {
-  axios.post(`/apps/event/store `,
+  axios.post('/apps/event/store',
         { files: formData , form:form.value}, { headers: { 'Content-Type': 'multipart/form-data' } },
+      ).then(r => {
+        infoMessage.value = r.data.status
+        messageShow.value = true
+
+      }).catch(e => {
+        console.error(e)
+      })
+
+}
+
+
+const update = () => {
+
+
+  axios.post('/apps/event/update',
+        { files: formData , form:form.value, event_id : route.params.event}, { headers: { 'Content-Type': 'multipart/form-data' } },
       ).then(r => {
         infoMessage.value = r.data.status
         messageShow.value = true
