@@ -47,6 +47,7 @@ watchEffect(getBreadcrumbs)
 </script>
 
 <template>
+   <div class="px-3">
   <section class="page event-page container">
     <DialogForm :formActive="dialogActive" @closeform="dialogActive = false" :title="dialogTitle" :text="dialogText" />
 
@@ -432,6 +433,12 @@ watchEffect(getBreadcrumbs)
 
 
   </VRow>
+</div>
+
+<div class="back-red color-white d-flex justify-center align-center gap-10 py-3 cursor-pointer">
+      <div class="fs-18 fw-600 ">загрузить еще</div> 
+      <VImg max-width="80px" src="/images/icons/arrow-right.svg" class=" " />
+</div>
 </template>
 
 <style lang="scss">

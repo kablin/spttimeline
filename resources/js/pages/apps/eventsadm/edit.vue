@@ -4,6 +4,7 @@ import { useDropzone } from "vue3-dropzone";
 import { Cropper } from 'vue-advanced-cropper'
 import 'vue-advanced-cropper/dist/style.css';
 import axios from '@axios'
+import moment from 'moment'
 
 
 const serviceStore = useServiceStore();
@@ -56,10 +57,13 @@ const getData = () => {
       form.value.age = response.data.events_age
       form.value.price = response.data.events_price
 
-      form.value.datebegin = new Date( response.data.events_dt_start).toLocaleDateString('ru-Ru')
+      form.value.datebegin =moment( new Date(response.data.events_dt_start)).format('YYYY-MM-DD') 
+
+     // form.value.datebegin = '2024-12-12'
 
       form.value.timebegin = response.data.events_start_time
-      form.value.dateend = new Date( response.data.events_dt_end).toLocaleDateString('ru-Ru') 
+      form.value.dateend = moment(new Date( response.data.events_dt_end) ).format('YYYY-MM-DD')
+      
       form.value.timeend = response.data.events_end_time
 
       form.value.address = response.data.events_adress
@@ -196,7 +200,7 @@ const save = () => {
 </script>
 
 <template>
-  <section class="page container">
+  <section class="page container px-3">
     <v-dialog v-model="messageShow" width="auto">
       <DialogCloseBtn @click="messageShow = !messageShow" />
       <v-card class="px-4">
@@ -241,14 +245,14 @@ const save = () => {
 
           <VRow class="">
             <VCol cols="12" md="6" class="d-flex gap-4">
-              <VTextField clearable class="" type="date-local" :rules="[requiredValidator]" variant="outlined"
+              <VTextField clearable class="" type="date" :rules="[requiredValidator]" variant="outlined"
                 v-model="form.datebegin">
                 <template #label>
                   Дата начала <span class="red-color"><strong> * </strong></span>
                 </template>
               </VTextField>
 
-              <VTextField clearable class="" type="time-local" :rules="[requiredValidator]" variant="outlined"
+              <VTextField clearable class="" type="time" :rules="[requiredValidator]" variant="outlined"
                 v-model="form.timebegin">
                 <template #label>
                   Время начала <span class="red-color"><strong> * </strong></span>
@@ -257,9 +261,9 @@ const save = () => {
 
             </VCol>
             <VCol cols="12" md="6" class="d-flex gap-4">
-              <VTextField clearable class="" type="date-local" label="Дата завершения" variant="outlined"
+              <VTextField clearable class="" type="date" label="Дата завершения" variant="outlined"
                 v-model="form.dateend" />
-              <VTextField clearable class="" type="time-local" label="Время завершения" variant="outlined"
+              <VTextField clearable class="" type="time" label="Время завершения" variant="outlined"
                 v-model="form.timeend" />
 
             </VCol>

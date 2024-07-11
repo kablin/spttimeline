@@ -314,13 +314,13 @@ watchEffect(getBreadcrumbs)
 
     </RouterView>
 
-    <template #navigate v-if="route.meta.variant == 'outer'">
+    <!--template #navigate v-if="route.meta.variant == 'outer'">
       <div class="back-red color-white d-flex justify-center align-center gap-10 py-3 cursor-pointer">
-        <div class="fs-18 fw-600 ">загрузить еще</div> {{ windowWidth }}
+        <div class="fs-18 fw-600 ">загрузить еще</div> 
         <VImg max-width="80px" src="/images/icons/arrow-right.svg" class=" " />
       </div>
 
-    </template>
+    </template-->
 
     <!-- 👉 Footer -->
 

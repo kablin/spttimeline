@@ -33,6 +33,7 @@ const componentKey = ref(0)
 const eventtype = ref('')
 const eventformat = ref('')
 
+const currentPage = ref(1)
 
 const background = '/images/data/item.jpg'
 const background2 = '/images/data/carousel.jpg'
@@ -54,8 +55,15 @@ const eventsCount = [
 ];
 
 
+const loadmore = () => {
+  //currentPage.value++
+  fetchRows()
+
+}
+
+
 const fetchRows = () => {
-  rowsdata.value = []
+  
 
   if (selectedDate.value)
   serviceStore
@@ -65,7 +73,7 @@ const fetchRows = () => {
       eventformat: eventformat.value,
 
       perPage: '8',
-      currentPage: '1',
+      currentPage: currentPage.value,
 
     })
     .then((response) => {
@@ -79,7 +87,6 @@ const fetchRows = () => {
 
 
 watchEffect(fetchRows)
-
 
 
 watchEffect(() => {
@@ -132,7 +139,8 @@ fetchGuides()
 
 
 <template>
-  <div class="courusel-zone mt-6 ">
+  <div class="px-3">
+  <div class="courusel-zone mt-6  ">
     <Carousel :items-to-show="1" :wrapAround="true" min-height="490px">
       <slide v-for="slide in 5" :key="slide" class="">
 
@@ -363,6 +371,14 @@ fetchGuides()
 
 
   </div>
+</div>
+
+  <div @click="loadmore()" class="back-red color-white d-flex justify-center align-center gap-10 py-3 cursor-pointer">
+        <div class="fs-18 fw-600 ">загрузить еще</div> 
+        <VImg max-width="80px" src="/images/icons/arrow-right.svg" class=" " />
+  </div>
+
+      
 </template>
 
 <route lang="yaml">
