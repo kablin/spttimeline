@@ -202,8 +202,13 @@ const onSubmit = () => {
 
 
     <VCol cols="12" lg="6" class="d-flex align-center justify-center" style="background-color: #F8F8FA;">
-      <VCard flat :max-width="700" class="mt-12 mt-sm-0 pa-4" style="background-color: #F8F8FA;">
-        <VCardText>
+      <VCard flat :max-width="700" class="mt-lg-12 mt-sm-0 pa-4" style="background-color: #F8F8FA;">
+        <VCardText class="d-flex flex-column">
+
+          <RouterLink class="text-primary mx-auto d-block d-lg-none text-center" :to="{ name: 'home' }">
+            <VImg max-width="182" min-width="182" min-height="182" src="/images/logolight.svg"
+              class="auth-illustration  mb-2" />
+          </RouterLink>
 
           <p class="text-center fs-36 fw-700 colored mb-1">
             Зарегистрироваться

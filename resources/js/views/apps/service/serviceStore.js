@@ -28,5 +28,17 @@ export const useServiceStore = defineStore('serviceStore', {
       return x
     },
 
+    async fetchRows(params) {
+      const x = await axios.get('/apps/event/listadm',{params} )
+      return x
+    },
+
+
+    async getEvent(params) {
+      const x = await axios.get('/apps/event/get',{params} )
+      return x
+    },
+    
+
   },
 })

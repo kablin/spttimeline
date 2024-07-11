@@ -16,8 +16,8 @@ const form = ref({})
 const guidesList = ref({})
 const cropp = ref(null);
 
-const img = ref('/images/data/carousel.jpg')
-
+const img = ref('')
+const route = useRoute()
 const { getRootProps, getInputProps, ...rest } = useDropzone({ onDrop, accept: 'image/jpeg, image/png', });
 
 
@@ -33,7 +33,7 @@ import { VRow } from "vuetify/lib/components/index.mjs";
 const onSubmit = () => {
   refVForm.value?.validate().then(({ valid: isValid }) => {
     if (isValid) {
-      console.log(form.value)
+      save()
     }
 
   })
@@ -41,6 +41,59 @@ const onSubmit = () => {
 
 const formData = new FormData()
 const files = ref([])
+
+
+const getData = () => {
+
+  serviceStore
+    .getEvent({
+      event_id:route.params.event
+    })
+    .then((response) => {
+      console.log(response.data)
+      form.value.format = response.data.events_format
+      form.value.type = response.data.events_type
+      form.value.age = response.data.events_age
+      form.value.price = response.data.events_price
+
+      form.value.datebegin = new Date( response.data.events_dt_start).toLocaleDateString('ru-Ru')
+
+      form.value.timebegin = response.data.events_start_time
+      form.value.dateend = new Date( response.data.events_dt_end).toLocaleDateString('ru-Ru') 
+      form.value.timeend = response.data.events_end_time
+
+      form.value.address = response.data.events_adress
+      form.value.place = response.data.events_local_name
+      form.value.site = response.data.events_local_www
+
+      form.value.tickets = response.data.events_tickets_www
+      form.value.video = response.data.events_video_www
+
+      form.value.participants = response.data.events_participants
+      form.value.partners = response.data.events_partners
+
+      if (response.data.events_carusel == 'true')  form.value.carousel = true
+      form.value.userscout = response.data.events_users
+
+
+      form.value.name = response.data.events_name
+      form.value.subline = response.data.events_desc
+      form.value.shortdesc = response.data.events_anons_short
+      form.value.fulldesk = response.data.events_anons_long
+
+
+
+    })
+    .catch((error) => {
+      console.error(error)
+    })
+}
+
+
+if (!route.meta.newevent)
+{
+  getData()
+}
 
 
 function onDrop(acceptFiles, rejectReasons) {
@@ -128,7 +181,7 @@ const save = () => {
   axios.post(`/apps/event/store `,
         { files: formData , form:form.value}, { headers: { 'Content-Type': 'multipart/form-data' } },
       ).then(r => {
-        infoMessage.value = r.data.ok
+        infoMessage.value = r.data.status
         messageShow.value = true
 
       }).catch(e => {
@@ -152,7 +205,7 @@ const save = () => {
         </v-card-title>
         <v-card-text v-html="infoMessage"> </v-card-text>
         <v-card-actions>
-          <v-btn color="primary" class="me-auto" @click="messageShow = false">Закрыть</v-btn>
+          <v-btn color="primary" class="me-auto" @click="messageShow = false ; router.push({ name: 'eventslistadm' })">Закрыть</v-btn>
         </v-card-actions>
       </v-card>
     </v-dialog>
@@ -179,7 +232,7 @@ const save = () => {
 
             </VCol>
             <VCol cols="12" sm="6" class="d-flex gap-4">
-              <VSelect label="Возраст" class=""  :rules="[requiredValidator]"  :items="guidesList['ages']" item-value="id" item-title="name"  v-model="form.age" />
+              <VSelect label="Возраст" class=""   :items="guidesList['ages']" item-value="id" item-title="name"  v-model="form.age" />
               <VTextField clearable class="" placeholder="от..." label="Стоимость" variant="outlined"
                 v-model="form.price" />
             </VCol>
@@ -188,14 +241,14 @@ const save = () => {
 
           <VRow class="">
             <VCol cols="12" md="6" class="d-flex gap-4">
-              <VTextField clearable class="" type="date" :rules="[requiredValidator]" variant="outlined"
+              <VTextField clearable class="" type="date-local" :rules="[requiredValidator]" variant="outlined"
                 v-model="form.datebegin">
                 <template #label>
                   Дата начала <span class="red-color"><strong> * </strong></span>
                 </template>
               </VTextField>
 
-              <VTextField clearable class="" type="time" :rules="[requiredValidator]" variant="outlined"
+              <VTextField clearable class="" type="time-local" :rules="[requiredValidator]" variant="outlined"
                 v-model="form.timebegin">
                 <template #label>
                   Время начала <span class="red-color"><strong> * </strong></span>
@@ -204,9 +257,9 @@ const save = () => {
 
             </VCol>
             <VCol cols="12" md="6" class="d-flex gap-4">
-              <VTextField clearable class="" type="date" label="Дата завершения" variant="outlined"
+              <VTextField clearable class="" type="date-local" label="Дата завершения" variant="outlined"
                 v-model="form.dateend" />
-              <VTextField clearable class="" type="time" label="Время завершения" variant="outlined"
+              <VTextField clearable class="" type="time-local" label="Время завершения" variant="outlined"
                 v-model="form.timeend" />
 
             </VCol>
@@ -287,7 +340,7 @@ const save = () => {
           </VRow>
 
 
-          <VRow>
+          <VRow v-if="img">
             <VCol cols="12" class="d-flex flex-column">
               <div>
                 <cropper ref="cropp" class="h-100" :src="img" :stencil-props="{
@@ -341,7 +394,6 @@ const save = () => {
 
           <VRow class="">
             <VCol cols="12" class=" h-100">
-              {{ form.fulldesk }}
               <VLabel> Анонс длинный<span class="red-color"><strong> * </strong></span></VLabel>
               <QuillEditor :rules="[requiredValidator]" content-type="html" toolbar="full"
                 v-model:content="form.fulldesk" />
@@ -384,7 +436,7 @@ const save = () => {
               </VBtn>
             </VCol>
             <VCol cols="12" sm="4">
-              <VBtn type="submit" block color="success" class="mx-auto" @click="save">
+              <VBtn type="submit" block color="success" class="mx-auto">
                 Сохранить
               </VBtn>
             </VCol>

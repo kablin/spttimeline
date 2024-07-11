@@ -52,71 +52,71 @@ const login = () => {
       name: r.data.access_array['name'],
       rolename: r.data.access_array['a_type'],
       ooid: r.data.access_array['ooid'],
-      ooid_name : r.data.access_array['ooid_name']
+      ooid_name: r.data.access_array['ooid_name']
     }
     //  const userAbilities = [{"action": "manage", "subject": "all"}]
 
-   
+
     const userAbilities = [
-     {
-            action: 'manage',
-            subject: 'register',
-      },  
-    {
-      action: 'read',
-      subject: 'Auth',
-    },
-    {
-      action: 'read',
-      subject: 'Testing',
-    },]
+      {
+        action: 'manage',
+        subject: 'register',
+      },
+      {
+        action: 'read',
+        subject: 'Auth',
+      },
+      {
+        action: 'read',
+        subject: 'Testing',
+      },]
 
 
 
-    if (r.data.access_array['s1']>1) {
+    if (r.data.access_array['s1'] > 1) {
 
     }
 
-    if (r.data.access_array['s2']>1) {
+    if (r.data.access_array['s2'] > 1) {
       userAbilities.push({ action: "manage", subject: "spt" })
     }
 
-    if (r.data.access_array['s3']>1) {
+    if (r.data.access_array['s3'] > 1) {
       userAbilities.push({ action: "manage", subject: "spt" })
-  
-    }
-
-    if (r.data.access_array['s4']>1) {
 
     }
 
-    if (r.data.access_array['s5']>1) {
+    if (r.data.access_array['s4'] > 1) {
 
     }
 
-    if (r.data.access_array['s6']>1) {
-       }
+    if (r.data.access_array['s5'] > 1) {
+
+    }
+
+    if (r.data.access_array['s6'] > 1) {
+    }
 
 
-    if (r.data.access_array['s7']>1) {
+    if (r.data.access_array['s7'] > 1) {
 
     }
 
 
-    if (r.data.access_array['s8']>1) {
+    if (r.data.access_array['s8'] > 1) {
       userAbilities.push({ action: "manage", subject: "all" })
     }
 
-//tetst
-    if (r.data.access_array['s9']>1) {
+    //tetst
+    if (r.data.access_array['s9'] > 1) {
 
     }
 
-    if (r.data.access_array['s10']>1) {
+    if (r.data.access_array['s10'] > 1) {
 
     }
 
-    if (r.data.access_array['s11']>1) {
+    if (r.data.access_array['s11'] > 1) {
 
     }
 
@@ -168,19 +168,28 @@ const onSubmit = () => {
               class="auth-illustration  mb-2" />
           </RouterLink>
           <p class="fs-40 fw-700 color-white"> Добро пожаловать</p>
-          <p class="fw-18 fs-18 color-white text-center">Проект “Контекст-клуб” поле новых смыслов, масштабная творческая лаборатория и сообщество
+          <p class="fw-18 fs-18 color-white text-center">Проект “Контекст-клуб” поле новых смыслов, масштабная творческая
+            лаборатория и сообщество
             созидателей</p>
-            <p class="fs-16 fw-700 mt-5 color-white"> Оставайтесь на связи </p>
+          <p class="fs-16 fw-700 mt-5 color-white"> Оставайтесь на связи </p>
 
-            <VBtn class=" mt-10" base-color="white" color="#ffffff" variant="outlined" :to="{ name: 'register' }">
-                  Регистрация
-                </VBtn>
+          <VBtn class=" mt-10" base-color="white" color="#ffffff" variant="outlined" :to="{ name: 'register' }">
+            Регистрация
+          </VBtn>
         </div>
       </div>
     </VCol>
 
-    <VCol cols="12" lg="6" class="d-flex align-center justify-center" style="background-color: #F8F8FA;">
-      <VCard flat :max-width="500" class="mt-12 mt-sm-0 pa-4 " style="background-color: #F8F8FA;">
+    <VCol cols="12" lg="6" class="d-flex justify-center" style="background-color: #F8F8FA;">
+      <VCard flat :max-width="500" class="mt-lg-12 mt-sm-0 pa-4 " style="background-color: #F8F8FA;">
+
+        <VCardText class="d-flex flex-column">
+
+          <RouterLink class="text-primary mx-auto d-block d-lg-none text-center" :to="{ name: 'home' }">
+            <VImg max-width="182" min-width="182" min-height="" src="/images/logolight.svg"
+              class="auth-illustration  mb-2" />
+          </RouterLink>
+        </VCardText>
         <VCardText>
           <p class="text-center fs-36 fw-700 colored mb-1">
             Авторизация
@@ -196,9 +205,8 @@ const onSubmit = () => {
               <!-- email -->
               <VCol cols="12">
                 <p class="color-black fs-16 fw-700 text-uppercase">Логин (адрес электронной почты) </p>
-                <VTextField v-model="email" label="Логин (адрес электронной почты)" type="email"  class="no-border"
-                  placeholder="fio@mail.u" :rules="[requiredValidator, emailValidator]"
-                  :error-messages="errors.email" />
+                <VTextField v-model="email" label="Логин (адрес электронной почты)" type="email" class="no-border"
+                  placeholder="fio@mail.u" :rules="[requiredValidator, emailValidator]" :error-messages="errors.email" />
               </VCol>
 
               <!-- password -->
@@ -206,7 +214,7 @@ const onSubmit = () => {
                 <p class="color-black fs-16 fw-700 text-uppercase">Пароль </p>
                 <VTextField v-model="password" label="Пароль" :rules="[requiredValidator]"
                   :type="isPasswordVisible ? 'text' : 'password'" :error-messages="errors.password"
-                  :append-inner-icon="isPasswordVisible ? 'tabler-eye-off' : 'tabler-eye'"  class="no-border"
+                  :append-inner-icon="isPasswordVisible ? 'tabler-eye-off' : 'tabler-eye'" class="no-border"
                   @click:append-inner="isPasswordVisible = !isPasswordVisible" />
 
                 <div class="d-flex align-center flex-wrap justify-space-between mt-2 mb-4">

@@ -61,8 +61,9 @@ class ServiceController extends Controller
         $event = new events;
         $event->events_type = $request->form['type'];
         $event->events_format = $request->form['format'];
-        $event->events_age = $request->form['age'];
-        $event->events_price = $request->form['price'];
+        if (isset($request->form['age'])) $event->events_age = $request->form['age'];
+        if (isset($request->form['price'])) $event->events_price = $request->form['price'];
+        
         if ($request->form['datebegin'])$event->events_dt_start = $request->form['datebegin'];
         if (isset($request->form['timebegin'])) $event->events_start_time = $request->form['timebegin'];
         if (isset($request->form['dateend'])) $event->events_dt_end = $request->form['dateend'];
@@ -123,7 +124,8 @@ class ServiceController extends Controller
         $eventtype =$request->eventtype;
         $datebegin =$request->datebegin;
         $data = DB::table('events')
-            ->leftJoin('spt_spr_status', 'events.events_status', '=', 'spt_spr_status.spt_spr_status_id');
+            ->leftJoin('spt_spr_status', 'events.events_status', '=', 'spt_spr_status.spt_spr_status_id')
+            ->leftJoin('spr_action_types', 'events.events_type', '=', 'spr_action_types.spr_action_types_id');
              if ($eventformat)   $data = $data->where('events_format', $eventformat);
              if ($eventtype)   $data = $data->where('events_type', $eventtype);
              if ($datebegin)   $data = $data->where('events_dt_start', $datebegin);
@@ -135,6 +137,11 @@ class ServiceController extends Controller
 
            $data = $data   ->orderby('events_id')->paginate($perPage,['*'],null,$currentPage);
 
+        return json_encode($data);
+    }
+
+    public function getEvent(Request $request)
+    {     $data = events::find($request->input('event_id'));
         return json_encode($data);
     }
 
@@ -174,6 +181,7 @@ class ServiceController extends Controller
         ->get();
         return json_encode($data);
     }
+    
     public function getSprActionFormatsListAdm(Request $request)
     {
         $currentPage = $request->get('currentPage');

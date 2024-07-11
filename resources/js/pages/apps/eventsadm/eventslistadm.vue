@@ -47,11 +47,16 @@ const fetchRows = () => {
       q: searchQuery.value,
       perPage: rowPerPage.value,
       currentPage: currentPage.value,
+      datebegin: datebegin.value,
+      eventtype: eventtype.value,
+      eventformat: eventformat.value
     })
     .then((response) => {
       totalPage.value = response.data.last_page
       totalClasses.value = response.data.total
       rowsdata.value = response.data.data
+
+      console.log(rowsdata.value)
     })
     .catch((error) => {
       console.error(error)
@@ -59,7 +64,7 @@ const fetchRows = () => {
 }
 
 
-//watchEffect(fetchRows)
+watchEffect(fetchRows)
 
 // 👉 watching current page
 watchEffect(() => {
@@ -107,6 +112,10 @@ const headers = [
   },
 ]
 
+const edit = (id) => {
+  router.push({ name: 'editevent', params: { event: id } })
+
+}
 
 
 </script>
@@ -117,11 +126,6 @@ const headers = [
     <VRow>
       <VCol cols="12">
         <VCard title="Мои мероприятия">
-
-
-
-
-
           <!-- 👉 Filters -->
           <VCardText class="d-flex align-center">
 
@@ -152,12 +156,14 @@ const headers = [
 
 
               <VCol cols="12" sm="4" lg="3">
-                               <VSelect   class="w-100" v-model="eventformat" label="Формат" :items="guidesList['formats']" item-value="id" item-title="name" />
+                <VSelect class="w-100" v-model="eventformat" label="Формат" :items="guidesList['formats']" item-value="id"
+                  item-title="name" />
               </VCol>
 
 
               <VCol cols="12" sm="4" lg="3">
-                <VSelect v-model="eventtype" label="Тип мероприятия" class="w-100"  :items="guidesList['types']"  item-value="id" item-title="name" />
+                <VSelect v-model="eventtype" label="Тип мероприятия" class="w-100" :items="guidesList['types']"
+                  item-value="id" item-title="name" />
 
               </VCol>
 
@@ -177,7 +183,7 @@ const headers = [
 
 
 
-          <VTable class="text-no-wrap " >
+          <VTable class="text-no-wrap ">
             <!-- 👉 table head -->
             <thead>
               <tr>
@@ -192,30 +198,31 @@ const headers = [
             </thead>
             <!-- 👉 table body -->
             <tbody>
-              <!--tr v-for="(row, index) in rowsdata" style="height: 3.75rem" :key="index" -->
-              <tr style="height: 3.75rem" :key="index">
+              <tr v-for="(row, index) in rowsdata" style="height: 3.75rem" :key="index">
+
                 <td>
-                  14.12.2020
+                  {{  new Date(row['events_dt_start']).toLocaleDateString('ru-Ru') }}
                 </td>
 
                 <td>
-                  Будет, что почитать
+                  {{ row['events_name'] }}
                 </td>
 
                 <td>
                   <VChip color="primary" variant="elevated" rounded="20">
-                    Спектакль
+                    {{ row['spr_action_types_name'] }}
+                    
                   </VChip>
                 </td>
 
-                <td class="d-flex">
-                  <VImg max-width="24" src="/images/icons/users.svg" class="invert60 ">
+                <td class="">
+                  <VImg max-width="24" v-if="row['events_format'] == 1" src="/images/icons/users.svg" class="invert60 ">
                     <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent"
                       class="tooltip-menu">
                       очное
                     </VTooltip>
                   </VImg>
-                  <VImg max-width="24" src="/images/icons/movie.svg" class="invert60 ">
+                  <VImg max-width="24" v-if="row['events_format'] == 2" src="/images/icons/movie.svg" class="invert60 ">
                     <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent"
                       class="tooltip-menu">
                       онлайн
@@ -224,65 +231,64 @@ const headers = [
                 </td>
 
                 <td>
-                  <VImg max-width="24" src="/images/icons/eye.svg" class="invert60 ">
+                  <VImg max-width="24" :src="'/images/icons/st' + row['spt_spr_status_id'] + '.svg'" class="invert60 ">
                     <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent"
                       class="tooltip-menu">
-                      опубликовано
+                      {{ row['spt_spr_status_name'] }}
                     </VTooltip>
                   </VImg>
                 </td>
 
-                <td class="d-flex ">
-
-                  <VImg max-width="24" src="/images/icons/heart.svg" class="invert60  me-5">
-                    <VTooltip open-on-click  location="bottom" activator="parent" 
-                      class="tooltip-menu admin-table">
-                      <div class="d-flex align-center">
-                      <VImg min-width="15" src="/images/icons/heart.svg" class="svg-white me-1"/> 
-                      <span class="me-5"> 20</span>
-                      <VIcon icon="tabler-user-plus" size="15" class="me-1" />
-                      <span>1000</span>
-                      </div>
-
-                      
-                    </VTooltip>
-                  </VImg>
-
-
-
-                  <VMenu v-model="rowMenu[0]" transition="slide-y-transition">
-                    <template #activator="{ props }">
-                        <VImg  v-bind="props" max-width="6" src="/images/icons/points.svg" class="cursor-pointer " />
-                    </template>
-                    <v-list>
-                      <v-list-item>
-                        <div class="d-flex cursor-pointer " >
-                          <VImg max-width="24px" min-width="24px" src="/images/icons/eye.svg" class="me-2 " />
-                          Предпросмотр
+                <td class=" ">
+                  <div class="d-flex">
+                    <VImg max-width="24" src="/images/icons/heart.svg" class="invert60  me-5">
+                      <VTooltip open-on-click location="bottom" activator="parent" class="tooltip-menu admin-table">
+                        <div class="d-flex align-center">
+                          <VImg min-width="15" src="/images/icons/heart.svg" class="svg-white me-1" />
+                          <span class="me-5"> 20</span>
+                          <VIcon icon="tabler-user-plus" size="15" class="me-1" />
+                          <span>{{row['events_users']}}</span>
                         </div>
-                      </v-list-item>
-                      <v-list-item>
 
-                        <div class="d-flex cursor-pointer ">
-                          <VImg max-width="24px" min-width="24px" src="/images/icons/send.svg" class="me-2 " />
-                          Сделать рассылку
-                        </div>
-                      </v-list-item>
-                      <v-list-item>
-                        <div class="d-flex cursor-pointer " >
-                          <VImg max-width="24px" min-width="24px" src="/images/icons/list.svg" class="me-2 " />
-                          Редактировать
-                        </div>
-                      </v-list-item>
-                      <v-list-item>
-                        <div class="d-flex cursor-pointer " >
-                          <VImg max-width="24px" min-width="24px" src="/images/icons/delete.svg" class="me-2 " />
-                          Аннулировать
-                        </div>
-                      </v-list-item>
-                    </v-list>
-                  </VMenu>
 
+                      </VTooltip>
+                    </VImg>
+
+
+
+                    <VMenu v-model="rowMenu[row.events_id]" transition="slide-y-transition">
+                      <template #activator="{ props }">
+                        <VImg v-bind="props" max-width="6" src="/images/icons/points.svg" class="cursor-pointer " />
+                      </template>
+                      <v-list>
+                        <v-list-item>
+                          <div class="d-flex cursor-pointer ">
+                            <VImg max-width="24px" min-width="24px" src="/images/icons/eye.svg" class="me-2 " />
+                            Предпросмотр
+                          </div>
+                        </v-list-item>
+                        <v-list-item>
+
+                          <div class="d-flex cursor-pointer ">
+                            <VImg max-width="24px" min-width="24px" src="/images/icons/send.svg" class="me-2 " />
+                            Сделать рассылку
+                          </div>
+                        </v-list-item>
+                        <v-list-item>
+                          <div class="d-flex cursor-pointer " @click="edit(row.events_id)">
+                            <VImg max-width="24px" min-width="24px" src="/images/icons/list.svg" class="me-2 " />
+                            Редактировать
+                          </div>
+                        </v-list-item>
+                        <v-list-item>
+                          <div class="d-flex cursor-pointer ">
+                            <VImg max-width="24px" min-width="24px" src="/images/icons/delete.svg" class="me-2 " />
+                            Аннулировать
+                          </div>
+                        </v-list-item>
+                      </v-list>
+                    </VMenu>
+                  </div>
 
                 </td>
 

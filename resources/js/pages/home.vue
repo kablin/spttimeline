@@ -25,7 +25,7 @@ const dateCalend = ref('')
 
 
 const menu = ref('')
-const month = ref( ("0" + (new Date().getMonth() + 1)).slice(-2) )
+const month = ref(("0" + (new Date().getMonth() + 1)).slice(-2))
 const filter = ref('1')
 
 
@@ -85,7 +85,7 @@ const globalSearch = () => {
   <div class="courusel-zone mt-6 ">
     <Carousel :items-to-show="1" :wrapAround="true" min-height="490px">
       <slide v-for="slide in 5" :key="slide" class="">
-        
+
 
         <a href="#test" :style="{ backgroundImage: 'url(' + background2 + ')' }"
           class=" w-100 h-100 py-12 courusel-img d-none d-sm-block">
@@ -180,7 +180,7 @@ const globalSearch = () => {
 
 
 
-  <p class="colored fs-18 mt-5"> АФИША МЕРОПРИЯТИЙ    </p>
+  <p class="colored fs-18 mt-5"> АФИША МЕРОПРИЯТИЙ </p>
 
   <vue-inline-calendar :key="componentKey" id="calendar-line" :eventsCount="eventsCount"
     @update:selected-date="selectedDate = $event" :enableMousewheelScroll="true" :show-year="false" locale="ru-RU"
@@ -310,6 +310,12 @@ const globalSearch = () => {
         </div>
       </VCol>
     </VRow>
+
+    <VRow class="mt-0 px-2">
+      <VCol cols="6" class="toppin"></VCol>
+      <VCol cols="6" class="modalpin toppin"></VCol>
+    </VRow>
+
 
 
     <VRow>

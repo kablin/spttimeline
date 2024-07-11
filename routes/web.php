@@ -153,6 +153,7 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
 
     Route::post('/apps/event/store', [ServiceController::class, 'storeEvent']);
     Route::get('/apps/event/listadm', [ServiceController::class, 'getEventlistadm']);
+    Route::get('/apps/event/get', [ServiceController::class, 'getEvent']);
 
     Route::post('/apps/usertypes/update', [UserController::class, 'UpdateUserTypes'])->name('usertypes.update');
     Route::post('/apps/usertypes/delete', [UserController::class, 'DeleteUserTypes']);
