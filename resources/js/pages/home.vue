@@ -3,6 +3,7 @@ import VueInlineCalendar from "vue-inline-calendar";
 import "vue-inline-calendar/dist/style.css";
 import EventCard from "@/layouts/components/EventCard.vue";
 import 'vue3-carousel/dist/carousel.css'
+import { useServiceStore } from "@/views/apps/service/serviceStore";
 import { Carousel, Slide, Pagination, Navigation } from 'vue3-carousel'
 
 
@@ -15,30 +16,27 @@ import {
 } from "@validators";
 import { VRow } from "vuetify/lib/components/index.mjs";
 
+const serviceStore = useServiceStore();
 const router = useRouter()
 
 
-const totalCourse = ref(10)
-
 const selectedDate = ref(null)
-const dateCalend = ref('')
+const guidesList = ref({})
 
-
-const menu = ref('')
 const month = ref(("0" + (new Date().getMonth() + 1)).slice(-2))
 const filter = ref('1')
-
+const rowsdata = ref({})
 
 const setSelectedDate = ref(new Date())
 const componentKey = ref(0)
 
+const eventtype = ref('')
+const eventformat = ref('')
 
-const menuChange = (value) => {
-  menu.value = value
-}
 
 const background = '/images/data/item.jpg'
 const background2 = '/images/data/carousel.jpg'
+const backgroundcolor = '#EA5455'
 
 const search = ref('')
 
@@ -54,6 +52,35 @@ const eventsCount = [
 
   },
 ];
+
+
+const fetchRows = () => {
+  rowsdata.value = []
+
+  if (selectedDate.value)
+  serviceStore
+    .fetchRows({
+      datebegin: selectedDate.value,
+      eventtype: eventtype.value,
+      eventformat: eventformat.value,
+
+      perPage: '8',
+      currentPage: '1',
+
+    })
+    .then((response) => {
+      rowsdata.value = response.data.data
+      console.log(rowsdata.value)
+    })
+    .catch((error) => {
+      console.error(error)
+    })
+}
+
+
+watchEffect(fetchRows)
+
+
 
 watchEffect(() => {
   if (month.value) setSelectedDate.value = new Date(new Date().getFullYear() + '-' + month.value + '-01')
@@ -76,6 +103,29 @@ watchEffect(() => {
 const globalSearch = () => {
   //router.push({ name: "personrezult", params: { personid: searchID.value } })
 }
+
+
+
+
+const fetchGuides = () => {
+  serviceStore.getFormatsList({}).then(response => {
+    guidesList.value['formats'] = response.data
+  }).catch(error => {
+    console.error(error)
+  })
+  serviceStore.getTypesList({}).then(response => {
+    guidesList.value['types'] = response.data
+  }).catch(error => {
+    console.error(error)
+  })
+  serviceStore.getAgesList({}).then(response => {
+    guidesList.value['ages'] = response.data
+  }).catch(error => {
+    console.error(error)
+  })
+}
+fetchGuides()
+
 
 
 </script>
@@ -206,69 +256,23 @@ const globalSearch = () => {
           { 'value': '12', 'title': 'Декабрь' }
           ]" />
         </div>
-        <div class="d-xl-flex fs-18 fw-600 align-center gap-3 cursor-pointer">
-          <VImg min-width="25" max-width="25" src="/images/bages/e.svg" class="mx-auto ">
-            <VTooltip class="tooltip-menu d-lg-none" open-on-click :open-on-hover="true" location="bottom"
-              activator="parent">
-              Экскурсии
-            </VTooltip>
-          </VImg>
-          <div class="bage d-none d-lg-block">Экскурсии</div>
-        </div>
 
-        <div class="d-xl-flex fs-18 fw-600 align-center gap-3 cursor-pointer">
-          <VImg min-width="25" max-width="25" src="/images/bages/s.svg" class="mx-auto ">
-            <VTooltip class="tooltip-menu d-lg-none" open-on-click :open-on-hover="true" location="bottom"
-              activator="parent">
-              Спектакли
-            </VTooltip>
-          </VImg>
-          <div class="bage d-none d-lg-block">Спектакли</div>
-        </div>
+        <template v-for="(event, index) in  guidesList['types']" :key="index">
+          <div class="d-xl-flex fs-18 fw-600 align-center gap-3 cursor-pointer" >
+            <div  class="mx-auto round-type text-center d-flex align-center justify-center color-white fs-13 fw-600"  :style="{ backgroundColor :  backgroundcolor }">
+              {{ event.name.charAt(0).toUpperCase() }}
+              <VTooltip    class="tooltip-menu d-lg-none" open-on-click :open-on-hover="true" location="bottom"
+                activator="parent">
+                {{ event.name }}
+              </VTooltip>
+            
+            </div>
+            <div class="bage d-none d-lg-block">   {{ event.name }}</div>
+          </div>
 
 
+        </template>
 
-        <div class="d-xl-flex fs-18 fw-600 align-center gap-3 cursor-pointer">
-          <VImg min-width="25" max-width="25" src="/images/bages/f.svg" class="mx-auto ">
-            <VTooltip class="tooltip-menu d-lg-none" open-on-click :open-on-hover="true" location="bottom"
-              activator="parent">
-              Фестивали
-            </VTooltip>
-          </VImg>
-          <div class="bage d-none d-lg-block">Фестивали</div>
-        </div>
-
-        <div class="d-xl-flex fs-18 fw-600 align-center gap-3 cursor-pointer">
-          <VImg min-width="25" max-width="25" src="/images/bages/l.svg" class="mx-auto">
-            <VTooltip class="tooltip-menu d-lg-none" open-on-click :open-on-hover="true" location="bottom"
-              activator="parent">
-              Лекции
-            </VTooltip>
-          </VImg>
-          <div class="bage d-none d-lg-block">Лекции</div>
-        </div>
-
-
-        <div class="d-xl-flex fs-18 fw-600 align-center gap-3 cursor-pointer">
-          <VImg min-width="25" max-width="25" src="/images/bages/k.svg" class=" mx-auto">
-            <VTooltip class="tooltip-menu d-lg-none" open-on-click :open-on-hover="true" location="bottom"
-              activator="parent">
-              Концерты
-            </VTooltip>
-          </VImg>
-          <div class="bage d-none d-lg-block">Концерты</div>
-        </div>
-
-
-        <div class="d-xl-flex fs-18 fw-600 align-center gap-3 cursor-pointer">
-          <VImg min-width="25" max-width="25" src="/images/bages/v.svg" class=" mx-auto">
-            <VTooltip class="tooltip-menu d-lg-none" open-on-click :open-on-hover="true" location="bottom"
-              activator="parent">
-              Выставки
-            </VTooltip>
-          </VImg>
-          <div class="bage d-none d-lg-block">Выставки</div>
-        </div>
         <div class="d-flex fs-18 fw-600 align-center gap-3" id="search">
           <VTextField append-inner-icon="tabler-search" base-color="#602699" v-model="search" color='#602699'
             placeholder="поиск" rounded="0" v-on:keyup.enter="globalSearch" />
@@ -311,7 +315,7 @@ const globalSearch = () => {
       </VCol>
     </VRow>
 
-    <VRow class="mt-0 px-2">
+    <VRow class="mt-0 px-2 d-sm-none">
       <VCol cols="6" class="toppin"></VCol>
       <VCol cols="6" class="modalpin toppin"></VCol>
     </VRow>

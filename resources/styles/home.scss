@@ -175,8 +175,16 @@
 
 }
 
-
-
 .color-white {
   color: white;
+}
+
+.round-type
+{
+min-width: 25px;
+min-height: 25px;
+max-width: 25px;
+max-height: 25px;
+border-radius: 25px;
+
 }
