@@ -8,13 +8,44 @@ use App\Models\spr_action_formats;
 use App\Models\spr_action_types;
 use App\Models\spr_ages;
 use App\Models\events;
+use App\Models\files;
 
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use SoapClient;
 
 class ServiceController extends Controller
 {
+    private $image_ext = ['jpg', 'jpeg', 'png', 'gif', 'tiff', 'tif'];
+    private $audio_ext = ['mp3', 'ogg', 'mpga'];
+    private $video_ext = ['mp4', 'mpeg'];
+    private $document_ext = ['doc', 'docx', 'pdf', 'odt', 'xlsx', 'xls'];
 
+    private function allExtensions()
+    {
+        return array_merge($this->image_ext, $this->audio_ext, $this->video_ext, $this->document_ext);
+    }
+
+    private function getType($ext)
+    {
+        $type = 'any';
+        if (in_array($ext, $this->image_ext)) {
+            $type = 'image';//return 'image';
+        }
+
+        if (in_array($ext, $this->audio_ext)) {
+            $type = 'audio';//return 'audio';
+        }
+
+        if (in_array($ext, $this->video_ext)) {
+            $type = 'video';//return 'video';
+        }
+
+        if (in_array($ext, $this->document_ext)) {
+            $type = 'document';//return 'document';
+        }
+        return $type;
+    }
     public function SpractionformatsAdd(Request $request)
     {
 
@@ -58,6 +89,7 @@ class ServiceController extends Controller
     public function storeEvent(Request $request)
     {
 
+
         $event = new events;
         $event->events_type = $request->form['type'];
         $event->events_format = $request->form['format'];
@@ -84,8 +116,9 @@ class ServiceController extends Controller
          //$event->events_ = $request->form[''];
 
         $event->save();
+
         $data['status'] = 'Данные сохранены успешно';
-        $data['data'] =  $request;
+       // $data['data'] =  $request;
         return json_encode($data);
     }
     public function updateEvent(Request $request)
@@ -93,6 +126,56 @@ class ServiceController extends Controller
 
         $event_id = $request->event_id;
         if (isset($event_id)) {
+
+            /*файл*/
+            $data['ERROR1'] = 'Не проходит';
+            if (!is_null(auth()->user()->spt_user_id)) {
+                $event_id = $request->event_id;
+                $uid = auth()->user()->spt_user_id;
+                $ft = date('dMYHis');
+                $max_size = (int)ini_get('upload_max_filesize') * 1000;
+                $all_ext = implode(',', $this->allExtensions());
+
+                $file = $request->files->get('0');//files['cropped'];
+                $ext = $file->getClientOriginalExtension();
+                $type = $this->getType($ext);
+
+                if (!is_null($file)) {
+
+                    $Event_file = files::where('files_event_id', '=', $event_id)->where('files_status', '=', '1')->first();
+                    if (!is_null($Event_file)) {
+                        // обнуляем запись
+                        $Event_file->files_status = '2';
+                        $Event_file->files_editor = $uid;
+                        $Event_file->update();
+                        $data['action'] = 'файл аннулирован';
+                    }
+
+
+                    if (Storage::putFileAs('/public/files/' . $type . '/', $file, 'file' . $ft . '.' . $ext)) {
+
+                        $adr = '/storage/files/' . $type . '/file' . $ft . '.' . $ext;
+
+                        $NEWFILE = new files;
+
+                        $NEWFILE->files_event_id = $event_id;
+                        $NEWFILE->files_status = '1';
+                        $NEWFILE->files_adr = $adr;
+                        $NEWFILE->files_creator = $uid;
+                        $NEWFILE->save();
+                        $data['ok3'] = 'файл сохранен';
+
+                    }
+                } else {
+
+                    $data['ERROR2'] = 'файл не передан';
+                }
+            } else {
+
+                $data['ERROR1'] = 'Не авторизован';
+            }
+
+
             $event =  events::find($event_id);
             $event->events_type = $request->form['type'];
             $event->events_format = $request->form['format'];

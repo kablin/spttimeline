@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use App;
+use App\Models\files;
 //use App\files;
 
 class FileController extends Controller
@@ -61,7 +62,7 @@ class FileController extends Controller
 
             if (!is_null($file)) {
 
-                $Event_file = files::where('files_event_id', '=', $event_id)->where('spt_prof_file_status', '=', '1')->first();
+                $Event_file = files::where('files_event_id', '=', $event_id)->where('files_status', '=', '1')->first();
                 if (!is_null($Event_file)) {
                     // обнуляем запись
                     $Event_file->files_status = '2';
