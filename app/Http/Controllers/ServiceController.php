@@ -94,7 +94,6 @@ class ServiceController extends Controller
         $event_id = $request->event_id;
         if (isset($event_id)) {
             $event =  events::find($event_id);
-            $event->spt_users_type_name = $request->input('spt_users_type_name');
             $event->events_type = $request->form['type'];
             $event->events_format = $request->form['format'];
             if (isset($request->form['age'])) $event->events_age = $request->form['age'];
