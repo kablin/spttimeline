@@ -3,6 +3,7 @@
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\BtnController;
 use App\Http\Controllers\ServiceController;
+use App\Http\Controllers\FileController;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -155,6 +156,9 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
     Route::post('/apps/event/update', [ServiceController::class, 'updateEvent']);
     Route::get('/apps/event/listadm', [ServiceController::class, 'getEventlistadm']);
     Route::get('/apps/event/get', [ServiceController::class, 'getEvent']);
+
+    Route::get('/apps/file/get', [FileController::class, 'getEventFile']);
+    Route::post('/apps/file/store', [FileController::class, 'storeEventFile']);
 
     Route::post('/apps/usertypes/update', [UserController::class, 'UpdateUserTypes'])->name('usertypes.update');
     Route::post('/apps/usertypes/delete', [UserController::class, 'DeleteUserTypes']);
