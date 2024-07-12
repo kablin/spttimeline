@@ -242,7 +242,7 @@ watchEffect(getBreadcrumbs)
 
 
 
-    <div class="px-5 ">
+    <div class=" ">
       <VRow>
         <VCol cols="12" md="3">
           <div class="d-flex">
@@ -265,8 +265,8 @@ watchEffect(getBreadcrumbs)
               </VCol>
               <VCol cols="6" class="d-flex">
                 <div class="square_inner">
-                  <div :style="{ backgroundImage: 'url(' + background2 + ')  ' }" style="margin-bottom:1vw"
-                    class="square square__small courusel-img grayscale"></div>
+                  <div :style="{ backgroundImage: 'url(' + background2 + ')  ' }" 
+                    class="square square__small square__top courusel-img grayscale"></div>
 
                   <div :style="{ backgroundImage: 'url(' + background3 + ')  ' }"
                     class="square square__small  courusel-img grayscale"></div>
@@ -275,8 +275,8 @@ watchEffect(getBreadcrumbs)
                 </div>
 
                 <div class="square_inner">
-                  <div :style="{ backgroundImage: 'url(' + background4 + ')  ' }" style="margin-bottom:1vw"
-                    class="square square__small courusel-img grayscale"></div>
+                  <div :style="{ backgroundImage: 'url(' + background4 + ')  ' }" 
+                    class="square square__small square__top courusel-img grayscale"></div>
 
                   <div :style="{ backgroundImage: 'url(' + background5 + ')  ' }"
                     class="square square__small courusel-img grayscale"></div>

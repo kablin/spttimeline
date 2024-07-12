@@ -18,6 +18,7 @@ const guidesList = ref({})
 const cropp = ref(null);
 
 const img = ref('')
+const imgtype = ref('')
 const route = useRoute()
 const { getRootProps, getInputProps, ...rest } = useDropzone({ onDrop, accept: 'image/jpeg, image/png', });
 
@@ -36,9 +37,9 @@ const onSubmit = () => {
     if (isValid) {
 
       if (route.meta.newevent)
-      save()
+        save()
       else
-      update()
+        update()
     }
 
   })
@@ -52,21 +53,21 @@ const getData = () => {
 
   serviceStore
     .getEvent({
-      event_id:route.params.event
+      event_id: route.params.event
     })
     .then((response) => {
-      console.log(response.data)
+      // console.log(response.data)
       form.value.format = response.data.events_format
       form.value.type = response.data.events_type
       form.value.age = response.data.events_age
       form.value.price = response.data.events_price
 
-      form.value.datebegin =moment( new Date(response.data.events_dt_start)).format('YYYY-MM-DD') 
+      form.value.datebegin = moment(new Date(response.data.events_dt_start)).format('YYYY-MM-DD')
 
-     // form.value.datebegin = '2024-12-12'
+      // form.value.datebegin = '2024-12-12'
 
       form.value.timebegin = response.data.events_start_time
-      form.value.dateend = moment(new Date( response.data.events_dt_end) ).format('YYYY-MM-DD')
+      form.value.dateend = moment(new Date(response.data.events_dt_end)).format('YYYY-MM-DD')
 
       form.value.timeend = response.data.events_end_time
 
@@ -80,7 +81,7 @@ const getData = () => {
       form.value.participants = response.data.events_participants
       form.value.partners = response.data.events_partners
 
-      if (response.data.events_carusel == 'true')  form.value.carousel = true
+      if (response.data.events_carusel == 'true') form.value.carousel = true
       form.value.userscout = response.data.events_users
 
 
@@ -98,32 +99,59 @@ const getData = () => {
 }
 
 
-if (!route.meta.newevent)
-{
+if (!route.meta.newevent) {
   getData()
 }
+
+function getMimeType(file, fallback = null) {
+    const byteArray = (new Uint8Array(file)).subarray(0, 4);
+    let header = '';
+    for (let i = 0; i < byteArray.length; i++) {
+       header += byteArray[i].toString(16);
+    }
+    switch (header) {
+        case "89504e47":
+            return "image/png";
+        case "47494638":
+            return "image/gif";
+        case "ffd8ffe0":
+        case "ffd8ffe1":
+        case "ffd8ffe2":
+        case "ffd8ffe3":
+        case "ffd8ffe8":
+            return "image/jpeg";
+        default:
+            return fallback;
+    }
+}
+
+
 
 
 function onDrop(acceptFiles, rejectReasons) {
   // console.log(acceptFiles); // saveFiles as callback
   for (var x = 0; x < acceptFiles.length; x++) {
-    formData.append("files[]", acceptFiles[x]);
 
-    //console.log(acceptFiles[x])
 
-    if (Array.from(formData.keys()).length == 1) {
+
+    if (!formData.has('files[]')) {
+
       const blob = URL.createObjectURL(acceptFiles[x]);
       const reader = new FileReader();
       reader.onload = (e) => {
         img.value = blob
+        imgtype.value =  getMimeType(e.target.result, acceptFiles[0].type)
+
+      
       };
       reader.readAsArrayBuffer(acceptFiles[x]);
 
     }
+    formData.append("files[]", acceptFiles[x]);
     files.value.push(acceptFiles[x].name)
 
   }
-  console.log(formData); // saveFiles as callback*/
+  // console.log(formData); // saveFiles as callback*/
 }
 
 
@@ -176,41 +204,69 @@ const crop = () => {
     if (formData.has('cropped'))
       formData.set('cropped', blob);
     else
-    formData.append("cropped", blob);
+      formData.append("cropped", blob);
 
-    console.log(formData)
-  });
+    //console.log(formData)
+  },imgtype.value);
 
 }
 
 
 
 const save = () => {
-  axios.post('/apps/event/store',
-        { files: formData , form:form.value}, { headers: { 'Content-Type': 'multipart/form-data' } },
-      ).then(r => {
-        infoMessage.value = r.data.status
-        messageShow.value = true
 
-      }).catch(e => {
-        console.error(e)
-      })
+  for (var key in form.value) {
+    if (form.value[key]) formData.append(key, form.value[key])
+  }
+
+
+  axios.post('/apps/event/store',
+   formData, { headers: { 'Content-Type': 'multipart/form-data' } },
+  ).then(r => {
+    infoMessage.value = r.data.status
+    messageShow.value = true
+
+  }).catch(e => {
+    console.error(e)
+  })
 
 }
 
 
 const update = () => {
 
+  form.value['event_id'] = route.params.event
+  for (var key in form.value) {
+    if (form.value[key]) formData.append(key, form.value[key])
+  }
+
+  /*
+    axios({
+    method: "post",
+    url: "/apps/event/update",
+    data: formData,
+    headers: { "Content-Type": "multipart/form-data" },
+  })
+    .then(function (response) {
+      //handle success
+      console.log(response);
+    })
+    .catch(function (response) {
+      //handle error
+      console.log(response);
+    });
+  */
+
 
   axios.post('/apps/event/update',
-        { files: formData , form:form.value, event_id : route.params.event}, { headers: { 'Content-Type': 'multipart/form-data' } },
-      ).then(r => {
-        infoMessage.value = r.data.status
-        messageShow.value = true
+    formData, { headers: { 'Content-Type': 'multipart/form-data' } },
+  ).then(r => {
+    infoMessage.value = r.data.status
+    //   messageShow.value = true
 
-      }).catch(e => {
-        console.error(e)
-      })
+  }).catch(e => {
+    console.error(e)
+  })
 
 }
 
@@ -229,7 +285,8 @@ const update = () => {
         </v-card-title>
         <v-card-text v-html="infoMessage"> </v-card-text>
         <v-card-actions>
-          <v-btn color="primary" class="me-auto" @click="messageShow = false ; router.push({ name: 'eventslistadm' })">Закрыть</v-btn>
+          <v-btn color="primary" class="me-auto"
+            @click="messageShow = false; router.push({ name: 'eventslistadm' })">Закрыть</v-btn>
         </v-card-actions>
       </v-card>
     </v-dialog>
@@ -241,14 +298,16 @@ const update = () => {
 
           <VRow class="">
             <VCol cols="12" sm="6" class="d-flex gap-4">
-              <VSelect :rules="[requiredValidator]" class="" :items="guidesList['formats']" item-value="id" item-title="name" v-model="form.format">
+              <VSelect :rules="[requiredValidator]" class="" :items="guidesList['formats']" item-value="id"
+                item-title="name" v-model="form.format">
 
                 <template #label>
                   Формат <span class="red-color"><strong> * </strong></span>
                 </template>
               </VSelect>
 
-              <VSelect class="" :rules="[requiredValidator]" :items="guidesList['types']"  item-value="id" item-title="name"  v-model="form.type">
+              <VSelect class="" :rules="[requiredValidator]" :items="guidesList['types']" item-value="id"
+                item-title="name" v-model="form.type">
                 <template #label>
                   Тип <span class="red-color"><strong> * </strong></span>
                 </template>
@@ -256,7 +315,8 @@ const update = () => {
 
             </VCol>
             <VCol cols="12" sm="6" class="d-flex gap-4">
-              <VSelect label="Возраст" class=""   :items="guidesList['ages']" item-value="id" item-title="name"  v-model="form.age" />
+              <VSelect label="Возраст" class="" :items="guidesList['ages']" item-value="id" item-title="name"
+                v-model="form.age" />
               <VTextField clearable class="" placeholder="от..." label="Стоимость" variant="outlined"
                 v-model="form.price" />
             </VCol>
@@ -521,5 +581,4 @@ const update = () => {
       color: white;
     }
   }
-}
-</style>
+}</style>

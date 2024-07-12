@@ -9,10 +9,12 @@ use App\Models\spr_action_types;
 use App\Models\spr_ages;
 use App\Models\events;
 use App\Models\files;
-
+use Hamcrest\Arrays\IsArray;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use SoapClient;
+
+use Illuminate\Support\Facades\Log;
 
 class ServiceController extends Controller
 {
@@ -91,29 +93,29 @@ class ServiceController extends Controller
 
 
         $event = new events;
-        $event->events_type = $request->form['type'];
-        $event->events_format = $request->form['format'];
-        if (isset($request->form['age'])) $event->events_age = $request->form['age'];
-        if (isset($request->form['price'])) $event->events_price = $request->form['price'];
+        $event->events_type = $request->type;
+        $event->events_format = $request->format;
+        if (isset($request->age)) $event->events_age = $request->age;
+        if (isset($request->price)) $event->events_price = $request->price;
         
-        if ($request->form['datebegin'])$event->events_dt_start = $request->form['datebegin'];
-        if (isset($request->form['timebegin'])) $event->events_start_time = $request->form['timebegin'];
-        if (isset($request->form['dateend'])) $event->events_dt_end = $request->form['dateend'];
-        if (isset($request->form['timeend'])) $event->events_end_time = $request->form['timeend'];
-        if (isset($request->form['subline'])) $event->events_desc = $request->form['subline'];
-        if (isset($request->form['name'])) $event->events_name = $request->form['name'];
-        if (isset($request->form['userscout'])) $event->events_users = $request->form['userscout'];
-        if (isset($request->form['shortdesc'])) $event->events_anons_short = $request->form['shortdesc'];
-        if (isset($request->form['fulldesk'])) $event->events_anons_long = $request->form['fulldesk'];
-        if (isset($request->form['carousel'])) $event->events_carusel = $request->form['carousel'];
-        if (isset($request->form['partners'])) $event->events_partners = json_encode($request->form['partners']);
-        if (isset($request->form['participants'])) $event->events_participants = json_encode($request->form['participants']);
-        if (isset($request->form['video'])) $event->events_video_www = $request->form['video'];
-        if (isset($request->form['tickets'])) $event->events_tickets_www = $request->form['tickets'];
-        if (isset($request->form['site']))  $event->events_local_www = $request->form['site'];
-        if (isset($request->form['place'])) $event->events_local_name = $request->form['place'];
-        if (isset($request->form['address'])) $event->events_adress = $request->form['address'];
-         //$event->events_ = $request->form[''];
+        if ($request->datebegin)$event->events_dt_start = $request->datebegin;
+        if (isset($request->timebegin)) $event->events_start_time = $request->timebegin;
+        if (isset($request->dateend)) $event->events_dt_end = $request->dateend;
+        if (isset($request->timeend)) $event->events_end_time = $request->timeend;
+        if (isset($request->subline)) $event->events_desc = $request->subline;
+        if (isset($request->name)) $event->events_name = $request->name;
+        if (isset($request->userscout)) $event->events_users = $request->userscout;
+        if (isset($request->shortdesc)) $event->events_anons_short = $request->shortdesc;
+        if (isset($request->fulldesk)) $event->events_anons_long = $request->fulldesk;
+        if (isset($request->carousel)) $event->events_carusel = $request->carousel;
+        if (isset($request->partners)) $event->events_partners = json_encode($request->partners);
+        if (isset($request->participants)) $event->events_participants = json_encode($request->participants);
+        if (isset($request->video)) $event->events_video_www = $request->video;
+        if (isset($request->tickets)) $event->events_tickets_www = $request->tickets;
+        if (isset($request->site))  $event->events_local_www = $request->site;
+        if (isset($request->place)) $event->events_local_name = $request->place;
+        if (isset($request->address)) $event->events_adress = $request->address;
+         //$event->events_ = $request->'];
 
         $event->save();
 
@@ -124,11 +126,16 @@ class ServiceController extends Controller
     public function updateEvent(Request $request)
     {
 
+    
         $event_id = $request->event_id;
         if (isset($event_id)) {
 
             /*файл*/
-            $data['ERROR1'] = 'Не проходит';
+           // $data['ERROR1'] = 'Не проходит';
+
+           // Log::info($request->files);
+        
+
             if (!is_null(auth()->user()->spt_user_id)) {
                 $event_id = $request->event_id;
                 $uid = auth()->user()->spt_user_id;
@@ -136,6 +143,16 @@ class ServiceController extends Controller
                 $max_size = (int)ini_get('upload_max_filesize') * 1000;
                 $all_ext = implode(',', $this->allExtensions());
 
+                $path = $request->file('cropped')?->store('cropped');
+                Log::info($path);    
+                if (is_array($request->file('files')))
+                foreach ($request->file('files') as $key => $value) {
+                    $path = $request->file('files')[$key]->store('files');
+                    Log::info($path);    
+                }
+                
+
+                /*
                 $file = $request->files->get('0');//files['cropped'];
                 $ext = $file->getClientOriginalExtension();
                 $type = $this->getType($ext);
@@ -169,7 +186,7 @@ class ServiceController extends Controller
                 } else {
 
                     $data['ERROR2'] = 'файл не передан';
-                }
+                }*/
             } else {
 
                 $data['ERROR1'] = 'Не авторизован';
@@ -177,27 +194,27 @@ class ServiceController extends Controller
 
 
             $event =  events::find($event_id);
-            $event->events_type = $request->form['type'];
-            $event->events_format = $request->form['format'];
-            if (isset($request->form['age'])) $event->events_age = $request->form['age'];
-            if (isset($request->form['price'])) $event->events_price = $request->form['price'];
-            if ($request->form['datebegin']) $event->events_dt_start = $request->form['datebegin'];
-            if (isset($request->form['timebegin'])) $event->events_start_time = $request->form['timebegin'];
-            if (isset($request->form['dateend'])) $event->events_dt_end = $request->form['dateend'];
-            if (isset($request->form['timeend'])) $event->events_end_time = $request->form['timeend'];
-            if (isset($request->form['subline'])) $event->events_desc = $request->form['subline'];
-            if (isset($request->form['name'])) $event->events_name = $request->form['name'];
-            if (isset($request->form['userscout'])) $event->events_users = $request->form['userscout'];
-            if (isset($request->form['shortdesc'])) $event->events_anons_short = $request->form['shortdesc'];
-            if (isset($request->form['fulldesk'])) $event->events_anons_long = $request->form['fulldesk'];
-            if (isset($request->form['carousel'])) $event->events_carusel = $request->form['carousel'];
-            if (isset($request->form['partners'])) $event->events_partners = json_encode($request->form['partners']);
-            if (isset($request->form['participants'])) $event->events_participants = json_encode($request->form['participants']);
-            if (isset($request->form['video'])) $event->events_video_www = $request->form['video'];
-            if (isset($request->form['tickets'])) $event->events_tickets_www = $request->form['tickets'];
-            if (isset($request->form['site'])) $event->events_local_www = $request->form['site'];
-            if (isset($request->form['place'])) $event->events_local_name = $request->form['place'];
-            if (isset($request->form['address'])) $event->events_adress = $request->form['address'];
+            $event->events_type = $request->type;
+            $event->events_format = $request->format;
+            if (isset($request->age)) $event->events_age = $request->age;
+            if (isset($request->price)) $event->events_price = $request->price;
+            if ($request->datebegin) $event->events_dt_start = $request->datebegin;
+            if (isset($request->timebegin)) $event->events_start_time = $request->timebegin;
+            if (isset($request->dateend)) $event->events_dt_end = $request->dateend;
+            if (isset($request->timeend)) $event->events_end_time = $request->timeend;
+            if (isset($request->subline)) $event->events_desc = $request->subline;
+            if (isset($request->name)) $event->events_name = $request->name;
+            if (isset($request->userscout)) $event->events_users = $request->userscout;
+            if (isset($request->shortdesc)) $event->events_anons_short = $request->shortdesc;
+            if (isset($request->fulldesk)) $event->events_anons_long = $request->fulldesk;
+            if (isset($request->carousel)) $event->events_carusel = $request->carousel;
+            if (isset($request->partners)) $event->events_partners = json_encode($request->partners);
+            if (isset($request->participants)) $event->events_participants = json_encode($request->participants);
+            if (isset($request->video)) $event->events_video_www = $request->video;
+            if (isset($request->tickets)) $event->events_tickets_www = $request->tickets;
+            if (isset($request->site)) $event->events_local_www = $request->site;
+            if (isset($request->place)) $event->events_local_name = $request->place;
+            if (isset($request->address)) $event->events_adress = $request->address;
             $event->update();
 
             $data['status'] = 'Данные успешно обновлены';

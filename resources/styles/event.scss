@@ -23,13 +23,16 @@
 
     .square_inner {
         padding: 0.5vw;
+        @media (min-width: 1920px) {
+            padding: 10px;
+        }
     }
 
     .square {
         background: #000;
 
         @media (min-width: 960px) {
-            width: 34vw;
+           // width: 34vw;
             height: 34vw;
 
             background-size: cover;
@@ -40,6 +43,10 @@
                 height: 16.5vw;
                 //margin: 10px;
 
+            }
+
+            &__top{
+                margin-bottom:1vw
             }
         }
 
@@ -56,6 +63,26 @@
                 //margin: 10px;
 
             }
+            &__top{
+                margin-bottom:1vw
+            }
+        }
+
+        @media (min-width: 1920px) {
+            width: 644px;
+            height: 644px;
+            background-size: cover;
+            background-repeat: no-repeat;
+
+            &__small {
+                width: 312px;
+                height: 312px;
+                //margin: 10px;
+
+            }
+            &__top{
+                margin-bottom:20px
+            }
         }
     }
 
@@ -68,6 +95,12 @@
 
             max-width: 71vw;
             padding: 1vw;
+        }
+
+        @media (min-width: 1920px) {
+
+            max-width: 71vw;
+            padding: 10px;
         }
 
 
