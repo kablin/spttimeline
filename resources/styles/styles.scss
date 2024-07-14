@@ -396,3 +396,10 @@ a {
 {
     background-size: cover;
 }
+
+.big-image
+{
+  img{
+    max-height: 95vh;
+  }
+}

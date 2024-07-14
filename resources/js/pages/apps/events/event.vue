@@ -41,13 +41,31 @@ const background4 = '/images/data/photo4.png'
 const background5 = '/images/data/photo5.png'
 
 
+const messageShow = ref(false);
+const infoMessage = ref("");
+
 watchEffect(getBreadcrumbs)
 
+
+const fullImg = (url) => {
+  infoMessage.value = url
+  messageShow.value = true
+}
 
 </script>
 
 <template>
    <div class="px-3">
+
+    <v-dialog v-model="messageShow" class="h-100">
+      <!--DialogCloseBtn @click="messageShow = !messageShow" /-->
+      <v-img @click="messageShow = !messageShow" class="big-image" content-class="full-image" style="object-fit: none;" :src="infoMessage" ></v-img>
+      <!--div :style="{ backgroundImage: 'url(' + infoMessage + ')' }" class="w-100 h-100 big-image mx-auto " > </div-->
+    </v-dialog>
+
+
+
+
   <section class="page event-page container">
     <DialogForm :formActive="dialogActive" @closeform="dialogActive = false" :title="dialogTitle" :text="dialogText" />
 
@@ -260,25 +278,25 @@ watchEffect(getBreadcrumbs)
               <VCol cols="6" class="">
                 <div class="square_inner">
                   <div :style="{ backgroundImage: 'url(' + background1 + ')  ' }"
-                    class="square ms-auto courusel-img grayscale "></div>
+                    class="square ms-auto courusel-img grayscale "  @click="fullImg(background1)"></div>
                 </div>
               </VCol>
               <VCol cols="6" class="d-flex">
                 <div class="square_inner">
-                  <div :style="{ backgroundImage: 'url(' + background2 + ')  ' }" 
+                  <div :style="{ backgroundImage: 'url(' + background2 + ')  ' }"  @click="fullImg(background2)"
                     class="square square__small square__top courusel-img grayscale"></div>
 
-                  <div :style="{ backgroundImage: 'url(' + background3 + ')  ' }"
+                  <div :style="{ backgroundImage: 'url(' + background3 + ')  ' }" @click="fullImg(background3)"
                     class="square square__small  courusel-img grayscale"></div>
 
 
                 </div>
 
                 <div class="square_inner">
-                  <div :style="{ backgroundImage: 'url(' + background4 + ')  ' }" 
+                  <div :style="{ backgroundImage: 'url(' + background4 + ')  ' }"  @click="fullImg(background4)"
                     class="square square__small square__top courusel-img grayscale"></div>
 
-                  <div :style="{ backgroundImage: 'url(' + background5 + ')  ' }"
+                  <div :style="{ backgroundImage: 'url(' + background5 + ')  ' }" @click="fullImg(background5)"
                     class="square square__small courusel-img grayscale"></div>
 
 
