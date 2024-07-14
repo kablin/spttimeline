@@ -21,6 +21,8 @@ const img = ref('')
 const imgtype = ref('')
 const route = useRoute()
 const { getRootProps, getInputProps, ...rest } = useDropzone({ onDrop, accept: 'image/jpeg, image/png', });
+const { getRootProps:getRootPropslogo, getInputProps:getInputPropslogo, ...restlogo } = useDropzone({onDrop: onDroplogo, accept: 'image/jpeg, image/png', multiple:0});
+
 
 
 import {
@@ -132,10 +134,22 @@ function onDrop(acceptFiles, rejectReasons) {
   // console.log(acceptFiles); // saveFiles as callback
   for (var x = 0; x < acceptFiles.length; x++) {
 
+    formData.append("files[]", acceptFiles[x]);
+    files.value.push({name: acceptFiles[x].name, blob:URL.createObjectURL(acceptFiles[x]), data:acceptFiles[x]})
+
+  }
+   console.log(formData); // saveFiles as callback*/
+}
 
 
-    if (!formData.has('files[]')) {
-
+function onDroplogo(acceptFiles, rejectReasons) {
+  // console.log(acceptFiles); // saveFiles as callback
+  for (var x = 0; x < acceptFiles.length; x++) {
+    
+    if (formData.has('wallpaper'))
+      formData.set('wallpaper', acceptFiles[x]);
+    else
+      formData.append("wallpaper", acceptFiles[x]);
       const blob = URL.createObjectURL(acceptFiles[x]);
       const reader = new FileReader();
       reader.onload = (e) => {
@@ -146,35 +160,44 @@ function onDrop(acceptFiles, rejectReasons) {
       };
       reader.readAsArrayBuffer(acceptFiles[x]);
 
-    }
-    formData.append("files[]", acceptFiles[x]);
-    files.value.push(acceptFiles[x].name)
 
   }
-  // console.log(formData); // saveFiles as callback*/
+  console.log(formData)
+  
+
+  //console.log(rejectReasons);
 }
 
 
-const change = ({ coordinates, canvas }) => {
-  /*// console.log( canvas)
-  canvas.toBlob(function(blob) {
-    formData.append('files[]', blob, 'filename.png');
- 
-   files.value.push('filename.png')
-   //console.log(formData)
+
+/*const test = () => {
    for (var pair of formData.entries())
      {
        var reader = new FileReader();
    reader.addEventListener('load', readFile);
    reader.readAsText(pair[1]);
-     //console.log(pair[1].toBlob())
+     console.log(pair)
+     console.log( URL.createObjectURL(pair[1]));
      }
- 
- 
- });
- **/
 
 }
+*/
+
+const dropfile = (index) => {
+
+  console.log(formData)
+  formData.delete('files[]')
+  files.value.splice(index, 1);
+
+  files.value.forEach(function(value) {
+    console.log(value.blob)
+    //formData.append("files[]",new File([value.blob], value.name));
+    formData.append("files[]",value.data, value.name);
+  });
+  console.log(formData)
+
+}
+
 
 
 const fetchGuides = () => {
@@ -195,6 +218,9 @@ const fetchGuides = () => {
   })
 }
 fetchGuides()
+
+
+
 
 const crop = () => {
   const { coordinates, canvas, } = cropp.value.getResult();
@@ -416,7 +442,35 @@ const update = () => {
                 <p v-if="rest.isDragActive.value" class="text-center">Бросьте сюда ...</p>
                 <p v-else class="text-center">Перетащите сюда файлы или выберите их на устройстве</p>
                 <VBtn @click="rest.open" variant="flat" color="#602699" rounded="0" class="d-flex mx-auto">Открыть</VBtn>
-                {{ files }}
+               <div v-for="file in files"> {{ file.name }}</div>
+              </div>
+
+            </VCol>
+
+          </VRow>
+
+          <VRow>
+            <VCol cols="12" md="4" v-for="file,index  in files" :key="index">
+              <VBtn @click="dropfile(index)" variant="flat" color="#602699" rounded="0" class="mb-2 d-flex mx-auto">Удалить</VBtn>
+               <VImg :src="file.blob" />
+
+            </VCol>
+
+          </VRow>
+
+
+
+
+
+          <VRow>
+            <VCol cols="12">
+              <div v-bind="getRootPropslogo()" class="drag-files pa-5">
+                <input v-bind="getInputPropslogo()" />
+
+                <p v-if="restlogo.isDragActive.value" class="text-center">Бросьте сюда ...</p>
+                <p v-else class="text-center">Перетащите сюда ОДИН файл для заставки или выберите его на устройстве</p>
+                <VBtn @click="restlogo.open" variant="flat" color="#602699" rounded="0" class="d-flex mx-auto">Открыть</VBtn>
+            
               </div>
 
             </VCol>
@@ -429,7 +483,7 @@ const update = () => {
               <div>
                 <cropper ref="cropp" class="h-100" :src="img" :stencil-props="{
                   aspectRatio: 500 / 147
-                }" @change="change"></cropper>
+                }" ></cropper>
               </div>
 
               <VBtn variant="flat" color="#602699" rounded="0" class="mx-auto mt-5 " @click="crop">
@@ -510,7 +564,7 @@ const update = () => {
 
           <VRow>
             <VCol cols="12" sm="4">
-              <VBtn variant="outlined" block class="mx-auto">
+              <VBtn variant="outlined" block class="mx-auto" >
                 К списку мероприятий
               </VBtn>
             </VCol>

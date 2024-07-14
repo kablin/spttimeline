@@ -144,6 +144,8 @@ class ServiceController extends Controller
                 $all_ext = implode(',', $this->allExtensions());
 
                 $path = $request->file('cropped')?->store('cropped');
+                $path = $request->file('wallpaper')?->store('wallpaper');
+                
                 Log::info($path);    
                 if (is_array($request->file('files')))
                 foreach ($request->file('files') as $key => $value) {
