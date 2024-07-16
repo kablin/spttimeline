@@ -90,7 +90,7 @@ watchEffect(fetchRows)
 
 
 watchEffect(() => {
-  if (month.value) setSelectedDate.value = new Date(new Date().getFullYear() + '-' + month.value + '-01')
+  if (month.value != ("0" + (new Date().getMonth() + 1)).slice(-2)) setSelectedDate.value = new Date(new Date().getFullYear() + '-' + month.value + '-01')
   else setSelectedDate.value = new Date()
 
   nextTick().then(() => {
