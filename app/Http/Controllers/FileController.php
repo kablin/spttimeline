@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\events;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
@@ -96,6 +97,29 @@ class FileController extends Controller
     }
 
     public function getEventFile(Request $request)
+    {
+        if (!is_null(auth()->user()->spt_user_id)) {
+            $event_id = $request->event_id;
+
+            if (!is_null($event_id) ) {
+                $event =  events::find($event_id);
+                if (isset($event->events_files)) {
+                    $data['files'] = json_decode($event->events_files);
+                } else {
+                    $data['no_files'] = '1';
+                }
+        } else {
+
+            $data['ERROR'] = 'не переданы данные';
+        }
+    } else {
+
+$data['ERROR'] = 'Требуется авторизация';
+}
+
+return json_encode($data);
+        }
+    public function getEventFile_bk(Request $request)
     {
         if (!is_null(auth()->user()->spt_user_id)) {
             $event_id = $request->event_id;

@@ -90,8 +90,18 @@ class ServiceController extends Controller
 
     public function storeEvent(Request $request)
     {
-
-
+        $f_array = [];
+        $path1 = $request->file('cropped')?->store('cropped');
+        $f_array['cropped']= $path1;
+        $path2 = $request->file('wallpaper')?->store('wallpaper');
+        $f_array['wallpaper']= $path2;
+        Log::info($path1);
+        if (is_array($request->file('files')))
+            foreach ($request->file('files') as $key => $value) {
+              $path = $request->file('files')[$key]->store('files');
+              $f_array['files']= $path;
+                Log::info($path);
+            }
         $event = new events;
         $event->events_type = $request->type;
         $event->events_format = $request->format;
@@ -108,6 +118,7 @@ class ServiceController extends Controller
         if (isset($request->shortdesc)) $event->events_anons_short = $request->shortdesc;
         if (isset($request->fulldesk)) $event->events_anons_long = $request->fulldesk;
         if (isset($request->carousel)) $event->events_carusel = $request->carousel;
+        if (isset($f_array)) $event->events_files = json_encode($f_array);
         if (isset($request->partners)) $event->events_partners = json_encode($request->partners);
         if (isset($request->participants)) $event->events_participants = json_encode($request->participants);
         if (isset($request->video)) $event->events_video_www = $request->video;
@@ -139,17 +150,23 @@ class ServiceController extends Controller
             if (!is_null(auth()->user()->spt_user_id)) {
                 $event_id = $request->event_id;
                 $uid = auth()->user()->spt_user_id;
+                $f_array = [];
                 $ft = date('dMYHis');
                 $max_size = (int)ini_get('upload_max_filesize') * 1000;
                 $all_ext = implode(',', $this->allExtensions());
 
-                $path = $request->file('cropped')?->store('cropped');
-                $path = $request->file('wallpaper')?->store('wallpaper');
-                
-                Log::info($path);    
+                $path1 = $request->file('cropped')?->store('cropped');
+                //array_push($f_array['cropped'], $path);
+                $f_array['cropped']= $path1;
+                $path2 = $request->file('wallpaper')?->store('wallpaper');
+               // array_push($f_array['wallpaper'], $path);
+                $f_array['wallpaper']= $path2;
+                Log::info($path1);
                 if (is_array($request->file('files')))
                 foreach ($request->file('files') as $key => $value) {
                     $path = $request->file('files')[$key]->store('files');
+                  //  array_push($f_array['files'], $path);
+                    $f_array['files']= $path;
                     Log::info($path);    
                 }
                 
@@ -211,6 +228,7 @@ class ServiceController extends Controller
             if (isset($request->fulldesk)) $event->events_anons_long = $request->fulldesk;
             if (isset($request->carousel)) $event->events_carusel = $request->carousel;
             if (isset($request->partners)) $event->events_partners = json_encode($request->partners);
+            if (isset($f_array)) $event->events_files = json_encode($f_array);
             if (isset($request->participants)) $event->events_participants = json_encode($request->participants);
             if (isset($request->video)) $event->events_video_www = $request->video;
             if (isset($request->tickets)) $event->events_tickets_www = $request->tickets;
@@ -220,6 +238,7 @@ class ServiceController extends Controller
             $event->update();
 
             $data['status'] = 'Данные успешно обновлены';
+            $data['wallpaper']=$f_array;
         } else {
             $data['status'] = 'Ошибка.Не передан параметр';
 
