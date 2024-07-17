@@ -54,7 +54,8 @@ sql:
 
 
 
-
+phpfpm:
+	docker compose  -f docker-compose.dev.yml exec spt2fpm bash  
 
 
 dev:
@@ -67,6 +68,8 @@ php:
 
 node:     
 	docker compose  -f docker-compose.dev.yml exec spt2-node bash
+
+
 
 
 
