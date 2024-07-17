@@ -95,7 +95,26 @@ class FileController extends Controller
             return json_encode($data);
         }
     }
+    public function deleteEventFile(Request $request)
+    {
+        $data['status'] = 0;
+        if (!is_null(auth()->user()->spt_user_id)) {
+            if($request->fileadr) {
+                Storage::delete($request->fileadr);
+                $data['status'] = 'Удаление успешно';
+            } else {
 
+                $data['ERROR'] = 'Не указан файл для удаления';
+            }
+
+        }else {
+
+            $data['ERROR'] = 'Не авторизован';
+        }
+
+        // $data['data'] =  $request;
+        return json_encode($data);
+    }
     public function getEventFile(Request $request)
     {
         if (!is_null(auth()->user()->spt_user_id)) {
