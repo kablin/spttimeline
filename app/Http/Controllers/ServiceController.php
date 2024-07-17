@@ -91,6 +91,7 @@ class ServiceController extends Controller
     public function storeEvent(Request $request)
     {
         $f_array = [];
+        $ff_array = [];
         $path1 = $request->file('cropped')?->store('cropped');
         $f_array['cropped']= $path1;
         $path2 = $request->file('wallpaper')?->store('wallpaper');
@@ -99,9 +100,12 @@ class ServiceController extends Controller
         if (is_array($request->file('files')))
             foreach ($request->file('files') as $key => $value) {
               $path = $request->file('files')[$key]->store('files');
-              $f_array['files']= $path;
+            //  $ff_array['files']= $path;
+                array_push($ff_array, $path);
+
                 Log::info($path);
             }
+        $f_array['files']= $ff_array;
         $event = new events;
         $event->events_type = $request->type;
         $event->events_format = $request->format;
@@ -151,6 +155,7 @@ class ServiceController extends Controller
                 $event_id = $request->event_id;
                 $uid = auth()->user()->spt_user_id;
                 $f_array = [];
+                $ff_array = [];
                 $ft = date('dMYHis');
                 $max_size = (int)ini_get('upload_max_filesize') * 1000;
                 $all_ext = implode(',', $this->allExtensions());
@@ -165,11 +170,11 @@ class ServiceController extends Controller
                 if (is_array($request->file('files')))
                 foreach ($request->file('files') as $key => $value) {
                     $path = $request->file('files')[$key]->store('files');
-                  //  array_push($f_array['files'], $path);
-                    $f_array['files']= $path;
+                   array_push($ff_array, $path);
+
                     Log::info($path);    
                 }
-                
+                $f_array['files']= $ff_array;
 
                 /*
                 $file = $request->files->get('0');//files['cropped'];
