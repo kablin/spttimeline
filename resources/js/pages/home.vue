@@ -20,7 +20,7 @@ const serviceStore = useServiceStore();
 const router = useRouter()
 
 
-const selectedDate = ref(null)
+const selectedDate = ref(new Date())
 const guidesList = ref({})
 
 const month = ref(("0" + (new Date().getMonth() + 1)).slice(-2))
@@ -34,6 +34,7 @@ const eventtype = ref('')
 const eventformat = ref('')
 
 const currentPage = ref(1)
+const currentManualPage = ref(1)
 
 const background = '/images/data/item.jpg'
 const background2 = '/images/data/carousel.jpg'
@@ -56,19 +57,18 @@ const eventsCount = [
 
 
 const loadmore = () => {
-  //currentPage.value++
-  fetchRows()
+  currentManualPage.value++
+  fetchRowsManual()
 
 }
 
 
 const fetchRows = () => {
-  
 
   if (selectedDate.value)
   serviceStore
     .fetchRows({
-      datebegin: selectedDate.value,
+      datebegin: selectedDate.value.toLocaleDateString("en-US"),
       eventtype: eventtype.value,
       eventformat: eventformat.value,
 
@@ -86,21 +86,75 @@ const fetchRows = () => {
 }
 
 
+const fetchRowsManual = () => {
+if (selectedDate.value && currentManualPage.value>1)
+serviceStore
+  .fetchRows({
+    datebegin: selectedDate.value.toLocaleDateString("en-US"),
+    eventtype: eventtype.value,
+    eventformat: eventformat.value,
+
+    perPage: '8',
+    currentPage: currentManualPage.value,
+
+  })
+  .then((response) => {
+    rowsdata.value =  [...new Set([...rowsdata.value, ...response.data.data])]; 
+  
+  })
+  .catch((error) => {
+    console.error(error)
+  })
+}
+
+
+
+
 watchEffect(fetchRows)
+
+watch(search, (newValue, oldValue) => {
+ if(newValue != oldValue) 
+ {
+   currentPage.value = 1
+   currentManualPage.value =1
+ }
+});
+
+watch(selectedDate, (newValue, oldValue) => {
+ if(newValue != oldValue)  
+ {
+   currentPage.value = 1
+   currentManualPage.value =1
+ }
+});
+
+watch(eventformat, (newValue, oldValue) => {
+ if(newValue != oldValue)
+ {
+   currentPage.value = 1
+   currentManualPage.value =1
+ }
+});
+
+watch(eventtype, (newValue, oldValue) => {
+ if(newValue != oldValue) 
+ {
+   currentPage.value = 1
+   currentManualPage.value =1
+ }
+});
 
 
 watchEffect(() => {
   if (month.value != ("0" + (new Date().getMonth() + 1)).slice(-2)) setSelectedDate.value = new Date(new Date().getFullYear() + '-' + month.value + '-01')
   else setSelectedDate.value = new Date()
+  selectedDate.value = setSelectedDate.value
 
   nextTick().then(() => {
     componentKey.value += 1;
-
   })
-
-
-
 })
+
 
 watchEffect(() => {
   console.log(selectedDate.value)
@@ -111,6 +165,11 @@ const globalSearch = () => {
   //router.push({ name: "personrezult", params: { personid: searchID.value } })
 }
 
+
+const filtertype = (index) => {
+  eventtype.value =index
+ 
+}
 
 
 
@@ -236,8 +295,6 @@ fetchGuides()
 
 
 
-
-
   <p class="colored fs-18 mt-5"> АФИША МЕРОПРИЯТИЙ </p>
 
   <vue-inline-calendar :key="componentKey" id="calendar-line" :eventsCount="eventsCount"
@@ -266,8 +323,8 @@ fetchGuides()
         </div>
 
         <template v-for="(event, index) in  guidesList['types']" :key="index">
-          <div class="d-xl-flex fs-18 fw-600 align-center gap-3 cursor-pointer" >
-            <div  class="mx-auto round-type text-center d-flex align-center justify-center color-white fs-13 fw-600"  :style="{ backgroundColor :  backgroundcolor }">
+          <div class="d-xl-flex fs-18 fw-600 align-center gap-3 cursor-pointer"  @click="filtertype(event.id)">
+            <div :class="eventtype==event.id ?'active' :'' "   @click="filtertype(event.id)" class="mx-auto round-type text-center d-flex align-center justify-center color-white fs-13 fw-600"  :style="{ backgroundColor :  backgroundcolor }">
               {{ event.name.charAt(0).toUpperCase() }}
               <VTooltip    class="tooltip-menu d-lg-none" open-on-click :open-on-hover="true" location="bottom"
                 activator="parent">
@@ -275,7 +332,7 @@ fetchGuides()
               </VTooltip>
             
             </div>
-            <div class="bage d-none d-lg-block">   {{ event.name }}</div>
+            <div class="bage d-none d-lg-block"  @click="filtertype(event.id)">   {{ event.name }}</div>
           </div>
 
 
@@ -311,14 +368,8 @@ fetchGuides()
       </VCol>
       <VCol cols="6">
         <div id="filter">
-          <VSelect v-model="filter" label="Тип мероприятия" class="w-100" :items="[{ 'value': '1', 'title': 'Все мероприятия' },
-          { 'Экскурсии': '2', 'title': 'Экскурсии' },
-          { 'value': '3', 'title': 'Спектакли' },
-          { 'value': '4', 'title': 'Фестивали' },
-          { 'value': '5', 'title': 'Лекции' },
-          { 'value': '6', 'title': 'Концерты' },
-          { 'value': '7', 'title': 'Выставки' },
-          ]" />
+          <VSelect v-model="eventtype" label="Тип мероприятия" class="w-100" :items="guidesList['types']"
+                  item-value="id" item-title="name" />
         </div>
       </VCol>
     </VRow>
@@ -330,45 +381,20 @@ fetchGuides()
 
 
 
-    <VRow>
-
-      <VCol cols="12" lg="4" xl="3" md="6" class=" ">
-        <EventCard />
+    <VRow v-if="rowsdata.length>0">
+      <VCol v-for="event in rowsdata"   cols="12" lg="4" xl="3" md="6" class=" ">
+        <EventCard :event="event"/>
       </VCol>
-
-      <VCol cols="12" lg="4" xl="3" md="6" class=" ">
-        <EventCard />
-      </VCol>
-
-      <VCol cols="12" lg="4" xl="3" md="6" class=" ">
-        <EventCard />
-      </VCol>
-
-      <VCol cols="12" lg="4" xl="3" md="6" class=" ">
-        <EventCard />
-      </VCol>
-
-      <VCol cols="12" lg="4" xl="3" md="6" class=" ">
-        <EventCard />
-      </VCol>
-
-      <VCol cols="12" lg="4" xl="3" md="6" class=" ">
-        <EventCard />
-      </VCol>
-
-      <VCol cols="12" lg="4" xl="3" md="6" class=" ">
-        <EventCard />
-      </VCol>
-
-      <VCol cols="12" lg="4" xl="3" md="6" class=" ">
-        <EventCard />
-      </VCol>
-
-
-
+   
 
     </VRow>
 
+
+    <VRow v-else>
+      <VCol cols="12" >
+        <p class="fs-64 text-center mb-5"> Мероприятий не найдено </p>
+      </VCol>
+  </VRow>
 
   </div>
 </div>

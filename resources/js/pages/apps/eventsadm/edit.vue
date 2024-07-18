@@ -18,10 +18,11 @@ const guidesList = ref({})
 const cropp = ref(null);
 
 const img = ref('')
+const imgcropped = ref('')
 const imgtype = ref('')
 const route = useRoute()
 const { getRootProps, getInputProps, ...rest } = useDropzone({ onDrop, accept: 'image/jpeg, image/png', });
-const { getRootProps:getRootPropslogo, getInputProps:getInputPropslogo, ...restlogo } = useDropzone({onDrop: onDroplogo, accept: 'image/jpeg, image/png', multiple:0});
+const { getRootProps: getRootPropslogo, getInputProps: getInputPropslogo, ...restlogo } = useDropzone({ onDrop: onDroplogo, accept: 'image/jpeg, image/png', multiple: 0 });
 
 
 
@@ -49,6 +50,8 @@ const onSubmit = () => {
 
 const formData = new FormData()
 const files = ref([])
+const serverfiles = ref({})
+const deletefiles = ref([])
 
 
 const getData = () => {
@@ -98,6 +101,23 @@ const getData = () => {
     .catch((error) => {
       console.error(error)
     })
+
+  serviceStore
+    .getFiles({
+      event_id: route.params.event
+    })
+    .then((response) => {
+      serverfiles.value = response.data
+      if (response.data.files?.wallpaper)
+        img.value = '/storage/' + response.data.files?.wallpaper
+      if (response.data.files?.cropped)
+        imgcropped.value = '/storage/' + response.data.files?.cropped
+
+
+    })
+    .catch((error) => {
+      console.error(error)
+    })
 }
 
 
@@ -106,96 +126,81 @@ if (!route.meta.newevent) {
 }
 
 function getMimeType(file, fallback = null) {
-    const byteArray = (new Uint8Array(file)).subarray(0, 4);
-    let header = '';
-    for (let i = 0; i < byteArray.length; i++) {
-       header += byteArray[i].toString(16);
-    }
-    switch (header) {
-        case "89504e47":
-            return "image/png";
-        case "47494638":
-            return "image/gif";
-        case "ffd8ffe0":
-        case "ffd8ffe1":
-        case "ffd8ffe2":
-        case "ffd8ffe3":
-        case "ffd8ffe8":
-            return "image/jpeg";
-        default:
-            return fallback;
-    }
+  const byteArray = (new Uint8Array(file)).subarray(0, 4);
+  let header = '';
+  for (let i = 0; i < byteArray.length; i++) {
+    header += byteArray[i].toString(16);
+  }
+  switch (header) {
+    case "89504e47":
+      return "image/png";
+    case "47494638":
+      return "image/gif";
+    case "ffd8ffe0":
+    case "ffd8ffe1":
+    case "ffd8ffe2":
+    case "ffd8ffe3":
+    case "ffd8ffe8":
+      return "image/jpeg";
+    default:
+      return fallback;
+  }
 }
 
 
 
 
 function onDrop(acceptFiles, rejectReasons) {
-  // console.log(acceptFiles); // saveFiles as callback
   for (var x = 0; x < acceptFiles.length; x++) {
 
     formData.append("files[]", acceptFiles[x]);
-    files.value.push({name: acceptFiles[x].name, blob:URL.createObjectURL(acceptFiles[x]), data:acceptFiles[x]})
+    files.value.push({ name: acceptFiles[x].name, blob: URL.createObjectURL(acceptFiles[x]), data: acceptFiles[x] })
 
   }
-   console.log(formData); // saveFiles as callback*/
+
 }
 
 
 function onDroplogo(acceptFiles, rejectReasons) {
-  // console.log(acceptFiles); // saveFiles as callback
   for (var x = 0; x < acceptFiles.length; x++) {
-    
+
     if (formData.has('wallpaper'))
       formData.set('wallpaper', acceptFiles[x]);
     else
       formData.append("wallpaper", acceptFiles[x]);
-      const blob = URL.createObjectURL(acceptFiles[x]);
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        img.value = blob
-        imgtype.value =  getMimeType(e.target.result, acceptFiles[0].type)
+    const blob = URL.createObjectURL(acceptFiles[x]);
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      img.value = blob
+      imgtype.value = getMimeType(e.target.result, acceptFiles[0].type)
 
-      
-      };
-      reader.readAsArrayBuffer(acceptFiles[x]);
 
+    };
+    reader.readAsArrayBuffer(acceptFiles[x]);
 
   }
-  console.log(formData)
-  
-
-  //console.log(rejectReasons);
-}
-
-
-
-/*const test = () => {
-   for (var pair of formData.entries())
-     {
-       var reader = new FileReader();
-   reader.addEventListener('load', readFile);
-   reader.readAsText(pair[1]);
-     console.log(pair)
-     console.log( URL.createObjectURL(pair[1]));
-     }
 
 }
-*/
+
+
 
 const dropfile = (index) => {
-
-  console.log(formData)
   formData.delete('files[]')
   files.value.splice(index, 1);
 
-  files.value.forEach(function(value) {
-    console.log(value.blob)
-    //formData.append("files[]",new File([value.blob], value.name));
-    formData.append("files[]",value.data, value.name);
+  files.value.forEach(function (value) {
+    formData.append("files[]", value.data, value.name);
   });
-  console.log(formData)
 
+
+}
+
+const dropserverfile = (path) => {
+  deletefiles.value.push(path)
+  var index = serverfiles.value.files.files.indexOf(path);
+  if (index !== -1) {
+    serverfiles.value.files.files.splice(index, 1);
+  }
 }
 
 
@@ -225,6 +230,7 @@ fetchGuides()
 const crop = () => {
   const { coordinates, canvas, } = cropp.value.getResult();
   img.value = canvas.toDataURL();
+  imgcropped.value = canvas.toDataURL();
   canvas.toBlob(function (blob) {
 
     if (formData.has('cropped'))
@@ -233,7 +239,7 @@ const crop = () => {
       formData.append("cropped", blob);
 
     //console.log(formData)
-  },imgtype.value);
+  }, imgtype.value);
 
 }
 
@@ -247,7 +253,7 @@ const save = () => {
 
 
   axios.post('/apps/event/store',
-   formData, { headers: { 'Content-Type': 'multipart/form-data' } },
+    formData, { headers: { 'Content-Type': 'multipart/form-data' } },
   ).then(r => {
     infoMessage.value = r.data.status
     messageShow.value = true
@@ -261,34 +267,31 @@ const save = () => {
 
 const update = () => {
 
+  deletefiles.value.forEach(function (value) {
+
+    serviceStore
+      .delFile({
+        delFile: value
+      })
+      .then((response) => {
+
+      })
+      .catch((error) => {
+        console.error(error)
+      })
+
+  });
+
   form.value['event_id'] = route.params.event
   for (var key in form.value) {
     if (form.value[key]) formData.append(key, form.value[key])
   }
 
-  /*
-    axios({
-    method: "post",
-    url: "/apps/event/update",
-    data: formData,
-    headers: { "Content-Type": "multipart/form-data" },
-  })
-    .then(function (response) {
-      //handle success
-      console.log(response);
-    })
-    .catch(function (response) {
-      //handle error
-      console.log(response);
-    });
-  */
-
-
   axios.post('/apps/event/update',
     formData, { headers: { 'Content-Type': 'multipart/form-data' } },
   ).then(r => {
     infoMessage.value = r.data.status
-    //   messageShow.value = true
+    messageShow.value = true
 
   }).catch(e => {
     console.error(e)
@@ -311,8 +314,7 @@ const update = () => {
         </v-card-title>
         <v-card-text v-html="infoMessage"> </v-card-text>
         <v-card-actions>
-          <v-btn color="primary" class="me-auto"
-            @click="messageShow = false; router.push({ name: 'eventslistadm' })">Закрыть</v-btn>
+          <v-btn color="primary" class="me-auto" @click="messageShow = false;">Закрыть</v-btn>
         </v-card-actions>
       </v-card>
     </v-dialog>
@@ -442,7 +444,7 @@ const update = () => {
                 <p v-if="rest.isDragActive.value" class="text-center">Бросьте сюда ...</p>
                 <p v-else class="text-center">Перетащите сюда файлы или выберите их на устройстве</p>
                 <VBtn @click="rest.open" variant="flat" color="#602699" rounded="0" class="d-flex mx-auto">Открыть</VBtn>
-               <div v-for="file in files"> {{ file.name }}</div>
+                <div v-for="file in files"> {{ file.name }}</div>
               </div>
 
             </VCol>
@@ -450,9 +452,10 @@ const update = () => {
           </VRow>
 
           <VRow>
-            <VCol cols="12" md="4" v-for="file,index  in files" :key="index">
-              <VBtn @click="dropfile(index)" variant="flat" color="#602699" rounded="0" class="mb-2 d-flex mx-auto">Удалить</VBtn>
-               <VImg :src="file.blob" />
+            <VCol cols="12" md="4" v-for="file, index  in files" :key="index">
+              <VBtn @click="dropfile(index)" variant="flat" color="#602699" rounded="0" class="mb-2 d-flex mx-auto">
+                Удалить</VBtn>
+              <VImg :src="file.blob" />
 
             </VCol>
 
@@ -469,8 +472,9 @@ const update = () => {
 
                 <p v-if="restlogo.isDragActive.value" class="text-center">Бросьте сюда ...</p>
                 <p v-else class="text-center">Перетащите сюда ОДИН файл для заставки или выберите его на устройстве</p>
-                <VBtn @click="restlogo.open" variant="flat" color="#602699" rounded="0" class="d-flex mx-auto">Открыть</VBtn>
-            
+                <VBtn @click="restlogo.open" variant="flat" color="#602699" rounded="0" class="d-flex mx-auto">Открыть
+                </VBtn>
+
               </div>
 
             </VCol>
@@ -483,7 +487,7 @@ const update = () => {
               <div>
                 <cropper ref="cropp" class="h-100" :src="img" :stencil-props="{
                   aspectRatio: 500 / 147
-                }" ></cropper>
+                }"></cropper>
               </div>
 
               <VBtn variant="flat" color="#602699" rounded="0" class="mx-auto mt-5 " @click="crop">
@@ -494,6 +498,11 @@ const update = () => {
           </VRow>
 
 
+          <VRow v-if="imgcropped">
+            <VCol cols="12" class="">
+              <VImg :src="imgcropped" class="mx-auto" max-height="100" />
+            </VCol>
+          </VRow>
 
 
         </VCol>
@@ -539,6 +548,14 @@ const update = () => {
             </VCol>
           </VRow>
 
+          <VRow class="">
+            <VCol cols="12" md="4" v-for="file, index  in serverfiles.files?.files" :key="index">
+              <VBtn @click="dropserverfile(file)" variant="flat" color="#602699" rounded="0" class="mb-2 d-flex mx-auto">
+                Удалить</VBtn>
+              <VImg :src="'/storage/' + file" />
+
+            </VCol>
+          </VRow>
 
           <!--VRow class="">
             <VCol cols="12" class="">
@@ -564,7 +581,7 @@ const update = () => {
 
           <VRow>
             <VCol cols="12" sm="4">
-              <VBtn variant="outlined" block class="mx-auto" >
+              <VBtn variant="outlined" block class="mx-auto">
                 К списку мероприятий
               </VBtn>
             </VCol>
@@ -635,4 +652,5 @@ const update = () => {
       color: white;
     }
   }
-}</style>
+}
+</style>
