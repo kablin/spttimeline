@@ -98,20 +98,50 @@ class FileController extends Controller
     public function deleteEventFile(Request $request)
     {
         $data['status'] = 0;
-        if (!is_null(auth()->user()->spt_user_id)) {
-            if($request->fileadr) {
-                Storage::delete($request->fileadr);
-                $data['status'] = 'Удаление успешно';
+        $event_id = $request->event_id;
+        if (isset($event_id)) {
+            if (!is_null(auth()->user()->spt_user_id)) {
+                if ($request->fileadr and $request->filetype) {
+                    Storage::delete($request->fileadr);
+                    $event = events::find($event_id);
+                    $fpre_array = [];
+                    $f_array = [];
+                    $fpre_array = json_decode($event->events_files, true);
+                    if ($request->filetype == 'wallpaper') {
+
+                        $f_array['wallpaper'] = "";
+                    } else {
+                        $f_array['wallpaper'] = $fpre_array['wallpaper'];
+                    }
+                    if ($request->filetype == 'cropped') {
+                        $f_array['cropped'] = "";
+                    } else {
+                        $f_array['cropped'] = $fpre_array['cropped'];
+                    }
+                    if ($request->filetype == 'files') {
+                        unset($fpre_array['files'][array_search($request->fileadr, $fpre_array['files'])]);
+                        $f_array['files'] = $fpre_array['files'];
+                    } else {
+                        $f_array['files'] = $fpre_array['files'];
+                    }
+                    if (isset($f_array)) $event->events_files = json_encode($f_array);
+                    $event->update();
+
+
+                    $data['status'] = 'Удаление успешно';
+                } else {
+
+                    $data['ERROR'] = 'Не указан файл для удаления либо тип файла';
+                }
+
             } else {
 
-                $data['ERROR'] = 'Не указан файл для удаления';
+                $data['ERROR'] = 'Не авторизован';
             }
-
         }else {
 
-            $data['ERROR'] = 'Не авторизован';
+            $data['ERROR'] = 'Не указан EVENT_ID';
         }
-
         // $data['data'] =  $request;
         return json_encode($data);
     }

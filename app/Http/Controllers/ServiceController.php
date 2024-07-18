@@ -113,11 +113,17 @@ class ServiceController extends Controller
         $event->events_format = $request->format;
         if (isset($request->age)) $event->events_age = $request->age;
         if (isset($request->price)) $event->events_price = $request->price;
-        
-        if ($request->datebegin)$event->events_dt_start = $request->datebegin;
+        if (isset($request->datebegin)) $event->events_start_date = $request->datebegin;
+        if (isset($request->dateend)) $event->events_end_date = $request->dateend;
+        if (isset($request->events_dt_start)) $event->events_dt_start = $request->events_dt_start;
+        if (isset($request->timebegin)) $event->events_start_time = $request->timebegin;
+        if (isset($request->events_dt_end)) $event->events_dt_end = $request->events_dt_end;
+        if (isset($request->timeend)) $event->events_end_time = $request->timeend;
+       /* if ($request->datebegin)$event->events_dt_start = $request->datebegin;
         if (isset($request->timebegin)) $event->events_start_time = $request->timebegin;
         if (isset($request->dateend)) $event->events_dt_end = $request->dateend;
         if (isset($request->timeend)) $event->events_end_time = $request->timeend;
+        */
         if (isset($request->subline)) $event->events_desc = $request->subline;
         if (isset($request->name)) $event->events_name = $request->name;
         if (isset($request->userscout)) $event->events_users = $request->userscout;
@@ -157,26 +163,43 @@ class ServiceController extends Controller
                 $event_id = $request->event_id;
                 $uid = auth()->user()->spt_user_id;
                 $f_array = [];
+                $fpre_array = [];
                 $ff_array = [];
                 $ft = date('dMYHis');
                 $max_size = (int)ini_get('upload_max_filesize') * 1000;
                 $all_ext = implode(',', $this->allExtensions());
-
+                $event =  events::find($event_id);
                 $path1 = $request->file('cropped')?->store('cropped','public');
                 //array_push($f_array['cropped'], $path);
-                $f_array['cropped']= $path1;
+                if (isset($path1))   {
+                    $fpre_array=json_decode($event->events_files,true) ;
+                    $f_array['cropped'] = $fpre_array['cropped'];} else {
+                    $f_array['cropped']= $path1;}
+               // $f_array['cropped']= $path1;
+
                 $path2 = $request->file('wallpaper')?->store('wallpaper','public');
                // array_push($f_array['wallpaper'], $path);
-                $f_array['wallpaper']= $path2;
+
+                if (isset($path1))   {
+                    $fpre_array=json_decode($event->events_files,true) ;
+                    $f_array['wallpaper'] = $fpre_array['wallpaper'];} else {
+                    $f_array['wallpaper']= $path2;}
+
                 Log::info($path1);
+                $nm=0;
                 if (is_array($request->file('files')))
                 foreach ($request->file('files') as $key => $value) {
+                    $nm=$nm+1;
                     $path = $request->file('files')[$key]->store('files','public');
                    array_push($ff_array, $path);
 
                     Log::info($path);    
                 }
-                $f_array['files']= $ff_array;
+
+if ($nm==0)   {
+    $fpre_array=json_decode($event->events_files,true) ;
+    $f_array['files'] = $fpre_array['files'];} else {
+$f_array['files']= $ff_array;}
 
                 /*
                 $file = $request->files->get('0');//files['cropped'];
@@ -219,14 +242,16 @@ class ServiceController extends Controller
             }
 
 
-            $event =  events::find($event_id);
+           // $event =  events::find($event_id);
             $event->events_type = $request->type;
             $event->events_format = $request->format;
             if (isset($request->age)) $event->events_age = $request->age;
             if (isset($request->price)) $event->events_price = $request->price;
-            if ($request->datebegin) $event->events_dt_start = $request->datebegin;
+            if (isset($request->datebegin)) $event->events_start_date = $request->datebegin;
+            if (isset($request->dateend)) $event->events_end_date = $request->dateend;
+           if (isset($request->events_dt_start)) $event->events_dt_start = $request->events_dt_start;
             if (isset($request->timebegin)) $event->events_start_time = $request->timebegin;
-            if (isset($request->dateend)) $event->events_dt_end = $request->dateend;
+           if (isset($request->events_dt_end)) $event->events_dt_end = $request->events_dt_end;
             if (isset($request->timeend)) $event->events_end_time = $request->timeend;
             if (isset($request->subline)) $event->events_desc = $request->subline;
             if (isset($request->name)) $event->events_name = $request->name;
@@ -257,6 +282,7 @@ class ServiceController extends Controller
     {
         $UserType = spr_action_types::find($request->input('spr_action_types_id'));
         $UserType->spr_action_types_name = $request->input('spr_action_types_name');
+        $UserType->spr_action_types_color = $request->input('spr_action_types_color');
         $UserType->spr_action_types_status = $request->input('spr_action_types_status');
         $UserType->update();
         $data['status'] = 'Запись обновлена успешно';
@@ -315,7 +341,7 @@ class ServiceController extends Controller
         $currentPage = $request->get('currentPage');
         $perPage = $request->get('perPage');
         $data = DB::table('spr_action_types')
-            ->select('spr_action_types_name', 'spr_action_types_id','spr_action_types_status','spt_spr_status_name as spr_action_types_status_txt')
+            ->select('spr_action_types_name','spr_action_types_color', 'spr_action_types_id','spr_action_types_status','spt_spr_status_name as spr_action_types_status_txt')
             ->leftJoin('spt_spr_status', 'spr_action_types.spr_action_types_status', '=', 'spt_spr_status.spt_spr_status_id')
             ->orderby('spr_action_types_id')->paginate($perPage,['*'],null,$currentPage);
                        //->get();
@@ -323,7 +349,7 @@ class ServiceController extends Controller
     }
     public function getSprActionTypesList(Request $request)
     {     $data = DB::table('spr_action_types')
-            ->select('spr_action_types_id as id','spr_action_types_name as name')
+            ->select('spr_action_types_id as id','spr_action_types_name as name','spr_action_types_color as color')
             ->where('spr_action_types_status','1')
             ->get();
         return json_encode($data);

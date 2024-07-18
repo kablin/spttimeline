@@ -166,7 +166,8 @@ class BtnController extends Controller
                 // type: 'select', url:'/apps/userss/list',limit: 0,order: 1},
                 $buttons[0]['form_definition'] = "[
 {title: 'Тип мероприятия', field: 'spr_action_types_name',type: 'text',limit: 255,order: 1}, 
-{title: 'Статус', field: 'spr_action_types_status', type: 'select', url:'/apps/spr_status/list',limit: 0,order: 2},
+{title: 'Цвет', field: 'spr_action_types_color',type: 'text',limit: 100,order: 2}, 
+{title: 'Статус', field: 'spr_action_types_status', type: 'select', url:'/apps/spr_status/list',limit: 0,order: 3},
 ]";
 
                 $buttons[0]['method'] = 'post';
@@ -181,7 +182,8 @@ class BtnController extends Controller
                 $buttons[1]['url'] = '/apps/spractiontypes/add';
                 $buttons[1]['form_definition'] = "[
   {title: 'Тип мероприятия', field: 'spr_action_types_name',type: 'text',limit: 255,order: 1}, 
-  {title: 'Статус', field: 'spr_action_types_status', type: 'select', url:'/apps/spr_status/list',limit: 0,order: 2},
+  {title: 'Цвет', field: 'spr_action_types_color',type: 'text',limit: 100,order: 2}, 
+  {title: 'Статус', field: 'spr_action_types_status', type: 'select', url:'/apps/spr_status/list',limit: 0,order: 3},
 
 ]";
                 $buttons[1]['method'] = 'post';
@@ -544,10 +546,15 @@ class BtnController extends Controller
                 $col[0]['order'] = '1';
                 $col[0]['textclass'] = ' text-base';
 
-                $col[1]['name'] = 'Статус';
-                $col[1]['field'] = 'spr_action_types_status_txt';
+                $col[1]['name'] = 'Цвет';
+                $col[1]['field'] = 'spr_action_types_color';
                 $col[1]['order'] = '2';
                 $col[1]['textclass'] = ' text-base';
+
+                $col[2]['name'] = 'Статус';
+                $col[2]['field'] = 'spr_action_types_status_txt';
+                $col[2]['order'] = '3';
+                $col[2]['textclass'] = ' text-base';
 
             }
             if ($request->page_name == 'Spr_action_formats_list') {
