@@ -38,6 +38,18 @@ export const useServiceStore = defineStore('serviceStore', {
       const x = await axios.get('/apps/event/get',{params} )
       return x
     },
+
+
+    async getFiles(params) {
+      const x = await axios.get('/apps/file/get',{params} )
+      return x
+    },
+
+    async delFile(params) {
+      const x = await axios.post('/apps/file/delete',params )
+      return x
+    },
+    
     
 
   },

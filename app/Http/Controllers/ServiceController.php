@@ -94,14 +94,14 @@ class ServiceController extends Controller
     {
         $f_array = [];
         $ff_array = [];
-        $path1 = $request->file('cropped')?->store('cropped');
+        $path1 = $request->file('cropped')?->store('cropped','public');
         $f_array['cropped']= $path1;
-        $path2 = $request->file('wallpaper')?->store('wallpaper');
+        $path2 = $request->file('wallpaper')?->store('wallpaper','public');
         $f_array['wallpaper']= $path2;
         Log::info($path1);
         if (is_array($request->file('files')))
             foreach ($request->file('files') as $key => $value) {
-              $path = $request->file('files')[$key]->store('files');
+              $path = $request->file('files')[$key]->store('files','public');
             //  $ff_array['files']= $path;
                 array_push($ff_array, $path);
 
@@ -162,16 +162,16 @@ class ServiceController extends Controller
                 $max_size = (int)ini_get('upload_max_filesize') * 1000;
                 $all_ext = implode(',', $this->allExtensions());
 
-                $path1 = $request->file('cropped')?->store('cropped');
+                $path1 = $request->file('cropped')?->store('cropped','public');
                 //array_push($f_array['cropped'], $path);
                 $f_array['cropped']= $path1;
-                $path2 = $request->file('wallpaper')?->store('wallpaper');
+                $path2 = $request->file('wallpaper')?->store('wallpaper','public');
                // array_push($f_array['wallpaper'], $path);
                 $f_array['wallpaper']= $path2;
                 Log::info($path1);
                 if (is_array($request->file('files')))
                 foreach ($request->file('files') as $key => $value) {
-                    $path = $request->file('files')[$key]->store('files');
+                    $path = $request->file('files')[$key]->store('files','public');
                    array_push($ff_array, $path);
 
                     Log::info($path);    

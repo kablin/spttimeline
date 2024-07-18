@@ -55,8 +55,6 @@ const fetchRows = () => {
       totalPage.value = response.data.last_page
       totalClasses.value = response.data.total
       rowsdata.value = response.data.data
-
-      console.log(rowsdata.value)
     })
     .catch((error) => {
       console.error(error)

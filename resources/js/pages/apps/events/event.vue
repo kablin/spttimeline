@@ -431,7 +431,7 @@ const fullImg = (url) => {
   </section>
   <div class="back-blue fs-100 white-color related text-center "> Вам может понравиться </div>
 
-  <VRow class="mb-5 mt-4">
+  <!--VRow class="mb-5 mt-4">
 
     <VCol cols="12" lg="4" xl="3" md="6" class=" ">
       <EventCard />
@@ -450,7 +450,7 @@ const fullImg = (url) => {
     </VCol>
 
 
-  </VRow>
+  </VRow-->
 </div>
 
 <div class="back-red color-white d-flex justify-center align-center gap-10 py-3 cursor-pointer">
