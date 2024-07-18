@@ -117,6 +117,24 @@ class UserController extends Controller
             ->get()->paginate($perPage,['*'],null,$currentPage);;
         return json_encode($data);
     }
+    public function getUserPartner(Request $request)
+    {
+
+         $data = User::select('name', 'spt_user_id as id')
+            ->where('spt_users_partner','=','1')
+             ->orderby('name')
+            ->get();
+        return json_encode($data);
+    }
+    public function getUserParticipant(Request $request)
+    {
+
+        $data = User::select('name', 'spt_user_id as id')
+            ->where('spt_users_participant','=','1')
+            ->orderby('name')
+            ->get();
+        return json_encode($data);
+    }
     public function getUserListSel(Request $request)
     {
 
@@ -132,16 +150,32 @@ class UserController extends Controller
     }
     public function getUserlistSpr(Request $request)
     {
+   $t = 'spt_users';
+   $ut = 'spt_users_type';
+   $a = 'spt_spr_status';
+   $a0 = 'st';
+   $a1 = 'partn';
+   $a2 = 'parti';
+   $a3 = 'ut';
+
         $currentPage = $request->get('currentPage') ;
         $perPage = $request->get('perPage');
         $q= $request->get('q');
-        $data = User::select('email','name','spt_users_type','spt_users_type_name as spt_users_type_txt','spt_user_id','spt_user_comment','spt_user_mobile','spt_spr_status_name as spt_users_status_txt','spt_users_status')
-        //->where('spt_users_status',1)
-            ->LEFTJoin('spt_spr_status', 'spt_users.spt_users_status', '=', 'spt_spr_status.spt_spr_status_id')
-            ->LEFTJoin('spt_users_type', 'spt_users.spt_users_type', '=', 'spt_users_type.spt_users_type_id');
-            
-                 if (!is_null($q)) $data =$data ->where('name','ILIKE',"%{$q}%");
-           $data=$data ->orderby('name')
+        $data = DB::table($t)
+        ->leftjoin("$a as $a0", "$a0.spt_spr_status_id", '=', "$t.spt_users_status")
+            ->leftjoin("$a as $a1", "$a1.spt_spr_status_id", '=', "$t.spt_users_partner")
+            ->leftjoin("$a as $a2", "$a2.spt_spr_status_id", '=', "$t.spt_users_participant")
+            ->leftjoin("$ut as $a3", "$t.spt_users_type", '=',"$a3.spt_users_type_id" )
+            ->select("$t.name as name","$t.email as email","$t.spt_users_type as spt_users_type",
+                "$t.spt_user_id as spt_user_id","$t.spt_user_comment as spt_user_comment",
+                "$t.spt_user_mobile as spt_user_mobile","$t.spt_users_status as spt_users_status",
+                "$a3.spt_users_type_name as spt_users_type_txt",
+                "$a0.spt_spr_status_name as spt_users_status_txt",
+                "$a2.spt_spr_status_short as spt_users_participant_txt", "$a1.spt_spr_status_short as spt_users_partner_txt",
+                "$t.spt_users_participant as spt_users_participant",
+                "$t.spt_users_partner as spt_users_partner" );
+                 if (!is_null($q)) $data =$data ->where("$t.name",'ILIKE',"%{$q}%");
+           $data=$data ->orderby("$t.name")
             ->paginate($perPage,['*'],null,$currentPage);
 
         return json_encode($data);
@@ -153,6 +187,8 @@ class UserController extends Controller
         $Useru->name = $request->name;
         $Useru->email = $request->email;
         $Useru->spt_users_type = $request->spt_users_type;
+        $Useru->spt_users_partner = $request->spt_users_partner;
+        $Useru->spt_users_participant = $request->spt_users_participant;
         $Useru->spt_user_mobile = $request->spt_user_mobile;
         $Useru->spt_users_status = $request->spt_users_status;
         $Useru->spt_user_comment = $request->spt_user_comment;
@@ -173,6 +209,8 @@ class UserController extends Controller
             $Useru->spt_users_type = $request->spt_users_type;
             $Useru->password=bcrypt($request->password);
             $Useru->spt_user_mobile = $request->spt_user_mobile;
+            $Useru->spt_users_partner = $request->spt_users_partner;
+            $Useru->spt_users_participant = $request->spt_users_participant;
             $Useru->spt_users_status = $request->spt_users_status;
             $Useru->spt_user_comment = $request->spt_user_comment;
             $Useru->spt_oo_id = $sptooid;
@@ -184,5 +222,29 @@ class UserController extends Controller
         return json_encode($data);
     }
 
-
+    public function UserAdd2(Request $request)
+    {
+        $datau = User::where('email','=',$request->email)
+            ->first();
+        if(is_null($datau)) {
+            $sptooid = 0;
+            if (!is_null($request->spt_oo_id)){ $sptooid =  $request->spt_oo_id;};
+            $Useru = new User;
+            $Useru->name = $request->name;
+            $Useru->email = $request->email;
+            $Useru->spt_users_type = $request->spt_users_type;
+            $Useru->password=bcrypt($request->password);
+            $Useru->spt_user_mobile = $request->spt_user_mobile;
+            $Useru->spt_users_partner = $request->spt_users_partner;
+            $Useru->spt_users_participant = $request->spt_users_participant;
+            $Useru->spt_users_status = $request->spt_users_status;
+            $Useru->spt_user_comment = $request->spt_user_comment;
+            $Useru->spt_oo_id = $sptooid;
+            $Useru->save();
+            $data['status'] = 'Данные о пользователе сохранены успешно';
+        } else {
+            $data['status'] = 'Пользователь с таким E-mail существует';
+        }
+        return json_encode($data);
+    }
 }

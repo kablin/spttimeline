@@ -110,12 +110,14 @@ Route::post('/email/verification-notification', function (Request $request) {
 
 Route::post('/apps/users/update', [UserController::class, 'UserUpdate']);
 Route::post('/apps/users/adduser', [UserController::class, 'UserAdd']);
+Route::post('/apps/users/adduser2', [UserController::class, 'UserAdd2']);
 
 Route::group(['middleware' => 'auth:sanctum'], function () {
 
     Route::get('/apps/login/log', [AccessController::class, 'getLoginLog']);
 
     Route::get('/apps/spr_status/list', [BtnController::class, 'getSprStatusList'])->name('spr_status.list');
+    Route::get('/apps/spr_status/list2', [BtnController::class, 'getSprStatusList2']);
     Route::get('/apps/spr_access_status/list', [BtnController::class, 'getSprAccStatusList'])->name('spr_accstatus.list');
 
     Route::get('/apps/spr_access/list', [BtnController::class, 'getSprAccessList'])->name('spr_access.list');
@@ -145,6 +147,9 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
 
     Route::get('/apps/users/list', [UserController::class, 'getUserList']);
     Route::get('/apps/users/listsel', [UserController::class, 'getUserListSel']);
+
+    Route::get('/apps/users/Partilist', [UserController::class, 'getUserParticipant']);
+     Route::get('/apps/users/Partnlist', [UserController::class, 'getUserPartner']);
 
 
     Route::get('/apps/spr_users/list', [UserController::class, 'getUserlistSpr']);

@@ -121,6 +121,11 @@ import { isUserLoggedIn } from '@/router/utils'
           </RouterLink>
         </v-list-item>
         <v-list-item>
+          <RouterLink :to="{ name: 'apps-users-list' }">
+            Пользователи
+          </RouterLink>
+        </v-list-item>
+        <v-list-item>
           <RouterLink :to="{ name: 'apps-service-functions' }">
             Сервисные функции
           </RouterLink>
