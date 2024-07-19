@@ -61,7 +61,7 @@ const getData = () => {
       event_id: route.params.event
     })
     .then((response) => {
-      // console.log(response.data)
+      console.log(response.data)
       form.value.format = response.data.events_format
       form.value.type = response.data.events_type
       form.value.age = response.data.events_age
@@ -113,6 +113,7 @@ const getData = () => {
       if (response.data.files?.cropped)
         imgcropped.value = '/storage/' + response.data.files?.cropped
 
+      console.log(response.data)
 
     })
     .catch((error) => {
@@ -197,10 +198,9 @@ const dropfile = (index) => {
 
 const dropserverfile = (path) => {
   deletefiles.value.push(path)
-  var index = serverfiles.value.files.files.indexOf(path);
-  if (index !== -1) {
-    serverfiles.value.files.files.splice(index, 1);
-  }
+  var key = Object.keys(serverfiles.value.files.files).find(key => serverfiles.value.files.files[key] === path);
+  delete serverfiles.value.files.files[key]
+
 }
 
 
@@ -251,6 +251,8 @@ const save = () => {
     if (form.value[key]) formData.append(key, form.value[key])
   }
 
+  if (form.value['datebegin'] && form.value['timebegin']) formData.append('events_dt_start', form.value['datebegin'] + ' ' + form.value['timebegin'])
+  if (form.value['dateend'] && form.value['timeend']) formData.append('events_dt_end', form.value['dateend'] + ' ' + form.value['timeend'])
 
   axios.post('/apps/event/store',
     formData, { headers: { 'Content-Type': 'multipart/form-data' } },
@@ -271,7 +273,9 @@ const update = () => {
 
     serviceStore
       .delFile({
-        delFile: value
+        fileadr: value,
+        event_id: route.params.event,
+        filetype: 'files'
       })
       .then((response) => {
 
@@ -286,6 +290,9 @@ const update = () => {
   for (var key in form.value) {
     if (form.value[key]) formData.append(key, form.value[key])
   }
+
+  if (form.value['datebegin'] && form.value['timebegin']) formData.append('events_dt_start', form.value['datebegin'] + ' ' + form.value['timebegin'])
+  if (form.value['dateend'] && form.value['timeend']) formData.append('events_dt_end', form.value['dateend'] + ' ' + form.value['timeend'])
 
   axios.post('/apps/event/update',
     formData, { headers: { 'Content-Type': 'multipart/form-data' } },
