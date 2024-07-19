@@ -15,6 +15,8 @@ const totalClasses = ref(0)
 
 const rowsdata = ref({})
 
+const loading = ref(true)
+
 const datebegin = ref('')
 const eventtype = ref('')
 const eventformat = ref('')
@@ -41,6 +43,7 @@ const fetchGuides = () => {
 fetchGuides()
 
 const fetchRows = () => {
+  loading.value=true
   rowsdata.value = []
   serviceStore
     .fetchRows({
@@ -55,9 +58,11 @@ const fetchRows = () => {
       totalPage.value = response.data.last_page
       totalClasses.value = response.data.total
       rowsdata.value = response.data.data
+      loading.value=false
     })
     .catch((error) => {
       console.error(error)
+      loading.value=false
     })
 }
 
@@ -294,7 +299,7 @@ const edit = (id) => {
             </tbody>
 
             <!-- 👉 table footer  -->
-            <tfoot v-show="!rowsdata.length">
+            <tfoot v-show="!rowsdata.length && loading">
               <tr>
                 <td colspan="6" class="text-center">Загрузка
                   <VProgressCircular indeterminate color="info" />
