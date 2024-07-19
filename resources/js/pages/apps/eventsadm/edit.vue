@@ -61,7 +61,7 @@ const getData = () => {
       event_id: route.params.event
     })
     .then((response) => {
-      console.log(response.data)
+      //console.log(response.data)
       form.value.format = response.data.events_format
       form.value.type = response.data.events_type
       form.value.age = response.data.events_age
@@ -83,8 +83,8 @@ const getData = () => {
       form.value.tickets = response.data.events_tickets_www
       form.value.video = response.data.events_video_www
 
-      form.value.participants = response.data.events_participants
-      form.value.partners = response.data.events_partners
+      form.value.participants =  JSON.parse(response.data.events_participants) ? JSON.parse(response.data.events_participants)?.split(',').map(Number) :''
+      form.value.partners = JSON.parse(response.data.events_partners)?   JSON.parse(response.data.events_partners)?.split(',').map(Number):''
 
       if (response.data.events_carusel == 'true') form.value.carousel = true
       form.value.userscout = response.data.events_users
@@ -94,7 +94,6 @@ const getData = () => {
       form.value.subline = response.data.events_desc
       form.value.shortdesc = response.data.events_anons_short
       form.value.fulldesk = response.data.events_anons_long
-
 
 
     })
@@ -113,7 +112,7 @@ const getData = () => {
       if (response.data.files?.cropped)
         imgcropped.value = '/storage/' + response.data.files?.cropped
 
-      console.log(response.data)
+      //console.log(response.data)
 
     })
     .catch((error) => {
@@ -198,8 +197,15 @@ const dropfile = (index) => {
 
 const dropserverfile = (path) => {
   deletefiles.value.push(path)
+
+  //console.log(serverfiles.value)
+
   var key = Object.keys(serverfiles.value.files.files).find(key => serverfiles.value.files.files[key] === path);
-  delete serverfiles.value.files.files[key]
+  //console.log(key)
+  //delete serverfiles.value.files.files[key]
+  delete serverfiles.value.files.files.splice(key,1)
+
+  //console.log(serverfiles.value)
 
 }
 
@@ -221,9 +227,20 @@ const fetchGuides = () => {
   }).catch(error => {
     console.error(error)
   })
+
+  serviceStore.getPartnersList({}).then(response => {
+    guidesList.value['partners'] = response.data
+  }).catch(error => {
+    console.error(error)
+  })
+
+  serviceStore.getPartiList({}).then(response => {
+    guidesList.value['participants'] = response.data
+  }).catch(error => {
+    console.error(error)
+  })
 }
 fetchGuides()
-
 
 
 
@@ -419,7 +436,8 @@ const update = () => {
 
           <VRow class="">
             <VCol cols="12" class="d-flex gap-4">
-              <VSelect label="С участием (множественный выбор)" multiple class="" :items="['Загладин', 'Иванов']"
+              <VSelect label="С участием (множественный выбор)" multiple class="" :items="guidesList['participants']" item-value="id"
+                item-title="name"
                 v-model="form.participants" />
             </VCol>
           </VRow>
@@ -427,7 +445,8 @@ const update = () => {
 
           <VRow class="">
             <VCol cols="12" class="d-flex gap-4">
-              <VSelect multiple label="Партнеры" class="" :items="['Загладин', 'Иванов', 'Петров', 'Сидоров']"
+              <VSelect multiple label="Партнеры" class="" :items="guidesList['partners']" item-value="id"
+                item-title="name"
                 v-model="form.partners" />
             </VCol>
           </VRow>

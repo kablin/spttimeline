@@ -23,6 +23,18 @@ export const useServiceStore = defineStore('serviceStore', {
       const x = await axios.get('/apps/spr_ages/list')
       return x
     },
+
+    async getPartnersList() {
+      const x = await axios.get('/apps/users/Partnlist')
+      return x
+    },
+
+    async getPartiList() {
+      const x = await axios.get('/apps/users/Partilist')
+      return x
+    },
+
+
     async storeEvent(params) {
       const x = await axios.post('/apps/event/store',params )
       return x
