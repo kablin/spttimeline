@@ -192,16 +192,16 @@ class ServiceController extends Controller
                 foreach ($request->file('files') as $key => $value) {
                     $nm=$nm+1;
                     $path = $request->file('files')[$key]->store('files','public');
-                   array_push($ff_array, $path);
-
+                  // array_push($ff_array, $path);
+                    array_push( $fpre_array['files'], $path);
                     Log::info($path);    
                 }
-
+/*
 if ($nm==0)   {
    // $fpre_array=json_decode($event->events_files,true) ;
     $f_array['files'] = $fpre_array['files'];} else {
-    $f_array['files']= $ff_array;}
-
+    $f_array['files']= $ff_array;}*/
+                $f_array['files'] = $fpre_array['files'];
                 /*
                 $file = $request->files->get('0');//files['cropped'];
                 $ext = $file->getClientOriginalExtension();
