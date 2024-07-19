@@ -94,9 +94,9 @@ import { isUserLoggedIn } from '@/router/utils'
       <VImg min-width="24" src="/images/icons/user.svg" class="cursor-pointer " />
     </RouterLink>
 
-    <RouterLink :to="{ name: 'editevent', params: { event: '1' } }">
+    <!--RouterLink :to="{ name: 'editevent', params: { event: '1' } }">
       <VImg min-width="53" src="/images/icons/addevent.svg" class="cursor-pointer " />
-    </RouterLink>
+    </RouterLink-->
 
     <VMenu transition="slide-y-transition">
       <template #activator="{ props }">
