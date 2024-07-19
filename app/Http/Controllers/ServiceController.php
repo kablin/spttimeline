@@ -169,21 +169,22 @@ class ServiceController extends Controller
                 $max_size = (int)ini_get('upload_max_filesize') * 1000;
                 $all_ext = implode(',', $this->allExtensions());
                 $event =  events::find($event_id);
+                $fpre_array=json_decode($event->events_files,true) ;
                 $path1 = $request->file('cropped')?->store('cropped','public');
                 //array_push($f_array['cropped'], $path);
                 if (isset($path1))   {
-                    $fpre_array=json_decode($event->events_files,true) ;
-                    $f_array['cropped'] = $fpre_array['cropped'];} else {
-                    $f_array['cropped']= $path1;}
+               //     $fpre_array=json_decode($event->events_files,true) ;
+                    $f_array['cropped'] = $path1;} else {
+                    $f_array['cropped']= $fpre_array['cropped'];}
                // $f_array['cropped']= $path1;
 
                 $path2 = $request->file('wallpaper')?->store('wallpaper','public');
                // array_push($f_array['wallpaper'], $path);
 
                 if (isset($path1))   {
-                    $fpre_array=json_decode($event->events_files,true) ;
-                    $f_array['wallpaper'] = $fpre_array['wallpaper'];} else {
-                    $f_array['wallpaper']= $path2;}
+                 //   $fpre_array=json_decode($event->events_files,true) ;
+                    $f_array['wallpaper'] = $path2;} else {
+                    $f_array['wallpaper']= $fpre_array['wallpaper'];}
 
                 Log::info($path1);
                 $nm=0;
@@ -197,7 +198,7 @@ class ServiceController extends Controller
                 }
 
 if ($nm==0)   {
-    $fpre_array=json_decode($event->events_files,true) ;
+   // $fpre_array=json_decode($event->events_files,true) ;
     $f_array['files'] = $fpre_array['files'];} else {
 $f_array['files']= $ff_array;}
 
