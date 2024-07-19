@@ -181,7 +181,7 @@ class ServiceController extends Controller
                 $path2 = $request->file('wallpaper')?->store('wallpaper','public');
                // array_push($f_array['wallpaper'], $path);
 
-                if (isset($path1))   {
+                if (isset($path2))   {
                  //   $fpre_array=json_decode($event->events_files,true) ;
                     $f_array['wallpaper'] = $path2;} else {
                     $f_array['wallpaper']= $fpre_array['wallpaper'];}
@@ -200,7 +200,7 @@ class ServiceController extends Controller
 if ($nm==0)   {
    // $fpre_array=json_decode($event->events_files,true) ;
     $f_array['files'] = $fpre_array['files'];} else {
-$f_array['files']= $ff_array;}
+    $f_array['files']= $ff_array;}
 
                 /*
                 $file = $request->files->get('0');//files['cropped'];
