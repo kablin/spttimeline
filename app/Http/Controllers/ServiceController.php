@@ -168,40 +168,69 @@ class ServiceController extends Controller
                 $ft = date('dMYHis');
                 $max_size = (int)ini_get('upload_max_filesize') * 1000;
                 $all_ext = implode(',', $this->allExtensions());
-                $event =  events::find($event_id);
-                $fpre_array=json_decode($event->events_files,true) ;
-                $path1 = $request->file('cropped')?->store('cropped','public');
+                $event = events::find($event_id);
+                $fpre_array = json_decode($event->events_files, true);
+                $path1 = $request->file('cropped')?->store('cropped', 'public');
                 //array_push($f_array['cropped'], $path);
-                if (isset($path1))   {
-               //     $fpre_array=json_decode($event->events_files,true) ;
-                    $f_array['cropped'] = $path1;} else {
-                    $f_array['cropped']= $fpre_array['cropped'];}
-               // $f_array['cropped']= $path1;
+                if (isset($path1)) {
+                    //     $fpre_array=json_decode($event->events_files,true) ;
+                    $f_array['cropped'] = $path1;
+                } else {
+                    if (isset($fpre_array['cropped'])) {
+                        $f_array['cropped'] = $fpre_array['cropped'];
+                    } else {
+                        $f_array['cropped'] = null;
+                    }
 
-                $path2 = $request->file('wallpaper')?->store('wallpaper','public');
-               // array_push($f_array['wallpaper'], $path);
-
-                if (isset($path2))   {
-                 //   $fpre_array=json_decode($event->events_files,true) ;
-                    $f_array['wallpaper'] = $path2;} else {
-                    $f_array['wallpaper']= $fpre_array['wallpaper'];}
-
-                Log::info($path1);
-                $nm=0;
-                if (is_array($request->file('files')))
-                foreach ($request->file('files') as $key => $value) {
-                    $nm=$nm+1;
-                    $path = $request->file('files')[$key]->store('files','public');
-                  // array_push($ff_array, $path);
-                    array_push( $fpre_array['files'], $path);
-                    Log::info($path);    
                 }
+                // $f_array['cropped']= $path1;
+                Log::info($path1);
+                $path2 = $request->file('wallpaper')?->store('wallpaper', 'public');
+                // array_push($f_array['wallpaper'], $path);
+
+                if (isset($path2)) {
+                    //   $fpre_array=json_decode($event->events_files,true) ;
+                    $f_array['wallpaper'] = $path2;
+                } else {
+                    if (isset($fpre_array['wallpaper'])) {
+                        $f_array['wallpaper'] = $fpre_array['wallpaper'];
+                    } else {
+                        $f_array['wallpaper'] = null;
+                    }
+                    //    $f_array['wallpaper']= $fpre_array['wallpaper'];
+
+                }
+
+
+                Log::info($path2);
+                $nm = 0;
+                if (is_array($request->file('files')))
+                    foreach ($request->file('files') as $key => $value) {
+                        $nm = $nm + 1;
+                        $path = $request->file('files')[$key]->store('files', 'public');
+                        // array_push($ff_array, $path);
+                        if (isset($fpre_array['files'])) {
+                            array_push($fpre_array['files'], $path);
+                            $nmf = 0;
+                        } else {
+                            array_push($ff_array, $path);
+                            $nmf = 1;
+                        }
+                        Log::info($path);
+                    }
+                if ($nmf == 1) {
+                    $f_array['files'] = $fpre_array['files'];
+                } else {
+                    $f_array['files'] = $ff_array;
+                }
+
+
 /*
 if ($nm==0)   {
    // $fpre_array=json_decode($event->events_files,true) ;
     $f_array['files'] = $fpre_array['files'];} else {
     $f_array['files']= $ff_array;}*/
-                $f_array['files'] = $fpre_array['files'];
+            ///    $f_array['files'] = $fpre_array['files'];
                 /*
                 $file = $request->files->get('0');//files['cropped'];
                 $ext = $file->getClientOriginalExtension();
