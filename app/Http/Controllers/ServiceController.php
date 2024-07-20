@@ -219,11 +219,13 @@ class ServiceController extends Controller
                         }
                         Log::info($path);
                     }
-                if ($nmf == 1) {
+                if ($nmf == 1 or $nmf == 2) {
                     $f_array['files'] = $fpre_array['files'];
-                } else {
+                }
+                if ($nmf == 0) {
                     $f_array['files'] = $ff_array;
                 }
+
 
 
 /*
@@ -499,6 +501,14 @@ if ($nm==0)   {
     }
 
 
-   
+    public function countperDay(Request $request)
+    {
+        $data = DB::table('events')
+            ->select('events_start_date', DB::raw('count(*) as event_num'))
+            ->where('events_status','1')
+            ->groupBy('events_start_date')
+            ->get();
+        return json_encode($data);
+    }
  
 }
