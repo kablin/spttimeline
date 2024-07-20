@@ -201,8 +201,7 @@ class UserController extends Controller
         $datau = User::where('email','=',$request->email)
             ->first();
         if(is_null($datau)) {
-            $sptooid = 0;
-            if (!is_null($request->spt_oo_id)){ $sptooid =  $request->spt_oo_id;};
+
             $Useru = new User;
             $Useru->name = $request->name;
             $Useru->email = $request->email;
@@ -213,7 +212,6 @@ class UserController extends Controller
             $Useru->spt_users_participant = $request->spt_users_participant;
             $Useru->spt_users_status = $request->spt_users_status;
             $Useru->spt_user_comment = $request->spt_user_comment;
-            $Useru->spt_oo_id = $sptooid;
             $Useru->save();
             $data['status'] = 'Данные о пользователе сохранены успешно';
         } else {
@@ -227,8 +225,7 @@ class UserController extends Controller
         $datau = User::where('email','=',$request->email)
             ->first();
         if(is_null($datau)) {
-            $sptooid = 0;
-            if (!is_null($request->spt_oo_id)){ $sptooid =  $request->spt_oo_id;};
+
             $Useru = new User;
             $Useru->name = $request->name;
             $Useru->email = $request->email;
@@ -239,7 +236,6 @@ class UserController extends Controller
             $Useru->spt_users_participant = $request->spt_users_participant;
             $Useru->spt_users_status = $request->spt_users_status;
             $Useru->spt_user_comment = $request->spt_user_comment;
-            $Useru->spt_oo_id = $sptooid;
             $Useru->save();
             $data['status'] = 'Данные о пользователе сохранены успешно';
         } else {

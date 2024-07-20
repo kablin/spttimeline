@@ -162,6 +162,8 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
     Route::get('/apps/event/listadm', [ServiceController::class, 'getEventlistadm']);
     Route::get('/apps/event/get', [ServiceController::class, 'getEvent']);
 
+    Route::get('/apps/event/getcountperDay', [ServiceController::class, 'countperDay']);
+
     Route::get('/apps/file/get', [FileController::class, 'getEventFile']);
     Route::post('/apps/file/store', [FileController::class, 'storeEventFile']);
     Route::post('/apps/file/delete', [FileController::class, 'deleteEventFile']);

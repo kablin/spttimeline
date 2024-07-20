@@ -281,7 +281,6 @@ class BtnController extends Controller
 {title: 'Участник мероприятий', field: 'spt_users_participant', type: 'select', url:'/apps/spr_status/list2',limit: 0,order: 6},
 {title: 'Статус', field: 'spt_users_status', type: 'select', url:'/apps/spr_status/list',limit: 0,order: 7},
 {title: 'Комментарий', field: 'spt_user_comment',type: 'text',limit: 1000,order: 8},
-{title: 'ОО', field: 'spt_oo_id', type: 'select2', url:'/apps/spr_oo/list',limit: 0,order: 9},
 ]";
                 $buttons[0]['method'] = 'POST';
                 $buttons[0]['position'] = 'row';
@@ -303,7 +302,6 @@ class BtnController extends Controller
 {title: 'Участник мероприятий', field: 'spt_users_participant', type: 'select', url:'/apps/spr_status/list2',limit: 0,order: 7},
 {title: 'Статус', field: 'spt_users_status', type: 'select', url:'/apps/spr_status/list',limit: 0,order: 8},
 {title: 'Комментарий', field: 'spt_user_comment',type: 'text',limit: 1000,order: 9},
-{title: 'ОО', field: 'spt_oo_id', type: 'select2', url:'/apps/spr_oo/list',limit: 0,order: 10},
 ]";
                 $buttons[1]['method'] = 'POST';
                 $buttons[1]['position'] = 'top';
@@ -515,10 +513,6 @@ class BtnController extends Controller
                 $col[7]['order'] = '8';
                 $col[7]['textclass'] = ' text-base';
 
-                $col[8]['name'] = 'OO';
-                $col[8]['field'] = 'spt_oo_id_txt';
-                $col[8]['order'] = '9';
-                $col[8]['textclass'] = ' text-base';
             }
             if ($request->page_name == 'SprLogs') {
                 $col[0]['name'] = 'ID';
