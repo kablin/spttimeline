@@ -169,7 +169,8 @@ class ServiceController extends Controller
                 $max_size = (int)ini_get('upload_max_filesize') * 1000;
                 $all_ext = implode(',', $this->allExtensions());
                 $event = events::find($event_id);
-                $fpre_array = json_decode($event->events_files, true);
+                $fpre_array =$event->events_files? json_decode($event->events_files, true) : [];
+                if(!isset($fpre_array['files'])) $fpre_array['files']=[];
                 $path1 = $request->file('cropped')?->store('cropped', 'public');
                 //array_push($f_array['cropped'], $path);
                 if (isset($path1)) {
@@ -203,30 +204,31 @@ class ServiceController extends Controller
 
 
                 Log::info($path2);
-                $nm = 0;
-                $nmf = 2;
+              //  $nm = 0;
+               // $nmf = 2;
                 if (is_array($request->file('files')))
                     foreach ($request->file('files') as $key => $value) {
-                        $nm = $nm + 1;
+                     //   $nm = $nm + 1;
                         $path = $request->file('files')[$key]->store('files', 'public');
+                        $fpre_array['files'][]=$path;
                         // array_push($ff_array, $path);
-                        if (isset($fpre_array['files'])) {
+                        /*if (isset($fpre_array['files'])) {
                             array_push($fpre_array['files'], $path);
                             $nmf = 0;
                         } else {
                             array_push($ff_array, $path);
                             $nmf = 1;
-                        }
-                        Log::info($path);
+                        }*/
+                       //Log::info($path);
                     }
-                if ($nmf == 1 or $nmf == 2) {
+             /*   if ($nmf == 1 or $nmf == 2) {
                     $f_array['files'] = $fpre_array['files'];
                 }
                 if ($nmf == 0) {
                     $f_array['files'] = $ff_array;
                 }
-
-
+*/
+                    $f_array['files'] = $fpre_array['files'];
 
 /*
 if ($nm==0)   {
