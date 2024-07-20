@@ -95,6 +95,9 @@ const getData = () => {
       form.value.shortdesc = response.data.events_anons_short
       form.value.fulldesk = response.data.events_anons_long
 
+      if ( !form.value.participants)  form.value.participants = []
+      if ( !form.value.partners)  form.value.partners = []
+
 
     })
     .catch((error) => {
@@ -433,15 +436,10 @@ const update = () => {
                 variant="outlined" v-model="form.tickets" />
             </VCol>
             <VCol cols="12" sm="6" class="d-flex gap-4">
-              <VTextField clearable class="" placeholder="https://..." label="Ссылка на видео" variant="outlined"
+              <VTextField clearable class="" placeholder="код видео на youtube, например aQfqR99C-wY" label="Ссылка на видео" variant="outlined"
                 v-model="form.video" />
             </VCol>
           </VRow>
-
-{{form.participants}}
-
-{{guidesList['participants']}}
-
           <VRow class="">
             <VCol cols="12" class="d-flex gap-4">
               <VSelect label="С участием (множественный выбор)" multiple class="" :items="guidesList['participants']" item-value="id"

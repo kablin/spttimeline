@@ -40,25 +40,14 @@ const currentManualPage = ref(1)
 const totalPage = ref(1)
 const totalClasses = ref(0)
 
+const eventsCount = ref()
+
 
 const background = '/images/data/item.jpg'
 const background2 = '/images/data/carousel.jpg'
 const backgroundcolor = '#EA5455'
 
 const search = ref('')
-
-const eventsCount = [
-  {
-    date: "30.06.2024",
-    count: "44",
-  },
-
-  {
-    date: "02.07.2024",
-    count: "7",
-
-  },
-];
 
 
 const loadmore = () => {
@@ -83,7 +72,7 @@ const fetchRows = () => {
       .then((response) => {
         rowsdata.value = response.data.data
         totalPage.value = response.data.last_page
-        console.log(rowsdata.value)
+      //  console.log(rowsdata.value)
       })
       .catch((error) => {
         console.error(error)
@@ -158,7 +147,7 @@ watchEffect(() => {
 
 
 watchEffect(() => {
-  console.log(selectedDate.value)
+//  console.log(selectedDate.value)
 
 })
 
@@ -190,6 +179,19 @@ const fetchGuides = () => {
   }).catch(error => {
     console.error(error)
   })
+
+  serviceStore.getcountperDay({}).then(response => {
+
+   eventsCount.value = response.data
+  }).catch(error => {
+    console.error(error)
+  })
+
+
+  
+
+
+
 }
 fetchGuides()
 

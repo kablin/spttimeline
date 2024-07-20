@@ -5,7 +5,7 @@ import DialogForm from "@/layouts/components/DialogForm.vue";
 import { useConstStore } from "@/views/apps/useConstStore"
 import clip from "text-clipper";
 
-
+import YouTubePlayer from 'youtube-player';
 
 const serviceStore = useServiceStore();
 const searchQuery = ref("");
@@ -62,8 +62,7 @@ const fullImg = (url) => {
   messageShow.value = true
 }
 
-
-
+let player;
 
 
 const getData = () => {
@@ -76,9 +75,11 @@ serviceStore
     
     data.value= response.data
     console.log( data.value)
-     clippedHtml.value = clip(data.value.events_anons_long, 700, { html: true});
+    clippedHtml.value = clip(data.value.events_anons_long, 700, { html: true});
+    if (clippedHtml.value==data.value.events_anons_long) clipped.value=true
+    breadCrumbs.value.push({title:data.value.events_name})
 
-     if (clippedHtml.value==data.value.events_anons_long) clipped.value=true
+
 
 
     
@@ -98,6 +99,10 @@ serviceStore
 
 
 
+
+
+
+
   })
   .catch((error) => {
     console.error(error)
@@ -105,6 +110,15 @@ serviceStore
 }
 
 getData()
+
+
+onUpdated(() => {
+if (data.value.events_video_www)
+  {
+    player = YouTubePlayer('video-player');
+    player.loadVideoById(data.value.events_video_www);
+  }
+})
 
 
 </script>
@@ -125,7 +139,7 @@ getData()
     <DialogForm :formActive="dialogActive" @closeform="dialogActive = false" :title="dialogTitle" :text="dialogText" />
 
     <div class="courusel-zone">
-      <div :style="{ backgroundImage: 'url(' + backgroundc + ')' }"
+      <div :style="{ backgroundImage: 'url(' + imgcropped + ')' }"
         class=" w-100 h-100 pe-10 py-12 courusel-img grayscale d-none d-sm-block">
         <VRow>
           <VCol cols="12" lg="6" xl="7" md="12" class=" ">
@@ -240,19 +254,26 @@ getData()
 
 
 
-      <div :style="{ backgroundImage: 'url(' + backgroundc + ')' }"
+      <div :style="{ backgroundImage: 'url(' + imgcropped + ')' }"
         class=" w-100 h-100 pe-10 py-12 courusel-img grayscale ps-3 d-sm-none">
 
-        <p class="fw-600 mt-5 mb-0 fs-20 text-left">ПЛАСТИЧЕСКИЙ ТЕАТР</p>
-        <p class="fs-25 fw-900 panton-bold text-left">“Будет, что почитать”</p>
+        <p class="fw-600 mt-5 mb-0 fs-20 text-left text-uppercase">{{ data.events_desc}}</p>
+        <p class="fs-25 fw-900 panton-bold text-left">{{ data.events_name}}</p>
 
 
 
         <div class="mt-4 d-flex gap-5">
           <VImg max-width="22" src="/images/icons/ticket.svg" class=" " />
-          <p class="fw-300 fs-30 mb-0 text-left">
-            бесплатно
-          </p>
+          <template v-if="data.events_price">
+            <p class="fw-300 fs-20 mb-0 text-left">
+              от {{ data.events_price }} ₽
+             </p>
+            </template>
+            <template v-else>
+               <p class="fw-300 fs-20 mb-0 text-left">
+                  бесплатно
+                </p>
+            </template>
         </div>
 
         <div class=" d-flex gap-5">
@@ -284,7 +305,9 @@ getData()
           Дата и время
         </p>
         <p class="fs-20 fw-700 gray-color ">
-          пн 12 июня 2024 года в 19.00
+          {{ new Date(data.events_dt_start).toLocaleString("ru-Ru", {
+                 weekday: "short", day: "2-digit", month:
+              "long" ,year :"numeric"  }) }}  в  {{ data.events_start_time }}
         </p>
         <div class=" d-flex gap-4 align-center">
           <p class="fs-16 fw-700 colored mb-0"> Добавить в календарь</p>
@@ -371,7 +394,7 @@ getData()
             <p  v-else v-html="clippedHtml"  class="mt-0 mt-sm-4"></p>
 
             <div class="d-flex">
-              <div @click="clipped=true" v-if="!clipped"  class="cursor-pointer fs-18 fw-700 mt-5  align-center red-color d-none d-sm-flex">
+              <div @click="clipped=true" v-if="!clipped"  class="cursor-pointer fs-18 fw-700 mt-5  align-center red-color ">
                 читать дальше
                 <VImg max-width="22" min-width="22" src="/images/icons/arrow_red.svg" class=" ms-6 " />
               </div>
@@ -444,10 +467,7 @@ getData()
         </VCol>
         <VCol cols="12" md="9" class="photo-col">
           <div class="d-flex">
-            <iframe width="600" height="315" src="https://www.youtube.com/embed/YHDansdSzrE?si=Hr4nXUj6Cg139XTL"
-              title="YouTube video player" frameborder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <div id="video-player"></div>
           </div>
         </VCol>
       </VRow>
@@ -471,7 +491,9 @@ getData()
 
 
           </div>
-          <p class="mt-3 fw-400">Музей Михаила Афанасьевича Булгакова Большая Садовая улица, 10, Москва, 125047</p>
+          <p class="mt-3 fw-400">{{data.events_local_name }}</p>
+          <p class=" fw-400">{{data.events_adress }}</p>
+
         </VCol>
       </VRow>
 

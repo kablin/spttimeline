@@ -62,6 +62,12 @@ export const useServiceStore = defineStore('serviceStore', {
       return x
     },
     
+    async getcountperDay(params) {
+      const x = await axios.get('/apps/event/getcountperDay',params )
+      return x
+    },
+
+   
     
 
   },

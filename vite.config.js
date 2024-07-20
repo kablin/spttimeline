@@ -413,7 +413,7 @@ export default defineConfig({
                 title: 'Спектакли',
                 name: 'home',
               },
-              { title: 'Будет что почитать' }
+            
             ]
           },
 
