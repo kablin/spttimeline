@@ -219,11 +219,13 @@ class ServiceController extends Controller
                         }
                         Log::info($path);
                     }
-                if ($nmf == 1) {
+                if ($nmf == 1 or $nmf == 2) {
                     $f_array['files'] = $fpre_array['files'];
-                } else {
+                }
+                if ($nmf == 0) {
                     $f_array['files'] = $ff_array;
                 }
+
 
 
 /*
