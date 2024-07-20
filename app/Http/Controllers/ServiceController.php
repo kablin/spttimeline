@@ -204,6 +204,7 @@ class ServiceController extends Controller
 
                 Log::info($path2);
                 $nm = 0;
+                $nmf = 2;
                 if (is_array($request->file('files')))
                     foreach ($request->file('files') as $key => $value) {
                         $nm = $nm + 1;
