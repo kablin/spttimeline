@@ -45,7 +45,7 @@ const save = () => {
   <VRow>
     <!-- SECTION: Change Password -->
     <VCol cols="12">
-      <VCard title="Change Password">
+      <VCard title="Сменить пароль">
         <VForm ref="refVForm">
           <VCardText class="pt-0">
             <!-- 👉 Current Password -->

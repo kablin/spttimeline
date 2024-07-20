@@ -3,6 +3,10 @@ import { useServiceStore } from "@/views/apps/service/serviceStore";
 import EventCard from "@/layouts/components/EventCard.vue";
 import DialogForm from "@/layouts/components/DialogForm.vue";
 import { useConstStore } from "@/views/apps/useConstStore"
+import clip from "text-clipper";
+
+
+
 const serviceStore = useServiceStore();
 const searchQuery = ref("");
 
@@ -15,7 +19,10 @@ const dialogTitle = ref('')
 const dialogText = ref('')
 
 const breadCrumbs = ref([])
-
+const files = ref({})
+const data = ref()
+const clipped = ref(false)
+const clippedHtml = ref('')
 const route = useRoute()
 
 const getBreadcrumbs = () => {
@@ -43,6 +50,9 @@ const background5 = '/images/data/photo5.png'
 
 const messageShow = ref(false);
 const infoMessage = ref("");
+const imgcropped = ref("");
+
+
 
 watchEffect(getBreadcrumbs)
 
@@ -52,10 +62,55 @@ const fullImg = (url) => {
   messageShow.value = true
 }
 
+
+
+
+
+const getData = () => {
+
+serviceStore
+  .getEvent({
+    event_id: route.params.event
+  })
+  .then((response) => {
+    
+    data.value= response.data
+    console.log( data.value)
+     clippedHtml.value = clip(data.value.events_anons_long, 700, { html: true});
+
+     if (clippedHtml.value==data.value.events_anons_long) clipped.value=true
+
+
+    
+  })
+  .catch((error) => {
+    console.error(error)
+  })
+
+serviceStore
+  .getFiles({
+    event_id: route.params.event
+  })
+  .then((response) => {
+    files.value = response.data
+    if (response.data.files?.cropped)
+      imgcropped.value = '/storage/' + response.data.files?.cropped
+
+
+
+  })
+  .catch((error) => {
+    console.error(error)
+  })
+}
+
+getData()
+
+
 </script>
 
 <template>
-   <div class="px-3">
+   <div class="px-3" v-if="data">
 
     <v-dialog v-model="messageShow" class="h-100">
       <!--DialogCloseBtn @click="messageShow = !messageShow" /-->
@@ -75,7 +130,7 @@ const fullImg = (url) => {
         <VRow>
           <VCol cols="12" lg="6" xl="7" md="12" class=" ">
 
-            <p class="fs-64 fw-700 text-left">“Будет, что почитать”</p>
+            <p class="fs-64 fw-700 text-left">{{ data.events_name}}</p>
             <div class="mt-12 d-flex gap-5">
               <VImg max-width="22" src="/images/icons/users.svg" class=" ">
                 <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent" class="tooltip-menu">
@@ -100,16 +155,22 @@ const fullImg = (url) => {
 
             <div class="mt-5 d-flex gap-5">
               <VImg max-width="22" src="/images/icons/ticket.svg" class=" " />
-              <p class="fw-300 fs-30 mb-0 text-left">
-                бесплатно
-              </p>
+
+              <template v-if="data.events_price">
+                <p class="fw-300 fs-30 mb-0 text-left">
+                 от {{ data.events_price }} ₽
+                </p>
+              </template>
+              <template v-else>
+                  <p class="fw-300 fs-30 mb-0 text-left">
+                   бесплатно
+                  </p>
+              </template>
+
             </div>
 
-            <p class="fw-300 mt-5 mb-0 fs-30 text-left">ПЛАСТИЧЕСКИЙ ТЕАТР</p>
-            <p class="fs-17 mt-5 fw-600 text-left" style="max-width:660px">Мультижанровый спектакль «Будет что почитать»
-              с участием поэтессы
-              Тины Бем и «ЭТО» русской компании современного танца Александра Могилева при участии композитора
-              Александра Муравьева.</p>
+            <p class="fw-300 mt-5 mb-0 fs-30 text-left text-uppercase">{{ data.events_desc}}</p>
+            <p class="fs-17 mt-5 fw-600 text-left" style="max-width:660px" v-html="data.events_anons_short"></p>
           </VCol>
 
           <VCol cols="6" lg="4" xl="3" md="6" class=" ">
@@ -119,7 +180,9 @@ const fullImg = (url) => {
                 Дата и время
               </p>
               <p class="fs-18 gray-color ">
-                пн 12 июня 2024 года в 19.00
+              {{ new Date(data.events_dt_start).toLocaleString("ru-Ru", {
+                 weekday: "short", day: "2-digit", month:
+              "long" ,year :"numeric"  }) }}  в  {{ data.events_start_time }}
               </p>
               <div class=" d-flex gap-4 align-center">
                 <p class="fs-18 colored mb-0"> Добавить в календарь</p>
@@ -304,21 +367,11 @@ const fullImg = (url) => {
               </VCol>
             </VRow>
 
-            <p class="mt-0 mt-sm-4">Мультижанровый спектакль «Будет что почитать» с участием поэтессы Тины Бем и «ЭТО»
-              русской
-              компании
-              современного танца Александра Могилева при участии композитора Александра Муравьева.
-              «Будет что почитать» – современный пластичный спектакль дивертисмент из двух отделений. Первое посвящено
-              теме
-              любви и одиночества, а второе – литературным классикам.
-              Постановка Александра Могилева, российского хореографа и танцовщика, рекордсмена мира с 32-часовым
-              перфомансом, представляет собой уникальный синтез жанров: танца, музыки и слова, объединенных в симбиоз,
-              который наполнен глубоким содержанием и символикой.
-              Молодая, талантливая, смелая и позитивная Тина Бем – новое имя в мире литературы очень тонко и четко
-              наставляет нужные акценты в сценическом замысле постановки</p>
+            <p  v-if="clipped" v-html="data.events_anons_long"  class="mt-0 mt-sm-4"></p>
+            <p  v-else v-html="clippedHtml"  class="mt-0 mt-sm-4"></p>
 
             <div class="d-flex">
-              <div class="cursor-pointer fs-18 fw-700 mt-5  align-center red-color d-none d-sm-flex">
+              <div @click="clipped=true" v-if="!clipped"  class="cursor-pointer fs-18 fw-700 mt-5  align-center red-color d-none d-sm-flex">
                 читать дальше
                 <VImg max-width="22" min-width="22" src="/images/icons/arrow_red.svg" class=" ms-6 " />
               </div>

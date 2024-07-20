@@ -438,7 +438,9 @@ const update = () => {
             </VCol>
           </VRow>
 
+{{form.participants}}
 
+{{guidesList['participants']}}
 
           <VRow class="">
             <VCol cols="12" class="d-flex gap-4">

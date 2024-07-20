@@ -29,6 +29,7 @@
     "prismjs": "^1.29.0",
     "roboto-fontface": "^0.10.0",
     "sass": "^1.56.1",
+    "text-clipper": "^2.2.0",
     "unplugin-vue-define-options": "^0.12.8",
     "video.js": "^8.9.0",
     "vue": "^3.2.45",

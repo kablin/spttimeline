@@ -160,10 +160,10 @@ const onSubmit = () => {
 
 <template>
   <VRow no-gutters class="auth-wrapper ">
-    <VCol lg="6" class="d-none d-lg-flex">
+    <VCol lg="6" class="d-none d-lg-flex align-center">
       <div class="  h-100  w-100  cover " :style="{ backgroundImage: 'url(' + background + ')' }">
-        <div class="d-flex align-center mt-15 pt-15 justify-center  flex-column">
-          <RouterLink class="text-primary mt-15" :to="{ name: 'home' }">
+        <div class="d-flex align-center h-100 justify-center  flex-column">
+          <RouterLink class="text-primary " :to="{ name: 'home' }">
             <VImg max-width="182" min-width="182" min-height="182" src="/images/logowhite.svg"
               class="auth-illustration  mb-2" />
           </RouterLink>
@@ -180,7 +180,7 @@ const onSubmit = () => {
       </div>
     </VCol>
 
-    <VCol cols="12" lg="6" class="d-flex justify-center" style="background-color: #F8F8FA;">
+    <VCol cols="12" lg="6" class="d-flex align-center justify-center" style="background-color: #F8F8FA;">
       <VCard flat :max-width="500" class="mt-lg-12 mt-sm-0 pa-4 " style="background-color: #F8F8FA;">
 
         <VCardText class="d-flex flex-column">
