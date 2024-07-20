@@ -204,9 +204,10 @@ const dropserverfile = (path) => {
   //console.log(serverfiles.value)
 
   var key = Object.keys(serverfiles.value.files.files).find(key => serverfiles.value.files.files[key] === path);
-  //console.log(key)
+  console.log(key)
+  console.log(serverfiles.value.files.files)
   //delete serverfiles.value.files.files[key]
-  delete serverfiles.value.files.files.splice(key,1)
+  delete serverfiles.value.files.files[key]
 
   //console.log(serverfiles.value)
 
@@ -581,11 +582,12 @@ const update = () => {
           </VRow>
 
           <VRow class="">
-            <VCol cols="12" md="4" v-for="file, index  in serverfiles.files?.files" :key="index">
+            <VCol cols="12"  md="4" v-for="file, index  in serverfiles.files?.files" :key="index">
+            <template v-if="file">
               <VBtn @click="dropserverfile(file)" variant="flat" color="#602699" rounded="0" class="mb-2 d-flex mx-auto">
                 Удалить</VBtn>
               <VImg :src="'/storage/' + file" />
-
+            </template>
             </VCol>
           </VRow>
 
