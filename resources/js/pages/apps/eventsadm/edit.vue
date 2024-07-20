@@ -61,7 +61,7 @@ const getData = () => {
       event_id: route.params.event
     })
     .then((response) => {
-      //console.log(response.data)
+      
       form.value.format = response.data.events_format
       form.value.type = response.data.events_type
       form.value.age = response.data.events_age
@@ -236,9 +236,13 @@ const fetchGuides = () => {
 
   serviceStore.getPartiList({}).then(response => {
     guidesList.value['participants'] = response.data
+
   }).catch(error => {
     console.error(error)
   })
+
+
+
 }
 fetchGuides()
 
@@ -320,6 +324,8 @@ const update = () => {
   }).catch(e => {
     console.error(e)
   })
+
+  getData()
 
 }
 
