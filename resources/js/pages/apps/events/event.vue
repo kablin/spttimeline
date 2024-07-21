@@ -25,6 +25,13 @@ const clipped = ref(false)
 const clippedHtml = ref('')
 const route = useRoute()
 
+
+const background1 = ref('')
+const background2 = ref('')
+const background3 = ref('')
+const background4 = ref('')
+const background5 = ref('')
+
 const getBreadcrumbs = () => {
   breadCrumbs.value = []
   if (route.meta.breadcrumb) {
@@ -38,19 +45,19 @@ const getBreadcrumbs = () => {
   }
 }
 
-
-const backgroundc = '/images/data/carousel.jpg'
+/*
 
 const background1 = '/images/data/photo1.png'
 const background2 = '/images/data/photo2.png'
 const background3 = '/images/data/photo3.png'
 const background4 = '/images/data/photo4.png'
 const background5 = '/images/data/photo5.png'
-
+*/
 
 const messageShow = ref(false);
 const infoMessage = ref("");
 const imgcropped = ref("");
+
 
 
 
@@ -74,11 +81,48 @@ serviceStore
   .then((response) => {
     
     data.value= response.data
-    console.log( data.value)
+
     clippedHtml.value = clip(data.value.events_anons_long, 700, { html: true});
     if (clippedHtml.value==data.value.events_anons_long) clipped.value=true
     breadCrumbs.value.push({title:data.value.events_name})
 
+    console.log(data.value)
+
+
+    files.value =  JSON.parse(response.data.events_files)
+    
+    if (files.value?.cropped)
+    imgcropped.value = '/storage/' + files.value.cropped
+
+    var filesCount = 1
+    if(files.value?.files)
+    for (var key in files.value?.files) {
+    if (Object.prototype.hasOwnProperty.call(files.value.files, key)) {
+
+      switch (filesCount) {
+  case 1:
+        background1.value = '/storage/' + files.value.files[key]
+    break;
+  case 2:
+       background2.value = '/storage/' + files.value.files[key]
+    break;
+  case 3:
+       background3.value = '/storage/' + files.value.files[key]
+    break;
+  case 4:
+       background4.value = '/storage/' + files.value.files[key]
+    break;
+  case 5:
+       background5.value = '/storage/' + files.value.files[key]
+    break;
+
+}
+filesCount++
+
+       
+       
+    }
+}
 
 
 
@@ -88,25 +132,6 @@ serviceStore
     console.error(error)
   })
 
-serviceStore
-  .getFiles({
-    event_id: route.params.event
-  })
-  .then((response) => {
-    files.value = response.data
-    if (response.data.files?.cropped)
-      imgcropped.value = '/storage/' + response.data.files?.cropped
-
-
-
-
-
-
-
-  })
-  .catch((error) => {
-    console.error(error)
-  })
 }
 
 getData()
@@ -224,7 +249,7 @@ if (data.value.events_video_www)
 
             <div class="ms-auto cursor-pointer" style="max-height: 24px;">
               <VIcon size="24" icon="tabler-share" class="invert" />
-              <VTooltip id="tooltip-share"  close-on-content-click="true" open-on-click :open-on-hover="false" location="bottom" activator="parent">
+              <VTooltip id="tooltip-share"  :close-on-content-click="true" open-on-click :open-on-hover="false" location="bottom" activator="parent">
                 Поделиться
                 
                 <ul>

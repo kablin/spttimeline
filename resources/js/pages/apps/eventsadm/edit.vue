@@ -98,12 +98,22 @@ const getData = () => {
       if ( !form.value.participants)  form.value.participants = []
       if ( !form.value.partners)  form.value.partners = []
 
+      serverfiles.value =  JSON.parse(response.data.events_files)
+
+      if (serverfiles.value.wallpaper)
+        img.value = '/storage/' + serverfiles.value.wallpaper
+      if (serverfiles.value.cropped)
+        imgcropped.value = '/storage/' + serverfiles.value.cropped
+
+   //   console.log(response.data)
+    //  console.log(serverfiles.value)
+
 
     })
     .catch((error) => {
       console.error(error)
     })
-
+/*
   serviceStore
     .getFiles({
       event_id: route.params.event
@@ -120,7 +130,7 @@ const getData = () => {
     })
     .catch((error) => {
       console.error(error)
-    })
+    })*/
 }
 
 
@@ -203,11 +213,11 @@ const dropserverfile = (path) => {
 
   //console.log(serverfiles.value)
 
-  var key = Object.keys(serverfiles.value.files.files).find(key => serverfiles.value.files.files[key] === path);
-  console.log(key)
-  console.log(serverfiles.value.files.files)
+  var key = Object.keys(serverfiles.value.files).find(key => serverfiles.value.files[key] === path);
+  //console.log(key)
+  //console.log(serverfiles.value.files)
   //delete serverfiles.value.files.files[key]
-  delete serverfiles.value.files.files[key]
+  delete serverfiles.value.files[key]
 
   //console.log(serverfiles.value)
 
@@ -582,7 +592,8 @@ const update = () => {
           </VRow>
 
           <VRow class="">
-            <VCol cols="12"  md="4" v-for="file, index  in serverfiles.files?.files" :key="index">
+            <VCol cols="12"  md="4" v-for="file, index  in serverfiles?.files" :key="index">
+
             <template v-if="file">
               <VBtn @click="dropserverfile(file)" variant="flat" color="#602699" rounded="0" class="mb-2 d-flex mx-auto">
                 Удалить</VBtn>

@@ -97,7 +97,7 @@ const paginationData = computed(() => {
                   id="tooltip-share"
                   open-on-click
                   :open-on-hover="false"
-                  close-on-content-click="true"
+                  :close-on-content-click="true"
                   location="bottom"
                   activator="parent"
                 >
