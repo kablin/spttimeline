@@ -209,7 +209,8 @@ class ServiceController extends Controller
                 if (is_array($request->file('files')))
                     foreach ($request->file('files') as $key => $value) {
                      //   $nm = $nm + 1;
-                        $path = $request->file('files')[$key]->store('files', 'public');
+                        $path = $request->file('files')[$key]?->store('files', 'public');
+                        Log::info("path - ".$path);
                         $fpre_array['files'][]=$path;
                         // array_push($ff_array, $path);
                         /*if (isset($fpre_array['files'])) {
@@ -351,7 +352,8 @@ if ($nm==0)   {
         $datebegin =$request->datebegin;
         $data = DB::table('events')
             ->leftJoin('spt_spr_status', 'events.events_status', '=', 'spt_spr_status.spt_spr_status_id')
-            ->leftJoin('spr_action_types', 'events.events_type', '=', 'spr_action_types.spr_action_types_id');
+            ->leftJoin('spr_action_types', 'events.events_type', '=', 'spr_action_types.spr_action_types_id')
+            ->leftJoin('spr_action_formats', 'events.events_format', '=', 'spr_action_formats.spr_action_formats_id');
              if ($eventformat)   $data = $data->where('events_format', $eventformat);
              if ($eventtype)   $data = $data->where('events_type', $eventtype);
              if ($datebegin)   $data = $data->where('events_dt_start', $datebegin);
