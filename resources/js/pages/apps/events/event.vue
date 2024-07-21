@@ -224,9 +224,9 @@ if (data.value.events_video_www)
 
             <div class="ms-auto cursor-pointer" style="max-height: 24px;">
               <VIcon size="24" icon="tabler-share" class="invert" />
-              <VTooltip id="tooltip-share" open-on-click :open-on-hover="false" location="bottom" activator="parent">
+              <VTooltip id="tooltip-share"  close-on-content-click="true" open-on-click :open-on-hover="false" location="bottom" activator="parent">
                 Поделиться
-
+                
                 <ul>
                   <li class="my-3">
                     <a href="ya.ru">
@@ -240,7 +240,7 @@ if (data.value.events_video_www)
                     </a>
                   </li>
                   <li class="my-3">
-                    <a href="#">
+                    <a href="#" @click="navigator.clipboard.writeText(window.location)">
                       <VIcon size="24" icon="quill:link" class="me-2" />Копировать
                       ссылку
                     </a>
@@ -251,7 +251,6 @@ if (data.value.events_video_www)
           </VCol>
         </VRow>
       </div>
-
 
 
       <div :style="{ backgroundImage: 'url(' + imgcropped + ')' }"

@@ -97,6 +97,7 @@ const paginationData = computed(() => {
                   id="tooltip-share"
                   open-on-click
                   :open-on-hover="false"
+                  close-on-content-click="true"
                   location="bottom"
                   activator="parent"
                 >
@@ -123,7 +124,7 @@ const paginationData = computed(() => {
                       >
                     </li>
                     <li class="my-3">
-                      <a href="#">
+                      <a href="#"  @click="navigator.clipboard.writeText(window.location)">
                         <VIcon size="24" icon="quill:link" class="me-2" />Копировать
                         ссылку</a
                       >

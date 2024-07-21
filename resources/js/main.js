@@ -62,6 +62,7 @@ app.use(abilitiesPlugin, ability, {
 //app.use(VueFroala);
 app.component('QuillEditor', QuillEditor)
 
-
+app.config.globalProperties.window = window
+app.config.globalProperties.navigator = navigator
 // Mount vue app
 app.mount('#app')
