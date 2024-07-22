@@ -486,7 +486,7 @@ const update = () => {
 
                 <p v-if="rest.isDragActive.value" class="text-center">Бросьте сюда ...</p>
                 <p v-else class="text-center">Перетащите сюда файлы или выберите их на устройстве</p>
-                <VBtn @click="rest.open" variant="flat" color="#602699" rounded="0" class="d-flex mx-auto">Открыть</VBtn>
+                <VBtn  variant="flat" color="#602699" rounded="0" class="d-flex mx-auto">Открыть</VBtn>
                 <div v-for="file in files"> {{ file.name }}</div>
               </div>
 
@@ -515,7 +515,7 @@ const update = () => {
 
                 <p v-if="restlogo.isDragActive.value" class="text-center">Бросьте сюда ...</p>
                 <p v-else class="text-center">Перетащите сюда ОДИН файл для заставки или выберите его на устройстве</p>
-                <VBtn @click="restlogo.open" variant="flat" color="#602699" rounded="0" class="d-flex mx-auto">Открыть
+                <VBtn  variant="flat" color="#602699" rounded="0" class="d-flex mx-auto">Открыть
                 </VBtn>
 
               </div>
