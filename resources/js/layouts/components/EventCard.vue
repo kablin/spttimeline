@@ -1,53 +1,44 @@
 <script setup>
 const router = useRouter()
 const backgroundcolor = '#EA5455'
+import { isUserLoggedIn } from '@/router/utils'
+
+
 
 const props = defineProps({
   event: {
     type: Object,
     required: true,
   },
-  /* usercount: {
-     type: String,
-     required: false,
-   },
- 
-   date: {
-     type: Date,
-     required: true,
-   },
- 
-   time: {
-     type: String,
-     required: true,
-   },
- 
-   color: {
-     type: String,
-     required: false,
-     default: "none",
-   },
- 
-   about: {
-     type: String,
-     required: false,
-   },
- 
-   who: {
-     type: String,
-     required: false,
-   },
- 
-   bt_type: {
-     type: String,
-     required: false,
-   },*/
+
 });
 
+const emit = defineEmits(["openlogin"]);
 
 function uRouter() {
   router.push({ name: 'MyComponent', query: { p: myArr[i], r: rangeInput.value } });
 }
+
+
+function preview() {
+  let files = JSON.parse(props.event.events_files)
+
+  if (files?.wallpaper)
+    return '/storage/' + files.wallpaper
+  else return ''
+
+}
+
+function register() {
+  if (!isUserLoggedIn()) emit('openlogin', props.event.events_tickets_www ? props.event.events_tickets_www : props.event.events_id)
+
+  else if (props.event.events_tickets_www)
+    window.open(props.event.events_tickets_www, '_blank').focus();
+
+  else (router.push({ name: 'registerevent', params: { event: props.event.events_id } }))
+
+}
+
 
 
 
@@ -57,6 +48,7 @@ function uRouter() {
 
 <template>
   
+
   <div class="event-item my-2 mx-2 mx-sm-2">
     <div>
       <div class="d-flex align-center">
@@ -96,7 +88,9 @@ function uRouter() {
           </VImg>
           <div class="d-flex align-center gap-3">
             <div class="mx-auto round-type text-center d-flex align-center justify-center color-white fs-13 fw-600"
-              :style="{ backgroundColor: backgroundcolor }">
+              :style="{
+                backgroundColor: backgroundcolor
+              }">
               {{ props.event.spr_action_types_name.charAt(0).toUpperCase() }}
             </div>
             <div class=" align-self-center"> {{ props.event.spr_action_types_name }}</div>
@@ -111,13 +105,16 @@ function uRouter() {
           <template v-else>
             бесплатно
           </template>
-          
+
         </div>
         <div class="fs-17 mt-4 fw-400" v-html="props.event.events_anons_short"></div>
       </div>
 
     </div>
-    <VImg src="/images/data/item.jpg" class="  " />
+
+    <div v-if="preview()" class="">
+      <VImg :src="preview()" cover class="preview-img" />
+    </div>
     <p class="fs-17 mt-2 fw-100">
       {{ props.event.events_local_name }}
     </p>
@@ -125,14 +122,12 @@ function uRouter() {
       {{ props.event.events_adress }}
     </p>
     <div>
-      <v-btn color="white" rounded="0" variant="flat" @click="router.push({ name: 'event', params: { event: '1' } })"
+      <v-btn color="white" rounded="0" variant="flat"
+        @click="router.push({ name: 'event', params: { event: props.event.events_id } })"
         class=" mx-0 w-50 fw-600 fs-17 ">
         Подробнее
       </v-btn>
-      <v-btn v-if="props.event.events_tickets_www" :href="props.event.events_tickets_www" target="_blank" color="#602699" rounded="0" variant="flat" class=" mx-0  w-50 fw-600 fs-17 ">
-        Регистрация
-      </v-btn>
-      <v-btn v-else color="#602699" rounded="0" variant="flat" class=" mx-0  w-50 fw-600 fs-17 ">
+      <v-btn color="#602699" rounded="0" @click="register" variant="flat" class=" mx-0  w-50 fw-600 fs-17 ">
         Регистрация
       </v-btn>
 

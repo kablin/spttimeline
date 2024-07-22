@@ -83,11 +83,12 @@
 .no-border {
   .v-field__outline {
     color: #602699;
-    
+
   }
+
   .v-field__field {
     // background-color: white;
-    
+
     background-color: white;
   }
 }
@@ -132,7 +133,7 @@
   --vc-pgn-border-radius: 5px;
 
   .courusel-img {
-    
+
     background-position: center top;
 
     @media (min-width: 600px) {
@@ -149,7 +150,7 @@
 
     }
   }
-  
+
   .carousel__pagination {
     position: relative;
     margin: -15px 0 0;
@@ -168,7 +169,7 @@
     }
   }
 
-  
+
   a {
     color: white;
   }
@@ -184,8 +185,7 @@
   color: white;
 }
 
-.round-type
-{
+.round-type {
   min-width: 25px;
   min-height: 25px;
   max-width: 25px;
@@ -193,19 +193,34 @@
   border-radius: 25px;
   padding-top: 3px;
 
-  &.active
-  {
-  min-width: 35px;
-  min-height: 35px;
-  max-width: 35px;
-  max-height: 35px;
-  border-radius: 35px;
+  &.active {
+    min-width: 35px;
+    min-height: 35px;
+    max-width: 35px;
+    max-height: 35px;
+    border-radius: 35px;
   }
 
 
 }
 
-.loadmore
-{
-max-width: 200px;
+.loadmore {
+  max-width: 200px;
+}
+
+.preview-img {
+  width: 100%;
+  object-fit: cover !important;
+  @media  (min-width:960px) and (max-width:1279px) {
+  
+    height: 30vw;
+
+  }
+
+  @media  (min-width:1280px)  and (max-width:1919px){
+      height: 20vw;
+  }
+  @media  (min-width:1920px)  {
+    height: 15vw;
+}
 }

@@ -103,28 +103,6 @@ export default defineConfig({
         },
        
 
-        {
-          path: '/apps/access/index',
-          name: 'apps-access-list',
-          component: '/resources/js/pages/apps/accessrequests/index.vue',
-
-          meta: {
-            guideName: 'SprUser_access',
-            url: '/apps/access/Requestlist',
-            ind: 'spt_access_id',
-            breadcrumb: [
-              {
-                title: 'СПТ',
-         
-
-              },
-              { title: 'Заявки на доступ' }
-            ],
-            action: 'manage',
-            subject: 'requests',
-          },
-
-        },
 
 //Spr_ages_list
         {
@@ -404,6 +382,27 @@ export default defineConfig({
           path: '/event/:event',
           name: 'event',
           component: '/resources/js/pages/apps/events/event.vue',
+          meta: {
+            variant: 'outer',
+            action: 'read',
+            subject: 'Testing',
+            breadcrumb: [
+              {
+                title: 'Спектакли',
+                name: 'home',
+              },
+            
+            ]
+          },
+
+        },
+
+
+
+        {
+          path: '/registerevent/:event',
+          name: 'registerevent',
+          component: '/resources/js/pages/apps/events/registerevent.vue',
           meta: {
             variant: 'outer',
             action: 'read',

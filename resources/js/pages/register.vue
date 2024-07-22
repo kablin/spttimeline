@@ -28,11 +28,12 @@ const username = ref('')
 const email = ref('')
 const password = ref('')
 const password_ = ref('')
-
 const phone = ref('')
 const privacyPolicies = ref(false)
 const mailSending = ref(false)
 const rules = ref(false)
+
+
 
 const loading = ref(false)
 const search = ref()
@@ -55,99 +56,11 @@ const errors = ref({
   password: undefined,
 })
 
-const register = () => {
-  axios.post('/api/auth/register', {
-
-    phone: phone.value,
-    email: email.value.toLowerCase(),
-    name: username.value,
-    password: password.value,
-    password_: password_.value,
+import { register } from "@/views/apps/helpers";
 
 
-    spt_access_agreement: privacyPolicies.value ? 1 : 0,
-    mailSending: mailSending.value ? 1 : 0,
-    rules: rules.value ? 1 : 0,
-
-  }).then(r => {
-    /* const { accessToken, userData, userAbilities } = r.data
- 
-     localStorage.setItem('userAbilities', JSON.stringify(userAbilities))
-     ability.update(userAbilities)
-     localStorage.setItem('userData', JSON.stringify(userData))
-     localStorage.setItem('accessToken', JSON.stringify(accessToken))*/
-
-    infoMessage.value = r.data.message
-    phone.value = ''
-    email.value = ''
-    username.value = ''
-
-    privacyPolicies.value = false
-    mailSending.value = false
-    rules.value = false
 
 
-    messageShow.value = true
-
-    refVForm.value.reset()
-
-    if (r.data.status == 'registered') {
-
-      const { accessToken, } = r.data
-      const userData_ = {
-        name: r.data.access_array['name'],
-        rolename: r.data.access_array['a_type'],
-        ooid: r.data.access_array['ooid'],
-        ooid_name: r.data.access_array['ooid_name']
-      }
-
-
-      const userAbilities = [{
-        action: 'manage',
-        subject: 'register',
-      },
-      {
-        action: 'read',
-        subject: 'Auth',
-      },
-      {
-        action: 'read',
-        subject: 'Testing',
-      },
-      ]
-
-
-      localStorage.setItem('accessToken', accessToken)
-
-      axios.defaults.headers.common = {
-        Authorization: `Bearer ${accessToken}`,
-      }
-
-      localStorage.setItem('userAbilities', CryptoJS.AES.encrypt(JSON.stringify(userAbilities), accessToken).toString())
-
-      //localStorage.setItem('userAbilities',JSON.stringify(userAbilities))
-
-
-      ability.update(userAbilities)
-      localStorage.setItem('userData', JSON.stringify(userData_))
-
-      // Redirect to `to` query if exist or redirect to index route
-      //  router.replace(route.query.to ? String(route.query.to) : '/registered')
-
-    }
-
-    // Redirect to `to` query if exist or redirect to index route
-    //router.replace(route.query.to ? String(route.query.to) : '/')
-
-    return null
-  }).catch(e => {
-    console.error(e)
-    const { errors: formErrors } = e.data
-
-    errors.value = formErrors
-    console.error(e.response.data)
-  })
-}
 
 
 const imageVariant = useGenerateImageVariant(authV2RegisterIllustrationLight, authV2RegisterIllustrationDark, authV2RegisterIllustrationBorderedLight, authV2RegisterIllustrationBorderedDark, true)
@@ -157,7 +70,30 @@ const isPasswordVisible = ref(false)
 const onSubmit = () => {
   refVForm.value?.validate().then(({ valid: isValid }) => {
     if (isValid)
-      register()
+
+    
+      register(phone.value, email.value, username.value, password.value, password_.value,
+        privacyPolicies.value, mailSending.value, rules.value).then(res => {
+          errors.value = res.errors
+
+          console.log(res)
+          if (res.success) {
+
+            infoMessage.value = res.message
+            phone.value = ''
+            email.value = ''
+            username.value = ''
+            privacyPolicies.value = false
+            mailSending.value = false
+            rules.value = false
+            messageShow.value = true
+
+            refVForm.value.reset()
+
+            ability.update(res.abilities)
+          
+          }
+        })
   })
 }
 </script>
@@ -167,7 +103,7 @@ const onSubmit = () => {
     <DialogCloseBtn @click="messageShow = !messageShow" />
     <v-card class="px-4">
       <v-card-title>
-        {{ titleMessage }}
+        
       </v-card-title>
       <v-card-text v-html="infoMessage"> </v-card-text>
       <v-card-actions>
@@ -187,13 +123,14 @@ const onSubmit = () => {
               class="auth-illustration  mb-2" />
           </RouterLink>
           <p class="fs-40 fw-700 color-white"> Добро пожаловать</p>
-          <p class="fw-18 fs-18 color-white text-center">Проект “Контекст-клуб” поле новых смыслов, масштабная творческая лаборатория и сообщество
+          <p class="fw-18 fs-18 color-white text-center">Проект “Контекст-клуб” поле новых смыслов, масштабная творческая
+            лаборатория и сообщество
             созидателей</p>
-            <p class="fs-16 fw-700 mt-5 color-white"> Оставайтесь на связи </p>
+          <p class="fs-16 fw-700 mt-5 color-white"> Оставайтесь на связи </p>
 
-            <VBtn class=" mt-10" base-color="white" color="#ffffff" variant="outlined" :to="{ name: 'login' }">
-                  Войти
-                </VBtn>
+          <VBtn class=" mt-10" base-color="white" color="#ffffff" variant="outlined" :to="{ name: 'login' }">
+            Войти
+          </VBtn>
         </div>
       </div>
     </VCol>
@@ -222,19 +159,21 @@ const onSubmit = () => {
               <!-- Username -->
               <VCol cols="12">
                 <p class="color-black fs-16 fw-700 text-uppercase">Ваше имя </p>
-                <VTextField v-model="username" :rules="[requiredValidator, russianValidator]" label="Ваше имя" class="no-border"/>
+                <VTextField v-model="username" :rules="[requiredValidator, russianValidator]" label="Ваше имя"
+                  class="no-border" />
               </VCol>
 
               <VCol cols="12">
                 <p class="color-black fs-16 fw-700 text-uppercase">МОБИЛЬНЫЙ ТЕЛЕФОН </p>
-                <VTextField pattern="[1-4]{5}" v-model="phone" :rules="[requiredValidator]" label="МОБИЛЬНЫЙ ТЕЛЕФОН" class="no-border"/>
+                <VTextField pattern="[1-4]{5}" v-model="phone" :rules="[requiredValidator]" label="МОБИЛЬНЫЙ ТЕЛЕФОН"
+                  class="no-border" />
               </VCol>
 
               <!-- email -->
               <VCol cols="12">
                 <p class="color-black fs-16 fw-700 text-uppercase">ЭЛЕКТРОННАЯ ПОЧТА </p>
-                <VTextField v-model="email" :rules="[requiredValidator, emailValidator]" label="ЭЛЕКТРОННАЯ ПОЧТА" class="no-border"
-                  type="email" />
+                <VTextField v-model="email" :rules="[requiredValidator, emailValidator]" label="ЭЛЕКТРОННАЯ ПОЧТА"
+                  class="no-border" type="email" />
               </VCol>
 
               <!-- password -->
@@ -248,8 +187,8 @@ const onSubmit = () => {
 
               <VCol cols="12">
                 <p class="color-black fs-16 fw-700 text-uppercase">Повторить пароль </p>
-                <VTextField v-model="password_" :rules="[requiredValidator, confirmedValidator(password_, password)]" class="no-border"
-                  label="Повторить пароль" :type="isPasswordVisible ? 'text' : 'password'"
+                <VTextField v-model="password_" :rules="[requiredValidator, confirmedValidator(password_, password)]"
+                  class="no-border" label="Повторить пароль" :type="isPasswordVisible ? 'text' : 'password'"
                   :append-inner-icon="isPasswordVisible ? 'tabler-eye-off' : 'tabler-eye'"
                   @click:append-inner="isPasswordVisible = !isPasswordVisible" />
               </VCol>
@@ -261,10 +200,10 @@ const onSubmit = () => {
                 <VCheckbox label="Подписаться на рассылки" id="mailSending" v-model="mailSending" />
                 <VCheckbox label="Правила посещения" id="rules" v-model="rules" />
 
-                   <div class="w-100 d-flex">
-                <VBtn  type="submit" class="mt-5 fw-16 fs-700 mx-auto px-15" color="#602699" rounded="0">
-                  Отправить 
-                </VBtn>
+                <div class="w-100 d-flex">
+                  <VBtn type="submit" class="mt-5 fw-16 fs-700 mx-auto px-15" color="#602699" rounded="0">
+                    Отправить
+                  </VBtn>
                 </div>
               </VCol>
 

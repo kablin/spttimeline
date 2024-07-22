@@ -51,7 +51,7 @@ const onScroll = (event) => {
   if (window.scrollY > 110)
     bottom.value = true
 
-  else {
+  else if (window.scrollY < 105){
     bottom.value = false
     mainMenu.value = false
   }

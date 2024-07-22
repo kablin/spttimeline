@@ -292,6 +292,10 @@ const save = () => {
   axios.post('/apps/event/store',
     formData, { headers: { 'Content-Type': 'multipart/form-data' } },
   ).then(r => {
+    
+    
+    router.push({ name: 'editevent', params: { event: r.data.new_id } })
+    
     infoMessage.value = r.data.status
     messageShow.value = true
 

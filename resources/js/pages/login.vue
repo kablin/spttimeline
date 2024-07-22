@@ -17,14 +17,14 @@ import authV2LoginIllustrationLight from '@images/pages/auth-v2-login-illustrati
 import authV2MaskDark from '@images/pages/misc-mask-dark.png'
 import authV2MaskLight from '@images/pages/misc-mask-light.png'
 import Footer from '@/layouts/components/Footer.vue'
-import CryptoJS from 'crypto-js';
+import { login } from "@/views/apps/helpers";
 
 const authThemeImg = useGenerateImageVariant(authV2LoginIllustrationLight, authV2LoginIllustrationDark, authV2LoginIllustrationBorderedLight, authV2LoginIllustrationBorderedDark, true)
 const authThemeMask = useGenerateImageVariant(authV2MaskLight, authV2MaskDark)
 const isPasswordVisible = ref(false)
 const route = useRoute()
 const router = useRouter()
-const ability = useAppAbility()
+
 
 const errors = ref({
   email: undefined,
@@ -40,120 +40,22 @@ const refVForm = ref()
 const email = ref('')
 const password = ref('')
 const rememberMe = ref(false)
-
-const login = () => {
-  axios.post('/api/auth/login', {
-    email: email.value.toLowerCase(),
-    password: password.value,
-  }).then(r => {
-
-    const { accessToken, } = r.data
-    const userData_ = {
-      name: r.data.access_array['name'],
-      rolename: r.data.access_array['a_type'],
-      ooid: r.data.access_array['ooid'],
-      ooid_name: r.data.access_array['ooid_name']
-    }
-    //  const userAbilities = [{"action": "manage", "subject": "all"}]
-
-
-    const userAbilities = [
-      {
-        action: 'manage',
-        subject: 'register',
-      },
-      {
-        action: 'read',
-        subject: 'Auth',
-      },
-      {
-        action: 'read',
-        subject: 'Testing',
-      },]
+const ability = useAppAbility()
 
 
 
-    if (r.data.access_array['s1'] > 1) {
-
-    }
-
-    if (r.data.access_array['s2'] > 1) {
-      userAbilities.push({ action: "manage", subject: "spt" })
-    }
-
-    if (r.data.access_array['s3'] > 1) {
-      userAbilities.push({ action: "manage", subject: "spt" })
-
-    }
-
-    if (r.data.access_array['s4'] > 1) {
-
-    }
-
-    if (r.data.access_array['s5'] > 1) {
-
-    }
-
-    if (r.data.access_array['s6'] > 1) {
-    }
-
-
-    if (r.data.access_array['s7'] > 1) {
-
-    }
-
-
-    if (r.data.access_array['s8'] > 1) {
-      userAbilities.push({ action: "manage", subject: "all" })
-    }
-
-    //tetst
-    if (r.data.access_array['s9'] > 1) {
-
-    }
-
-    if (r.data.access_array['s10'] > 1) {
-
-    }
-
-    if (r.data.access_array['s11'] > 1) {
-
-    }
-
-
-    //userAbilities.push({ action: "manage", subject: "all" })
-
-
-
-
-    localStorage.setItem('accessToken', accessToken)
-
-    axios.defaults.headers.common = {
-      Authorization: `Bearer ${accessToken}`,
-    }
-
-    localStorage.setItem('userAbilities', CryptoJS.AES.encrypt(JSON.stringify(userAbilities), accessToken).toString())
-
-    //localStorage.setItem('userAbilities',JSON.stringify(userAbilities))
-
-
-    ability.update(userAbilities)
-    localStorage.setItem('userData', JSON.stringify(userData_))
-
-    // Redirect to `to` query if exist or redirect to index route
-    router.replace(route.query.to ? String(route.query.to) : '/apps/access/index')
-
-  }).catch(e => {
-    const { errors: formErrors } = e.response.data
-    errors.value = formErrors
-    console.error(e.response.data)
-  })
-}
 
 const onSubmit = () => {
   refVForm.value?.validate().then(({ valid: isValid }) => {
-    if (isValid)
-      login()
+    if (isValid) {
+      login(email.value, password.value).then(res => {
+        errors.value = res.errors
+        if (res.success) {
+          ability.update(res.abilities)
+          router.replace(route.query.to ? String(route.query.to) : '/home')
+        }
+      })
+    }
   })
 }
 </script>
