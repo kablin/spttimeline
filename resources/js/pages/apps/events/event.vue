@@ -3,8 +3,9 @@ import { useServiceStore } from "@/views/apps/service/serviceStore";
 import EventCard from "@/layouts/components/EventCard.vue";
 import DialogForm from "@/layouts/components/DialogForm.vue";
 import { useConstStore } from "@/views/apps/useConstStore"
+import ModalLogin from "@/layouts/components/ModalLogin.vue";
 import clip from "text-clipper";
-
+import { isUserLoggedIn } from '@/router/utils'
 import YouTubePlayer from 'youtube-player';
 
 const serviceStore = useServiceStore();
@@ -31,6 +32,10 @@ const background2 = ref('')
 const background3 = ref('')
 const background4 = ref('')
 const background5 = ref('')
+
+const selected_event = ref('0')
+const loginShow = ref(false);
+
 
 const getBreadcrumbs = () => {
   breadCrumbs.value = []
@@ -118,15 +123,12 @@ serviceStore
 
 }
 filesCount++
-
-       
+     
        
     }
 }
 
-
-
-    
+   
   })
   .catch((error) => {
     console.error(error)
@@ -145,10 +147,40 @@ if (data.value.events_video_www)
   }
 })
 
+const openlogin = (val) => {
+
+
+
+  selected_event.value = val
+  loginShow.value = true
+}
+const closemodal = (val) => {
+  loginShow.value = val
+}
+
+
+const register = () => {
+  if (!isUserLoggedIn()) 
+{
+  selected_event.value = data.value.events_tickets_www ? data.value.events_tickets_www :   route.params.event
+  loginShow.value = true
+}
+else if (data.value.events_tickets_www)
+  window.open(data.value.events_tickets_www, '_blank').focus();
+else (router.push({ name: 'registerevent', params: { event:data.value.events_id } }))
+
+}
+
+
+
 
 </script>
 
 <template>
+
+<ModalLogin   :selected_event="selected_event"  :show="loginShow" @closemodal="closemodal"/>
+
+
    <div class="px-3" v-if="data">
 
     <v-dialog v-model="messageShow" class="h-100">
@@ -228,7 +260,7 @@ if (data.value.events_video_www)
                 <VImg max-width="24" src="/images/icons/circle-plus.svg" class=" " />
               </div>
 
-              <v-btn color="#602699" block variant="flat" class=" mx-0 mt-5 w-50 fw-600 fs-17 ">
+              <v-btn color="#602699" @click="register" block variant="flat" class=" mx-0 mt-5 w-50 fw-600 fs-17 ">
                 Зарегистрироваться
               </v-btn>
 

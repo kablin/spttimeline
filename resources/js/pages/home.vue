@@ -2,14 +2,12 @@
 import VueInlineCalendar from "vue-inline-calendar";
 import "vue-inline-calendar/dist/style.css";
 import EventCard from "@/layouts/components/EventCard.vue";
+import ModalLogin from "@/layouts/components/ModalLogin.vue";
 import 'vue3-carousel/dist/carousel.css'
 import { useServiceStore } from "@/views/apps/service/serviceStore";
 import { Carousel, Slide, Pagination, Navigation } from 'vue3-carousel'
 
-import { login } from "@/views/apps/helpers";
-import { register } from "@/views/apps/helpers";
 
-import { useAppAbility } from '@/plugins/casl/useAppAbility'
 
 
 import {
@@ -47,111 +45,19 @@ const totalPage = ref(1)
 const totalClasses = ref(0)
 
 const eventsCount = ref()
-const ability = useAppAbility()
+
 
 const background2 = '/images/data/carousel.jpg'
 
 
-
 const loginShow = ref(false);
-const registerShow = ref(false);
-const refLoginForm = ref()
-const refRegisterForm = ref()
-const email = ref('')
-const password = ref('')
-const rememberMe = ref(false)
-const isPasswordVisible = ref(false)
-const errors = ref({
-  email: undefined,
-  password: undefined,
-})
 
-const selected_event = ref(0)
-
-const messageShow = ref(false);
-const infoMessage = ref("");
-
-
-
-const username = ref('')
-const emailreg = ref('')
-const passwordreg = ref('')
-const password_ = ref('')
-const phone = ref('')
-const privacyPolicies = ref(false)
-const mailSending = ref(false)
-const rules = ref(false)
-
-
-
-
-const onSubmitlogin = () => {
-
-  refLoginForm.value?.validate().then(({ valid: isValid }) => {
-    if (isValid) {
-
-      login(email.value, password.value).then(res => {
-        errors.value = res.errors
-        if (res.success) {
-          ability.update(res.abilities)
-          if (!isNaN(selected_event.value))
-            router.push({ name: 'registerevent', params: { event: selected_event.value } })
-          else w_open(selected_event.value)
-        }
-      })
-
-
-    }
-  })
-}
-
-
-const onSubmitregister = () => {
-
-  refRegisterForm.value?.validate().then(({ valid: isValid }) => {
-    if (isValid) {
-
-
-      register(phone.value, emailreg.value, username.value, passwordreg.value, password_.value,
-        privacyPolicies.value, mailSending.value, rules.value).then(res => {
-          errors.value = res.errors
-
-          console.log(res)
-          if (res.success) {
-
-            registerShow.value = false
-            infoMessage.value = res.message
-            phone.value = ''
-            emailreg.value = ''
-            username.value = ''
-            privacyPolicies.value = false
-            mailSending.value = false
-            rules.value = false
-            messageShow.value = true
-
-            refRegisterForm.value.reset()
-
-            ability.update(res.abilities)
-          
-          }
-        })
-
-
-
-    }
-  })
-}
-
-
+const selected_event = ref('')
 
 
 const search = ref('')
 
 
-const w_open = (url) => {
-  // window.location.href = 'https://www.google.com';
-  window.open(url, '_blank');
-}
 
 
 const loadmore = () => {
@@ -297,9 +203,14 @@ const fetchGuides = () => {
 fetchGuides()
 
 
+
+
 const openlogin = (val) => {
   selected_event.value = val
   loginShow.value = true
+}
+const closemodal = (val) => {
+  loginShow.value = val
 }
 
 
@@ -309,168 +220,9 @@ const openlogin = (val) => {
 
 
 <template>
-  <v-dialog v-model="messageShow" width="auto">
-    <DialogCloseBtn @click="messageShow = !messageShow" />
-    <v-card class="px-4">
-      <v-card-title>
 
-      </v-card-title>
-      <v-card-text v-html="infoMessage"> </v-card-text>
-      <v-card-actions>
-        <v-btn color="primary" class="me-auto" @click="messageShow = false">Закрыть</v-btn>
-      </v-card-actions>
-    </v-card>
-  </v-dialog>
-
-
-
-
-  <v-dialog v-model="registerShow" class="h-100">
-    <DialogCloseBtn @click="registerShow = !registerShow" />
-
-
-    <VForm ref="refRegisterForm" @submit.prevent="onSubmitregister" class="register-form">
-
-      <v-card class="px-4">
-
-        <v-card-title class="px-4">
-          Для регистрации на мероприятие необходимо войти в систему.
-        </v-card-title>
-        <v-card-text>
-          <VRow>
-            <!-- Username -->
-            <VCol cols="12">
-              <p class="color-black fs-16 fw-700 text-uppercase">Ваше имя </p>
-              <VTextField v-model="username" :rules="[requiredValidator, russianValidator]" label="Ваше имя"
-                class="no-border" />
-            </VCol>
-
-            <VCol cols="12">
-              <p class="color-black fs-16 fw-700 text-uppercase">МОБИЛЬНЫЙ ТЕЛЕФОН </p>
-              <VTextField pattern="[1-4]{5}" v-model="phone" :rules="[requiredValidator]" label="МОБИЛЬНЫЙ ТЕЛЕФОН"
-                class="no-border" />
-            </VCol>
-
-            <!-- email -->
-            <VCol cols="12">
-              <p class="color-black fs-16 fw-700 text-uppercase">ЭЛЕКТРОННАЯ ПОЧТА </p>
-              <VTextField v-model="emailreg" :rules="[requiredValidator, emailValidator]" label="ЭЛЕКТРОННАЯ ПОЧТА"
-                class="no-border" type="email" />
-            </VCol>
-
-            <!-- password -->
-            <VCol cols="12">
-              <p class="color-black fs-16 fw-700 text-uppercase">ПАРОЛЬ </p>
-              <VTextField v-model="passwordreg" :rules="[requiredValidator]" label="Пароль" class="no-border"
-                :type="isPasswordVisible ? 'text' : 'password'"
-                :append-inner-icon="isPasswordVisible ? 'tabler-eye-off' : 'tabler-eye'"
-                @click:append-inner="isPasswordVisible = !isPasswordVisible" />
-            </VCol>
-
-            <VCol cols="12">
-              <p class="color-black fs-16 fw-700 text-uppercase">Повторить пароль </p>
-              <VTextField v-model="password_" :rules="[requiredValidator, confirmedValidator(password_, passwordreg)]"
-                class="no-border" label="Повторить пароль" :type="isPasswordVisible ? 'text' : 'password'"
-                :append-inner-icon="isPasswordVisible ? 'tabler-eye-off' : 'tabler-eye'"
-                @click:append-inner="isPasswordVisible = !isPasswordVisible" />
-            </VCol>
-
-
-            <VCol cols="12">
-              <VCheckbox label="Даю согласие на обработку моих персональных данных" id="privacy-policy"
-                v-model="privacyPolicies" :rules="[requiredValidator]" />
-              <VCheckbox label="Подписаться на рассылки" id="mailSending" v-model="mailSending" />
-              <VCheckbox label="Правила посещения" id="rules" v-model="rules" />
-
-              <div class="w-100 d-flex">
-                <VBtn type="submit" class="mt-5 fw-16 fs-700 mx-auto px-15" color="#602699" rounded="0">
-                  Отправить
-                </VBtn>
-              </div>
-            </VCol>
-
-            <!-- create account -->
-            <VCol cols="12" class="text-center text-base  d-block d-lg-none">
-              <span>У вас есть аккаунт? </span>
-              <a @click="registerShow = false ; loginShow=true" class="cursor-pointer">
-                Войти
-              </a>
-            </VCol>
-          </VRow>
-
-        </v-card-text>
-        <v-card-actions>
-          <v-btn color="primary" class="me-auto" @click="registerShow = false">Закрыть</v-btn>
-        </v-card-actions>
-      </v-card>
-    </VForm>
-
-  </v-dialog>
-
-  <v-dialog v-model="loginShow" class="h-100">
-    <DialogCloseBtn @click="loginShow = !loginShow" />
-
-
-    <VForm ref="refLoginForm" @submit.prevent="onSubmitlogin" class="register-form">
-      <v-card class="px-4">
-
-        <v-card-title class="px-4">
-          Для регистрации на мероприятие необходимо войти в систему.
-        </v-card-title>
-        <v-card-text>
-
-          <VRow>
-            <!-- email -->
-            <VCol cols="12">
-              <p class="color-black fs-16 fw-700 text-uppercase">Логин (адрес электронной почты) </p>
-              <VTextField v-model="email" label="Логин (адрес электронной почты)" type="email" class="no-border"
-                placeholder="fio@mail.u" :rules="[requiredValidator, emailValidator]" :error-messages="errors.email" />
-            </VCol>
-
-            <!-- password -->
-            <VCol cols="12">
-              <p class="color-black fs-16 fw-700 text-uppercase">Пароль </p>
-              <VTextField v-model="password" label="Пароль" :rules="[requiredValidator]"
-                :type="isPasswordVisible ? 'text' : 'password'" :error-messages="errors.password"
-                :append-inner-icon="isPasswordVisible ? 'tabler-eye-off' : 'tabler-eye'" class="no-border"
-                @click:append-inner="isPasswordVisible = !isPasswordVisible" />
-
-              <div class="d-flex align-center flex-wrap justify-space-between mt-2 mb-4">
-                <VCheckbox v-model="rememberMe" label="Запомнить меня" />
-                <a class="text-primary ms-2 mb-1" href="/forgot-password">
-                  Забыли пароль?
-                </a>
-              </div>
-
-              <VBtn block type="submit" color="#602699" rounded="0">
-                Войти
-              </VBtn>
-            </VCol>
-
-            <!-- create account -->
-            <VCol cols="12" class="text-center">
-              <span>Впервые? </span>
-              <a @click=" loginShow=false; registerShow = true ;" class="cursor-pointer">
-                Получить доступ
-              </a>
-            </VCol>
-
-          </VRow>
-        </v-card-text>
-        <v-card-actions>
-          <v-btn color="primary" class="me-auto" @click="loginShow = false">Закрыть</v-btn>
-        </v-card-actions>
-      </v-card>
-    </VForm>
-
-
-
-  </v-dialog>
-
-
-
-
-
+<ModalLogin   :selected_event="selected_event"  :show="loginShow" @closemodal="closemodal"/>
+  
   <div class="px-3">
     <div class="courusel-zone mt-6  ">
       <Carousel :items-to-show="1" :wrapAround="true" min-height="490px">
