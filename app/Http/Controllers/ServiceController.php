@@ -141,8 +141,10 @@ class ServiceController extends Controller
          //$event->events_ = $request->'];
 
         $event->save();
+        $id_new = $event->events_id;
 
         $data['status'] = 'Данные сохранены успешно';
+        $data['new_id'] =$id_new;
        // $data['data'] =  $request;
         return json_encode($data);
     }
