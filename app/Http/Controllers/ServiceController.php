@@ -358,7 +358,7 @@ if ($nm==0)   {
             ->leftJoin('spr_action_formats', 'events.events_format', '=', 'spr_action_formats.spr_action_formats_id');
              if ($eventformat)   $data = $data->where('events_format', $eventformat);
              if ($eventtype)   $data = $data->where('events_type', $eventtype);
-             if ($datebegin)   $data = $data->where('events_dt_start', $datebegin);
+             if ($datebegin)   $data = $data->where('events_start_date', $datebegin);
              if (!is_null($q)) $data =  $data->where(function ($query) use ($q) {
              $query->where('events_name', 'ILIKE', "%{$q}%")
                    ->orWhere('events_desc', 'ILIKE', "%{$q}%")
