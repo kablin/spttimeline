@@ -418,27 +418,27 @@ else (router.push({ name: 'registerevent', params: { event:data.value.events_id 
 
             <VRow class="images-zone d-none d-sm-flex">
               <VCol cols="6" class="">
-                <div class="square_inner">
+                <div class="square_inner" v-if="background1">
                   <div :style="{ backgroundImage: 'url(' + background1 + ')  ' }"
                     class="square ms-auto courusel-img grayscale "  @click="fullImg(background1)"></div>
                 </div>
               </VCol>
               <VCol cols="6" class="d-flex">
                 <div class="square_inner">
-                  <div :style="{ backgroundImage: 'url(' + background2 + ')  ' }"  @click="fullImg(background2)"
+                  <div v-if="background2" :style="{ backgroundImage: 'url(' + background2 + ')  ' }"  @click="fullImg(background2)"
                     class="square square__small square__top courusel-img grayscale"></div>
 
-                  <div :style="{ backgroundImage: 'url(' + background3 + ')  ' }" @click="fullImg(background3)"
+                  <div v-if="background3" :style="{ backgroundImage: 'url(' + background3 + ')  ' }" @click="fullImg(background3)"
                     class="square square__small  courusel-img grayscale"></div>
 
 
                 </div>
 
                 <div class="square_inner">
-                  <div :style="{ backgroundImage: 'url(' + background4 + ')  ' }"  @click="fullImg(background4)"
+                  <div v-if="background4" :style="{ backgroundImage: 'url(' + background4 + ')  ' }"  @click="fullImg(background4)"
                     class="square square__small square__top courusel-img grayscale"></div>
 
-                  <div :style="{ backgroundImage: 'url(' + background5 + ')  ' }" @click="fullImg(background5)"
+                  <div v-if="background5" :style="{ backgroundImage: 'url(' + background5 + ')  ' }" @click="fullImg(background5)"
                     class="square square__small courusel-img grayscale"></div>
 
 
@@ -511,7 +511,7 @@ else (router.push({ name: 'registerevent', params: { event:data.value.events_id 
 
 
 
-      <VRow class="mt-8 ">
+      <VRow class="mt-8 " v-if="data.events_video_www">
         <VCol cols="12" md="3">
           <div class="d-flex">
             <div class="colored align-self-center me-3" min-width="72px">
@@ -584,10 +584,10 @@ else (router.push({ name: 'registerevent', params: { event:data.value.events_id 
   </VRow-->
 </div>
 
-<div class="back-red color-white d-flex justify-center align-center gap-10 py-3 cursor-pointer">
+<!--div class="back-red color-white d-flex justify-center align-center gap-10 py-3 cursor-pointer">
       <div class="fs-18 fw-600 ">загрузить еще</div> 
       <VImg max-width="80px" src="/images/icons/arrow-right.svg" class=" " />
-</div>
+</div-->
 </template>
 
 <style lang="scss">

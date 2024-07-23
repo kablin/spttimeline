@@ -77,6 +77,7 @@ const getData = () => {
       form.value.timeend = response.data.events_end_time
 
       form.value.address = response.data.events_adress
+      form.value.map = response.data.events_map
       form.value.place = response.data.events_local_name
       form.value.site = response.data.events_local_www
 
@@ -427,8 +428,15 @@ const update = () => {
 
           <VRow class="">
             <VCol cols="12" class="d-flex gap-4">
-              <VSelect label="Адрес проведения мероприятия" class="" :items="['Москва', 'Петербург']"
+              <VTextField label="Адрес проведения мероприятия" class="" 
                 v-model="form.address" />
+            </VCol>
+          </VRow>
+
+          <VRow class="">
+            <VCol cols="12" class="d-flex gap-4">
+              <VTextField label="Ссылка на яндекс-карту" class="" 
+                v-model="form.map" />
             </VCol>
           </VRow>
 
@@ -630,7 +638,7 @@ const update = () => {
 
           <VRow>
             <VCol cols="12" sm="4">
-              <VBtn variant="outlined" block class="mx-auto">
+              <VBtn variant="outlined" block class="mx-auto" @click="router.push({ name: 'eventslistadm' })">
                 К списку мероприятий
               </VBtn>
             </VCol>
