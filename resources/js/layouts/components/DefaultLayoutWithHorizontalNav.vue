@@ -48,10 +48,10 @@ const bottom = ref(false)
 const windowWidth = ref(window.innerWidth)
 
 const onScroll = (event) => {
-  if (window.scrollY > 110)
+  if (window.scrollY > 130)
     bottom.value = true
 
-  else if (window.scrollY < 105){
+  else if (window.scrollY < 100){
     bottom.value = false
     mainMenu.value = false
   }

@@ -2,6 +2,8 @@
 import { login } from "@/views/apps/helpers";
 import { register } from "@/views/apps/helpers";
 import { useAppAbility } from '@/plugins/casl/useAppAbility'
+import DialogForm from "@/layouts/components/DialogForm.vue";
+import { useConstStore } from "@/views/apps/useConstStore"
 
 import {
   alphaDashValidator,
@@ -11,7 +13,7 @@ import {
   integerValidator,
   confirmedValidator,
 } from "@validators";
-
+const constStore = useConstStore()
 
 const props = defineProps({
   selected_event: {
@@ -27,7 +29,9 @@ const props = defineProps({
 
 });
 
-
+const dialogActive = ref(false)
+const dialogTitle = ref('')
+const dialogText = ref('')
 
 const router = useRouter()
 
@@ -82,7 +86,7 @@ const onSubmitlogin = () => {
         errors.value = res.errors
         if (res.success) {
           //loginShow.value = false
-          emit('closemodal',false)
+          emit('closemodal', false)
           ability.update(res.abilities)
           if (!isNaN(props.selected_event))
             router.push({ name: 'registerevent', params: { event: props.selected_event } })
@@ -121,7 +125,7 @@ const onSubmitregister = () => {
             refRegisterForm.value.reset()
 
             ability.update(res.abilities)
-          
+
           }
         })
 
@@ -142,7 +146,6 @@ const w_open = (url) => {
 
 
 <template>
-  
   <v-dialog v-model="messageShow" width="auto">
     <DialogCloseBtn @click="messageShow = !messageShow" />
     <v-card class="px-4">
@@ -157,7 +160,7 @@ const w_open = (url) => {
   </v-dialog>
 
 
-
+  <DialogForm :formActive="dialogActive" @closeform="dialogActive = false" :title="dialogTitle" :text="dialogText" />
 
   <v-dialog v-model="registerShow" class="h-100">
     <DialogCloseBtn @click="registerShow = !registerShow" />
@@ -214,8 +217,16 @@ const w_open = (url) => {
               <VCheckbox label="Даю согласие на обработку моих персональных данных" id="privacy-policy"
                 v-model="privacyPolicies" :rules="[requiredValidator]" />
               <VCheckbox label="Подписаться на рассылки" id="mailSending" v-model="mailSending" />
-              <VCheckbox label="Правила посещения" id="rules" v-model="rules" />
-
+              <VCheckbox id="rules" v-model="rules">
+                <template v-slot:label>
+                  <div class="d-flex">
+                    Правила &nbsp;
+                    <div class=" cursor-pointer "
+                      @click=" dialogTitle = 'Правила посещения'; dialogText = constStore.rules; dialogActive = true">
+                      посещения</div>
+                  </div>
+                </template>
+              </VCheckbox>
               <div class="w-100 d-flex">
                 <VBtn type="submit" class="mt-5 fw-16 fs-700 mx-auto px-15" color="#602699" rounded="0">
                   Отправить
@@ -226,7 +237,7 @@ const w_open = (url) => {
             <!-- create account -->
             <VCol cols="12" class="text-center text-base  d-block d-lg-none">
               <span>У вас есть аккаунт? </span>
-              <a @click="registerShow = false ;   emit('closemodal',true)" class="cursor-pointer">
+              <a @click="registerShow = false; emit('closemodal', true)" class="cursor-pointer">
                 Войти
               </a>
             </VCol>
@@ -242,7 +253,7 @@ const w_open = (url) => {
   </v-dialog>
 
   <v-dialog v-model="props.show" class="h-100">
-    <DialogCloseBtn @click="emit('closemodal',false)" />
+    <DialogCloseBtn @click="emit('closemodal', false)" />
     <VForm ref="refLoginForm" @submit.prevent="onSubmitlogin" class="register-form">
       <v-card class="px-4">
 
@@ -282,7 +293,7 @@ const w_open = (url) => {
             <!-- create account -->
             <VCol cols="12" class="text-center">
               <span>Впервые? </span>
-              <a @click=" emit('closemodal',false); registerShow = true ;" class="cursor-pointer">
+              <a @click=" emit('closemodal', false); registerShow = true;" class="cursor-pointer">
                 Получить доступ
               </a>
             </VCol>
@@ -290,7 +301,7 @@ const w_open = (url) => {
           </VRow>
         </v-card-text>
         <v-card-actions>
-          <v-btn color="primary" class="me-auto" @click="emit('closemodal',false)">Закрыть</v-btn>
+          <v-btn color="primary" class="me-auto" @click="emit('closemodal', false)">Закрыть</v-btn>
         </v-card-actions>
       </v-card>
     </VForm>
@@ -298,10 +309,6 @@ const w_open = (url) => {
 
 
   </v-dialog>
-
-
-
-
 </template>
 
 

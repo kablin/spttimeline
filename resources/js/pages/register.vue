@@ -4,8 +4,10 @@ import authV2RegisterIllustrationBorderedDark from '@images/pages/auth-v2-regist
 import authV2RegisterIllustrationBorderedLight from '@images/pages/auth-v2-register-illustration-bordered-light.png'
 import authV2RegisterIllustrationDark from '@images/pages/auth-v2-register-illustration-dark.png'
 import authV2RegisterIllustrationLight from '@images/pages/auth-v2-register-illustration-light.png'
+import DialogForm from "@/layouts/components/DialogForm.vue";
 import authV2MaskDark from '@images/pages/misc-mask-dark.png'
 import authV2MaskLight from '@images/pages/misc-mask-light.png'
+import { useConstStore } from "@/views/apps/useConstStore"
 import { useAppAbility } from '@/plugins/casl/useAppAbility'
 import AuthProvider from '@/views/pages/authentication/AuthProvider.vue'
 import axios from '@axios'
@@ -24,7 +26,7 @@ import {
 
 const refVForm = ref()
 const username = ref('')
-
+const constStore = useConstStore()
 const email = ref('')
 const password = ref('')
 const password_ = ref('')
@@ -33,7 +35,9 @@ const privacyPolicies = ref(false)
 const mailSending = ref(false)
 const rules = ref(false)
 
-
+const dialogActive = ref(false)
+const dialogTitle = ref('')
+const dialogText = ref('')
 
 const loading = ref(false)
 const search = ref()
@@ -60,9 +64,6 @@ import { register } from "@/views/apps/helpers";
 
 
 
-
-
-
 const imageVariant = useGenerateImageVariant(authV2RegisterIllustrationLight, authV2RegisterIllustrationDark, authV2RegisterIllustrationBorderedLight, authV2RegisterIllustrationBorderedDark, true)
 const authThemeMask = useGenerateImageVariant(authV2MaskLight, authV2MaskDark)
 const isPasswordVisible = ref(false)
@@ -71,7 +72,7 @@ const onSubmit = () => {
   refVForm.value?.validate().then(({ valid: isValid }) => {
     if (isValid)
 
-    
+
       register(phone.value, email.value, username.value, password.value, password_.value,
         privacyPolicies.value, mailSending.value, rules.value).then(res => {
           errors.value = res.errors
@@ -91,7 +92,7 @@ const onSubmit = () => {
             refVForm.value.reset()
 
             ability.update(res.abilities)
-          
+
           }
         })
   })
@@ -103,7 +104,7 @@ const onSubmit = () => {
     <DialogCloseBtn @click="messageShow = !messageShow" />
     <v-card class="px-4">
       <v-card-title>
-        
+
       </v-card-title>
       <v-card-text v-html="infoMessage"> </v-card-text>
       <v-card-actions>
@@ -112,7 +113,7 @@ const onSubmit = () => {
     </v-card>
   </v-dialog>
 
-
+  <DialogForm :formActive="dialogActive" @closeform="dialogActive = false" :title="dialogTitle" :text="dialogText" />
 
   <VRow no-gutters class="auth-wrapper ">
     <VCol lg="6" class="d-none d-lg-flex">
@@ -198,7 +199,16 @@ const onSubmit = () => {
                 <VCheckbox label="Даю согласие на обработку моих персональных данных" id="privacy-policy"
                   v-model="privacyPolicies" :rules="[requiredValidator]" />
                 <VCheckbox label="Подписаться на рассылки" id="mailSending" v-model="mailSending" />
-                <VCheckbox label="Правила посещения" id="rules" v-model="rules" />
+                <VCheckbox id="rules" v-model="rules">
+                  <template v-slot:label>
+                    <div class="d-flex">
+                      Правила &nbsp;
+                      <div class=" cursor-pointer "
+                        @click=" dialogTitle = 'Правила посещения'; dialogText = constStore.rules; dialogActive = true">
+                        посещения</div>
+                    </div>
+                  </template>
+                </VCheckbox>
 
                 <div class="w-100 d-flex">
                   <VBtn type="submit" class="mt-5 fw-16 fs-700 mx-auto px-15" color="#602699" rounded="0">
