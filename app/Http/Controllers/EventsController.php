@@ -1,0 +1,100 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\events_users;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+
+class EventsController extends Controller
+{
+    public function registertoEvent(Request $request)
+    {
+        $data['status'] = 0;
+        $event_id = $request->event_id;
+        if (isset($event_id)) {
+            if (!is_null(auth()->user()->spt_user_id)) {
+                $user_id  = auth()->user()->spt_user_id;
+
+                $dataau = events_users::where('events_users_event_id', $event_id)
+                ->where('events_users_user_id', $user_id)
+                    ->where('events_users_status', '1')
+                ->first();
+                if (is_null($dataau)) {
+
+                    $Useru = new events_users;
+                    $Useru->events_users_user_id = $user_id;
+                    $Useru->events_users_event_id = $event_id;
+                    $Useru->events_users_status = 1;
+                    $Useru->save();
+                    $data['status'] = 'Регистрация на мероприятие прошла успешно';
+
+                } else {
+                    $data['status'] = 'Ранее зарегистрирован';
+                }
+
+            }
+        }
+        return json_encode($data);
+    }
+    public function unregistertoEvent(Request $request)
+    {
+        $data['status'] = 0;
+        $event_id = $request->event_id;
+        if (isset($event_id)) {
+            if (!is_null(auth()->user()->spt_user_id)) {
+                $user_id  = auth()->user()->spt_user_id;
+
+                $dataau = events_users::where('events_users_event_id', $event_id)
+                    ->where('events_users_user_id', $user_id)
+                    ->where('events_users_status', '1')
+                    ->first();
+                if (!is_null($dataau)) {
+                    events_users::where('events_users_status', 1)
+                        ->where('events_users_user_id', $user_id)
+                        ->where('events_users_event_id', $event_id)
+                        ->update(['events_users_status' => 0]);
+
+                    $data['status'] = 'Регистрация на мероприятие отменена';
+
+                } else {
+                    $data['status'] = 'Ранее не зарегистрирован';
+                }
+
+            }
+        }
+        return json_encode($data);
+    }
+    public function getuserEventlist(Request $request)
+    {
+        if (!is_null(auth()->user()->spt_user_id)) {
+            $user_id = auth()->user()->spt_user_id;
+            $currentPage = $request->get('currentPage');//??1
+            $perPage = $request->get('perPage');
+            $q = $request->get('q');
+            $eventformat = $request->eventformat;
+            $eventtype = $request->eventtype;
+            $datebegin = $request->datebegin;
+            $data = DB::table('events')
+                ->leftJoin('spt_spr_status', 'events.events_status', '=', 'spt_spr_status.spt_spr_status_id')
+                ->leftJoin('spr_action_types', 'events.events_type', '=', 'spr_action_types.spr_action_types_id')
+                ->leftJoin('spr_action_formats', 'events.events_format', '=', 'spr_action_formats.spr_action_formats_id')
+                ->leftJoin('events_users', 'events.events_id', '=', 'events_users.events_users_event_id');
+            if ($eventformat) $data = $data->where('events_format', $eventformat);
+            if ($eventtype) $data = $data->where('events_type', $eventtype);
+            if ($datebegin) $data = $data->where('events_start_date', $datebegin);
+            if (!is_null($q)) $data = $data->where(function ($query) use ($q) {
+                $query->where('events_name', 'ILIKE', "%{$q}%")
+                    ->orWhere('events_desc', 'ILIKE', "%{$q}%")
+                    ->orWhere('events_anons_short', 'ILIKE', "%{$q}%");
+            });
+            $data = $data->where('events_users_user_id', $user_id);
+            $data = $data->orderby('events_id')->paginate($perPage, ['*'], null, $currentPage);
+
+
+        } else {
+            $data['error'] = 'Пользователь не авторизован';
+        }
+        return json_encode($data);
+    }
+}
