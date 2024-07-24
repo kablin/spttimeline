@@ -187,7 +187,7 @@ class ServiceController extends Controller
 
                 }
                 // $f_array['cropped']= $path1;
-                Log::info($path1);
+              //  Log::info($path1);
                 $path2 = $request->file('wallpaper')?->store('wallpaper', 'public');
                 // array_push($f_array['wallpaper'], $path);
 
@@ -205,7 +205,7 @@ class ServiceController extends Controller
                 }
 
 
-                Log::info($path2);
+              //  Log::info($path2);
               //  $nm = 0;
                // $nmf = 2;
                 if (is_array($request->file('files')))
@@ -301,7 +301,7 @@ if ($nm==0)   {
             if (isset($f_array)) $event->events_files = json_encode($f_array);
             if (isset($request->participants)) $event->events_participants = json_encode($request->participants);
             if (isset($request->video)) $event->events_video_www = $request->video;
-            if (isset($request->tickets)) $event->events_tickets_www = $request->tickets;
+            isset($request->tickets) ? $event->events_tickets_www = $request->tickets : $event->events_tickets_www='' ;
             if (isset($request->site)) $event->events_local_www = $request->site;
             if (isset($request->place)) $event->events_local_name = $request->place;
             if (isset($request->address)) $event->events_adress = $request->address;
