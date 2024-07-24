@@ -340,11 +340,13 @@ const update = () => {
     infoMessage.value = r.data.status
     messageShow.value = true
 
+    getData()
+
   }).catch(e => {
     console.error(e)
   })
 
-  getData()
+
 
 }
 
@@ -428,14 +430,14 @@ const update = () => {
 
           <VRow class="">
             <VCol cols="12" class="d-flex gap-4">
-              <VTextField label="Адрес проведения мероприятия" class="" 
+              <VTextField clearable label="Адрес проведения мероприятия" class="" 
                 v-model="form.address" />
             </VCol>
           </VRow>
 
           <VRow class="">
             <VCol cols="12" class="d-flex gap-4">
-              <VTextField label="Ссылка на яндекс-карту" class="" 
+              <VTextField  clearable label="Ссылка на яндекс-карту" class="" 
                 v-model="form.map" />
             </VCol>
           </VRow>

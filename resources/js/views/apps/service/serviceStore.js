@@ -67,7 +67,23 @@ export const useServiceStore = defineStore('serviceStore', {
       return x
     },
 
-   
+    async registerEvent(params) {
+      const x = await axios.post('/apps/events/register',params )
+      return x
+    },
+
+
+    async unregisterEvent(params) {
+      const x = await axios.post('/apps/events/unregister',params )
+      return x
+    },
+
+
+    async listuser(params) {
+      const x = await axios.get('/apps/event/listuser',{params} )
+      return x
+    },
+
     
 
   },

@@ -15,7 +15,7 @@ const totalPage = ref(1)
 const totalClasses = ref(0)
 
 const rowsdata = ref({})
-
+const loading = ref(true)
 
 
 const rowMenu = ref([])
@@ -25,8 +25,9 @@ const myRate = ref(0);
 
 const fetchRows = () => {
   rowsdata.value = []
+  loading.value=true
   serviceStore
-    .fetchRows({
+    .listuser({
       q: searchQuery.value,
       perPage: rowPerPage.value,
       currentPage: currentPage.value,
@@ -35,14 +36,17 @@ const fetchRows = () => {
       totalPage.value = response.data.last_page
       totalClasses.value = response.data.total
       rowsdata.value = response.data.data
+      loading.value=false
+      //console.log(rowsdata.value)
     })
     .catch((error) => {
       console.error(error)
+      loading.value=false
     })
 }
 
 
-//watchEffect(fetchRows)
+watchEffect(fetchRows)
 
 // 👉 watching current page
 watchEffect(() => {
@@ -99,30 +103,30 @@ const paginationData = computed(() => {
             </thead>
             <!-- 👉 table body -->
             <tbody>
-              <!--tr v-for="(row, index) in rowsdata" style="height: 3.75rem" :key="index" -->
-              <tr style="height: 3.75rem" >
+              <tr v-for="(row, index) in rowsdata" style="height: 3.75rem" :key="index" >
+              
                 <td>
-                  14.12.2020
+                  {{  new Date(row['events_dt_start']).toLocaleDateString('ru-Ru') }}
                 </td>
 
                 <td>
-                  Будет, что почитать
+                  {{ row['events_name'] }}
                 </td>
 
                 <td>
                   <VChip color="primary" variant="elevated" rounded="20">
-                    Спектакль
+                    {{ row['spr_action_types_name'] }}
                   </VChip>
                 </td>
 
                 <td class="d-flex">
-                  <VImg max-width="24" src="/images/icons/users.svg" class="invert60 ">
+                  <VImg max-width="24" v-if="row['events_format'] == 1" src="/images/icons/users.svg" class="invert60 ">
                     <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent"
                       class="tooltip-menu">
                       очное
                     </VTooltip>
                   </VImg>
-                  <VImg max-width="24" src="/images/icons/movie.svg" class="invert60 ">
+                  <VImg max-width="24" v-if="row['events_format'] == 2" src="/images/icons/movie.svg" class="invert60 ">
                     <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent"
                       class="tooltip-menu">
                       онлайн
@@ -140,7 +144,7 @@ const paginationData = computed(() => {
             </tbody>
 
             <!-- 👉 table footer  -->
-            <tfoot v-show="!rowsdata.length">
+            <tfoot   v-show="!rowsdata.length && loading">
               <tr>
                 <td colspan="5" class="text-center">Загрузка
                   <VProgressCircular indeterminate color="info" />

@@ -2,7 +2,9 @@
 const router = useRouter()
 const backgroundcolor = '#EA5455'
 import { isUserLoggedIn } from '@/router/utils'
+import { useServiceStore } from "@/views/apps/service/serviceStore";
 
+const serviceStore = useServiceStore();
 
 
 const props = defineProps({
@@ -12,6 +14,9 @@ const props = defineProps({
   },
 
 });
+
+const messageShow = ref(false);
+const infoMessage = ref("");
 
 const emit = defineEmits(["openlogin"]);
 
@@ -32,11 +37,24 @@ function preview() {
 function register() {
   if (!isUserLoggedIn()) emit('openlogin', props.event.events_tickets_www ? props.event.events_tickets_www : props.event.events_id)
 
-  else if (props.event.events_tickets_www)
-    window.open(props.event.events_tickets_www, '_blank').focus();
+  else {
+    if (props.event.events_tickets_www) {
 
-  else (router.push({ name: 'registerevent', params: { event: props.event.events_id } }))
+      serviceStore.registerEvent({event_id: props.event.events_id}).then(response => {
+        messageShow.value = true;
+        infoMessage.value = "Вы зарегестрировались на "+props.event.events_name
+        console.log(props.event)
 
+      }).catch(error => {
+        console.error(error)
+      })
+
+      window.open(props.event.events_tickets_www, '_blank').focus();
+    }
+    else {
+      (router.push({ name: 'registerevent', params: { event: props.event.events_id } }))
+    }
+  }
 }
 
 
@@ -47,13 +65,26 @@ function register() {
 
 
 <template>
-  
+  <v-dialog v-model="messageShow" width="auto">
+      <DialogCloseBtn @click="messageShow = !messageShow" />
+      <v-card class="px-4">
+        <v-card-title>
+          
+        </v-card-title>
+        <v-card-text v-html="infoMessage"> </v-card-text>
+        <v-card-actions>
+          <v-btn color="primary" class="me-auto" @click="messageShow = false;">Закрыть</v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
+
+
 
   <div class="event-item my-2 mx-2 mx-sm-2">
     <div>
       <div class="d-flex align-center">
         <div>
-          <p class="fs-20 fw-600 mb-0 text-uppercase"> {{ props.event.name }}</p>
+          <p class="fs-20 fw-600 mb-0 text-uppercase"> {{ props.event.events_name }}</p>
           <p class="fs-25 fw-900 panton-bold mb-0"> {{ props.event.events_desc }}</p>
         </div>
         <div class="ms-auto">

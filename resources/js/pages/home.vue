@@ -6,7 +6,7 @@ import ModalLogin from "@/layouts/components/ModalLogin.vue";
 import 'vue3-carousel/dist/carousel.css'
 import { useServiceStore } from "@/views/apps/service/serviceStore";
 import { Carousel, Slide, Pagination, Navigation } from 'vue3-carousel'
-
+import moment from 'moment'
 
 
 
@@ -72,7 +72,7 @@ const fetchRows = () => {
   if (selectedDate.value)
     serviceStore
       .fetchRows({
-        datebegin: selectedDate.value.toLocaleDateString("en-US"),
+        datebegin:  moment(new Date(selectedDate.value)).format('YYYY-MM-DD') ,
         eventtype: eventtype.value,
         eventformat: eventformat.value,
         perPage: '8',
