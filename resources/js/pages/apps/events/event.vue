@@ -255,10 +255,10 @@ else (router.push({ name: 'registerevent', params: { event:data.value.events_id 
                  weekday: "short", day: "2-digit", month:
               "long" ,year :"numeric"  }) }}  в  {{ data.events_start_time }}
               </p>
-              <div class=" d-flex gap-4 align-center">
+              <!--div class=" d-flex gap-4 align-center">
                 <p class="fs-18 colored mb-0"> Добавить в календарь</p>
                 <VImg max-width="24" src="/images/icons/circle-plus.svg" class=" " />
-              </div>
+              </div-->
 
               <v-btn color="#602699" @click="register" block variant="flat" class=" mx-0 mt-5 w-50 fw-600 fs-17 ">
                 Зарегистрироваться
@@ -365,10 +365,10 @@ else (router.push({ name: 'registerevent', params: { event:data.value.events_id 
                  weekday: "short", day: "2-digit", month:
               "long" ,year :"numeric"  }) }}  в  {{ data.events_start_time }}
         </p>
-        <div class=" d-flex gap-4 align-center">
+        <!--div class=" d-flex gap-4 align-center">
           <p class="fs-16 fw-700 colored mb-0"> Добавить в календарь</p>
           <VImg max-width="24" src="/images/icons/circle-plus.svg" class=" " />
-        </div>
+        </div-->
 
         <v-btn color="#602699" block variant="flat" class=" mx-0 mt-5 w-50 fw-900 fs-18 panton-bold py-8 ">
           Зарегистрироваться
