@@ -243,4 +243,15 @@ class UserController extends Controller
         }
         return json_encode($data);
     }
+    public function getuserConfirmed(Request $request)
+    {
+        if (!is_null(auth()->user()->spt_user_id)) {
+            $user_id = auth()->user()->spt_user_id;
+            $confirmed = auth()->user()->spt_user_email_confirm;
+            $data['confirmed'] = $confirmed;
+            $data['u_id'] = $user_id;
+        }
+
+        return json_encode($data);
+    }
 }

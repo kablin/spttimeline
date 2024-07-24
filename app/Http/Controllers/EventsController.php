@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
-
+use App\Models\events;
 use App\Models\events_users;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -97,4 +97,5 @@ class EventsController extends Controller
         }
         return json_encode($data);
     }
+
 }

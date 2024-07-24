@@ -144,7 +144,7 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
     Route::get('/apps/spr_buttons', [BtnController::class, 'getBTN_table'])->name('spr_buttons');
     Route::get('/apps/spr_cols', [BtnController::class, 'getGuideCols'])->name('spr_cols');
 
-
+    Route::get('/apps/users/confirmed', [UserController::class, 'getuserConfirmed']);
 
     Route::get('/apps/users/list', [UserController::class, 'getUserList']);
     Route::get('/apps/users/listsel', [UserController::class, 'getUserListSel']);

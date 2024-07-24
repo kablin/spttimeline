@@ -18,7 +18,7 @@ class CreateSptUsersTable extends Migration
             $table->datetime('spt_user_last_login')->nullable();
             $table->string('spt_user_login_num',100)->nullable();
             $table->string('spt_user_email',100)->nullable();
-            $table->tinyInteger('spt_user_email_confirm')->nullable();
+            $table->tinyInteger('spt_user_email_confirm')->nullable()->default('0');
             $table->date('spt_user_dr')->nullable();
             $table->string('spt_user_mobile',100)->nullable();
             $table->string('spt_user_doljnost',100)->nullable();

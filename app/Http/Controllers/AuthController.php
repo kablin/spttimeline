@@ -52,7 +52,7 @@ class AuthController extends Controller
             'name'  => $request->name,
             'spt_user_login' => strtolower($request->email),
             'spt_user_email' => strtolower($request->email),
-            'spt_user_email_confirm' => false,
+            'spt_user_email_confirm' => 0,
             'email' => strtolower($request->email),
             'password' => bcrypt($request->password),
             'spt_user_passwd' => bcrypt($request->password),
