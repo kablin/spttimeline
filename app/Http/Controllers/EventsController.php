@@ -8,6 +8,34 @@ use Illuminate\Support\Facades\DB;
 
 class EventsController extends Controller
 {
+    public function starstoEvent(Request $request)
+    {
+        $data['status'] = 0;
+        $event_id = $request->event_id;
+        $mark = $request->mark;
+        if (isset($event_id) and isset($mark)) {
+            if (!is_null(auth()->user()->spt_user_id)) {
+                $user_id  = auth()->user()->spt_user_id;
+
+                $dataau = events_users::where('events_users_event_id', $event_id)
+                    ->where('events_users_user_id', $user_id)
+                    ->where('events_users_status', '1')
+                    ->first();
+                if (!is_null($dataau)) {
+
+                   // $Useru = new events_users;
+                    $dataau->events_users_mark = $mark;
+                    $dataau->update();
+                    $data['status'] = 'Оценка учтена';
+
+                } else {
+                    $data['status'] = 'На мероприятие не зарегистрирован';
+                }
+
+            }
+        }
+        return json_encode($data);
+    }
     public function registertoEvent(Request $request)
     {
         $data['status'] = 0;

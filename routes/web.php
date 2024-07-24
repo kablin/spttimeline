@@ -171,6 +171,7 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
 
     Route::post('/apps/events/register', [EventsController::class, 'registertoEvent']);
     Route::post('/apps/events/unregister', [EventsController::class, 'unregistertoEvent']);
+    Route::post('/apps/events/mark', [EventsController::class, 'starstoEvent']);
 
     Route::get('/apps/event/getcountperDay', [ServiceController::class, 'countperDay']);
 
