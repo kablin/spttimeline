@@ -117,6 +117,8 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
 
     Route::get('/apps/login/log', [AccessController::class, 'getLoginLog']);
 
+
+    Route::get('/apps/spr_event_status/list', [BtnController::class, 'getSprEventStatusList']);
     Route::get('/apps/spr_status/list', [BtnController::class, 'getSprStatusList'])->name('spr_status.list');
     Route::get('/apps/spr_status/list2', [BtnController::class, 'getSprStatusList2']);
     Route::get('/apps/spr_access_status/list', [BtnController::class, 'getSprAccStatusList'])->name('spr_accstatus.list');
@@ -129,6 +131,7 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
     Route::get('/apps/spr_action_formats/list', [ServiceController::class, 'getSprActionFormatsList']);
     Route::get('/apps/spr_ages/list', [ServiceController::class, 'getSprAgesList']);
     Route::get('/apps/spr_ages_adm/list', [ServiceController::class, 'getSprAgesListAdm']);
+    Route::get('/apps/spr_event_status_adm/list', [ServiceController::class, 'getSprEventStatusListAdm']);
     Route::get('/apps/spr_action_types_adm/list', [ServiceController::class, 'getSprActionTypesListAdm']);
     Route::get('/apps/spr_action_formats_adm/list', [ServiceController::class, 'getSprActionFormatsListAdm']);
 
@@ -143,6 +146,8 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
 
     Route::get('/apps/spr_buttons', [BtnController::class, 'getBTN_table'])->name('spr_buttons');
     Route::get('/apps/spr_cols', [BtnController::class, 'getGuideCols'])->name('spr_cols');
+
+
 
     Route::get('/apps/users/confirmed', [UserController::class, 'getuserConfirmed']);
 
@@ -181,6 +186,10 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
     Route::post('/apps/spractiontypes/add', [ServiceController::class, 'SpractiontypesAdd']);
     Route::post('/apps/sprages/add', [ServiceController::class, 'SpragesAdd']);
     Route::post('/apps/sprages/update', [ServiceController::class, 'updateages']);
+
+    Route::post('/apps/spreventstatus/add', [ServiceController::class, 'SpreventstatusAdd']);
+    Route::post('/apps/spreventstatus/update', [ServiceController::class, 'updateeventstatus']);
+
     Route::post('/apps/spractionformats/update', [ServiceController::class, 'updateactionformats']);
     Route::post('/apps/spractionformats/add', [ServiceController::class, 'SpractionformatsAdd']);
 

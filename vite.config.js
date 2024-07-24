@@ -128,6 +128,26 @@ export default defineConfig({
 
         },
         {
+          path: '/apps/spreventstatus/index',
+          name: 'apps-spr-event-status-list',
+          component: '/resources/js/pages/apps/guides/index.vue',
+
+          meta: {
+            action: 'manage',
+            subject: 'all',
+            guideName: 'Spr_event_status_list',
+            url: '/apps/spr_event_status_adm/list',
+            ind: 'spr_event_status_id',
+            breadcrumb: [
+              {
+                title: 'Справочник',
+              },
+              { title: 'Статусы мероприятий' }
+            ]
+          },
+
+        },
+        {
           path: '/apps/spractiontypes/index',
           name: 'apps-spr-action-types-list',
           component: '/resources/js/pages/apps/guides/index.vue',

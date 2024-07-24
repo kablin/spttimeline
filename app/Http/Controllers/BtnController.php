@@ -6,6 +6,7 @@ use App\Http\Controllers\AccessController;
 
 use App\Models\spt_users_type;
 use App\Models\spt_spr_status;
+use App\Models\spr_event_status;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use SoapClient;
@@ -22,7 +23,14 @@ class BtnController extends Controller
             ->get();
         return json_encode($data);
     }
-
+    public function getSprEventStatusList(Request $request)
+    {
+        $data = DB::table('spr_event_status')
+            ->select('spr_event_status_name as name', 'spr_event_status_id as id')
+            ->orderby('spr_event_status_id')
+            ->get();
+        return json_encode($data);
+    }
     public function getSpruTypeList(Request $request)
     {
         $data = spt_users_type::select('spt_users_type_name as name', 'spt_users_type_id as id')
@@ -265,7 +273,37 @@ class BtnController extends Controller
                 $buttons[1]['variant'] = 'flat';
                 $buttons[1]['color'] = 'primary';
             }
+            if ($request->page_name == 'Spr_event_status_list') {
 
+                $buttons[0]['name'] = 'Редактировать';
+                $buttons[0]['icon'] = 'clarity:edit-line';
+                $buttons[0]['url'] = '/apps/spreventstatus/update';
+                $buttons[0]['form_definition'] = "[
+{title: 'Название статуса', field: 'spr_event_status_name',type: 'text',limit: 255,order: 1}, 
+{title: 'Статус', field: 'spr_event_status_status', type: 'select', url:'/apps/spr_status/list',limit: 0,order: 2},
+
+]";
+                $buttons[0]['method'] = 'POST';
+                $buttons[0]['position'] = 'row';
+                $buttons[0]['parametrs'] = 'spr_event_status_id';
+                $buttons[0]['variant'] = 'outlined';
+                $buttons[0]['color'] = 'success';
+
+
+                $buttons[1]['name'] = 'Добавить';
+                $buttons[1]['icon'] = 'ic:sharp-plus';
+                $buttons[1]['url'] = '/apps/spreventstatus/add';
+                $buttons[1]['form_definition'] = "[
+  {title: 'Название статуса', field: 'spr_event_status_name',type: 'text',limit: 255,order: 1}, 
+  {title: 'Статус', field: 'spr_event_status_status', type: 'select', url:'/apps/spr_status/list',limit: 0,order: 2},
+
+]";
+                $buttons[1]['method'] = 'POST';
+                $buttons[1]['position'] = 'top';
+                $buttons[1]['parametrs'] = '';
+                $buttons[1]['variant'] = 'flat';
+                $buttons[1]['color'] = 'primary';
+            }
             if ($request->page_name == 'SprUsers_list') {
 
                 $buttons[0]['name'] = 'Редактировать';
@@ -596,6 +634,19 @@ class BtnController extends Controller
 
                 $col[1]['name'] = 'Статус';
                 $col[1]['field'] = 'spr_ages_status_txt';
+                $col[1]['order'] = '2';
+                $col[1]['textclass'] = ' text-base';
+
+            }
+            if ($request->page_name == 'Spr_event_status_list') {
+
+                $col[0]['name'] = 'Название статуса';
+                $col[0]['field'] = 'spr_event_status_name';
+                $col[0]['order'] = '1';
+                $col[0]['textclass'] = ' text-base';
+
+                $col[1]['name'] = 'Статус';
+                $col[1]['field'] = 'spr_event_status_txt';
                 $col[1]['order'] = '2';
                 $col[1]['textclass'] = ' text-base';
 

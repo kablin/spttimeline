@@ -6,6 +6,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\spr_action_formats;
 use App\Models\spr_action_types;
+use App\Models\spr_event_status;
 use App\Models\spr_ages;
 use App\Models\events;
 use App\Models\files;
@@ -87,7 +88,18 @@ class ServiceController extends Controller
 
         return json_encode($data);
     }
+    public function SpreventstatusAdd(Request $request)
+    {
 
+        $Useru = new spr_event_status;
+        if(!$request->spr_event_status_status) $st=2; else  $st=$request->spr_event_status_status;
+        $Useru->spr_event_status_name = $request->spr_event_status_name;
+        $Useru->spr_event_status_status = $st;
+        $Useru->save();
+        $data['status'] = 'Данные сохранены успешно';
+
+        return json_encode($data);
+    }
 
 
     public function storeEvent(Request $request)
@@ -345,6 +357,15 @@ if ($nm==0)   {
         $data['status'] = 'Запись обновлена успешно';
         return json_encode($data);
     }
+    public function updateeventstatus(Request $request)//, $id
+    {
+        $UserType = spr_event_status::find($request->input('spr_event_status_id'));
+        $UserType->spr_event_status_name = $request->input('spr_event_status_name');
+        $UserType->spr_event_status_status = $request->input('spr_event_status_status');
+        $UserType->update();
+        $data['status'] = 'Запись обновлена успешно';
+        return json_encode($data);
+    }
     public function getEventlistadm(Request $request){
         $currentPage = $request->get('currentPage');//??1
         $perPage = $request->get('perPage');
@@ -401,6 +422,17 @@ if ($nm==0)   {
             ->select('spr_ages_name', 'spr_ages_id','spr_ages_status','spt_spr_status_name as spr_ages_status_txt')
             ->leftJoin('spt_spr_status', 'spr_ages.spr_ages_status', '=', 'spt_spr_status.spt_spr_status_id')
             ->orderby('spr_ages_id')->paginate($perPage,['*'],null,$currentPage);
+
+        return json_encode($data);
+    }
+    public function getSprEventStatusListAdm(Request $request)
+    {
+        $currentPage = $request->get('currentPage');
+        $perPage = $request->get('perPage');
+        $data = DB::table('spr_event_status')
+            ->select('spr_event_status_name', 'spr_event_status_id','spr_event_status_status','spt_spr_status_name as spr_event_status_txt')
+            ->leftJoin('spt_spr_status', 'spr_event_status.spr_event_status_status', '=', 'spt_spr_status.spt_spr_status_id')
+            ->orderby('spr_event_status_id')->paginate($perPage,['*'],null,$currentPage);
 
         return json_encode($data);
     }

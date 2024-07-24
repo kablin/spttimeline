@@ -38,6 +38,11 @@ const router = useRouter()
         </RouterLink>
       </v-list-item>
       <v-list-item>
+        <RouterLink :to="{ name: 'apps-spr-event-status-list' }">
+          Статусы мероприятий
+        </RouterLink>
+      </v-list-item>
+      <v-list-item>
         <RouterLink :to="{ name: 'apps-users-list' }">
           Пользователи
         </RouterLink>
