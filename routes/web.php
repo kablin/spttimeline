@@ -150,12 +150,14 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
 
 
     Route::get('/apps/users/confirmed', [UserController::class, 'getuserConfirmed']);
+    Route::get('/apps/profile/get', [UserController::class, 'getuserProfile']);
+    Route::post('/apps/profile/update', [UserController::class, 'updateuserProfile']);
 
     Route::get('/apps/users/list', [UserController::class, 'getUserList']);
     Route::get('/apps/users/listsel', [UserController::class, 'getUserListSel']);
 
     Route::get('/apps/users/Partilist', [UserController::class, 'getUserParticipant']);
-     Route::get('/apps/users/Partnlist', [UserController::class, 'getUserPartner']);
+    Route::get('/apps/users/Partnlist', [UserController::class, 'getUserPartner']);
 
 
     Route::get('/apps/spr_users/list', [UserController::class, 'getUserlistSpr']);

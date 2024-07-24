@@ -254,4 +254,46 @@ class UserController extends Controller
 
         return json_encode($data);
     }
+    public function getuserProfile(Request $request)
+    {
+        if (!is_null(auth()->user()->spt_user_id)) {
+            $user_id = auth()->user()->spt_user_id;
+            $name = auth()->user()->name;
+            $icon = auth()->user()->spt_users_icon;
+            $photo = auth()->user()->spt_users_photo;
+            $phone = auth()->user()->spt_user_mobile;
+            $email = auth()->user()-> email;
+            $confirmed = auth()->user()->spt_user_email_confirm;
+            $data['confirmed'] = $confirmed;
+            $data['name'] =$name;
+            $data['icon'] =$icon;
+            $data['photo'] =$photo;
+            $data['phone'] =$phone;
+            $data['email'] =$email;
+            $data['u_id'] = $user_id;
+        }
+
+        return json_encode($data);
+    }
+    public function updateuserProfile(Request $request)
+    {
+
+        if (!is_null(auth()->user()->spt_user_id)) {
+            $user_id =  auth()->user()->spt_user_id;
+            $Useru = spt_users::find( $user_id);
+            $Useru->name = $request->name;
+           // $Useru->email = $request->email;
+            $Useru->spt_user_mobile = $request->spt_user_mobile;
+            $Useru->spt_user_icon = $request->spt_users_icon;
+            $Useru->spt_user_photo = $request->spt_users_photo;
+           //   $Useru->spt_user_comment = $request->spt_user_comment;
+            $Useru->update();
+
+            $data['status'] = 'Данные успешно обновлены';
+        } else {
+            $data['status'] = 'Ошибка - не авторизован';
+        }
+        return json_encode($data);
+    }
+
 }
