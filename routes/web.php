@@ -135,7 +135,8 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
     Route::get('/apps/spr_action_types_adm/list', [ServiceController::class, 'getSprActionTypesListAdm']);
     Route::get('/apps/spr_action_formats_adm/list', [ServiceController::class, 'getSprActionFormatsListAdm']);
 
-
+    Route::get('/apps/spr_participants_adm/list', [UserController::class, 'getSprParticipantsListAdm']);
+    Route::get('/apps/spr_partners_adm/list', [UserController::class, 'getSprPartnersListAdm']);
 
     Route::get('/apps/spr_sex/list', [BtnController::class, 'getSprSexList'])->name('spr_sex.list');
 
@@ -192,6 +193,12 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
 
     Route::post('/apps/spreventstatus/add', [ServiceController::class, 'SpreventstatusAdd']);
     Route::post('/apps/spreventstatus/update', [ServiceController::class, 'updateeventstatus']);
+
+    Route::post('/apps/sprparticipants/add', [UserController::class, 'SprparticipantsAdd']);
+    Route::post('/apps/sprparticipants/update', [UserController::class, 'updateparticipants']);
+
+    Route::post('/apps/sprpartners/add', [UserController::class, 'SprpartnersAdd']);
+    Route::post('/apps/sprpartners/update', [UserController::class, 'updatepartners']);
 
     Route::post('/apps/spractionformats/update', [ServiceController::class, 'updateactionformats']);
     Route::post('/apps/spractionformats/add', [ServiceController::class, 'SpractionformatsAdd']);

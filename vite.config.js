@@ -148,6 +148,46 @@ export default defineConfig({
 
         },
         {
+          path: '/apps/participants/index',
+          name: 'apps-spr-participants-list',
+          component: '/resources/js/pages/apps/guides/index.vue',
+
+          meta: {
+            action: 'manage',
+            subject: 'all',
+            guideName: 'Spr_participants_list',
+            url: '/apps/spr_participants_adm/list',
+            ind: 'participants_id',
+            breadcrumb: [
+              {
+                title: 'Справочник',
+              },
+              { title: 'Участники' }
+            ]
+          },
+
+        },
+        {
+          path: '/apps/partners/index',
+          name: 'apps-spr-partners-list',
+          component: '/resources/js/pages/apps/guides/index.vue',
+
+          meta: {
+            action: 'manage',
+            subject: 'all',
+            guideName: 'Spr_partners_list',
+            url: '/apps/spr_partners_adm/list',
+            ind: 'partners_id',
+            breadcrumb: [
+              {
+                title: 'Справочник',
+              },
+              { title: 'Партнеры' }
+            ]
+          },
+
+        },
+        {
           path: '/apps/spractiontypes/index',
           name: 'apps-spr-action-types-list',
           component: '/resources/js/pages/apps/guides/index.vue',

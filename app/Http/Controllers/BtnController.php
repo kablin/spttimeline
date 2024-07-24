@@ -304,6 +304,84 @@ class BtnController extends Controller
                 $buttons[1]['variant'] = 'flat';
                 $buttons[1]['color'] = 'primary';
             }
+            if ($request->page_name == 'Spr_partners_list') {
+
+                $buttons[0]['name'] = 'Редактировать';
+                $buttons[0]['icon'] = 'clarity:edit-line';
+                $buttons[0]['url'] = '/apps/sprpartners/update';
+                $buttons[0]['form_definition'] = "[
+{title: 'ФИО', field: 'partners_name',type: 'text',limit: 255,order: 1}, 
+{title: 'Статус', field: 'partners_status', type: 'select', url:'/apps/spr_status/list',limit: 0,order: 2},
+{title: 'Описание 1', field: 'partners_desc_1',type: 'text',limit: 255,order: 3}, 
+{title: 'Описание 2', field: 'partners_desc_2',type: 'text',limit: 255,order: 4}, 
+{title: 'Описание 3', field: 'partners_desc_3',type: 'text',limit: 255,order: 5}, 
+{title: 'Фото', field: 'partners_photo',type: 'text',limit: 500,order: 6}, 
+
+]";
+                $buttons[0]['method'] = 'POST';
+                $buttons[0]['position'] = 'row';
+                $buttons[0]['parametrs'] = 'partners_id';
+                $buttons[0]['variant'] = 'outlined';
+                $buttons[0]['color'] = 'success';
+
+
+                $buttons[1]['name'] = 'Добавить';
+                $buttons[1]['icon'] = 'ic:sharp-plus';
+                $buttons[1]['url'] = '/apps/sprpartners/add';
+                $buttons[1]['form_definition'] = "[
+  {title: 'ФИО', field: 'partners_name',type: 'text',limit: 255,order: 1}, 
+  {title: 'Статус', field: 'partners_status', type: 'select', url:'/apps/spr_status/list',limit: 0,order: 2},
+{title: 'Описание 1', field: 'partners_desc_1',type: 'text',limit: 255,order: 3}, 
+{title: 'Описание 2', field: 'partners_desc_2',type: 'text',limit: 255,order: 4}, 
+{title: 'Описание 3', field: 'partners_desc_3',type: 'text',limit: 255,order: 5}, 
+{title: 'Фото', field: 'partners_photo',type: 'text',limit: 500,order: 6}, 
+
+]";
+                $buttons[1]['method'] = 'POST';
+                $buttons[1]['position'] = 'top';
+                $buttons[1]['parametrs'] = '';
+                $buttons[1]['variant'] = 'flat';
+                $buttons[1]['color'] = 'primary';
+            }
+            if ($request->page_name == 'Spr_participants_list') {
+
+                $buttons[0]['name'] = 'Редактировать';
+                $buttons[0]['icon'] = 'clarity:edit-line';
+                $buttons[0]['url'] = '/apps/sprparticipants/update';
+                $buttons[0]['form_definition'] = "[
+{title: 'ФИО', field: 'participants_name',type: 'text',limit: 255,order: 1}, 
+{title: 'Статус', field: 'participants_status', type: 'select', url:'/apps/spr_status/list',limit: 0,order: 2},
+{title: 'Описание 1', field: 'participants_desc_1',type: 'text',limit: 255,order: 3}, 
+{title: 'Описание 2', field: 'participants_desc_2',type: 'text',limit: 255,order: 4}, 
+{title: 'Описание 3', field: 'participants_desc_3',type: 'text',limit: 255,order: 5}, 
+{title: 'Фото', field: 'participants_photo',type: 'text',limit: 500,order: 6}, 
+
+]";
+                $buttons[0]['method'] = 'POST';
+                $buttons[0]['position'] = 'row';
+                $buttons[0]['parametrs'] = 'participants_id';
+                $buttons[0]['variant'] = 'outlined';
+                $buttons[0]['color'] = 'success';
+
+
+                $buttons[1]['name'] = 'Добавить';
+                $buttons[1]['icon'] = 'ic:sharp-plus';
+                $buttons[1]['url'] = '/apps/sprparticipants/add';
+                $buttons[1]['form_definition'] = "[
+  {title: 'ФИО', field: 'participants_name',type: 'text',limit: 255,order: 1}, 
+  {title: 'Статус', field: 'participants_status', type: 'select', url:'/apps/spr_status/list',limit: 0,order: 2},
+{title: 'Описание 1', field: 'participants_desc_1',type: 'text',limit: 255,order: 3}, 
+{title: 'Описание 2', field: 'participants_desc_2',type: 'text',limit: 255,order: 4}, 
+{title: 'Описание 3', field: 'participants_desc_3',type: 'text',limit: 255,order: 5}, 
+{title: 'Фото', field: 'participants_photo',type: 'text',limit: 500,order: 6}, 
+
+]";
+                $buttons[1]['method'] = 'POST';
+                $buttons[1]['position'] = 'top';
+                $buttons[1]['parametrs'] = '';
+                $buttons[1]['variant'] = 'flat';
+                $buttons[1]['color'] = 'primary';
+            }
             if ($request->page_name == 'SprUsers_list') {
 
                 $buttons[0]['name'] = 'Редактировать';
@@ -650,6 +728,70 @@ class BtnController extends Controller
                 $col[1]['order'] = '2';
                 $col[1]['textclass'] = ' text-base';
 
+            }
+            if ($request->page_name == 'Spr_participants_list') {
+
+                $col[0]['name'] = 'ФИО';
+                $col[0]['field'] = 'participants_name';
+                $col[0]['order'] = '1';
+                $col[0]['textclass'] = ' text-base';
+
+                $col[1]['name'] = 'Статус';
+                $col[1]['field'] = 'participants_status_txt';
+                $col[1]['order'] = '2';
+                $col[1]['textclass'] = ' text-base';
+
+                $col[2]['name'] = 'Описание 1';
+                $col[2]['field'] = 'participants_desc_1';
+                $col[2]['order'] = '3';
+                $col[2]['textclass'] = ' text-base';
+
+                $col[3]['name'] = 'Описание 2';
+                $col[3]['field'] = 'participants_desc_2';
+                $col[3]['order'] = '4';
+                $col[3]['textclass'] = ' text-base';
+
+                $col[4]['name'] = 'Описание 3';
+                $col[4]['field'] = 'participants_desc_3';
+                $col[4]['order'] = '5';
+                $col[4]['textclass'] = ' text-base';
+
+                $col[5]['name'] = 'ФОТО';
+                $col[5]['field'] = 'participants_photo';
+                $col[5]['order'] = '6';
+                $col[5]['textclass'] = ' text-base';
+            }
+            if ($request->page_name == 'Spr_partners_list') {
+
+                $col[0]['name'] = 'ФИО';
+                $col[0]['field'] = 'partners_name';
+                $col[0]['order'] = '1';
+                $col[0]['textclass'] = ' text-base';
+
+                $col[1]['name'] = 'Статус';
+                $col[1]['field'] = 'partners_status_txt';
+                $col[1]['order'] = '2';
+                $col[1]['textclass'] = ' text-base';
+
+                $col[2]['name'] = 'Описание 1';
+                $col[2]['field'] = 'partners_desc_1';
+                $col[2]['order'] = '3';
+                $col[2]['textclass'] = ' text-base';
+
+                $col[3]['name'] = 'Описание 2';
+                $col[3]['field'] = 'partners_desc_2';
+                $col[3]['order'] = '4';
+                $col[3]['textclass'] = ' text-base';
+
+                $col[4]['name'] = 'Описание 3';
+                $col[4]['field'] = 'partners_desc_3';
+                $col[4]['order'] = '5';
+                $col[4]['textclass'] = ' text-base';
+
+                $col[5]['name'] = 'ФОТО';
+                $col[5]['field'] = 'partners_photo';
+                $col[5]['order'] = '6';
+                $col[5]['textclass'] = ' text-base';
             }
             return json_encode($col);
         }

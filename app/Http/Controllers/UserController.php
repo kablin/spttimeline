@@ -3,7 +3,10 @@
 namespace App\Http\Controllers;
 
 
+use App\Models\spr_event_status;
 use App\Models\spt_users;
+use App\Models\partners;
+use App\Models\participants;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use App\DataTables\UsersDataTable;
@@ -120,19 +123,49 @@ class UserController extends Controller
     public function getUserPartner(Request $request)
     {
 
-         $data = User::select('name', 'spt_user_id as id')
+       /*  $data = User::select('name', 'spt_user_id as id')
             ->where('spt_users_partner','=','1')
              ->orderby('name')
+            ->get();*/
+        $data = partners::select('partners_name as name', 'partners_id as id')
+            ->where('partners_status','=','1')
+            ->orderby('partners_name')
             ->get();
         return json_encode($data);
     }
     public function getUserParticipant(Request $request)
     {
 
-        $data = User::select('name', 'spt_user_id as id')
+       /* $data = User::select('name', 'spt_user_id as id')
             ->where('spt_users_participant','=','1')
             ->orderby('name')
+            ->get();*/
+        $data = participants::select('participants_name as name', 'participants_id as id')
+            ->where('participants_status','=','1')
+            ->orderby('participants_name')
             ->get();
+        return json_encode($data);
+    }
+    public function getSprParticipantsListAdm(Request $request)
+    {
+        $currentPage = $request->get('currentPage');
+        $perPage = $request->get('perPage');
+        $data = DB::table('participants')
+            ->select('participants_name', 'participants_id','participants_status','participants_desc_1','participants_desc_2','participants_desc_3','participants_photo','spt_spr_status_name as participants_status_txt')
+            ->leftJoin('spt_spr_status', 'participants.participants_status', '=', 'spt_spr_status.spt_spr_status_id')
+            ->orderby('participants_id')->paginate($perPage,['*'],null,$currentPage);
+        //->get();
+        return json_encode($data);
+    }
+    public function getSprPartnersListAdm(Request $request)
+    {
+        $currentPage = $request->get('currentPage');
+        $perPage = $request->get('perPage');
+        $data = DB::table('partners')
+            ->select('partners_name', 'partners_id','partners_desc_1','partners_desc_2','partners_desc_3','partners_photo','partners_status','spt_spr_status_name as partners_status_txt')
+            ->leftJoin('spt_spr_status', 'partners.partners_status', '=', 'spt_spr_status.spt_spr_status_id')
+            ->orderby('partners_id')->paginate($perPage,['*'],null,$currentPage);
+        //->get();
         return json_encode($data);
     }
     public function getUserListSel(Request $request)
@@ -295,5 +328,62 @@ class UserController extends Controller
         }
         return json_encode($data);
     }
+    public function updateparticipants(Request $request)//, $id
+    {
+        $UserType = participants::find($request->input('participants_id'));
+        $UserType->participants_name = $request->input('participants_name');
+        $UserType->participants_status = $request->input('participants_status');
+        $UserType->participants_photo = $request->input('participants_photo');
+        $UserType->participants_desc_1 = $request->input('participants_desc_1');
+        $UserType->participants_desc_2 = $request->input('participants_desc_2');
+        $UserType->participants_desc_3 = $request->input('participants_desc_3');
+        $UserType->update();
+        $data['status'] = 'Запись обновлена успешно';
+        return json_encode($data);
+    }
+    public function updatepartners(Request $request)//, $id
+    {
+        $UserType = partners::find($request->input('partners_id'));
+        $UserType->partner_name = $request->input('partners_name');
+        $UserType->partners_status = $request->input('partners_status');
+        $UserType->partners_photo = $request->input('partners_photo');
+        $UserType->partners_desc_1 = $request->input('partners_desc_1');
+        $UserType->partners_desc_2 = $request->input('partners_desc_2');
+        $UserType->partners_desc_3 = $request->input('partners_desc_3');
+        $UserType->update();
+        $data['status'] = 'Запись обновлена успешно';
+        return json_encode($data);
+    }
+    public function SprpartnersAdd(Request $request)
+    {
 
+        $Useru = new partners;
+        if(!$request->partners_status) $st=2; else  $st=$request->partners_status;
+        $Useru->partners_name = $request->partners_name;
+        $Useru->partners_photo = $request->partners_photo;
+        $Useru->partners_desc_1 = $request->partners_desc_1;
+        $Useru->partners_desc_2 = $request->partners_desc_2;
+        $Useru->partners_desc_3 = $request->partners_desc_3;
+        $Useru->partners_status = $st;
+        $Useru->save();
+        $data['status'] = 'Данные сохранены успешно';
+
+        return json_encode($data);
+    }
+    public function SprparticipantsAdd(Request $request)
+    {
+
+        $Useru = new participants;
+        if(!$request->participants_status) $st=2; else  $st=$request->participants_status;
+        $Useru->participants_name = $request->participants_name;
+        $Useru->participants_photo = $request->participants_photo;
+        $Useru->participants_desc_1 = $request->participants_desc_1;
+        $Useru->participants_desc_2 = $request->participants_desc_2;
+        $Useru->participants_desc_3 = $request->participants_desc_3;
+        $Useru->participants_status = $st;
+        $Useru->save();
+        $data['status'] = 'Данные сохранены успешно';
+
+        return json_encode($data);
+    }
 }

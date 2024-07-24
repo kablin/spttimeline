@@ -1,0 +1,12 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class participants extends Model
+{
+    protected $table = 'participants';
+    protected $primaryKey = 'participants_id';
+}
