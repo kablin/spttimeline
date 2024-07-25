@@ -317,8 +317,8 @@ class UserController extends Controller
             $Useru->name = $request->name;
            // $Useru->email = $request->email;
             $Useru->spt_user_mobile = $request->spt_user_mobile;
-            $Useru->spt_user_icon = $request->spt_users_icon;
-            $Useru->spt_user_photo = $request->spt_users_photo;
+            $Useru->spt_users_icon = $request->spt_users_icon;
+            $Useru->spt_users_photo = $request->spt_users_photo;
            //   $Useru->spt_user_comment = $request->spt_user_comment;
             $Useru->update();
 
