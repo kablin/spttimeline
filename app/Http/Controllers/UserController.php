@@ -280,8 +280,10 @@ class UserController extends Controller
     {
         if (!is_null(auth()->user()->spt_user_id)) {
             $user_id = auth()->user()->spt_user_id;
-            $confirmed = auth()->user()->spt_user_email_confirm;
-            $data['confirmed'] = $confirmed;
+//            $confirmed = auth()->user()->spt_user_email_confirm;
+            $confirmed = auth()->user()->email_verified_at;
+            if ($confirmed!=null){$confirmed1 = 1; } else {$confirmed1 = 0;}
+            $data['confirmed'] = $confirmed1;
             $data['u_id'] = $user_id;
         }
 
@@ -296,8 +298,10 @@ class UserController extends Controller
             $photo = auth()->user()->spt_users_photo;
             $phone = auth()->user()->spt_user_mobile;
             $email = auth()->user()-> email;
-            $confirmed = auth()->user()->spt_user_email_confirm;
-            $data['confirmed'] = $confirmed;
+            //$confirmed = auth()->user()->spt_user_email_confirm;
+            $confirmed = auth()->user()->email_verified_at;
+            if ($confirmed!=null){$confirmed1 = 1; } else {$confirmed1 = 0;}
+            $data['confirmed'] = $confirmed1;
             $data['name'] =$name;
             $data['icon'] =$icon;
             $data['photo'] =$photo;

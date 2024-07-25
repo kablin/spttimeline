@@ -43,8 +43,8 @@ class EventsController extends Controller
         if (isset($event_id)) {
             if (!is_null(auth()->user()->spt_user_id)) {
                 $user_id  = auth()->user()->spt_user_id;
-                $confirmed = auth()->user()->spt_user_email_confirm;
-              if ($confirmed==1) {
+                $confirmed = auth()->user()->email_verified_at;
+              if ($confirmed != null) {
 
                   $dataau = events_users::where('events_users_event_id', $event_id)
                       ->where('events_users_user_id', $user_id)
