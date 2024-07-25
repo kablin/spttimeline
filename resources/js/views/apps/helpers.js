@@ -44,7 +44,8 @@ export async function login(email, password) {
       name: r.data.access_array['name'],
       rolename: r.data.access_array['a_type'],
       ooid: r.data.access_array['ooid'],
-      ooid_name: r.data.access_array['ooid_name']
+      ooid_name: r.data.access_array['ooid_name'],
+      avatar: r.data.access_array['avatar'],
     }
 
 
