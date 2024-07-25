@@ -377,8 +377,6 @@ class BtnController extends Controller
 {title: 'E-mail', field: 'email',type: 'text',limit: 255,order: 2},
 {title: 'Тип пользователя', field: 'spt_users_type', type: 'select', url:'/apps/spr_utype/list',limit: 0,order: 3},
 {title: 'Телефон', field: 'spt_user_mobile', type: 'text',limit: 100,order: 4},
-{title: 'Партнер', field: 'spt_users_partner', type: 'select', url:'/apps/spr_status/list2',limit: 0,order: 5},
-{title: 'Участник мероприятий', field: 'spt_users_participant', type: 'select', url:'/apps/spr_status/list2',limit: 0,order: 6},
 {title: 'Статус', field: 'spt_users_status', type: 'select', url:'/apps/spr_status/list',limit: 0,order: 7},
 {title: 'Комментарий', field: 'spt_user_comment',type: 'text',limit: 1000,order: 8},
 ]";
@@ -398,8 +396,6 @@ class BtnController extends Controller
 {title: 'Пароль', field: 'password',type: 'text',limit: 255,order: 3},
 {title: 'Тип пользователя', field: 'spt_users_type', type: 'select', url:'/apps/spr_utype/list',limit: 0,order: 4},
 {title: 'Телефон', field: 'spt_user_mobile', type: 'text',limit: 100,order: 5},
-{title: 'Партнер', field: 'spt_users_partner', type: 'select', url:'/apps/spr_status/list2',limit: 0,order: 6},
-{title: 'Участник мероприятий', field: 'spt_users_participant', type: 'select', url:'/apps/spr_status/list2',limit: 0,order: 7},
 {title: 'Статус', field: 'spt_users_status', type: 'select', url:'/apps/spr_status/list',limit: 0,order: 8},
 {title: 'Комментарий', field: 'spt_user_comment',type: 'text',limit: 1000,order: 9},
 ]";
@@ -554,25 +550,15 @@ class BtnController extends Controller
                 $col[3]['order'] = '4';
                 $col[3]['textclass'] = ' text-base';
 
-                $col[4]['name'] = 'Партнер';
-                $col[4]['field'] = 'spt_users_partner_txt';
-                $col[4]['order'] = '5';
+                $col[4]['name'] = 'Статус';
+                $col[4]['field'] = 'spt_users_status_txt';
+                $col[4]['order'] = '7';
                 $col[4]['textclass'] = ' text-base';
 
-                $col[5]['name'] = 'Участник мероприятий';
-                $col[5]['field'] = 'spt_users_participant_txt';
-                $col[5]['order'] = '6';
+                $col[5]['name'] = 'Телефон';
+                $col[5]['field'] = 'spt_user_mobile';
+                $col[5]['order'] = '8';
                 $col[5]['textclass'] = ' text-base';
-
-                $col[6]['name'] = 'Статус';
-                $col[6]['field'] = 'spt_users_status_txt';
-                $col[6]['order'] = '7';
-                $col[6]['textclass'] = ' text-base';
-
-                $col[7]['name'] = 'Телефон';
-                $col[7]['field'] = 'spt_user_mobile';
-                $col[7]['order'] = '8';
-                $col[7]['textclass'] = ' text-base';
 
             }
             if ($request->page_name == 'SprLogs') {

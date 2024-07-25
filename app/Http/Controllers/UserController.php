@@ -189,8 +189,8 @@ class UserController extends Controller
    $ut = 'spt_users_type';
    $a = 'spt_spr_status';
    $a0 = 'st';
-   $a1 = 'partn';
-   $a2 = 'parti';
+  // $a1 = 'partn';
+  // $a2 = 'parti';
    $a3 = 'ut';
 
         $currentPage = $request->get('currentPage') ;
@@ -198,15 +198,15 @@ class UserController extends Controller
         $q= $request->get('q');
         $data = DB::table($t)
         ->leftjoin("$a as $a0", "$a0.spt_spr_status_id", '=', "$t.spt_users_status")
-            ->leftjoin("$a as $a1", "$a1.spt_spr_status_id", '=', "$t.spt_users_partner")
-            ->leftjoin("$a as $a2", "$a2.spt_spr_status_id", '=', "$t.spt_users_participant")
+    //        ->leftjoin("$a as $a1", "$a1.spt_spr_status_id", '=', "$t.spt_users_partner")
+    //        ->leftjoin("$a as $a2", "$a2.spt_spr_status_id", '=', "$t.spt_users_participant")
             ->leftjoin("$ut as $a3", "$t.spt_users_type", '=',"$a3.spt_users_type_id" )
             ->select("$t.name as name","$t.email as email","$t.spt_users_type as spt_users_type",
                 "$t.spt_user_id as spt_user_id","$t.spt_user_comment as spt_user_comment",
                 "$t.spt_user_mobile as spt_user_mobile","$t.spt_users_status as spt_users_status",
                 "$a3.spt_users_type_name as spt_users_type_txt",
                 "$a0.spt_spr_status_name as spt_users_status_txt",
-                "$a2.spt_spr_status_short as spt_users_participant_txt", "$a1.spt_spr_status_short as spt_users_partner_txt",
+      //          "$a2.spt_spr_status_short as spt_users_participant_txt", "$a1.spt_spr_status_short as spt_users_partner_txt",
                 "$t.spt_users_participant as spt_users_participant",
                 "$t.spt_users_partner as spt_users_partner" );
                  if (!is_null($q)) $data =$data ->where("$t.name",'ILIKE',"%{$q}%");
@@ -222,8 +222,8 @@ class UserController extends Controller
         $Useru->name = $request->name;
         $Useru->email = $request->email;
         $Useru->spt_users_type = $request->spt_users_type;
-        $Useru->spt_users_partner = $request->spt_users_partner;
-        $Useru->spt_users_participant = $request->spt_users_participant;
+       // $Useru->spt_users_partner = $request->spt_users_partner;
+       // $Useru->spt_users_participant = $request->spt_users_participant;
         $Useru->spt_user_mobile = $request->spt_user_mobile;
         $Useru->spt_users_status = $request->spt_users_status;
         $Useru->spt_user_comment = $request->spt_user_comment;
@@ -243,8 +243,8 @@ class UserController extends Controller
             $Useru->spt_users_type = $request->spt_users_type;
             $Useru->password=bcrypt($request->password);
             $Useru->spt_user_mobile = $request->spt_user_mobile;
-            $Useru->spt_users_partner = $request->spt_users_partner;
-            $Useru->spt_users_participant = $request->spt_users_participant;
+         //   $Useru->spt_users_partner = $request->spt_users_partner;
+          //  $Useru->spt_users_participant = $request->spt_users_participant;
             $Useru->spt_users_status = $request->spt_users_status;
             $Useru->spt_user_comment = $request->spt_user_comment;
             $Useru->save();
@@ -267,8 +267,8 @@ class UserController extends Controller
             $Useru->spt_users_type = $request->spt_users_type;
             $Useru->password=bcrypt($request->password);
             $Useru->spt_user_mobile = $request->spt_user_mobile;
-            $Useru->spt_users_partner = $request->spt_users_partner;
-            $Useru->spt_users_participant = $request->spt_users_participant;
+         //   $Useru->spt_users_partner = $request->spt_users_partner;
+         //   $Useru->spt_users_participant = $request->spt_users_participant;
             $Useru->spt_users_status = $request->spt_users_status;
             $Useru->spt_user_comment = $request->spt_user_comment;
             $Useru->save();
