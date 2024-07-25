@@ -78,6 +78,8 @@ const getData = () => {
 
       form.value.address = response.data.events_adress
       form.value.map = response.data.events_map
+      form.value.events_status = response.data.events_status
+      
       form.value.place = response.data.events_local_name
       form.value.site = response.data.events_local_www
 

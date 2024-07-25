@@ -74,7 +74,7 @@ const getGuideData = () => {
 
 
 const Updateform = () => {
- props.formDefinition.forEach(function (def, i) {
+  props.formDefinition.forEach(function (def, i) {
     if (def.type === 'select2' && guideData.value && guideData.value[def.field]) {
       guideData.value[def.field + "_"] = []
       guideData.value[def.field + "_"] = guideData.value[def.field].filter(v => v.id === props.formData[def.field])
@@ -95,8 +95,12 @@ const sendForm = Form => {
   var params = {}
 
   props.formDefinition.forEach(function (def, i) {
-    params[def.field] = props.formData[def.field]
+      params[def.field] = props.formData[def.field]
   })
+
+ 
+
+
   if (props.formParametrs) params[props.formParametrs] = props.formData[props.formParametrs]
   guideStore.sendFormData(params, props.formMethod, props.formAction).then(response => {
 
@@ -118,19 +122,27 @@ const sendForm = Form => {
     <v-form @submit.prevent="sendForm" :method="formMethod" :action="formAction">
       <v-card width="400px" class="px-4">
         <v-card-title> </v-card-title>
+
         <div v-for="(def, index) in props.formDefinition.sort(sortByOrder)">
           <VTextField v-if="def.type === 'text'" class="my-4" :maxlength="def.limit" :name="def.field" clearable
             :label="def.title" variant="outlined" v-model="props.formData[def.field]" />
 
           <v-autocomplete v-if="def.type === 'select2'" class="my-4" item-title="name" item-value="id" :label="def.title"
-            :name="def.field" :items="guideData[def.field + '_']"  hide-no-data
-            clearable placeholder="Начните вводить название" :loading="loading" hide-details variant="outlined" v-model="props.formData[def.field]"
-            v-model:search="search" @update:search="setname(def.field)">
+            :name="def.field" :items="guideData[def.field + '_']" hide-no-data clearable
+            placeholder="Начните вводить название" :loading="loading" hide-details variant="outlined"
+            v-model="props.formData[def.field]" v-model:search="search" @update:search="setname(def.field)">
           </v-autocomplete>
 
           <VSelect v-if="def.type === 'select'" class="my-4" item-title="name" item-value="id" :label="def.title"
             :name="def.field" :items="guideData[def.field]" v-model="props.formData[def.field]" variant="outlined">
           </VSelect>
+
+          <VFileInput accept="image/png, image/jpeg"  v-if="def.type === 'file'" v-model="props.formData[def.field]" clearable label="Выбрать файл"
+            class="my-2" :show-size=1000 flat="true" />
+
+            <VImg v-if="def.type === 'img' && props.formData[def.field]" class="my-4" 
+            :src="'/storage/' + props.formData[def.field]"
+            />
 
         </div>
 

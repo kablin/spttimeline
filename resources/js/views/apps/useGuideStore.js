@@ -44,8 +44,10 @@ export const useGuideStore = defineStore('GuideStore', {
          x = await axios.delete(url,  params )
       else if (method.toLowerCase()==='put')
           x = await axios.put(url,  params )
-      else
-          x = await axios.post(url,  params)
+      else if (method.toLowerCase()==='file')
+          x = await axios.post(url,  params,{ headers: { 'Content-Type': 'multipart/form-data' }} )
+      else 
+          x = await axios.put(url,  params )
       return x
     },
 
