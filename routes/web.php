@@ -113,7 +113,20 @@ Route::post('/email/verification-notification', function (Request $request) {
 Route::post('/apps/users/update', [UserController::class, 'UserUpdate']);
 Route::post('/apps/users/adduser', [UserController::class, 'UserAdd']);
 Route::post('/apps/users/adduser2', [UserController::class, 'UserAdd2']);
+/*
+ * без авторизации
+ *
+ */
+Route::get('/apps/event/listall', [EventsController::class, 'getEventlistall']);
+Route::get('/apps/spr_action_types/list', [ServiceController::class, 'getSprActionTypesList']);
+Route::get('/apps/spr_action_formats/list', [ServiceController::class, 'getSprActionFormatsList']);
+Route::get('/apps/spr_ages/list', [ServiceController::class, 'getSprAgesList']);
+Route::get('/apps/event/getcountperDay', [ServiceController::class, 'countperDay']);
 
+/*
+ * c авторизацией
+ *
+ */
 Route::group(['middleware' => 'auth:sanctum'], function () {
 
     Route::get('/apps/login/log', [AccessController::class, 'getLoginLog']);
@@ -128,9 +141,6 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
 
     Route::get('/apps/spr_type/list', [BtnController::class, 'getSprTypeList'])->name('spr_type.list');
 
-    Route::get('/apps/spr_action_types/list', [ServiceController::class, 'getSprActionTypesList']);
-    Route::get('/apps/spr_action_formats/list', [ServiceController::class, 'getSprActionFormatsList']);
-    Route::get('/apps/spr_ages/list', [ServiceController::class, 'getSprAgesList']);
     Route::get('/apps/spr_ages_adm/list', [ServiceController::class, 'getSprAgesListAdm']);
     Route::get('/apps/spr_event_status_adm/list', [ServiceController::class, 'getSprEventStatusListAdm']);
     Route::get('/apps/spr_action_types_adm/list', [ServiceController::class, 'getSprActionTypesListAdm']);
@@ -177,7 +187,7 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
     Route::post('/apps/events/unregister', [EventsController::class, 'unregistertoEvent']);
     Route::post('/apps/events/mark', [EventsController::class, 'starstoEvent']);
 
-    Route::get('/apps/event/getcountperDay', [ServiceController::class, 'countperDay']);
+
 
     Route::get('/apps/file/get', [FileController::class, 'getEventFile']);
     Route::post('/apps/file/store', [FileController::class, 'storeEventFile']);

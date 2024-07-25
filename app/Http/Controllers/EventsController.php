@@ -129,5 +129,29 @@ class EventsController extends Controller
         }
         return json_encode($data);
     }
+    public function getEventlistall(Request $request){
+        $currentPage = $request->get('currentPage');//??1
+        $perPage = $request->get('perPage');
+        $q = $request->get('q');
+        $eventformat =$request->eventformat;
+        $eventtype =$request->eventtype;
+        $datebegin =$request->datebegin;
+        $data = DB::table('events')
+            ->leftJoin('spr_event_status', 'events.events_status', '=', 'spr_event_status.spr_event_status_id')
+            ->leftJoin('spr_action_types', 'events.events_type', '=', 'spr_action_types.spr_action_types_id')
+            ->leftJoin('spr_action_formats', 'events.events_format', '=', 'spr_action_formats.spr_action_formats_id');
+        if ($eventformat)   $data = $data->where('events_format', $eventformat);
+        if ($eventtype)   $data = $data->where('events_type', $eventtype);
+        if ($datebegin)   $data = $data->where('events_start_date', $datebegin);
+        if (!is_null($q)) $data =  $data->where(function ($query) use ($q) {
+            $query->where('events_name', 'ILIKE', "%{$q}%")
+                ->orWhere('events_desc', 'ILIKE', "%{$q}%")
+                ->orWhere('events_anons_short', 'ILIKE', "%{$q}%");
+        });
+        $data = $data  ->where('events_status', '=', 2);
+        $data = $data   ->orderby('events_id')->paginate($perPage,['*'],null,$currentPage);
+
+        return json_encode($data);
+    }
 
 }
