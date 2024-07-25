@@ -131,6 +131,7 @@ class ServiceController extends Controller
         if (isset($request->timebegin)) $event->events_start_time = $request->timebegin;
         if (isset($request->events_dt_end)) $event->events_dt_end = $request->events_dt_end;
         if (isset($request->timeend)) $event->events_end_time = $request->timeend;
+        if (isset($request->events_status)) $event->events_status = $request->events_status;
        /* if ($request->datebegin)$event->events_dt_start = $request->datebegin;
         if (isset($request->timebegin)) $event->events_start_time = $request->timebegin;
         if (isset($request->dateend)) $event->events_dt_end = $request->dateend;
@@ -317,6 +318,7 @@ if ($nm==0)   {
             if (isset($request->site)) $event->events_local_www = $request->site;
             if (isset($request->place)) $event->events_local_name = $request->place;
             if (isset($request->address)) $event->events_adress = $request->address;
+            if (isset($request->events_status)) $event->events_status = $request->events_status;
             $event->update();
 
             $data['status'] = 'Данные успешно обновлены';
@@ -374,7 +376,7 @@ if ($nm==0)   {
         $eventtype =$request->eventtype;
         $datebegin =$request->datebegin;
         $data = DB::table('events')
-            ->leftJoin('spt_spr_status', 'events.events_status', '=', 'spt_spr_status.spt_spr_status_id')
+            ->leftJoin('spr_events_status', 'events.events_status', '=', 'spr_events_status.spr_events_status_id')
             ->leftJoin('spr_action_types', 'events.events_type', '=', 'spr_action_types.spr_action_types_id')
             ->leftJoin('spr_action_formats', 'events.events_format', '=', 'spr_action_formats.spr_action_formats_id');
              if ($eventformat)   $data = $data->where('events_format', $eventformat);
