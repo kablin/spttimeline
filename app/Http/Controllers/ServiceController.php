@@ -296,28 +296,41 @@ if ($nm==0)   {
            // $event =  events::find($event_id);
             $event->events_type = $request->type;
             $event->events_format = $request->format;
+
             if (isset($request->age)) $event->events_age = $request->age;
-            if (isset($request->price)) $event->events_price = $request->price;
+//            if (isset($request->price)) $event->events_price = $request->price;
+            isset($request->price) ? $event->events_price = $request->price : $event->events_price='0';
             if (isset($request->datebegin)) $event->events_start_date = $request->datebegin;
-            if (isset($request->dateend)) $event->events_end_date = $request->dateend;
+//            if (isset($request->dateend)) $event->events_end_date = $request->dateend;
+            isset($request->dateend) ? $event->events_end_date = $request->dateend : $event->events_end_date=null;
            if (isset($request->events_dt_start)) $event->events_dt_start = $request->events_dt_start;
             if (isset($request->timebegin)) $event->events_start_time = $request->timebegin;
-           if (isset($request->events_dt_end)) $event->events_dt_end = $request->events_dt_end;
-            if (isset($request->timeend)) $event->events_end_time = $request->timeend;
-            if (isset($request->subline)) $event->events_desc = $request->subline;
-            if (isset($request->name)) $event->events_name = $request->name;
-            if (isset($request->userscout)) $event->events_users = $request->userscout;
-            if (isset($request->shortdesc)) $event->events_anons_short = $request->shortdesc;
-            if (isset($request->fulldesk)) $event->events_anons_long = $request->fulldesk;
-            if (isset($request->carousel)) $event->events_carusel = $request->carousel;
+            isset($request->events_dt_end) ? $event->events_dt_end = $request->events_dt_end : $event->events_dt_end=null;
+ //if (isset($request->events_dt_end)) $event->events_dt_end = $request->events_dt_end;
+ //           if (isset($request->timeend)) $event->events_end_time = $request->timeend;
+            isset($request->timeend) ? $event->events_end_time = $request->timeend : $event->events_end_time=null;
+            isset($request->subline) ? $event->events_desc = $request->subline : $event->events_desc='';
+
+//            if (isset($request->subline)) $event->events_desc = $request->subline;
+       //     if (isset($request->name)) $event->events_name = $request->name;
+            isset($request->name) ? $event->events_name = $request->name : $event->events_name='';
+            isset($request->userscout) ? $event->events_users = $request->userscout : $event->events_users=null;
+           // if (isset($request->userscout)) $event->events_users = $request->userscout;
+            isset($request->shortdesc) ? $event->events_anons_short = $request->shortdesc : $event->events_anons_short='';
+  //          if (isset($request->shortdesc)) $event->events_anons_short = $request->shortdesc;
+            isset($request->fulldesk) ? $event->events_anons_long = $request->fulldesk : $event->events_anons_long='';
+            //if (isset($request->fulldesk)) $event->events_anons_long = $request->fulldesk;
+            isset($request->carousel) ? $event->events_carusel = $request->carousel : $event->events_carusel=null;
+//            if (isset($request->carousel)) $event->events_carusel = $request->carousel;
+
             if (isset($request->partners)) $event->events_partners = json_encode($request->partners);
             if (isset($f_array)) $event->events_files = json_encode($f_array);
             if (isset($request->participants)) $event->events_participants = json_encode($request->participants);
-            if (isset($request->video)) $event->events_video_www = $request->video;
+            isset($request->video) ? $event->events_video_www = $request->video : $event->events_video_www='' ;
             isset($request->tickets) ? $event->events_tickets_www = $request->tickets : $event->events_tickets_www='' ;
-            if (isset($request->site)) $event->events_local_www = $request->site;
-            if (isset($request->place)) $event->events_local_name = $request->place;
-            if (isset($request->address)) $event->events_adress = $request->address;
+            isset($request->site) ? $event->events_local_www = $request->site : $event->events_local_www='' ;
+            isset($request->place) ? $event->events_local_name = $request->place : $event->events_local_name='' ;
+            isset($request->address) ? $event->events_adress = $request->address : $event->events_adress='' ;
             if (isset($request->events_status)) $event->events_status = $request->events_status;
             $event->update();
 
