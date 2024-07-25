@@ -14,6 +14,8 @@ use Yajra\DataTables\DataTables;
 use App\Models\spt_users_type;
 use App\Models\User;
 
+use Illuminate\Support\Facades\Log;
+
 class UserController extends Controller
 {
     public function types(UsersDataTable $dataTable)
@@ -300,8 +302,8 @@ class UserController extends Controller
             $data['confirmed'] = $confirmed;
             $data['name'] =$name;
             $data['icon'] =$icon;
-            $data['photo'] =$photo;
-            $data['phone'] =$phone;
+            $data['spt_users_photo'] =$photo;
+            $data['spt_user_mobile'] =$phone;
             $data['email'] =$email;
             $data['u_id'] = $user_id;
         }
@@ -318,7 +320,11 @@ class UserController extends Controller
            // $Useru->email = $request->email;
             $Useru->spt_user_mobile = $request->spt_user_mobile;
             $Useru->spt_users_icon = $request->spt_users_icon;
-            $Useru->spt_users_photo = $request->spt_users_photo;
+
+            
+            
+            if ($path = $request->file('avatar')?->store('avatar','public'))
+            $Useru->spt_users_photo = $path;
            //   $Useru->spt_user_comment = $request->spt_user_comment;
             $Useru->update();
 

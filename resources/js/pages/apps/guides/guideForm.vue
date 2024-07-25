@@ -21,7 +21,7 @@ const props = defineProps({
   formParametrs: String,
 });
 
-
+const formData = new FormData()
 
 const emit = defineEmits(['update:modelValue', 'showmodal'])
 
@@ -71,6 +71,12 @@ const getGuideData = () => {
   })
 }
 
+const updatefile = (file, field) => {
+  if (formData.has(field))
+    formData.set(field, file[0]);
+  else
+    formData.append(field, file[0]);
+}
 
 
 const Updateform = () => {
@@ -92,16 +98,12 @@ watchEffect(Updateform)
 
 const sendForm = Form => {
 
-  var params = {}
-
   props.formDefinition.forEach(function (def, i) {
-      params[def.field] = props.formData[def.field]
+    formData.append(def.field, props.formData[def.field])
   })
 
- 
-
-  if (props.formParametrs) params[props.formParametrs] = props.formData[props.formParametrs]
-  guideStore.sendFormData(params, props.formMethod, props.formAction).then(response => {
+  if (props.formParametrs) formData.append(props.formParametrs,props.formData[props.formParametrs])
+  guideStore.sendFormData(formData, props.formMethod, props.formAction).then(response => {
 
     if (response.data.status) {
       emit('showmodal', response.data.status)
@@ -136,12 +138,12 @@ const sendForm = Form => {
             :name="def.field" :items="guideData[def.field]" v-model="props.formData[def.field]" variant="outlined">
           </VSelect>
 
-          <VFileInput accept="image/png, image/jpeg"  v-if="def.type === 'file'" v-model="props.formData[def.field]" clearable label="Выбрать файл"
-            class="my-2" :show-size=1000 flat="true" />
+          <VFileInput accept="image/png, image/jpeg" v-if="def.type === 'file'" v-model="props.formData[def.field]"
+            clearable label="Выбрать файл" class="my-2" :show-size=1000 flat
+            @update:modelValue="updatefile($event, def.field)" />
 
-            <VImg v-if="def.type === 'img' && props.formData[def.field]" class="my-4" 
-            :src="'/storage/' + props.formData[def.field]"
-            />
+          <VImg v-if="def.type === 'img' && props.formData[def.field]" class="my-4"
+            :src="'/storage/' + props.formData[def.field]" />
 
         </div>
 

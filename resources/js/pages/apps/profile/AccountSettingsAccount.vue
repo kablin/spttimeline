@@ -52,13 +52,13 @@ const changeAvatar = file => {
     fileReader.onload = () => {
       if (typeof fileReader.result === 'string')
       {
-        data.value.photo = fileReader.result
+        data.value.avatar = fileReader.result
         
-      /*  if (formData.has('avatar'))
+        if (formData.has('avatar'))
            formData.set('avatar', files[0]);
         else
         formData.append("avatar", files[0]);
-        console.log(formData)*/
+       // console.log(formData)
       }
     }
   }
@@ -68,8 +68,13 @@ const changeAvatar = file => {
 
 const send = () => {
 
+  for (var key in data.value) {
+    if (data.value[key]) formData.append(key, data.value[key])
+  }
+
+
   serviceStore
-  .updateProfile(data.value
+  .updateProfile(formData
   )
   .then((response) => {
     infoMessage.value = response.data.status
@@ -111,7 +116,7 @@ const send = () => {
             rounded
             size="100"
             class="me-6"
-            :image="data.photo"
+            :image="  data.avatar ?  data.avatar :  '/storage/'+data.spt_users_photo"
           />
 
           <!-- 👉 Upload Photo -->
@@ -184,7 +189,7 @@ const send = () => {
                 md="6"
               >
                 <VTextField
-                  v-model="data.phone"
+                  v-model="data.spt_user_mobile"
                   label="Телефон"
                 />
               </VCol>
