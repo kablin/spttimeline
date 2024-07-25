@@ -106,30 +106,45 @@ import { isUserLoggedIn } from '@/router/utils'
       </template>
       <v-list>
         <v-list-item>
-          <RouterLink :to="{ name: 'apps-usertypes-list' }">
-            Уровни доступа
-          </RouterLink>
-        </v-list-item>
-        <v-list-item>
-          <RouterLink :to="{ name: 'apps-spr-action-types-list' }">
-            Типы мероприятий
-          </RouterLink>
-        </v-list-item>
-        <v-list-item>
-          <RouterLink :to="{ name: 'apps-spr-action-forms-list' }">
-            Форматы мероприятий
-          </RouterLink>
-        </v-list-item>
-        <v-list-item>
-          <RouterLink :to="{ name: 'apps-users-list' }">
-            Пользователи
-          </RouterLink>
-        </v-list-item>
-        <v-list-item>
-          <RouterLink :to="{ name: 'apps-service-functions' }">
-            Сервисные функции
-          </RouterLink>
-        </v-list-item>
+        <RouterLink :to="{ name: 'apps-usertypes-list' }">
+          Уровни доступа
+        </RouterLink>
+      </v-list-item>
+      <v-list-item>
+        <RouterLink :to="{ name: 'apps-spr-action-types-list' }">
+          Типы мероприятий
+        </RouterLink>
+      </v-list-item>
+      <v-list-item>
+        <RouterLink :to="{ name: 'apps-spr-action-forms-list' }">
+          Форматы мероприятий
+        </RouterLink>
+      </v-list-item>
+      <v-list-item>
+        <RouterLink :to="{ name: 'apps-spr-ages-list' }">
+          Возрастные промежутки
+        </RouterLink>
+      </v-list-item>
+      <v-list-item>
+        <RouterLink :to="{ name: 'apps-spr-participants-list' }">
+         Участники мероприятий
+        </RouterLink>
+      </v-list-item>
+      <v-list-item>
+        <RouterLink :to="{ name: 'apps-spr-partners-list' }">
+          Партнеры мероприятий
+        </RouterLink>
+      </v-list-item>
+      <v-list-item>
+        <RouterLink :to="{ name: 'apps-spr-event-status-list' }">
+          Статусы мероприятий
+        </RouterLink>
+      </v-list-item>
+      <v-list-item>
+        <RouterLink :to="{ name: 'apps-users-list' }">
+          Пользователи
+        </RouterLink>
+      </v-list-item>
       </v-list>
     </VMenu>
 

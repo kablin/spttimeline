@@ -256,25 +256,7 @@ export default defineConfig({
 
         },
 
-        {
-          path: '/apps/service/index',
-          name: 'apps-service-functions',
-          component: '/resources/js/pages/apps/service/index.vue',
 
-          meta: {
-            action: 'manage',
-            subject: 'all',
-              breadcrumb: [
-              {
-                title: 'СПТ',
-          
-
-              },
-              { title: 'Сервисные функции' }
-            ]
-          },
-
-        },
 
 
         {
@@ -500,14 +482,6 @@ export default defineConfig({
           name: 'event-show',
           component: '/resources/js/pages/apps/events/index.vue',
 
-          /*meta: {
-              breadcrumb: [
-              {
-                title: 'СПТ',
-              },
-              { title: 'Сервисные функции' }
-            ]
-          },*/
 
         },
 

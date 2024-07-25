@@ -57,11 +57,6 @@ const router = useRouter()
           Пользователи
         </RouterLink>
       </v-list-item>
-      <v-list-item>
-        <RouterLink :to="{ name: 'apps-service-functions' }">
-          Сервисные функции
-        </RouterLink>
-      </v-list-item>
     </v-list>
   </VMenu>
 

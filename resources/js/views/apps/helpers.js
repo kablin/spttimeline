@@ -53,50 +53,19 @@ export async function login(email, password) {
     }
 
     if (r.data.access_array['s2'] > 1) {
-      userAbilities.push({ action: "manage", subject: "spt" })
+      
     }
 
     if (r.data.access_array['s3'] > 1) {
-      userAbilities.push({ action: "manage", subject: "spt" })
-
-    }
-
-    if (r.data.access_array['s4'] > 1) {
-
-    }
-
-    if (r.data.access_array['s5'] > 1) {
-
-    }
-
-    if (r.data.access_array['s6'] > 1) {
-    }
-
-
-    if (r.data.access_array['s7'] > 1) {
-
-    }
-
-
-    if (r.data.access_array['s8'] > 1) {
       userAbilities.push({ action: "manage", subject: "all" })
     }
+    
 
-    //tetst
-    if (r.data.access_array['s9'] > 1) {
-
-    }
-
-    if (r.data.access_array['s10'] > 1) {
-
-    }
-
-    if (r.data.access_array['s11'] > 1) {
-
-    }
+ 
 
 
-    //userAbilities.push({ action: "manage", subject: "all" })
+
+    
 
 
 
