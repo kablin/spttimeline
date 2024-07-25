@@ -84,7 +84,20 @@ export const useServiceStore = defineStore('serviceStore', {
       return x
     },
 
+    async markEvent(params) {
+      const x = await axios.post('/apps/events/mark',params )
+      return x
+    },
+
+
+    async getStatusesList(params) {
+      const x = await axios.get('/apps/spr_event_status/list',{params} )
+      return x
+    },
+
     
+
+
 
   },
 })

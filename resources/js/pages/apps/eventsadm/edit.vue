@@ -256,7 +256,14 @@ const fetchGuides = () => {
     console.error(error)
   })
 
+  serviceStore.getStatusesList({}).then(response => {
+    guidesList.value['statuses'] = response.data
+  }).catch(error => {
+    console.error(error)
+  })
 
+
+  
 
 }
 fetchGuides()
@@ -374,6 +381,20 @@ const update = () => {
 
       <VRow class="mt-3">
         <VCol cols="12" lg="7" class="">
+
+          <VRow class="">
+
+            <VCol cols="12" >
+              <VSelect class="" :rules="[requiredValidator]" :items="guidesList['statuses']" item-value="id"
+                item-title="name" v-model="form.events_status">
+                <template #label>
+                  Статус <span class="red-color"><strong> * </strong></span>
+                </template>
+              </VSelect>
+            </VCol>
+          </VRow>
+
+
 
           <VRow class="">
             <VCol cols="12" sm="6" class="d-flex gap-4">

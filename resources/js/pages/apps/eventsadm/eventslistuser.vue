@@ -20,7 +20,6 @@ const loading = ref(true)
 
 const rowMenu = ref([])
 
-const myRate = ref(0);
 
 
 const fetchRows = () => {
@@ -37,7 +36,7 @@ const fetchRows = () => {
       totalClasses.value = response.data.total
       rowsdata.value = response.data.data
       loading.value=false
-      //console.log(rowsdata.value)
+     // console.log(rowsdata.value)
     })
     .catch((error) => {
       console.error(error)
@@ -52,6 +51,31 @@ watchEffect(fetchRows)
 watchEffect(() => {
   if (currentPage.value > totalPage.value) currentPage.value = totalPage.value
 })
+
+
+
+
+const onAftereRate = (index) => {
+
+
+  serviceStore
+    .markEvent({
+     
+      mark: rowsdata.value[index].events_users_mark,
+      event_id: rowsdata.value[index].events_id,
+    })
+    .then((response) => {
+      
+   
+
+    })
+    .catch((error) => {
+      console.error(error)
+     
+    })
+  }
+
+
 
 
 // 👉 Computing pagination data
@@ -135,7 +159,7 @@ const paginationData = computed(() => {
                 </td>
 
                 <td>
-                  <rate :length="5" v-model="myRate"/>
+                  <rate :length="5" v-model="row['events_users_mark']" @after-rate="onAftereRate(index)"/>
                 </td>
 
               
