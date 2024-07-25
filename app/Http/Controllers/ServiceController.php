@@ -151,6 +151,7 @@ class ServiceController extends Controller
         if (isset($request->site))  $event->events_local_www = $request->site;
         if (isset($request->place)) $event->events_local_name = $request->place;
         if (isset($request->address)) $event->events_adress = $request->address;
+        isset($request->map) ? $event->events_maps = $request->map : $event->events_maps='' ;
          //$event->events_ = $request->'];
 
         $event->save();
@@ -331,6 +332,8 @@ if ($nm==0)   {
             isset($request->site) ? $event->events_local_www = $request->site : $event->events_local_www='' ;
             isset($request->place) ? $event->events_local_name = $request->place : $event->events_local_name='' ;
             isset($request->address) ? $event->events_adress = $request->address : $event->events_adress='' ;
+            isset($request->map) ? $event->events_maps = $request->map : $event->events_maps='' ;
+
             if (isset($request->events_status)) $event->events_status = $request->events_status;
             $event->update();
 
