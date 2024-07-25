@@ -43,24 +43,28 @@ class EventsController extends Controller
         if (isset($event_id)) {
             if (!is_null(auth()->user()->spt_user_id)) {
                 $user_id  = auth()->user()->spt_user_id;
+                $confirmed = auth()->user()->spt_user_email_confirm;
+              if ($confirmed==1) {
 
-                $dataau = events_users::where('events_users_event_id', $event_id)
-                ->where('events_users_user_id', $user_id)
-                    ->where('events_users_status', '1')
-                ->first();
-                if (is_null($dataau)) {
+                  $dataau = events_users::where('events_users_event_id', $event_id)
+                      ->where('events_users_user_id', $user_id)
+                      ->where('events_users_status', '1')
+                      ->first();
+                  if (is_null($dataau)) {
 
-                    $Useru = new events_users;
-                    $Useru->events_users_user_id = $user_id;
-                    $Useru->events_users_event_id = $event_id;
-                    $Useru->events_users_status = 1;
-                    $Useru->save();
-                    $data['status'] = 'Регистрация на мероприятие прошла успешно';
+                      $Useru = new events_users;
+                      $Useru->events_users_user_id = $user_id;
+                      $Useru->events_users_event_id = $event_id;
+                      $Useru->events_users_status = 1;
+                      $Useru->save();
+                      $data['status'] = 'Регистрация на мероприятие прошла успешно';
 
-                } else {
-                    $data['status'] = 'Ранее зарегистрирован';
-                }
-
+                  } else {
+                      $data['status'] = 'Ранее зарегистрирован';
+                  }
+              }else {
+                  $data['status'] ='Пожалуйста подтвердите учетную запись';
+              }
             }
         }
         return json_encode($data);
