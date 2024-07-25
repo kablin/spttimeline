@@ -18,7 +18,7 @@ const props = defineProps({
 const messageShow = ref(false);
 const infoMessage = ref("");
 
-const emit = defineEmits(["openlogin"]);
+const emit = defineEmits(["openlogin",'openconfirm']);
 
 function uRouter() {
   router.push({ name: 'MyComponent', query: { p: myArr[i], r: rangeInput.value } });
@@ -38,22 +38,32 @@ function register() {
   if (!isUserLoggedIn()) emit('openlogin', props.event.events_tickets_www ? props.event.events_tickets_www : props.event.events_id)
 
   else {
-    if (props.event.events_tickets_www) {
+    serviceStore.userConfirmd({}).then(response => {
+      if (response.data.confirmed) {
+        if (props.event.events_tickets_www) {
 
-      serviceStore.registerEvent({event_id: props.event.events_id}).then(response => {
-        messageShow.value = true;
-        infoMessage.value = "Вы зарегестрировались на "+props.event.events_name
-        console.log(props.event)
+          serviceStore.registerEvent({ event_id: props.event.events_id }).then(response => {
+            messageShow.value = true;
+            infoMessage.value = "Вы зарегестрировались на " + props.event.events_name
 
-      }).catch(error => {
-        console.error(error)
-      })
 
-      window.open(props.event.events_tickets_www, '_blank').focus();
-    }
-    else {
-      (router.push({ name: 'registerevent', params: { event: props.event.events_id } }))
-    }
+          }).catch(error => {
+            console.error(error)
+          })
+
+          window.open(props.event.events_tickets_www, '_blank').focus();
+
+        }
+        (router.push({ name: 'registerevent', params: { event: props.event.events_id } }))
+      }
+      else {
+        emit('openconfirm')
+
+      }
+    }).catch(error => {
+      console.error(error)
+    })
+
   }
 }
 
@@ -66,17 +76,17 @@ function register() {
 
 <template>
   <v-dialog v-model="messageShow" width="auto">
-      <DialogCloseBtn @click="messageShow = !messageShow" />
-      <v-card class="px-4">
-        <v-card-title>
-          
-        </v-card-title>
-        <v-card-text v-html="infoMessage"> </v-card-text>
-        <v-card-actions>
-          <v-btn color="primary" class="me-auto" @click="messageShow = false;">Закрыть</v-btn>
-        </v-card-actions>
-      </v-card>
-    </v-dialog>
+    <DialogCloseBtn @click="messageShow = !messageShow" />
+    <v-card class="px-4">
+      <v-card-title>
+
+      </v-card-title>
+      <v-card-text v-html="infoMessage"> </v-card-text>
+      <v-card-actions>
+        <v-btn color="primary" class="me-auto" @click="messageShow = false;">Закрыть</v-btn>
+      </v-card-actions>
+    </v-card>
+  </v-dialog>
 
 
 

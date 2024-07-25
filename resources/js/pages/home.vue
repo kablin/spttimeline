@@ -3,6 +3,7 @@ import VueInlineCalendar from "vue-inline-calendar";
 import "vue-inline-calendar/dist/style.css";
 import EventCard from "@/layouts/components/EventCard.vue";
 import ModalLogin from "@/layouts/components/ModalLogin.vue";
+import DialogForm from "@/layouts/components/DialogForm.vue";
 import 'vue3-carousel/dist/carousel.css'
 import { useServiceStore } from "@/views/apps/service/serviceStore";
 import { Carousel, Slide, Pagination, Navigation } from 'vue3-carousel'
@@ -23,6 +24,10 @@ import { VBtn, VRow } from "vuetify/lib/components/index.mjs";
 const serviceStore = useServiceStore();
 const router = useRouter()
 
+
+const dialogActive = ref(false)
+const dialogTitle = ref('')
+const dialogText = ref('')
 
 const selectedDate = ref(new Date())
 const guidesList = ref({})
@@ -72,7 +77,7 @@ const fetchRows = () => {
   if (selectedDate.value)
     serviceStore
       .fetchRows({
-        datebegin:  moment(new Date(selectedDate.value)).format('YYYY-MM-DD') ,
+        datebegin: moment(new Date(selectedDate.value)).format('YYYY-MM-DD'),
         eventtype: eventtype.value,
         eventformat: eventformat.value,
         perPage: '8',
@@ -209,6 +214,14 @@ const openlogin = (val) => {
   selected_event.value = val
   loginShow.value = true
 }
+
+const openconfirm = () => {
+  dialogTitle.value = "Пользователь не подтвержден"
+  dialogText.value = "Для регистрации на мероприятие подтвердите почтовый адрес, пройдя по ссылке из письма"
+  dialogActive.value = true;
+}
+
+
 const closemodal = (val) => {
   loginShow.value = val
 }
@@ -220,9 +233,9 @@ const closemodal = (val) => {
 
 
 <template>
+  <ModalLogin :selected_event="selected_event" :show="loginShow" @closemodal="closemodal" />
+  <DialogForm :formActive="dialogActive" @closeform="dialogActive = false" :title="dialogTitle" :text="dialogText" />
 
-<ModalLogin   :selected_event="selected_event"  :show="loginShow" @closemodal="closemodal"/>
-  
   <div class="px-3">
     <div class="courusel-zone mt-6  ">
       <Carousel :items-to-show="1" :wrapAround="true" min-height="490px">
@@ -410,7 +423,7 @@ const closemodal = (val) => {
 
       <VRow v-if="rowsdata.length > 0">
         <VCol v-for="event in rowsdata" cols="12" lg="4" xl="3" md="6" class=" ">
-          <EventCard :event="event" @openlogin="openlogin" />
+          <EventCard :event="event" @openlogin="openlogin" @openconfirm="openconfirm" />
         </VCol>
 
 

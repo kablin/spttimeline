@@ -107,6 +107,12 @@ export const useServiceStore = defineStore('serviceStore', {
       return x
     },
 
+    async userConfirmd(params) {
+      const x = await axios.get('/apps/users/confirmed ',{params} )
+      return x
+    },
+
+    
     
 
 

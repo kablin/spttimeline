@@ -1,4 +1,5 @@
 <script setup>
+import axios from '@axios'
 
 const formActive = ref(false)
 
@@ -22,6 +23,18 @@ watchEffect(() => {
   formActive.value = props.formActive
 })
 
+
+const sendlink = () => {
+  axios.post('/email/verification-notification',
+    {},
+  ).then(r => {
+    console.log(r.data)
+    formActive.value = false; emit('closeform', false);
+  }).catch(e => {
+    console.error(e)
+  })
+}
+
 </script>
 
 
@@ -29,19 +42,21 @@ watchEffect(() => {
 
 
 <template>
- 
- <v-dialog max-width="800" v-model="formActive" >
-          
-              <v-card :title="props.title">
-                <v-card-text class="dialog-text" v-html="props.text" />
-                <v-card-actions>
-                  <v-spacer></v-spacer>
-                 
-                  <v-btn text="Закрыть" variant="flat" color="#602699" rounded="0"  @click="formActive = false;   emit('closeform', false);"></v-btn>
-                </v-card-actions>
-              </v-card>
-          </v-dialog>
+  <v-dialog max-width="800" v-model="formActive">
 
+    <v-card :title="props.title">
+      <v-card-text class="dialog-text" v-html="props.text" />
+      <v-card-actions>
+        <v-spacer></v-spacer>
+
+        <v-btn text="Закрыть" variant="flat" color="#602699" rounded="0"
+          @click="formActive = false; emit('closeform', false);"></v-btn>
+        <v-btn v-if="props.title == 'Пользователь не подтвержден'" text="Выслать ссылку активации повторно" variant="flat"
+          color="#602699" rounded="0" @click="sendlink"></v-btn>
+
+      </v-card-actions>
+    </v-card>
+  </v-dialog>
 </template>
 
 
@@ -49,12 +64,11 @@ watchEffect(() => {
 
 
 <style lang="scss">
-.dialog-text
-{
-   li {
-   
-    padding-left:40px;
-   }
+.dialog-text {
+  li {
+
+    padding-left: 40px;
+  }
 
 }
 </style>

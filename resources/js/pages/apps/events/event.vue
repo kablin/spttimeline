@@ -50,14 +50,6 @@ const getBreadcrumbs = () => {
   }
 }
 
-/*
-
-const background1 = '/images/data/photo1.png'
-const background2 = '/images/data/photo2.png'
-const background3 = '/images/data/photo3.png'
-const background4 = '/images/data/photo4.png'
-const background5 = '/images/data/photo5.png'
-*/
 
 const messageShow = ref(false);
 const infoMessage = ref("");
@@ -79,60 +71,60 @@ let player;
 
 const getData = () => {
 
-serviceStore
-  .getEvent({
-    event_id: route.params.event
-  })
-  .then((response) => {
-    
-    data.value= response.data
+  serviceStore
+    .getEvent({
+      event_id: route.params.event
+    })
+    .then((response) => {
 
-    clippedHtml.value = clip(data.value.events_anons_long, 700, { html: true});
-    if (clippedHtml.value==data.value.events_anons_long) clipped.value=true
-    breadCrumbs.value.push({title:data.value.events_name})
+      data.value = response.data
 
-    console.log(data.value)
+      clippedHtml.value = clip(data.value.events_anons_long, 700, { html: true });
+      if (clippedHtml.value == data.value.events_anons_long) clipped.value = true
+      breadCrumbs.value.push({ title: data.value.events_name })
+
+      console.log(data.value)
 
 
-    files.value =  JSON.parse(response.data.events_files)
-    
-    if (files.value?.cropped)
-    imgcropped.value = '/storage/' + files.value.cropped
+      files.value = JSON.parse(response.data.events_files)
 
-    var filesCount = 1
-    if(files.value?.files)
-    for (var key in files.value?.files) {
-    if (Object.prototype.hasOwnProperty.call(files.value.files, key)) {
+      if (files.value?.cropped)
+        imgcropped.value = '/storage/' + files.value.cropped
 
-      switch (filesCount) {
-  case 1:
-        background1.value = '/storage/' + files.value.files[key]
-    break;
-  case 2:
-       background2.value = '/storage/' + files.value.files[key]
-    break;
-  case 3:
-       background3.value = '/storage/' + files.value.files[key]
-    break;
-  case 4:
-       background4.value = '/storage/' + files.value.files[key]
-    break;
-  case 5:
-       background5.value = '/storage/' + files.value.files[key]
-    break;
+      var filesCount = 1
+      if (files.value?.files)
+        for (var key in files.value?.files) {
+          if (Object.prototype.hasOwnProperty.call(files.value.files, key)) {
 
-}
-filesCount++
-     
-       
-    }
-}
+            switch (filesCount) {
+              case 1:
+                background1.value = '/storage/' + files.value.files[key]
+                break;
+              case 2:
+                background2.value = '/storage/' + files.value.files[key]
+                break;
+              case 3:
+                background3.value = '/storage/' + files.value.files[key]
+                break;
+              case 4:
+                background4.value = '/storage/' + files.value.files[key]
+                break;
+              case 5:
+                background5.value = '/storage/' + files.value.files[key]
+                break;
 
-   
-  })
-  .catch((error) => {
-    console.error(error)
-  })
+            }
+            filesCount++
+
+
+          }
+        }
+
+
+    })
+    .catch((error) => {
+      console.error(error)
+    })
 
 }
 
@@ -140,35 +132,59 @@ getData()
 
 
 onUpdated(() => {
-if (data.value.events_video_www)
-  {
+  if (data.value.events_video_www) {
     player = YouTubePlayer('video-player');
     player.loadVideoById(data.value.events_video_www);
   }
 })
 
+/*
 const openlogin = (val) => {
-
-
-
   selected_event.value = val
   loginShow.value = true
-}
+}*/
+
 const closemodal = (val) => {
   loginShow.value = val
 }
 
 
 const register = () => {
-  if (!isUserLoggedIn()) 
-{
-  selected_event.value = data.value.events_tickets_www ? data.value.events_tickets_www :   route.params.event
-  loginShow.value = true
-}
-else if (data.value.events_tickets_www)
-  window.open(data.value.events_tickets_www, '_blank').focus();
-else (router.push({ name: 'registerevent', params: { event:data.value.events_id } }))
+  if (!isUserLoggedIn()) {
+    selected_event.value = data.value.events_tickets_www ? data.value.events_tickets_www : route.params.event
+    loginShow.value = true
+  }
+  else {
+    serviceStore.userConfirmd({}).then(response => {
+      if (response.data.confirmed) {
+        if (data.value.events_tickets_www) {
 
+          serviceStore.registerEvent({ event_id: data.value.event.events_id }).then(response => {
+            dialogTitle.value = ''
+            dialogActive.value = true;
+            dialogText.value = "Вы зарегестрировались на " + data.value.event.events_name
+            
+
+          }).catch(error => {
+            console.error(error)
+          })
+          window.open(data.value.events_tickets_www, '_blank').focus();
+
+        }
+        else (router.push({ name: 'registerevent', params: { event: data.value.events_id } }))
+      }
+      else {
+        dialogTitle.value = "Пользователь не подтвержден"
+        dialogText.value = "Для регистрации на мероприятие подтвердите почтовый адрес, пройдя по ссылке из письма"
+        dialogActive.value = true;
+
+      }
+    }).catch(error => {
+      console.error(error)
+    })
+
+
+  }
 }
 
 
@@ -177,392 +193,396 @@ else (router.push({ name: 'registerevent', params: { event:data.value.events_id 
 </script>
 
 <template>
+  <ModalLogin :selected_event="selected_event" :show="loginShow" @closemodal="closemodal" />
 
-<ModalLogin   :selected_event="selected_event"  :show="loginShow" @closemodal="closemodal"/>
 
-
-   <div class="px-3" v-if="data">
+  <div class="px-3" v-if="data">
 
     <v-dialog v-model="messageShow" class="h-100">
       <!--DialogCloseBtn @click="messageShow = !messageShow" /-->
-      <v-img @click="messageShow = !messageShow" class="big-image" content-class="full-image" style="object-fit: none;" :src="infoMessage" ></v-img>
+      <v-img @click="messageShow = !messageShow" class="big-image" content-class="full-image" style="object-fit: none;"
+        :src="infoMessage"></v-img>
       <!--div :style="{ backgroundImage: 'url(' + infoMessage + ')' }" class="w-100 h-100 big-image mx-auto " > </div-->
     </v-dialog>
 
 
 
 
-  <section class="page event-page container">
-    <DialogForm :formActive="dialogActive" @closeform="dialogActive = false" :title="dialogTitle" :text="dialogText" />
+    <section class="page event-page container">
+      <DialogForm :formActive="dialogActive" @closeform="dialogActive = false" :title="dialogTitle" :text="dialogText" />
 
-    <div class="courusel-zone">
-      <div :style="{ backgroundImage: 'url(' + imgcropped + ')' }"
-        class=" w-100 h-100 pe-10 py-12 courusel-img grayscale d-none d-sm-block">
-        <VRow>
-          <VCol cols="12" lg="6" xl="7" md="12" class=" ">
+      <div class="courusel-zone">
+        <div :style="{ backgroundImage: 'url(' + imgcropped + ')' }"
+          class=" w-100 h-100 pe-10 py-12 courusel-img grayscale d-none d-sm-block">
+          <VRow>
+            <VCol cols="12" lg="6" xl="7" md="12" class=" ">
 
-            <p class="fs-64 fw-700 text-left">{{ data.events_name}}</p>
-            <div class="mt-12 d-flex gap-5">
-              <VImg max-width="22" src="/images/icons/users.svg" class=" ">
-                <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent" class="tooltip-menu">
-                  очное
-                </VTooltip>
-              </VImg>
-              <VImg max-width="22" src="/images/icons/movie.svg" class=" ">
-                <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent" class="tooltip-menu">
-                  онлайн
-                </VTooltip>
-              </VImg>
-              <VImg max-width="22" src="/images/icons/age12.svg" class=" ">
-                <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent" class="tooltip-menu">
-                  рекомендованный возраст
-                </VTooltip>
-              </VImg>
+              <p class="fs-64 fw-700 text-left">{{ data.events_name }}</p>
+              <div class="mt-12 d-flex gap-5">
+                <VImg max-width="22" src="/images/icons/users.svg" class=" ">
+                  <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent" class="tooltip-menu">
+                    очное
+                  </VTooltip>
+                </VImg>
+                <VImg max-width="22" src="/images/icons/movie.svg" class=" ">
+                  <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent" class="tooltip-menu">
+                    онлайн
+                  </VTooltip>
+                </VImg>
+                <VImg max-width="22" src="/images/icons/age12.svg" class=" ">
+                  <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent" class="tooltip-menu">
+                    рекомендованный возраст
+                  </VTooltip>
+                </VImg>
 
-              <VChip color="error" radius="20" variant="elevated" class="fw-600">
-                cпектакль
-              </VChip>
-            </div>
+                <VChip color="error" radius="20" variant="elevated" class="fw-600">
+                  cпектакль
+                </VChip>
+              </div>
 
-            <div class="mt-5 d-flex gap-5">
-              <VImg max-width="22" src="/images/icons/ticket.svg" class=" " />
+              <div class="mt-5 d-flex gap-5">
+                <VImg max-width="22" src="/images/icons/ticket.svg" class=" " />
 
-              <template v-if="data.events_price">
-                <p class="fw-300 fs-30 mb-0 text-left">
-                 от {{ data.events_price }} ₽
-                </p>
-              </template>
-              <template v-else>
+                <template v-if="data.events_price">
                   <p class="fw-300 fs-30 mb-0 text-left">
-                   бесплатно
+                    от {{ data.events_price }} ₽
                   </p>
-              </template>
+                </template>
+                <template v-else>
+                  <p class="fw-300 fs-30 mb-0 text-left">
+                    бесплатно
+                  </p>
+                </template>
 
-            </div>
+              </div>
 
-            <p class="fw-300 mt-5 mb-0 fs-30 text-left text-uppercase">{{ data.events_desc}}</p>
-            <p class="fs-17 mt-5 fw-600 text-left" style="max-width:660px" v-html="data.events_anons_short"></p>
-          </VCol>
+              <p class="fw-300 mt-5 mb-0 fs-30 text-left text-uppercase">{{ data.events_desc }}</p>
+              <p class="fs-17 mt-5 fw-600 text-left" style="max-width:660px" v-html="data.events_anons_short"></p>
+            </VCol>
 
-          <VCol cols="6" lg="4" xl="3" md="6" class=" ">
+            <VCol cols="6" lg="4" xl="3" md="6" class=" ">
 
-            <div class="register pa-5 mt-10">
-              <p class="fs-24 gray-color ">
-                Дата и время
-              </p>
-              <p class="fs-18 gray-color ">
-              {{ new Date(data.events_dt_start).toLocaleString("ru-Ru", {
-                 weekday: "short", day: "2-digit", month:
-              "long" ,year :"numeric"  }) }}  в  {{ data.events_start_time }}
-              </p>
-              <!--div class=" d-flex gap-4 align-center">
+              <div class="register pa-5 mt-10">
+                <p class="fs-24 gray-color ">
+                  Дата и время
+                </p>
+                <p class="fs-18 gray-color ">
+                  {{ new Date(data.events_dt_start).toLocaleString("ru-Ru", {
+                    weekday: "short", day: "2-digit", month:
+                      "long", year: "numeric"
+                  }) }} в {{ data.events_start_time }}
+                </p>
+                <!--div class=" d-flex gap-4 align-center">
                 <p class="fs-18 colored mb-0"> Добавить в календарь</p>
                 <VImg max-width="24" src="/images/icons/circle-plus.svg" class=" " />
               </div-->
 
-              <v-btn color="#602699" @click="register" block variant="flat" class=" mx-0 mt-5 w-50 fw-600 fs-17 ">
-                Зарегистрироваться
-              </v-btn>
+                <v-btn color="#602699" @click="register" block variant="flat" class=" mx-0 mt-5 w-50 fw-600 fs-17 ">
+                  Зарегистрироваться
+                </v-btn>
 
-              <div class=" mt-5 d-flex ">
-                <p class="gray-color2 fs-16 cursor-pointer fw-300 mx-auto"
-                  @click=" dialogTitle = 'Правила посещения'; dialogText = constStore.rules;  dialogActive = true">
-                  правила посещения</p>
+                <div class=" mt-5 d-flex ">
+                  <p class="gray-color2 fs-16 cursor-pointer fw-300 mx-auto"
+                    @click=" dialogTitle = 'Правила посещения'; dialogText = constStore.rules; dialogActive = true">
+                    правила посещения</p>
 
+                </div>
               </div>
-            </div>
 
 
 
 
-          </VCol>
+            </VCol>
 
-          <VCol cols="6" lg="2" xl="2" md="6" class="d-flex ">
+            <VCol cols="6" lg="2" xl="2" md="6" class="d-flex ">
 
-            <div class="ms-auto cursor-pointer" style="max-height: 24px;">
-              <VIcon size="24" icon="tabler-share" class="invert" />
-              <VTooltip id="tooltip-share"  :close-on-content-click="true" open-on-click :open-on-hover="false" location="bottom" activator="parent">
-                Поделиться
-                
-                <ul>
-                  <li class="my-3">
-                    <a href="ya.ru">
-                      <VIcon size="24" icon="ic:round-facebook" class="me-2" />FaceBook
-                    </a>
-                  </li>
+              <div class="ms-auto cursor-pointer" style="max-height: 24px;">
+                <VIcon size="24" icon="tabler-share" class="invert" />
+                <VTooltip id="tooltip-share" :close-on-content-click="true" open-on-click :open-on-hover="false"
+                  location="bottom" activator="parent">
+                  Поделиться
 
-                  <li class="my-3">
-                    <a href="#">
-                      <VIcon size="24" icon="entypo-social:vk-with-circle" class="me-2" />ВКонтакте
-                    </a>
-                  </li>
-                  <li class="my-3">
-                    <a href="#" @click="navigator.clipboard.writeText(window.location)">
-                      <VIcon size="24" icon="quill:link" class="me-2" />Копировать
-                      ссылку
-                    </a>
-                  </li>
-                </ul>
-              </VTooltip>
-            </div>
-          </VCol>
-        </VRow>
-      </div>
+                  <ul>
+                    <li class="my-3">
+                      <a href="ya.ru">
+                        <VIcon size="24" icon="ic:round-facebook" class="me-2" />FaceBook
+                      </a>
+                    </li>
 
-
-      <div :style="{ backgroundImage: 'url(' + imgcropped + ')' }"
-        class=" w-100 h-100 pe-10 py-12 courusel-img grayscale ps-3 d-sm-none">
-
-        <p class="fw-600 mt-5 mb-0 fs-20 text-left text-uppercase">{{ data.events_desc}}</p>
-        <p class="fs-25 fw-900 panton-bold text-left">{{ data.events_name}}</p>
+                    <li class="my-3">
+                      <a href="#">
+                        <VIcon size="24" icon="entypo-social:vk-with-circle" class="me-2" />ВКонтакте
+                      </a>
+                    </li>
+                    <li class="my-3">
+                      <a href="#" @click="navigator.clipboard.writeText(window.location)">
+                        <VIcon size="24" icon="quill:link" class="me-2" />Копировать
+                        ссылку
+                      </a>
+                    </li>
+                  </ul>
+                </VTooltip>
+              </div>
+            </VCol>
+          </VRow>
+        </div>
 
 
+        <div :style="{ backgroundImage: 'url(' + imgcropped + ')' }"
+          class=" w-100 h-100 pe-10 py-12 courusel-img grayscale ps-3 d-sm-none">
 
-        <div class="mt-4 d-flex gap-5">
-          <VImg max-width="22" src="/images/icons/ticket.svg" class=" " />
-          <template v-if="data.events_price">
-            <p class="fw-300 fs-20 mb-0 text-left">
-              от {{ data.events_price }} ₽
-             </p>
+          <p class="fw-600 mt-5 mb-0 fs-20 text-left text-uppercase">{{ data.events_desc }}</p>
+          <p class="fs-25 fw-900 panton-bold text-left">{{ data.events_name }}</p>
+
+
+
+          <div class="mt-4 d-flex gap-5">
+            <VImg max-width="22" src="/images/icons/ticket.svg" class=" " />
+            <template v-if="data.events_price">
+              <p class="fw-300 fs-20 mb-0 text-left">
+                от {{ data.events_price }} ₽
+              </p>
             </template>
             <template v-else>
-               <p class="fw-300 fs-20 mb-0 text-left">
-                  бесплатно
-                </p>
+              <p class="fw-300 fs-20 mb-0 text-left">
+                бесплатно
+              </p>
             </template>
+          </div>
+
+          <div class=" d-flex gap-5">
+            <VImg max-width="22" src="/images/icons/users.svg" class=" ">
+              <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent" class="tooltip-menu">
+                очное
+              </VTooltip>
+            </VImg>
+            <VImg max-width="22" src="/images/icons/movie.svg" class=" ">
+              <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent" class="tooltip-menu">
+                онлайн
+              </VTooltip>
+            </VImg>
+            <VImg max-width="22" src="/images/icons/age12.svg" class=" ">
+              <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent" class="tooltip-menu">
+                рекомендованный возраст
+              </VTooltip>
+            </VImg>
+
+            <VChip color="error" radius="20" variant="elevated" class="fw-600">
+              cпектакль
+            </VChip>
+          </div>
+
         </div>
 
-        <div class=" d-flex gap-5">
-          <VImg max-width="22" src="/images/icons/users.svg" class=" ">
-            <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent" class="tooltip-menu">
-              очное
-            </VTooltip>
-          </VImg>
-          <VImg max-width="22" src="/images/icons/movie.svg" class=" ">
-            <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent" class="tooltip-menu">
-              онлайн
-            </VTooltip>
-          </VImg>
-          <VImg max-width="22" src="/images/icons/age12.svg" class=" ">
-            <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent" class="tooltip-menu">
-              рекомендованный возраст
-            </VTooltip>
-          </VImg>
-
-          <VChip color="error" radius="20" variant="elevated" class="fw-600">
-            cпектакль
-          </VChip>
-        </div>
-
-      </div>
-
-      <div class="register pa-5 w-100 mt-3 d-sm-none">
-        <p class="fs-24 gray-color fw-900 panton-bold">
-          Дата и время
-        </p>
-        <p class="fs-20 fw-700 gray-color ">
-          {{ new Date(data.events_dt_start).toLocaleString("ru-Ru", {
-                 weekday: "short", day: "2-digit", month:
-              "long" ,year :"numeric"  }) }}  в  {{ data.events_start_time }}
-        </p>
-        <!--div class=" d-flex gap-4 align-center">
+        <div class="register pa-5 w-100 mt-3 d-sm-none">
+          <p class="fs-24 gray-color fw-900 panton-bold">
+            Дата и время
+          </p>
+          <p class="fs-20 fw-700 gray-color ">
+            {{ new Date(data.events_dt_start).toLocaleString("ru-Ru", {
+              weekday: "short", day: "2-digit", month:
+                "long", year: "numeric"
+            }) }} в {{ data.events_start_time }}
+          </p>
+          <!--div class=" d-flex gap-4 align-center">
           <p class="fs-16 fw-700 colored mb-0"> Добавить в календарь</p>
           <VImg max-width="24" src="/images/icons/circle-plus.svg" class=" " />
         </div-->
 
-        <v-btn color="#602699" block variant="flat" class=" mx-0 mt-5 w-50 fw-900 fs-18 panton-bold py-8 ">
-          Зарегистрироваться
-        </v-btn>
-        <div class=" mt-5 d-flex ">
-          <p class="gray-color2 fs-16 fw-300 mx-auto cursor-pointer"
-            @click=" dialogTitle = 'Правила посещения'; dialogText = constStore.rules; dialogActive = true">
-            правила посещения</p>
+          <v-btn color="#602699" block variant="flat" class=" mx-0 mt-5 w-50 fw-900 fs-18 panton-bold py-8 ">
+            Зарегистрироваться
+          </v-btn>
+          <div class=" mt-5 d-flex ">
+            <p class="gray-color2 fs-16 fw-300 mx-auto cursor-pointer"
+              @click=" dialogTitle = 'Правила посещения'; dialogText = constStore.rules; dialogActive = true">
+              правила посещения</p>
+          </div>
         </div>
+
+
+
       </div>
 
 
 
-    </div>
+      <v-breadcrumbs :items="breadCrumbs" class="fs-15 fw-600 colored  my-2">
+        <template v-slot:prepend>
+          <RouterLink to="/">
+            <VImg max-width="22" min-width="22" src="/images/icons/home.svg" class=" " to="/" />
+          </RouterLink>
+          <v-icon icon="tabler:chevron-right" class="colored"></v-icon>
+        </template>
+
+
+        <template v-slot:divider>
+          <v-icon icon="tabler:chevron-right" class="colored"></v-icon>
+        </template>
+      </v-breadcrumbs>
 
 
 
-    <v-breadcrumbs :items="breadCrumbs" class="fs-15 fw-600 colored  my-2">
-      <template v-slot:prepend>
-        <RouterLink to="/">
-          <VImg max-width="22" min-width="22" src="/images/icons/home.svg" class=" " to="/" />
-        </RouterLink>
-        <v-icon icon="tabler:chevron-right" class="colored"></v-icon>
-      </template>
-
-
-      <template v-slot:divider>
-        <v-icon icon="tabler:chevron-right" class="colored"></v-icon>
-      </template>
-    </v-breadcrumbs>
-
-
-
-    <div class=" ">
-      <VRow>
-        <VCol cols="12" md="3">
-          <div class="d-flex">
-            <div class="colored align-self-center me-3" min-width="72px">
-              <hr class="colored line-72">
-            </div>
-            <div class="colored letter">АНОНС</div>
-          </div>
-
-        </VCol>
-        <VCol cols="12" md="9" class="photo-col ">
-          <div>
-
-            <VRow class="images-zone d-none d-sm-flex">
-              <VCol cols="6" class="">
-                <div class="square_inner" v-if="background1">
-                  <div :style="{ backgroundImage: 'url(' + background1 + ')  ' }"
-                    class="square ms-auto courusel-img grayscale "  @click="fullImg(background1)"></div>
-                </div>
-              </VCol>
-              <VCol cols="6" class="d-flex">
-                <div class="square_inner">
-                  <div v-if="background2" :style="{ backgroundImage: 'url(' + background2 + ')  ' }"  @click="fullImg(background2)"
-                    class="square square__small square__top courusel-img grayscale"></div>
-
-                  <div v-if="background3" :style="{ backgroundImage: 'url(' + background3 + ')  ' }" @click="fullImg(background3)"
-                    class="square square__small  courusel-img grayscale"></div>
-
-
-                </div>
-
-                <div class="square_inner">
-                  <div v-if="background4" :style="{ backgroundImage: 'url(' + background4 + ')  ' }"  @click="fullImg(background4)"
-                    class="square square__small square__top courusel-img grayscale"></div>
-
-                  <div v-if="background5" :style="{ backgroundImage: 'url(' + background5 + ')  ' }" @click="fullImg(background5)"
-                    class="square square__small courusel-img grayscale"></div>
-
-
-                </div>
-              </VCol>
-            </VRow>
-
-            <p  v-if="clipped" v-html="data.events_anons_long"  class="mt-0 mt-sm-4"></p>
-            <p  v-else v-html="clippedHtml"  class="mt-0 mt-sm-4"></p>
-
+      <div class=" ">
+        <VRow>
+          <VCol cols="12" md="3">
             <div class="d-flex">
-              <div @click="clipped=true" v-if="!clipped"  class="cursor-pointer fs-18 fw-700 mt-5  align-center red-color ">
-                читать дальше
-                <VImg max-width="22" min-width="22" src="/images/icons/arrow_red.svg" class=" ms-6 " />
+              <div class="colored align-self-center me-3" min-width="72px">
+                <hr class="colored line-72">
+              </div>
+              <div class="colored letter">АНОНС</div>
+            </div>
+
+          </VCol>
+          <VCol cols="12" md="9" class="photo-col ">
+            <div>
+
+              <VRow class="images-zone d-none d-sm-flex">
+                <VCol cols="6" class="">
+                  <div class="square_inner" v-if="background1">
+                    <div :style="{ backgroundImage: 'url(' + background1 + ')  ' }"
+                      class="square ms-auto courusel-img grayscale " @click="fullImg(background1)"></div>
+                  </div>
+                </VCol>
+                <VCol cols="6" class="d-flex">
+                  <div class="square_inner">
+                    <div v-if="background2" :style="{ backgroundImage: 'url(' + background2 + ')  ' }"
+                      @click="fullImg(background2)" class="square square__small square__top courusel-img grayscale"></div>
+
+                    <div v-if="background3" :style="{ backgroundImage: 'url(' + background3 + ')  ' }"
+                      @click="fullImg(background3)" class="square square__small  courusel-img grayscale"></div>
+
+
+                  </div>
+
+                  <div class="square_inner">
+                    <div v-if="background4" :style="{ backgroundImage: 'url(' + background4 + ')  ' }"
+                      @click="fullImg(background4)" class="square square__small square__top courusel-img grayscale"></div>
+
+                    <div v-if="background5" :style="{ backgroundImage: 'url(' + background5 + ')  ' }"
+                      @click="fullImg(background5)" class="square square__small courusel-img grayscale"></div>
+
+
+                  </div>
+                </VCol>
+              </VRow>
+
+              <p v-if="clipped" v-html="data.events_anons_long" class="mt-0 mt-sm-4"></p>
+              <p v-else v-html="clippedHtml" class="mt-0 mt-sm-4"></p>
+
+              <div class="d-flex">
+                <div @click="clipped = true" v-if="!clipped"
+                  class="cursor-pointer fs-18 fw-700 mt-5  align-center red-color ">
+                  читать дальше
+                  <VImg max-width="22" min-width="22" src="/images/icons/arrow_red.svg" class=" ms-6 " />
+                </div>
+
+                <v-btn color="#602699" variant="flat" class=" mx-0 mt-4 w-50 fw-500 fs-15  d-sm-none">
+                  ВИДЕО-АНОНС
+                </v-btn>
+
               </div>
 
-              <v-btn color="#602699" variant="flat" class=" mx-0 mt-4 w-50 fw-500 fs-15  d-sm-none">
-                ВИДЕО-АНОНС
-              </v-btn>
-
             </div>
 
-          </div>
+          </VCol>
+        </VRow>
 
-        </VCol>
-      </VRow>
-
-      <VRow class="mt-8 ">
-        <VCol cols="12" md="3">
-          <div class="d-flex">
-            <div class="colored align-self-center me-3" min-width="72px">
-              <hr class="colored line-72">
+        <VRow class="mt-8 ">
+          <VCol cols="12" md="3">
+            <div class="d-flex">
+              <div class="colored align-self-center me-3" min-width="72px">
+                <hr class="colored line-72">
+              </div>
+              <div class="colored letter">с участием</div>
             </div>
-            <div class="colored letter">с участием</div>
-          </div>
 
-        </VCol>
-        <VCol cols="12" md="9" class="photo-col">
-          <div class="d-flex ">
-            <v-avatar size="68">
-              <v-img src="/images/ava2.png"></v-img>
-            </v-avatar>
-            <div class="ps-5">
-              <p class="fs-14 fw-700 mb-0">АЛЕКСАНДР МОГИЛЁВ
+          </VCol>
+          <VCol cols="12" md="9" class="photo-col">
+            <div class="d-flex ">
+              <v-avatar size="68">
+                <v-img src="/images/ava2.png"></v-img>
+              </v-avatar>
+              <div class="ps-5">
+                <p class="fs-14 fw-700 mb-0">АЛЕКСАНДР МОГИЛЁВ
 
-              </p>
-              <ul>
-                <li>Танцовщик и хореограф</li>
-                <li>Основатель школы и системы обучения танцу •ЭТО ЛЮДИ•</li>
-              </ul>
+                </p>
+                <ul>
+                  <li>Танцовщик и хореограф</li>
+                  <li>Основатель школы и системы обучения танцу •ЭТО ЛЮДИ•</li>
+                </ul>
+              </div>
             </div>
-          </div>
 
 
-          <div class="d-flex mt-7">
-            <v-avatar size="68">
-              <v-img src="/images/ava2.png"></v-img>
-            </v-avatar>
-            <div class="ps-5">
-              <p class="fs-14 fw-700 mb-0">АЛЕКСАНДР МУРАВЬЕВ
+            <div class="d-flex mt-7">
+              <v-avatar size="68">
+                <v-img src="/images/ava2.png"></v-img>
+              </v-avatar>
+              <div class="ps-5">
+                <p class="fs-14 fw-700 mb-0">АЛЕКСАНДР МУРАВЬЕВ
 
-              </p>
-              <ul>
-                <li>Композитр</li>
-              </ul>
+                </p>
+                <ul>
+                  <li>Композитр</li>
+                </ul>
+              </div>
             </div>
-          </div>
-        </VCol>
-      </VRow>
+          </VCol>
+        </VRow>
 
 
 
-      <VRow class="mt-8 " v-if="data.events_video_www">
-        <VCol cols="12" md="3">
-          <div class="d-flex">
-            <div class="colored align-self-center me-3" min-width="72px">
-              <hr class="colored line-72">
+        <VRow class="mt-8 " v-if="data.events_video_www">
+          <VCol cols="12" md="3">
+            <div class="d-flex">
+              <div class="colored align-self-center me-3" min-width="72px">
+                <hr class="colored line-72">
+              </div>
+              <div class="colored letter">трансляция</div>
             </div>
-            <div class="colored letter">трансляция</div>
-          </div>
 
-        </VCol>
-        <VCol cols="12" md="9" class="photo-col">
-          <div class="d-flex">
-            <div id="video-player"></div>
-          </div>
-        </VCol>
-      </VRow>
-
-
-      <VRow class="mt-8 ">
-        <VCol cols="12" md="3">
-          <div class="d-flex">
-            <div class="colored align-self-center me-3" min-width="72px">
-              <hr class="colored line-72">
+          </VCol>
+          <VCol cols="12" md="9" class="photo-col">
+            <div class="d-flex">
+              <div id="video-player"></div>
             </div>
-            <div class="colored letter">место проведения</div>
-          </div>
-
-        </VCol>
-        <VCol cols="12" md="9" class="photo-col">
-          <div class="d-flex">
-            <iframe
-              src="https://yandex.ru/map-widget/v1/?um=constructor%3A3204a36567f5cc9ab68e85e079f2934f4b652da1827c06d7cc81e15904369d65&amp;source=constructor"
-              width="600" height="450" frameborder="0"></iframe>
+          </VCol>
+        </VRow>
 
 
-          </div>
-          <p class="mt-3 fw-400">{{data.events_local_name }}</p>
-          <p class=" fw-400">{{data.events_adress }}</p>
+        <VRow class="mt-8 ">
+          <VCol cols="12" md="3">
+            <div class="d-flex">
+              <div class="colored align-self-center me-3" min-width="72px">
+                <hr class="colored line-72">
+              </div>
+              <div class="colored letter">место проведения</div>
+            </div>
 
-        </VCol>
-      </VRow>
+          </VCol>
+          <VCol cols="12" md="9" class="photo-col">
+            <div class="d-flex">
+              <iframe
+                src="https://yandex.ru/map-widget/v1/?um=constructor%3A3204a36567f5cc9ab68e85e079f2934f4b652da1827c06d7cc81e15904369d65&amp;source=constructor"
+                width="600" height="450" frameborder="0"></iframe>
+
+
+            </div>
+            <p class="mt-3 fw-400">{{ data.events_local_name }}</p>
+            <p class=" fw-400">{{ data.events_adress }}</p>
+
+          </VCol>
+        </VRow>
 
 
 
 
 
-    </div>
+      </div>
 
-  </section>
-  <div class="back-blue fs-100 white-color related text-center "> Вам может понравиться </div>
+    </section>
+    <div class="back-blue fs-100 white-color related text-center "> Вам может понравиться </div>
 
-  <!--VRow class="mb-5 mt-4">
+    <!--VRow class="mb-5 mt-4">
 
     <VCol cols="12" lg="4" xl="3" md="6" class=" ">
       <EventCard />
@@ -582,9 +602,9 @@ else (router.push({ name: 'registerevent', params: { event:data.value.events_id 
 
 
   </VRow-->
-</div>
+  </div>
 
-<!--div class="back-red color-white d-flex justify-center align-center gap-10 py-3 cursor-pointer">
+  <!--div class="back-red color-white d-flex justify-center align-center gap-10 py-3 cursor-pointer">
       <div class="fs-18 fw-600 ">загрузить еще</div> 
       <VImg max-width="80px" src="/images/icons/arrow-right.svg" class=" " />
 </div-->
@@ -621,4 +641,5 @@ else (router.push({ name: 'registerevent', params: { event:data.value.events_id 
     margin-bottom: 40px;
   }
 }
-*/</style>
+*/
+</style>
