@@ -110,14 +110,14 @@ class ServiceController extends Controller
         $f_array['cropped']= $path1;
         $path2 = $request->file('wallpaper')?->store('wallpaper','public');
         $f_array['wallpaper']= $path2;
-        Log::info($path1);
+       // Log::info($path1);
         if (is_array($request->file('files')))
             foreach ($request->file('files') as $key => $value) {
               $path = $request->file('files')[$key]->store('files','public');
             //  $ff_array['files']= $path;
                 array_push($ff_array, $path);
 
-                Log::info($path);
+              //  Log::info($path);
             }
         $f_array['files']= $ff_array;
         $event = new events;
@@ -225,7 +225,7 @@ class ServiceController extends Controller
                     foreach ($request->file('files') as $key => $value) {
                      //   $nm = $nm + 1;
                         $path = $request->file('files')[$key]?->store('files', 'public');
-                        Log::info("path - ".$path);
+                      //  Log::info("path - ".$path);
                         $fpre_array['files'][]=$path;
                         // array_push($ff_array, $path);
                         /*if (isset($fpre_array['files'])) {
