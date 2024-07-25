@@ -91,17 +91,9 @@ class BtnController extends Controller
 {title: 'Комментарий', field: 'spt_users_type_comment', type: 'text',limit: 100,order: 3},
 {title: 'Статус', field: 'spt_users_type_status', type: 'select', url:'/apps/spr_status/list',limit: 0,order: 2},
 {title: 'СуперАдмин', field: 'spt_users_type_admin', type: 'select', url:'/apps/spr_access/list',limit: 0,order: 4},
-{title: 'Сточные воды (S1)', field: 'spt_users_type_s1', type: 'select', url:'/apps/spr_access/list',limit: 0,order: 5},
-{title: 'СПТ/Тестирование (S2)', field: 'spt_users_type_s2', type: 'select', url:'/apps/spr_access/list',limit: 0,order: 6},
-{title: 'СПТ/индивидуальные результаты/ итог по классу/итоговый отчет/общая аналитика (S3)', field: 'spt_users_type_s3', type: 'select', url:'/apps/spr_access/list',limit: 0,order: 7},
-{title: 'ПМО (S4)', field: 'spt_users_type_s4', type: 'select', url:'/apps/spr_access/list',limit: 0,order: 8},
-{title: 'Прибывшие (S5)', field: 'spt_users_type_s5', type: 'select', url:'/apps/spr_access/list',limit: 0,order: 9},
-{title: 'Инструкции (S6)', field: 'spt_users_type_s6', type: 'select', url:'/apps/spr_access/list',limit: 0,order: 10},
-{title: 'Сообщения (S7)', field: 'spt_users_type_s7', type: 'select', url:'/apps/spr_access/list',limit: 0,order: 11},
-{title: 'Администрирование (S8)', field: 'spt_users_type_s8', type: 'select', url:'/apps/spr_access/list',limit: 0,order: 12},
-{title: 'Пользователи (S9)', field: 'spt_users_type_s9', type: 'select', url:'/apps/spr_access/list',limit: 0,order: 13},
-{title: 'Профилактика (S10)', field: 'spt_users_type_s10', type: 'select', url:'/apps/spr_access/list',limit: 0,order: 14},
-{title: 'Доступ ко всем ОО (S11)', field: 'spt_users_type_s11', type: 'select', url:'/apps/spr_access/list',limit: 0,order: 15},
+{title: 'Мероприятия (S1)', field: 'spt_users_type_s1', type: 'select', url:'/apps/spr_access/list',limit: 0,order: 5},
+{title: 'Мой календарь (S2)', field: 'spt_users_type_s2', type: 'select', url:'/apps/spr_access/list',limit: 0,order: 6},
+{title: 'Пользователи (S3)', field: 'spt_users_type_s3', type: 'select', url:'/apps/spr_access/list',limit: 0,order: 7},
 
 
 ]";
@@ -120,17 +112,9 @@ class BtnController extends Controller
 {title: 'Комментарий', field: 'spt_users_type_comment', type: 'text',limit: 100,order: 3},
 {title: 'Статус', field: 'spt_users_type_status', type: 'select', url:'/apps/spr_status/list',limit: 0,order: 2},
 {title: 'СуперАдмин', field: 'spt_users_type_admin', type: 'select', url:'/apps/spr_access/list',limit: 0,order: 4},
-{title: 'Сточные воды (S1)', field: 'spt_users_type_s1', type: 'select', url:'/apps/spr_access/list',limit: 0,order: 5},
-{title: 'СПТ/Тестирование (S2)', field: 'spt_users_type_s2', type: 'select', url:'/apps/spr_access/list',limit: 0,order: 6},
-{title: 'СПТ/индивидуальные результаты/ итог по классу/итоговый отчет/общая аналитика (S3)', field: 'spt_users_type_s3', type: 'select', url:'/apps/spr_access/list',limit: 0,order: 7},
-{title: 'ПМО (S4)', field: 'spt_users_type_s4', type: 'select', url:'/apps/spr_access/list',limit: 0,order: 8},
-{title: 'Прибывшие (S5)', field: 'spt_users_type_s5', type: 'select', url:'/apps/spr_access/list',limit: 0,order: 9},
-{title: 'Инструкции (S6)', field: 'spt_users_type_s6', type: 'select', url:'/apps/spr_access/list',limit: 0,order: 10},
-{title: 'Сообщения (S7)', field: 'spt_users_type_s7', type: 'select', url:'/apps/spr_access/list',limit: 0,order: 11},
-{title: 'Администрирование (S8)', field: 'spt_users_type_s8', type: 'select', url:'/apps/spr_access/list',limit: 0,order: 12},
-{title: 'Пользователи (S9)', field: 'spt_users_type_s9', type: 'select', url:'/apps/spr_access/list',limit: 0,order: 13},
-{title: 'Профилактика (S10)', field: 'spt_users_type_s10', type: 'select', url:'/apps/spr_access/list',limit: 0,order: 14},
-{title: 'Доступ ко всем ОО (S11)', field: 'spt_users_type_s11', type: 'select', url:'/apps/spr_access/list',limit: 0,order: 15},
+{title: 'Мероприятия (S1)', field: 'spt_users_type_s1', type: 'select', url:'/apps/spr_access/list',limit: 0,order: 5},
+{title: 'Мой календарь (S2)', field: 'spt_users_type_s2', type: 'select', url:'/apps/spr_access/list',limit: 0,order: 6},
+{title: 'Пользователи (S3)', field: 'spt_users_type_s3', type: 'select', url:'/apps/spr_access/list',limit: 0,order: 7},
 
 ]";
                 $buttons[1]['method'] = 'post';
@@ -475,63 +459,24 @@ class BtnController extends Controller
                 $col[3]['order'] = '4';
                 $col[3]['textclass'] = ' text-base';
 
-                $col[4]['name'] = 'Сточные воды (S1)';
+                $col[4]['name'] = 'Мероприятия (S1)';
                 $col[4]['field'] = 'spt_users_type_s1';
                 $col[4]['order'] = '5';
                 $col[4]['textclass'] = ' text-base';
 
-                $col[5]['name'] = 'СПТ/тестирование (S2)';
+                $col[5]['name'] = 'Мой календарь (S2)';
                 $col[5]['field'] = 'spt_users_type_s2';
                 $col[5]['order'] = '6';
                 $col[5]['textclass'] = ' text-base';
 
-                $col[6]['name'] = 'СПТ/индивидуальные результаты/ итог по классу/итоговый отчет/общая аналитика (S3)';
+                $col[6]['name'] = 'Пользователи (S3)';
                 $col[6]['field'] = 'spt_users_type_s3';
                 $col[6]['order'] = '7';
                 $col[6]['textclass'] = ' text-base';
 
-                $col[7]['name'] = 'ПМО (S4)';
-                $col[7]['field'] = 'spt_users_type_s4';
-                $col[7]['order'] = '8';
-                $col[7]['textclass'] = ' text-base';
 
-                $col[8]['name'] = 'Прибывшие (S5)';
-                $col[8]['field'] = 'spt_users_type_s5';
-                $col[8]['order'] = '9';
-                $col[8]['textclass'] = ' text-base';
-
-                $col[9]['name'] = 'Инструкции (S6)';
-                $col[9]['field'] = 'spt_users_type_s6';
-                $col[9]['order'] = '10';
-                $col[9]['textclass'] = ' text-base';
-
-                $col[10]['name'] = 'Сообщения (S7)';
-                $col[10]['field'] = 'spt_users_type_s7';
-                $col[10]['order'] = '11';
-                $col[10]['textclass'] = ' text-base';
-
-                $col[11]['name'] = 'Администрирование (S8)';
-                $col[11]['field'] = 'spt_users_type_s8';
-                $col[11]['order'] = '12';
-                $col[11]['textclass'] = ' text-base';
-
-                $col[12]['name'] = 'Пользователи (S9)';
-                $col[12]['field'] = 'spt_users_type_s9';
-                $col[12]['order'] = '13';
-                $col[12]['textclass'] = ' text-base';
-
-                $col[13]['name'] = 'Профилактика (S10)';
-                $col[13]['field'] = 'spt_users_type_s10';
-                $col[13]['order'] = '14';
-                $col[13]['textclass'] = ' text-base';
-
-                $col[14]['name'] = 'Доступ ко всем ОО (S11)';
-                $col[14]['field'] = 'spt_users_type_s11';
-                $col[14]['order'] = '15';
-                $col[14]['textclass'] = ' text-base';
             }
 
-           
 
             if ($request->page_name == 'SprUser_access') {
 

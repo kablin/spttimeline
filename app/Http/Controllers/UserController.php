@@ -73,19 +73,19 @@ class UserController extends Controller
         $UserType->spt_users_type_name = $request->input('spt_users_type_name');
         $UserType->spt_users_type_status = $request->input('spt_users_type_status');
         $UserType->spt_users_type_comment = $request->input('spt_users_type_comment');
-        $UserType->spt_users_type_posts = $request->input('spt_users_type_posts');
+   //     $UserType->spt_users_type_posts = $request->input('spt_users_type_posts');
         $UserType->spt_users_type_admin = $request->input('spt_users_type_admin');
         $UserType->spt_users_type_s1 = $request->input('spt_users_type_s1');
         $UserType->spt_users_type_s2 = $request->input('spt_users_type_s2');
         $UserType->spt_users_type_s3 = $request->input('spt_users_type_s3');
-        $UserType->spt_users_type_s4 = $request->input('spt_users_type_s4');
+      /*  $UserType->spt_users_type_s4 = $request->input('spt_users_type_s4');
         $UserType->spt_users_type_s5 = $request->input('spt_users_type_s5');
         $UserType->spt_users_type_s6 = $request->input('spt_users_type_s6');
         $UserType->spt_users_type_s7 = $request->input('spt_users_type_s7');
         $UserType->spt_users_type_s8 = $request->input('spt_users_type_s8');
         $UserType->spt_users_type_s9 = $request->input('spt_users_type_s9');
         $UserType->spt_users_type_s10 = $request->input('spt_users_type_s10');
-        $UserType->spt_users_type_s11 = $request->input('spt_users_type_s11');
+        $UserType->spt_users_type_s11 = $request->input('spt_users_type_s11');*/
         $UserType->update();
         $data['status'] = 'Тип пользователя обновлен успешно';
         return json_encode($data);
