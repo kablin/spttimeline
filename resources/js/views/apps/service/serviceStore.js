@@ -95,8 +95,19 @@ export const useServiceStore = defineStore('serviceStore', {
       return x
     },
 
-    
 
+    async getProfile(params) {
+      const x = await axios.get('/apps/profile/get',{params} )
+      return x
+    },
+
+    
+    async updateProfile(params) {
+      const x = await axios.post('/apps/profile/update',params, { headers: { 'Content-Type': 'multipart/form-data' } } )
+      return x
+    },
+
+    
 
 
   },

@@ -100,7 +100,6 @@ const sendForm = Form => {
 
  
 
-
   if (props.formParametrs) params[props.formParametrs] = props.formData[props.formParametrs]
   guideStore.sendFormData(params, props.formMethod, props.formAction).then(response => {
 

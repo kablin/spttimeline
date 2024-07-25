@@ -1,30 +1,47 @@
 <script setup>
 import avatar1 from '@images/avatars/avatar-14.png'
+import { useServiceStore } from "@/views/apps/service/serviceStore";
 import axios from '@axios'
+import { watchEffect } from 'vue'
 
-const accountData = {
-  avatarImg: avatar1,
-  firstName: 'john',
-  lastName: 'Doe',
-  email: 'johnDoe@example.com',
-  org: 'Pixinvent',
-  phone: '+1 (917) 543-9876',
-  address: '123 Main St, New York, NY 10001',
-  state: 'New York',
-  zip: '10001',
-  country: 'USA',
-  language: 'English',
-  timezone: '(GMT-11:00) International Date Line West',
-  currency: 'USD',
-}
+
+
+const serviceStore = useServiceStore();
+const data = ref({})
+
+
 
 const refInputEl = ref()
-const accountDataLocal = ref(structuredClone(accountData))
-const formData = new FormData()
 
+const formData = new FormData()
+const infoMessage = ref("");
+const messageShow = ref(false);
+
+
+
+
+const getData = () => {
+
+serviceStore
+  .getProfile({
+  })
+  .then((response) => {
+      console.log(response.data)
+      data.value = response.data
+
+  
+  })
+  .catch((error) => {
+    console.error(error)
+  })
+
+}
+
+
+watchEffect(getData)
 
 const resetForm = () => {
-  accountDataLocal.value = structuredClone(accountData)
+  getData()
 }
 
 const changeAvatar = file => {
@@ -35,41 +52,56 @@ const changeAvatar = file => {
     fileReader.onload = () => {
       if (typeof fileReader.result === 'string')
       {
-        accountDataLocal.value.avatarImg = fileReader.result
+        data.value.photo = fileReader.result
         
-        if (formData.has('avatar'))
+      /*  if (formData.has('avatar'))
            formData.set('avatar', files[0]);
         else
         formData.append("avatar", files[0]);
-        console.log(formData)
+        console.log(formData)*/
       }
     }
   }
 }
 
-// reset avatar image
-const resetAvatar = () => {
-  accountDataLocal.value.avatarImg = accountData.avatarImg
-}
 
 
 const send = () => {
-  axios.post(`/apps/test`,
-         formData, { headers: { 'Content-Type': 'multipart/form-data' } },
-      ).then(r => {
-        infoMessage.value = r.data.ok
-        messageShow.value = true
 
-      }).catch(e => {
-        console.error(e)
-      })
+  serviceStore
+  .updateProfile(data.value
+  )
+  .then((response) => {
+    infoMessage.value = response.data.status
+        messageShow.value = true
+  })
+  .catch((error) => {
+    console.error(error)
+  })
+
 }
 
 
-
+ 
 </script>
 
 <template>
+
+
+<v-dialog v-model="messageShow" width="auto">
+      <DialogCloseBtn @click="messageShow = !messageShow" />
+      <v-card class="px-4">
+        <v-card-title>
+   
+        </v-card-title>
+        <v-card-text v-html="infoMessage"> </v-card-text>
+        <v-card-actions>
+          <v-btn color="primary" class="me-auto" @click="messageShow = false;">Закрыть</v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
+
+
   <VRow>
     <VCol cols="12">
       <VCard >
@@ -79,7 +111,7 @@ const send = () => {
             rounded
             size="100"
             class="me-6"
-            :image="accountDataLocal.avatarImg"
+            :image="data.photo"
           />
 
           <!-- 👉 Upload Photo -->
@@ -108,19 +140,7 @@ const send = () => {
                 @input="changeAvatar"
               >
 
-              <VBtn
-                type="reset"
-                rounded="0"
-                color="#602699" 
-                variant="tonal"
-                @click="resetAvatar"
-              >
-                <span class="d-none d-sm-block">Отменить</span>
-                <VIcon
-                  icon="tabler-refresh"
-                  class="d-sm-none"
-                />
-              </VBtn>
+
             </div>
 
           </form>
@@ -138,7 +158,7 @@ const send = () => {
                 cols="12"
               >
                 <VTextField
-                  v-model="accountDataLocal.firstName"
+                  v-model="data.name"
                   label="Имя"
                 />
               </VCol>
@@ -150,7 +170,7 @@ const send = () => {
                 md="6"
               >
                 <VTextField
-                  v-model="accountDataLocal.email"
+                  v-model="data.email"
                   label="E-mail"
                   type="email"
                 />
@@ -164,7 +184,7 @@ const send = () => {
                 md="6"
               >
                 <VTextField
-                  v-model="accountDataLocal.phone"
+                  v-model="data.phone"
                   label="Телефон"
                 />
               </VCol>

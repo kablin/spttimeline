@@ -116,24 +116,7 @@ const getData = () => {
     .catch((error) => {
       console.error(error)
     })
-/*
-  serviceStore
-    .getFiles({
-      event_id: route.params.event
-    })
-    .then((response) => {
-      serverfiles.value = response.data
-      if (response.data.files?.wallpaper)
-        img.value = '/storage/' + response.data.files?.wallpaper
-      if (response.data.files?.cropped)
-        imgcropped.value = '/storage/' + response.data.files?.cropped
 
-      //console.log(response.data)
-
-    })
-    .catch((error) => {
-      console.error(error)
-    })*/
 }
 
 
