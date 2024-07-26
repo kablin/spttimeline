@@ -208,7 +208,8 @@ class UserController extends Controller
                 "$a0.spt_spr_status_name as spt_users_status_txt",
       //          "$a2.spt_spr_status_short as spt_users_participant_txt", "$a1.spt_spr_status_short as spt_users_partner_txt",
                 "$t.spt_users_participant as spt_users_participant",
-                "$t.spt_users_partner as spt_users_partner" );
+                "$t.spt_users_partner as spt_users_partner",
+                "$t.email_verified_at as email_verified_at");
                  if (!is_null($q)) $data =$data ->where("$t.name",'ILIKE',"%{$q}%");
            $data=$data ->orderby("$t.name")
             ->paginate($perPage,['*'],null,$currentPage);

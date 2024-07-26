@@ -379,6 +379,7 @@ class BtnController extends Controller
 {title: 'Телефон', field: 'spt_user_mobile', type: 'text',limit: 100,order: 4},
 {title: 'Статус', field: 'spt_users_status', type: 'select', url:'/apps/spr_status/list',limit: 0,order: 7},
 {title: 'Комментарий', field: 'spt_user_comment',type: 'text',limit: 1000,order: 8},
+{title: 'Дата подтверждения почты', field: 'email_verified_at',type: 'text',limit: 100,order: 9},
 ]";
                 $buttons[0]['method'] = 'POST';
                 $buttons[0]['position'] = 'row';
@@ -398,6 +399,7 @@ class BtnController extends Controller
 {title: 'Телефон', field: 'spt_user_mobile', type: 'text',limit: 100,order: 5},
 {title: 'Статус', field: 'spt_users_status', type: 'select', url:'/apps/spr_status/list',limit: 0,order: 8},
 {title: 'Комментарий', field: 'spt_user_comment',type: 'text',limit: 1000,order: 9},
+{title: 'Дата подтверждения почты', field: 'email_verified_at',type: 'text',limit: 100,order: 10},
 ]";
                 $buttons[1]['method'] = 'POST';
                 $buttons[1]['position'] = 'top';
@@ -405,7 +407,7 @@ class BtnController extends Controller
                 $buttons[1]['variant'] = 'flat';
                 $buttons[1]['color'] = 'primary';
             }
-
+/*
             if ($request->page_name == 'SprLogs') {
 
                 $buttons[0]['name'] = 'Редактировать';
@@ -421,6 +423,7 @@ class BtnController extends Controller
                 $buttons[0]['variant'] = 'outlined';
                 $buttons[0]['color'] = 'success';
             }
+            */
             return json_encode($buttons);
         }
     }
@@ -560,6 +563,12 @@ class BtnController extends Controller
                 $col[5]['order'] = '8';
                 $col[5]['textclass'] = ' text-base';
 
+                $col[6]['name'] = 'Дата подтверждения почты';
+                $col[6]['field'] = 'email_verified_at';
+                $col[6]['order'] = '9';
+                $col[6]['textclass'] = ' text-base';
+
+
             }
             if ($request->page_name == 'SprLogs') {
                 $col[0]['name'] = 'ID';
@@ -587,7 +596,7 @@ class BtnController extends Controller
                 $col[4]['order'] = '5';
                 $col[4]['textclass'] = ' text-base';
 
-                $col[5]['name'] = 'Дата';
+                $col[5]['name'] = 'Дата входа';
                 $col[5]['field'] = 'time_login';
                 $col[5]['order'] = '6';
                 $col[5]['textclass'] = ' text-base';
@@ -601,7 +610,8 @@ class BtnController extends Controller
                 $col[7]['field'] = 'id_user_log';
                 $col[7]['order'] = '8';
                 $col[7]['textclass'] = ' text-base';
-            }
+
+           }
 
             if ($request->page_name == 'Spr_action_types_list') {
 
