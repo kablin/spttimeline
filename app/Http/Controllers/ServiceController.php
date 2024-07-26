@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 
+use App\Models\events_users;
 use Illuminate\Http\Request;
 use App\Models\spr_action_formats;
 use App\Models\spr_action_types;
@@ -395,7 +396,7 @@ if ($nm==0)   {
             ->leftJoin('spr_event_status', 'events.events_status', '=', 'spr_event_status.spr_event_status_id')
             ->leftJoin('spr_action_types', 'events.events_type', '=', 'spr_action_types.spr_action_types_id')
             ->leftJoin('spr_action_formats', 'events.events_format', '=', 'spr_action_formats.spr_action_formats_id');
-             if ($eventformat)   $data = $data->where('events_format', $eventformat);
+                if ($eventformat)   $data = $data->where('events_format', $eventformat);
              if ($eventtype)   $data = $data->where('events_type', $eventtype);
              if ($datebegin)   $data = $data->where('events_start_date', $datebegin);
              if (!is_null($q)) $data =  $data->where(function ($query) use ($q) {
@@ -403,7 +404,20 @@ if ($nm==0)   {
                    ->orWhere('events_desc', 'ILIKE', "%{$q}%")
                    ->orWhere('events_anons_short', 'ILIKE', "%{$q}%");
         });
-
+        $data = $data ->addSelect([
+            'heartcount' => events_users::selectraw('COUNT(*)')
+            ->whereColumn('events_users_event_id', 'events.events_id')
+            ->where('events_users.events_users_status', '=', 1)
+            ->Where('events_users.events_users_mark', '>', 0)
+            ->where('deleted_at', NULL)
+        ]);
+        $data = $data ->addSelect([
+            'heartsum' => events_users::selectraw('coalesce(SUM(events_users_mark),0)')
+                ->whereColumn('events_users_event_id', 'events.events_id')
+                ->where('events_users.events_users_status', '=', 1)
+                ->Where('events_users.events_users_mark', '>', 0)
+                ->where('deleted_at', NULL)
+        ]);
            $data = $data   ->orderby('events_id')->paginate($perPage,['*'],null,$currentPage);
 
         return json_encode($data);

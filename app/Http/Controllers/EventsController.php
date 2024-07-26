@@ -129,6 +129,15 @@ class EventsController extends Controller
         }
         return json_encode($data);
     }
+    public function getEventsLike(Request $request){
+        $datebegin = date('Y-m-d');
+        $data = DB::table('events')
+            ->where('events_start_date','>=', $datebegin)
+            ->orderby('events_id','desc')
+        ->take(4)
+            ->get();
+        return json_encode($data);
+    }
     public function getEventlistall(Request $request){
         $currentPage = $request->get('currentPage');//??1
         $perPage = $request->get('perPage');
