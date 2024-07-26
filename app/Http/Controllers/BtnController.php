@@ -145,7 +145,8 @@ class BtnController extends Controller
                 $buttons[0]['form_definition'] = "[
 {title: 'Тип мероприятия', field: 'spr_action_types_name',type: 'text',limit: 255,order: 1}, 
 {title: 'Цвет', field: 'spr_action_types_color',type: 'text',limit: 100,order: 2}, 
-{title: 'Статус', field: 'spr_action_types_status', type: 'select', url:'/apps/spr_status/list',limit: 0,order: 3},
+{title: 'Иконка', field: 'spr_action_types_icon',type: 'text',limit: 100,order: 3}, 
+{title: 'Статус', field: 'spr_action_types_status', type: 'select', url:'/apps/spr_status/list',limit: 0,order: 4},
 ]";
 
                 $buttons[0]['method'] = 'post';
@@ -161,8 +162,8 @@ class BtnController extends Controller
                 $buttons[1]['form_definition'] = "[
   {title: 'Тип мероприятия', field: 'spr_action_types_name',type: 'text',limit: 255,order: 1}, 
   {title: 'Цвет', field: 'spr_action_types_color',type: 'text',limit: 100,order: 2}, 
-  {title: 'Статус', field: 'spr_action_types_status', type: 'select', url:'/apps/spr_status/list',limit: 0,order: 3},
-
+ {title: 'Иконка', field: 'spr_action_types_icon',type: 'text',limit: 100,order: 3}, 
+{title: 'Статус', field: 'spr_action_types_status', type: 'select', url:'/apps/spr_status/list',limit: 0,order: 4},
 ]";
                 $buttons[1]['method'] = 'post';
                 $buttons[1]['position'] = 'top';
@@ -210,7 +211,8 @@ class BtnController extends Controller
                 $buttons[0]['url'] = '/apps/sprages/update';
                 $buttons[0]['form_definition'] = "[
 {title: 'Возрастной промежуток', field: 'spr_ages_name',type: 'text',limit: 255,order: 1}, 
-{title: 'Статус', field: 'spr_ages_status', type: 'select', url:'/apps/spr_status/list',limit: 0,order: 2},
+{title: 'Иконка', field: 'spr_ages_icon',type: 'text',limit: 100,order: 2}, 
+{title: 'Статус', field: 'spr_ages_status', type: 'select', url:'/apps/spr_status/list',limit: 0,order: 3},
 
 ]";
                 $buttons[0]['method'] = 'POST';
@@ -225,7 +227,8 @@ class BtnController extends Controller
                 $buttons[1]['url'] = '/apps/sprages/add';
                 $buttons[1]['form_definition'] = "[
   {title: 'Возрастной промежуток', field: 'spr_ages_name',type: 'text',limit: 255,order: 1}, 
-  {title: 'Статус', field: 'spr_ages_status', type: 'select', url:'/apps/spr_status/list',limit: 0,order: 2},
+ {title: 'Иконка', field: 'spr_ages_icon',type: 'text',limit: 100,order: 2}, 
+  {title: 'Статус', field: 'spr_ages_status', type: 'select', url:'/apps/spr_status/list',limit: 0,order: 3},
 
 ]";
                 $buttons[1]['method'] = 'POST';
@@ -551,10 +554,15 @@ class BtnController extends Controller
                 $col[1]['order'] = '2';
                 $col[1]['textclass'] = ' text-base';
 
-                $col[2]['name'] = 'Статус';
-                $col[2]['field'] = 'spr_action_types_status_txt';
+                $col[2]['name'] = 'Иконка';
+                $col[2]['field'] = 'spr_action_types_icon';
                 $col[2]['order'] = '3';
                 $col[2]['textclass'] = ' text-base';
+
+                $col[3]['name'] = 'Статус';
+                $col[3]['field'] = 'spr_action_types_status_txt';
+                $col[3]['order'] = '4';
+                $col[3]['textclass'] = ' text-base';
 
             }
             if ($request->page_name == 'Spr_action_formats_list') {
@@ -577,10 +585,15 @@ class BtnController extends Controller
                 $col[0]['order'] = '1';
                 $col[0]['textclass'] = ' text-base';
 
-                $col[1]['name'] = 'Статус';
-                $col[1]['field'] = 'spr_ages_status_txt';
+                $col[1]['name'] = 'Иконка';
+                $col[1]['field'] = 'spr_ages_icon';
                 $col[1]['order'] = '2';
                 $col[1]['textclass'] = ' text-base';
+
+                $col[2]['name'] = 'Статус';
+                $col[2]['field'] = 'spr_ages_status_txt';
+                $col[2]['order'] = '3';
+                $col[2]['textclass'] = ' text-base';
 
             }
             if ($request->page_name == 'Spr_event_status_list') {

@@ -71,6 +71,8 @@ class ServiceController extends Controller
         $Useru = new spr_action_types;
         if(!$request->spr_action_types_status) $st=2; else  $st=$request->spr_action_types_status;
         $Useru->spr_action_types_name = $request->spr_action_types_name;
+        $Useru->spr_action_types_icon = $request->spr_action_types_icon;
+        $Useru->spr_action_types_color = $request->spr_action_types_color;
         $Useru->spr_action_types_status = $st;
         $Useru->save();
         $data['status'] = 'Данные сохранены успешно';
@@ -83,6 +85,7 @@ class ServiceController extends Controller
         $Useru = new spr_ages;
         if(!$request->spr_ages_status) $st=2; else  $st=$request->spr_ages_status;
         $Useru->spr_ages_name = $request->spr_ages_name;
+        $Useru->spr_ages_icon = $request->spr_ages_icon;
         $Useru->spr_ages_status = $st;
         $Useru->save();
         $data['status'] = 'Данные сохранены успешно';
@@ -352,6 +355,7 @@ if ($nm==0)   {
         $UserType = spr_action_types::find($request->input('spr_action_types_id'));
         $UserType->spr_action_types_name = $request->input('spr_action_types_name');
         $UserType->spr_action_types_color = $request->input('spr_action_types_color');
+        $UserType->spr_action_types_icon = $request->input('spr_action_types_icon');
         $UserType->spr_action_types_status = $request->input('spr_action_types_status');
         $UserType->update();
         $data['status'] = 'Запись обновлена успешно';
@@ -371,6 +375,7 @@ if ($nm==0)   {
     {
         $UserType = spr_ages::find($request->input('spr_ages_id'));
         $UserType->spr_ages_name = $request->input('spr_ages_name');
+        $UserType->spr_ages_icon = $request->input('spr_ages_icon');
         $UserType->spr_ages_status = $request->input('spr_ages_status');
         $UserType->update();
         $data['status'] = 'Запись обновлена успешно';
@@ -433,7 +438,7 @@ if ($nm==0)   {
         $currentPage = $request->get('currentPage');
         $perPage = $request->get('perPage');
         $data = DB::table('spr_action_types')
-            ->select('spr_action_types_name','spr_action_types_color', 'spr_action_types_id','spr_action_types_status','spt_spr_status_name as spr_action_types_status_txt')
+            ->select('spr_action_types_name','spr_action_types_color','spr_action_types_icon',  'spr_action_types_id','spr_action_types_status','spt_spr_status_name as spr_action_types_status_txt')
             ->leftJoin('spt_spr_status', 'spr_action_types.spr_action_types_status', '=', 'spt_spr_status.spt_spr_status_id')
             ->orderby('spr_action_types_id')->paginate($perPage,['*'],null,$currentPage);
                        //->get();
@@ -441,7 +446,7 @@ if ($nm==0)   {
     }
     public function getSprActionTypesList(Request $request)
     {     $data = DB::table('spr_action_types')
-            ->select('spr_action_types_id as id','spr_action_types_name as name','spr_action_types_color as color')
+            ->select('spr_action_types_id as id','spr_action_types_name as name','spr_action_types_color as color','spr_action_types_icon as icon')
             ->where('spr_action_types_status','1')
             ->get();
         return json_encode($data);
@@ -451,7 +456,7 @@ if ($nm==0)   {
         $currentPage = $request->get('currentPage');
         $perPage = $request->get('perPage');
         $data = DB::table('spr_ages')
-            ->select('spr_ages_name', 'spr_ages_id','spr_ages_status','spt_spr_status_name as spr_ages_status_txt')
+            ->select('spr_ages_name', 'spr_ages_id','spr_ages_status','spr_ages_icon','spt_spr_status_name as spr_ages_status_txt')
             ->leftJoin('spt_spr_status', 'spr_ages.spr_ages_status', '=', 'spt_spr_status.spt_spr_status_id')
             ->orderby('spr_ages_id')->paginate($perPage,['*'],null,$currentPage);
 
