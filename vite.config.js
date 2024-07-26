@@ -313,7 +313,7 @@ export default defineConfig({
 
           meta: {
             action: 'manage',
-            subject: 'all',
+            subject: 'user',
 
             breadcrumb: [
               {
@@ -384,7 +384,7 @@ export default defineConfig({
 
           meta: {
             action: 'manage',
-            subject: 'all',
+            subject: 'user',
 
             breadcrumb: [
               {
@@ -460,47 +460,6 @@ export default defineConfig({
 
         },
 
-
-
-        {
-          path: '/course',
-          name: 'course',
-          component: '/resources/js/pages/course.vue',
-          meta: {
-            action: 'read',
-            subject: 'Testing',
-          },
-
-        },
-
-        //-----------------------------------------------------------------------------
-        // new routes
-
-
-        {
-          path: '/apps/events/index',
-          name: 'event-show',
-          component: '/resources/js/pages/apps/events/index.vue',
-
-
-        },
-
-
-        {
-          path: '/apps/calendar/index',
-          name: 'calendar',
-          component: '/resources/js/pages/apps/calendar/index.vue',
-
-          meta: {
-              breadcrumb: [
-              {
-                title: 'Календарь мероприятий',
-              },
-              { title: 'Направление' }
-            ]
-          },
-
-        },
 
         ...routes,
       ],

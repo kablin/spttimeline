@@ -48,27 +48,11 @@ export async function login(email, password) {
       avatar: r.data.access_array['avatar'],
     }
 
+    userAbilities.push({ action: "manage", subject: "user" })
 
-    if (r.data.access_array['s1'] > 1) {
-
-    }
-
-    if (r.data.access_array['s2'] > 1) {
-      
-    }
-
-    if (r.data.access_array['s3'] > 1) {
+    if (r.data.access_array['admin'] > 1) {
       userAbilities.push({ action: "manage", subject: "all" })
     }
-    
-
- 
-
-
-
-    
-
-
 
 
     localStorage.setItem('accessToken', accessToken)

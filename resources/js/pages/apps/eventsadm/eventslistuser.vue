@@ -143,7 +143,7 @@ const paginationData = computed(() => {
                   </VChip>
                 </td>
 
-                <td class="d-flex">
+                <td class="">
                   <VImg max-width="24" v-if="row['events_format'] == 1" src="/images/icons/users.svg" class="invert60 ">
                     <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent"
                       class="tooltip-menu">

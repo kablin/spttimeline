@@ -11,13 +11,13 @@ const authThemeMask = useGenerateImageVariant(miscMaskLight, miscMaskDark)
   <div class="misc-wrapper ">
 
     <ErrorHeader error-title="Страница не найдена :(" />
-    <VBtn to="/" class="mb-12 mt-12">
+    <VBtn to="/" class="mb-12 mt-12" color="#602699" rounded="0">
       На главную страницу
     </VBtn>
 
     <!-- 👉 Image -->
     <div class="misc-avatar w-100 d-flex justify-center text-center">
-      <VImg max-width="371" src="/images/login.png" class="auth-illustration  mb-2" />
+      <VImg max-width="371" src="/images/logolight.svg" class="auth-illustration  mb-2" />
     </div>
 
     <VImg :src="authThemeMask" class="misc-footer-img d-none d-md-block" />

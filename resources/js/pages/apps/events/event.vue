@@ -156,6 +156,7 @@ const register = () => {
   }
   else {
     serviceStore.userConfirmd({}).then(response => {
+      console.log(response.data)
       if (response.data.confirmed) {
         if (data.value.events_tickets_www) {
 
@@ -549,7 +550,7 @@ const register = () => {
         </VRow>
 
 
-        <VRow class="mt-8 ">
+        <VRow class="mt-8 " v-if="data.events_maps">
           <VCol cols="12" md="3">
             <div class="d-flex">
               <div class="colored align-self-center me-3" min-width="72px">
@@ -562,7 +563,7 @@ const register = () => {
           <VCol cols="12" md="9" class="photo-col">
             <div class="d-flex">
               <iframe
-                src="https://yandex.ru/map-widget/v1/?um=constructor%3A3204a36567f5cc9ab68e85e079f2934f4b652da1827c06d7cc81e15904369d65&amp;source=constructor"
+                :src="data.events_maps"
                 width="600" height="450" frameborder="0"></iframe>
 
 

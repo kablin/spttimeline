@@ -70,7 +70,7 @@ const onSubmit = () => {
         <div class="d-flex align-center justify-center w-100 h-100">
           <VImg
             max-width="371"
-            src="/images/login.png"
+            src="/images/logolight.svg"
             class="auth-illustration  mb-2"
           />
         </div>

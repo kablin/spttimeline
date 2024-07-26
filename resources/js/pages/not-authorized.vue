@@ -38,18 +38,18 @@ const logout = () => {
         Вы не авторизованы 🔐
       </h4>
       <p>У вас нет разрешения на доступ к этой странице</p>
-      <VBtn :to="{ name: 'home' }">
+      <VBtn :to="{ name: 'home' }" color="#602699" rounded="0">
         Домой
       </VBtn>
 
     </div>
 
-    <VBtn class=" mb-5" @click="logout">
+    <VBtn class=" mb-5" @click="logout" color="#602699" rounded="0">
       Выйти из системы
     </VBtn>
     <!-- 👉 Image -->
     <div class="misc-avatar w-100 text-center">
-      <VImg max-width="371" src="/images/login.png" alt="Coming Soon" class="mx-auto" />
+      <VImg max-width="371" src="/images/logolight.svg" alt="Coming Soon" class="mx-auto" />
     </div>
 
     <VImg :src="authThemeMask" class="misc-footer-img d-none d-md-block" />

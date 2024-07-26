@@ -54,7 +54,7 @@ function register() {
           window.open(props.event.events_tickets_www, '_blank').focus();
 
         }
-        (router.push({ name: 'registerevent', params: { event: props.event.events_id } }))
+        else (router.push({ name: 'registerevent', params: { event: props.event.events_id } }))
       }
       else {
         emit('openconfirm')

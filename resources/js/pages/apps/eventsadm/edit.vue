@@ -77,7 +77,7 @@ const getData = () => {
       form.value.timeend = response.data.events_end_time
 
       form.value.address = response.data.events_adress
-      form.value.map = response.data.events_map
+      form.value.map = response.data.events_maps
       form.value.events_status = response.data.events_status
       
       form.value.place = response.data.events_local_name

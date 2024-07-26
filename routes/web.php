@@ -213,17 +213,8 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
 
     Route::post('/apps/spractionformats/update', [ServiceController::class, 'updateactionformats']);
     Route::post('/apps/spractionformats/add', [ServiceController::class, 'SpractionformatsAdd']);
-
-    Route::post('/apps/access/update', [AccessController::class, 'updateRequest']);
-    Route::get('/apps/access/Requestlist', [AccessController::class, 'getRequestList']);
-
-    Route::post('/apps/access/nullAccessRequest', [AccessController::class, 'nullAccessRequest']);
-    Route::post('/apps/access/getAccessRequest', [AccessController::class, 'getAccessRequest']);
-    Route::post('/apps/access/getAccessRezultsRequest', [AccessController::class, 'getAccessRezultsRequest']);
-    Route::post('/apps/access/UpdAccessRequest', [AccessController::class, 'UpdAccessRequest']);
-    Route::post('/apps/access/rejectAccessRequest', [AccessController::class, 'rejectAccessRequest']);
-    Route::post('/apps/access/sendNewAccessPass', [AccessController::class, 'sendNewAccessPass']);
-    Route::post('/apps/access/getModalAccess', [AccessController::class, 'getModalAccess']);
+    
+    
 });
 
 //маршруты в мидлваре для процесса тестирования
@@ -231,7 +222,7 @@ Route::group(['middleware' => JWTAuthenticate::class], function () {
 });
 
 
-Route::post('/apps/access/addRequest', [AccessController::class, 'storeNewRequest']);
+
 
 
 

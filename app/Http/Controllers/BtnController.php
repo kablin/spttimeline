@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Controllers\AccessController;
+
 
 use App\Models\spt_users_type;
 use App\Models\spt_spr_status;
@@ -134,29 +134,6 @@ class BtnController extends Controller
             }
            
            
-         
-
-            if ($request->page_name == 'SprUser_access') {
-
-                $buttons[0]['name'] = 'Редактировать';
-                $buttons[0]['icon'] = 'clarity:edit-line';
-                $buttons[0]['url'] = '/apps/access/update';
-                $buttons[0]['form_definition'] = "[
-{title: 'ФИО', field: 'spt_access_name', type: 'text',limit: 100, order: 1},
-{title: 'Должность', field: 'spt_access_post', type: 'select', url:'/apps/spr_post/list',limit: 0,order: 2},
-{title: 'ОО', field: 'spt_access_oo_id', type: 'select', url:'/apps/spr_oo/list',limit: 0,order: 3},
-{title: 'Телефон', field: 'spt_access_phone', type: 'text',limit: 100,order: 4},
-{title: 'Email', field: 'spt_access_email', type: 'text',limit: 100,order: 5},
-{title: 'Комментарий', field: 'spt_access_comment', type: 'text',limit: 100,order: 6},
-{title: 'ОО не из ЕКИС', field: 'spt_access_oo_not', type: 'text',limit: 100,order: 7},
-{title: 'Статус', field: 'spt_access_status', type: 'select', url:'/apps/spr_access_status/list',limit: 0,order: 8},
-]";
-                $buttons[0]['method'] = 'POST';
-                $buttons[0]['position'] = 'row';
-                $buttons[0]['parametrs'] = 'spt_access_id';
-                $buttons[0]['variant'] = 'outlined';
-                $buttons[0]['color'] = 'success';
-            }
 
 
             if ($request->page_name == 'Spr_action_types_list') {
@@ -477,58 +454,7 @@ class BtnController extends Controller
             }
 
 
-            if ($request->page_name == 'SprUser_access') {
-
-                $col[0]['name'] = 'ФИО';
-                $col[0]['field'] = 'spt_access_name';
-                $col[0]['order'] = '2';
-                $col[0]['textclass'] = ' text-base';
-
-                $col[1]['name'] = 'Должность';
-                $col[1]['field'] = 'spt_access_post_txt';
-                $col[1]['order'] = '3';
-                $col[1]['textclass'] = ' text-base';
-
-                $col[2]['name'] = 'Статус';
-                $col[2]['field'] = 'spt_access_status_txt';
-                $col[2]['order'] = '11';
-                $col[2]['textclass'] = ' text-base';
-
-                $col[3]['name'] = 'Комментарий';
-                $col[3]['field'] = 'spt_access_comment';
-                $col[3]['order'] = '10';
-                $col[3]['textclass'] = ' text-base';
-
-                $col[4]['name'] = 'Дата';
-                $col[4]['field'] = 'spt_access_date';
-                $col[4]['order'] = '4';
-                $col[4]['textclass'] = ' text-base';
-
-                $col[5]['name'] = 'OO_id';
-                $col[5]['field'] = 'spt_access_oo_id';
-                $col[5]['order'] = '5';
-                $col[5]['textclass'] = ' text-base';
-
-                $col[6]['name'] = 'id_user';
-                $col[6]['field'] = 'spt_access_user_id';
-                $col[6]['order'] = '7';
-                $col[6]['textclass'] = ' text-base';
-
-                $col[7]['name'] = 'Email';
-                $col[7]['field'] = 'spt_access_email';
-                $col[7]['order'] = '9';
-                $col[7]['textclass'] = ' text-base';
-
-                $col[8]['name'] = 'OO';
-                $col[8]['field'] = 'spt_access_oo_id_txt';
-                $col[8]['order'] = '6';
-                $col[8]['textclass'] = ' text-base';
-
-                $col[9]['name'] = 'ID';
-                $col[9]['field'] = 'spt_access_id';
-                $col[9]['order'] = '1';
-                $col[9]['textclass'] = ' text-base';
-            }
+          
 
  
 
