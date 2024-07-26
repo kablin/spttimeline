@@ -162,5 +162,20 @@ class EventsController extends Controller
 
         return json_encode($data);
     }
+    public function nullEvent(Request $request)
+    {
+        $event_id = $request->event_id;
+        if (isset($event_id)) {
+
+            $Useru = events::find($event_id);
+            $Useru->events_status = 3;
+            $Useru->update();
+            $data['status'] = 'Мероприятие аннулировано';
+
+        } Else {
+            $data['status']='Запуск без параметра';
+        }
+        return json_encode($data);
+    }
 
 }
