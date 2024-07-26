@@ -103,6 +103,7 @@ class EventsController extends Controller
             $user_id = auth()->user()->spt_user_id;
             $currentPage = $request->get('currentPage');//??1
             $perPage = $request->get('perPage');
+            if (is_null($perPage)){ $perPage =10;}
             $q = $request->get('q');
             $eventformat = $request->eventformat;
             $eventtype = $request->eventtype;
@@ -111,7 +112,8 @@ class EventsController extends Controller
                 ->leftJoin('spt_spr_status', 'events.events_status', '=', 'spt_spr_status.spt_spr_status_id')
                 ->leftJoin('spr_action_types', 'events.events_type', '=', 'spr_action_types.spr_action_types_id')
                 ->leftJoin('spr_action_formats', 'events.events_format', '=', 'spr_action_formats.spr_action_formats_id')
-                ->leftJoin('events_users', 'events.events_id', '=', 'events_users.events_users_event_id');
+                ->leftJoin('events_users', 'events.events_id', '=', 'events_users.events_users_event_id')
+                ->where('events_status', 2);
             if ($eventformat) $data = $data->where('events_format', $eventformat);
             if ($eventtype) $data = $data->where('events_type', $eventtype);
             if ($datebegin) $data = $data->where('events_start_date', $datebegin);
@@ -120,7 +122,14 @@ class EventsController extends Controller
                     ->orWhere('events_desc', 'ILIKE', "%{$q}%")
                     ->orWhere('events_anons_short', 'ILIKE', "%{$q}%");
             });
-            $data = $data->where('events_users_user_id', $user_id);
+            $data = $data ->addSelect([
+                'registered' => events_users::selectraw('Coalesce(COUNT(events_users_id),0)')
+                    ->whereColumn('events_users_event_id', 'events.events_id')
+                    ->where('events_users.events_users_status', '=', 1)
+                    ->Where('events_users.events_users_user_id', '=',  $user_id)
+                    ->where('deleted_at', NULL)
+            ]);
+           // $data = $data->where('events_users_user_id', $user_id);
             $data = $data->orderby('events_id')->paginate($perPage, ['*'], null, $currentPage);
 
 

@@ -122,7 +122,7 @@ Route::get('/apps/spr_action_types/list', [ServiceController::class, 'getSprActi
 Route::get('/apps/spr_action_formats/list', [ServiceController::class, 'getSprActionFormatsList']);
 Route::get('/apps/spr_ages/list', [ServiceController::class, 'getSprAgesList']);
 Route::get('/apps/event/getcountperDay', [ServiceController::class, 'countperDay']);
-
+Route::get('/apps/event/get', [ServiceController::class, 'getEvent']);
 /*
  * c авторизацией
  *
@@ -180,7 +180,7 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
     Route::post('/apps/event/store', [ServiceController::class, 'storeEvent']);
     Route::post('/apps/event/update', [ServiceController::class, 'updateEvent']);
     Route::get('/apps/event/listadm', [ServiceController::class, 'getEventlistadm']);
-    Route::get('/apps/event/get', [ServiceController::class, 'getEvent']);
+ //   Route::get('/apps/event/get', [ServiceController::class, 'getEvent']);
     Route::get('/apps/event/listuser', [EventsController::class, 'getuserEventlist']);
     Route::get('/apps/event/listlike', [EventsController::class, 'getEventsLike']);
 
