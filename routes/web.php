@@ -180,7 +180,7 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
     Route::post('/apps/event/store', [ServiceController::class, 'storeEvent']);
     Route::post('/apps/event/update', [ServiceController::class, 'updateEvent']);
     Route::get('/apps/event/listadm', [ServiceController::class, 'getEventlistadm']);
- //   Route::get('/apps/event/get', [ServiceController::class, 'getEvent']);
+    Route::get('/apps/event/getreg', [ServiceController::class, 'getEventreg']);
     Route::get('/apps/event/listuser', [EventsController::class, 'getuserEventlist']);
     Route::get('/apps/event/listlike', [EventsController::class, 'getEventsLike']);
 
