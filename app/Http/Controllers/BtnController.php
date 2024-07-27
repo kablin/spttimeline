@@ -179,7 +179,8 @@ class BtnController extends Controller
                 $buttons[0]['url'] = '/apps/spractionformats/update';
                 $buttons[0]['form_definition'] = "[
 {title: 'Формат мероприятия', field: 'spr_action_formats_name',type: 'text',limit: 255,order: 1}, 
-{title: 'Статус', field: 'spr_action_formats_status', type: 'select', url:'/apps/spr_status/list',limit: 0,order: 2},
+{title: 'Иконка', field: 'spr_action_formats_icon',type: 'text',limit: 100,order: 2}, 
+{title: 'Статус', field: 'spr_action_formats_status', type: 'select', url:'/apps/spr_status/list',limit: 0,order: 3},
 
 ]";
                 $buttons[0]['method'] = 'POST';
@@ -194,7 +195,8 @@ class BtnController extends Controller
                 $buttons[1]['url'] = '/apps/spractionformats/add';
                 $buttons[1]['form_definition'] = "[
   {title: 'Формат мероприятия', field: 'spr_action_formats_name',type: 'text',limit: 255,order: 1}, 
-  {title: 'Статус', field: 'spr_action_formats_status', type: 'select', url:'/apps/spr_status/list',limit: 0,order: 2},
+  {title: 'Иконка', field: 'spr_action_formats_icon',type: 'text',limit: 100,order: 2}, 
+  {title: 'Статус', field: 'spr_action_formats_status', type: 'select', url:'/apps/spr_status/list',limit: 0,order: 3},
 
 ]";
                 $buttons[1]['method'] = 'POST';
@@ -244,7 +246,8 @@ class BtnController extends Controller
                 $buttons[0]['url'] = '/apps/spreventstatus/update';
                 $buttons[0]['form_definition'] = "[
 {title: 'Название статуса', field: 'spr_event_status_name',type: 'text',limit: 255,order: 1}, 
-{title: 'Статус', field: 'spr_event_status_status', type: 'select', url:'/apps/spr_status/list',limit: 0,order: 2},
+{title: 'Иконка', field: 'spr_event_status_icon',type: 'text',limit: 100,order: 2}, 
+ {title: 'Статус', field: 'spr_event_status_status', type: 'select', url:'/apps/spr_status/list',limit: 0,order: 3},
 
 ]";
                 $buttons[0]['method'] = 'POST';
@@ -259,7 +262,8 @@ class BtnController extends Controller
                 $buttons[1]['url'] = '/apps/spreventstatus/add';
                 $buttons[1]['form_definition'] = "[
   {title: 'Название статуса', field: 'spr_event_status_name',type: 'text',limit: 255,order: 1}, 
-  {title: 'Статус', field: 'spr_event_status_status', type: 'select', url:'/apps/spr_status/list',limit: 0,order: 2},
+ {title: 'Иконка', field: 'spr_event_status_icon',type: 'text',limit: 100,order: 2}, 
+  {title: 'Статус', field: 'spr_event_status_status', type: 'select', url:'/apps/spr_status/list',limit: 0,order: 3},
 
 ]";
                 $buttons[1]['method'] = 'POST';
@@ -577,6 +581,11 @@ class BtnController extends Controller
                 $col[1]['order'] = '2';
                 $col[1]['textclass'] = ' text-base';
 
+                $col[2]['name'] = 'Иконка';
+                $col[2]['field'] = 'spr_action_formats_icon';
+                $col[2]['order'] = '3';
+                $col[2]['textclass'] = ' text-base';
+
             }
             if ($request->page_name == 'Spr_ages_list') {
 
@@ -607,6 +616,11 @@ class BtnController extends Controller
                 $col[1]['field'] = 'spr_event_status_txt';
                 $col[1]['order'] = '2';
                 $col[1]['textclass'] = ' text-base';
+
+                $col[2]['name'] = 'Иконка';
+                $col[2]['field'] = 'spr_event_status_icon';
+                $col[2]['order'] = '3';
+                $col[2]['textclass'] = ' text-base';
 
             }
             if ($request->page_name == 'Spr_participants_list') {
