@@ -430,19 +430,30 @@ if ($nm==0)   {
 
     public function getEvent(Request $request)
     {
-       $data = events::find($request->input('event_id'));
-        if (!is_null(auth()->user()->spt_user_id)) {
-            $user_id  = auth()->user()->spt_user_id;
-        $data = $data ->addSelect([
-          'registered' => events_users::selectraw('Coalesce(COUNT(events_users_id),0)')
-              ->whereColumn('events_users_event_id', 'events.events_id')
-              ->where('events_users.events_users_status', '=', 1)
-              ->Where('events_users.events_users_user_id', '=',  $user_id)
-              ->where('deleted_at', NULL)
-      ]);}
+       $data = events::find($request->input('event_id'))
+           ->leftJoin('spr_event_status', 'events.events_status', '=', 'spr_event_status.spr_event_status_id')
+           ->leftJoin('spr_action_types', 'events.events_type', '=', 'spr_action_types.spr_action_types_id')
+           ->leftJoin('spr_action_formats', 'events.events_format', '=', 'spr_action_formats.spr_action_formats_id');
+     
         return json_encode($data);
     }
-
+    public function getEventreg(Request $request)
+    {
+        $data = events::find($request->input('event_id'))
+            ->leftJoin('spr_event_status', 'events.events_status', '=', 'spr_event_status.spr_event_status_id')
+            ->leftJoin('spr_action_types', 'events.events_type', '=', 'spr_action_types.spr_action_types_id')
+            ->leftJoin('spr_action_formats', 'events.events_format', '=', 'spr_action_formats.spr_action_formats_id');
+        if (!is_null(auth()->user()->spt_user_id)) {
+            $user_id  = auth()->user()->spt_user_id;
+            $data = $data ->addSelect([
+                'registered' => events_users::selectraw('Coalesce(COUNT(events_users_id),0)')
+                    ->whereColumn('events_users_event_id', 'events.events_id')
+                    ->where('events_users.events_users_status', '=', 1)
+                    ->Where('events_users.events_users_user_id', '=',  $user_id)
+                    ->where('deleted_at', NULL)
+            ]);}
+        return json_encode($data);
+    }
     public function getSprActionTypesListAdm(Request $request)
     {
         $currentPage = $request->get('currentPage');
