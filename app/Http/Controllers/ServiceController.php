@@ -430,7 +430,10 @@ if ($nm==0)   {
 
     public function getEvent(Request $request)
     {
-       $data = events::find($request->input('event_id'));
+       $data = events::find($request->input('event_id'))
+           ->leftJoin('spr_event_status', 'events.events_status', '=', 'spr_event_status.spr_event_status_id')
+           ->leftJoin('spr_action_types', 'events.events_type', '=', 'spr_action_types.spr_action_types_id')
+           ->leftJoin('spr_action_formats', 'events.events_format', '=', 'spr_action_formats.spr_action_formats_id');
         if (!is_null(auth()->user()->spt_user_id)) {
             $user_id  = auth()->user()->spt_user_id;
         $data = $data ->addSelect([
