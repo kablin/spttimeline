@@ -423,7 +423,7 @@ const closemodal = (val) => {
 
       <VRow v-if="rowsdata.length > 0">
         <VCol v-for="event in rowsdata" cols="12" lg="4" xl="3" md="6" class=" ">
-          <EventCard :event="event" @openlogin="openlogin" @openconfirm="openconfirm" />
+          <EventCard :event="event" @openlogin="openlogin" @openconfirm="openconfirm" @refresh="fetchRows"/>
         </VCol>
 
 

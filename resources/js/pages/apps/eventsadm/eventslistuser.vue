@@ -66,6 +66,7 @@ const unregister = () => {
     }).catch((error) => {
 
     })
+    messageShow.value = false;
 }
 
 
@@ -83,6 +84,7 @@ const onAftereRate = (index) => {
     .catch((error) => {
       console.error(error)
     })
+    
 }
 
 

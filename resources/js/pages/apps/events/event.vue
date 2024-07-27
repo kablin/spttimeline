@@ -55,7 +55,9 @@ const messageShow = ref(false);
 const infoMessage = ref("");
 const imgcropped = ref("");
 
-
+const nullShow = ref(false);
+const draftShow = ref(false);
+const publicShow = ref(false);
 
 
 watchEffect(getBreadcrumbs)
@@ -164,7 +166,7 @@ const register = () => {
             dialogTitle.value = ''
             dialogActive.value = true;
             dialogText.value = "Вы зарегестрировались на " + data.value.event.events_name
-            
+
 
           }).catch(error => {
             console.error(error)
@@ -188,12 +190,93 @@ const register = () => {
   }
 }
 
+/*
+const nullevent = () => {
+
+  serviceStore
+    .nullEvent({
+      event_id: route.params.event
+    })
+    .then((response) => {
+      getData()
+    }).catch((error) => {
+
+    })
+  nullShow.value = false;
+}
 
 
+const draftevent = () => {
+
+  serviceStore
+    .nullEvent({
+      event_id: route.params.event
+    })
+    .then((response) => {
+      getData()
+    }).catch((error) => {
+
+    })
+  draftShow.value = false;
+}
+
+
+const publicevent = () => {
+
+  serviceStore
+    .nullEvent({
+      event_id: route.params.event
+    })
+    .then((response) => {
+      getData()
+    }).catch((error) => {
+
+    })
+  publicShow.value = false;
+}
+*/
 
 </script>
 
 <template>
+  <v-dialog v-model="nullShow" width="auto">
+    <DialogCloseBtn @click="nullShow = !nullShow" />
+    <v-card class="px-4">
+      <v-card-text> Аннулировать мероприятие?</v-card-text>
+      <v-card-actions>
+        <v-btn color="primary" class="me-auto" @click="nullShow = false;">Закрыть</v-btn>
+        <v-btn variant="flat" color="#602699" rounded="0" class="me-auto" @click="nullevent">Аннулировать</v-btn>
+      </v-card-actions>
+    </v-card>
+  </v-dialog>
+
+  <v-dialog v-model="draftShow" width="auto">
+    <DialogCloseBtn @click="draftShow = !draftShow" />
+    <v-card class="px-4">
+      <v-card-text> Снять с публикации?</v-card-text>
+      <v-card-actions>
+        <v-btn color="primary" class="me-auto" @click="draftShow = false;">Закрыть</v-btn>
+        <v-btn variant="flat" color="#602699" rounded="0" class="me-auto" @click="draftevent">Да</v-btn>
+      </v-card-actions>
+    </v-card>
+  </v-dialog>
+
+
+  <v-dialog v-model="publicShow" width="auto">
+    <DialogCloseBtn @click="publicShow = !publicShow" />
+    <v-card class="px-4">
+      <v-card-text> Опубликовать?</v-card-text>
+      <v-card-actions>
+        <v-btn color="primary" class="me-auto" @click="publicShow = false;">Закрыть</v-btn>
+        <v-btn variant="flat" color="#602699" rounded="0" class="me-auto" @click="publicevent">Да</v-btn>
+      </v-card-actions>
+    </v-card>
+  </v-dialog>
+
+
+
+
+
   <ModalLogin :selected_event="selected_event" :show="loginShow" @closemodal="closemodal" />
 
 
@@ -282,6 +365,25 @@ const register = () => {
                   Зарегистрироваться
                 </v-btn>
 
+                <!--template v-if="$can('manage', 'all')">
+                  <v-btn color="error" @click="router.push({ name: 'editevent', params: { event: route.params.event } })" block variant="flat" class=" mx-0 mt-5 w-50 fw-600 fs-17 ">
+                    Редактировать
+                  </v-btn>
+
+                  <v-btn color="error" @click="publicShow = true" block variant="flat"
+                    class=" mx-0 mt-5 w-50 fw-600 fs-17 ">
+                    Опубликовать
+                  </v-btn>
+
+                  <v-btn color="error" @click="draftShow = true" block variant="flat" class=" mx-0 mt-5 w-50 fw-600 fs-17 ">
+                    Снять с публикации
+                  </v-btn>
+
+                  <v-btn color="error" @click="nullShow = true" block variant="flat" class=" mx-0 mt-5 w-50 fw-600 fs-17 ">
+                    Аннулировать
+                  </v-btn>
+
+                </template-->
                 <div class=" mt-5 d-flex ">
                   <p class="gray-color2 fs-16 cursor-pointer fw-300 mx-auto"
                     @click=" dialogTitle = 'Правила посещения'; dialogText = constStore.rules; dialogActive = true">
@@ -562,9 +664,7 @@ const register = () => {
           </VCol>
           <VCol cols="12" md="9" class="photo-col">
             <div class="d-flex">
-              <iframe
-                :src="data.events_maps"
-                width="600" height="450" frameborder="0"></iframe>
+              <iframe :src="data.events_maps" width="600" height="450" frameborder="0"></iframe>
 
 
             </div>

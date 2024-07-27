@@ -16,9 +16,11 @@ const props = defineProps({
 });
 
 const messageShow = ref(false);
+const nullShow = ref(false);
+const draftShow = ref(false);
 const infoMessage = ref("");
-
-const emit = defineEmits(["openlogin",'openconfirm']);
+const deleteId = ref()
+const emit = defineEmits(["openlogin", 'openconfirm', 'refresh']);
 
 function uRouter() {
   router.push({ name: 'MyComponent', query: { p: myArr[i], r: rangeInput.value } });
@@ -68,6 +70,34 @@ function register() {
 }
 
 
+const nullevent = () => {
+
+  serviceStore
+    .nullEvent({
+      event_id: deleteId.value
+    })
+    .then((response) => {
+      emit('refresh')
+    }).catch((error) => {
+
+    })
+  nullShow.value = false;
+}
+
+
+const draftevent = () => {
+
+  serviceStore
+    .nullEvent({
+      event_id: deleteId.value
+    })
+    .then((response) => {
+      emit('refresh')
+    }).catch((error) => {
+
+    })
+  draftShow.value = false;
+}
 
 
 </script>
@@ -79,11 +109,32 @@ function register() {
     <DialogCloseBtn @click="messageShow = !messageShow" />
     <v-card class="px-4">
       <v-card-title>
-
       </v-card-title>
       <v-card-text v-html="infoMessage"> </v-card-text>
       <v-card-actions>
         <v-btn color="primary" class="me-auto" @click="messageShow = false;">Закрыть</v-btn>
+      </v-card-actions>
+    </v-card>
+  </v-dialog>
+
+  <v-dialog v-model="nullShow" width="auto">
+    <DialogCloseBtn @click="nullShow = !nullShow" />
+    <v-card class="px-4">
+      <v-card-text> Аннулировать мероприятие?</v-card-text>
+      <v-card-actions>
+        <v-btn color="primary" class="me-auto" @click="nullShow = false;">Закрыть</v-btn>
+        <v-btn variant="flat" color="#602699" rounded="0" class="me-auto" @click="nullevent">Аннулировать</v-btn>
+      </v-card-actions>
+    </v-card>
+  </v-dialog>
+
+  <v-dialog v-model="draftShow" width="auto">
+    <DialogCloseBtn @click="draftShow = !draftShow" />
+    <v-card class="px-4">
+      <v-card-text> Снять с публикации?</v-card-text>
+      <v-card-actions>
+        <v-btn color="primary" class="me-auto" @click="draftShow = false;">Закрыть</v-btn>
+        <v-btn variant="flat" color="#602699" rounded="0" class="me-auto" @click="draftevent">Да</v-btn>
       </v-card-actions>
     </v-card>
   </v-dialog>
@@ -97,8 +148,35 @@ function register() {
           <p class="fs-20 fw-600 mb-0 text-uppercase"> {{ props.event.events_name }}</p>
           <p class="fs-25 fw-900 panton-bold mb-0"> {{ props.event.events_desc }}</p>
         </div>
-        <div class="ms-auto">
-          <VImg min-width="50px" src="/images/icons/arrow-up-circle.svg" class="  " />
+        <div class="ms-auto" v-if="$can('manage', 'all')">
+          <VMenu transition="slide-y-transition">
+            <template #activator="{ props }">
+              <VImg v-bind="props" min-width="50px" src="/images/icons/arrow-up-circle.svg" class="cursor-pointer " />
+            </template>
+            <v-list>
+              <v-list-item>
+                <div class="d-flex cursor-pointer " @click="router.push({ name: 'editevent', params: { event: props.event.events_id } })">
+                  <VImg max-width="24px" min-width="24px" src="/images/icons/list.svg" class="me-2 " />
+                  Редактировать
+                </div>
+              </v-list-item>
+              <v-list-item>
+                <div class="d-flex cursor-pointer " @click="draftShow = true; deleteId = props.event.events_id">
+                  <VImg max-width="24px" min-width="24px" src="/images/icons/list.svg" class="me-2 " />
+                  Снять с публикации
+                </div>
+              </v-list-item>
+
+              <v-list-item>
+                <div class="d-flex cursor-pointer " @click="nullShow = true; deleteId = props.event.events_id">
+                  <VImg max-width="24px" min-width="24px" src="/images/icons/delete.svg" class="me-2 " />
+                  Аннулировать
+                </div>
+              </v-list-item>
+            </v-list>
+          </VMenu>
+
+
         </div>
       </div>
       <div class="  mt-3 align-center ">

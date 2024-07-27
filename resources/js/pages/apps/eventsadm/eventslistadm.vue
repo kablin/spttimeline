@@ -4,7 +4,7 @@ import { VDataTable } from 'vuetify/labs/VDataTable'
 
 const serviceStore = useServiceStore();
 
-
+const messageShow = ref(false);
 const searchQuery = ref("")
 const router = useRouter()
 
@@ -14,7 +14,7 @@ const totalPage = ref(1)
 const totalClasses = ref(0)
 
 const rowsdata = ref({})
-
+const deleteId = ref()
 const loading = ref(true)
 
 const datebegin = ref('')
@@ -132,9 +132,40 @@ const edit = (id) => {
 }
 
 
+const nullevent = () => {
+
+serviceStore
+  .nullEvent({
+    event_id: deleteId.value
+  })
+  .then((response) => {
+    fetchRows()
+  }).catch((error) => {
+
+  })
+  messageShow.value = false;
+}
+
+
 </script>
 
 <template>
+  <v-dialog v-model="messageShow" width="auto">
+    <DialogCloseBtn @click="messageShow = !messageShow" />
+    <v-card class="px-4">
+      <v-card-title>
+
+      </v-card-title>
+      <v-card-text> Аннулировать мероприятие?</v-card-text>
+      <v-card-actions>
+        <v-btn color="primary" class="me-auto" @click="messageShow = false;">Закрыть</v-btn>
+        <v-btn variant="flat" color="#602699" rounded="0" class="me-auto" @click="nullevent">Аннулировать</v-btn>
+      </v-card-actions>
+    </v-card>
+  </v-dialog>
+
+
+
   <section>
 
     <VRow>
@@ -294,7 +325,7 @@ const edit = (id) => {
                           </div>
                         </v-list-item>
                         <v-list-item>
-                          <div class="d-flex cursor-pointer ">
+                          <div class="d-flex cursor-pointer " @click="messageShow = true; deleteId=row.events_id">
                             <VImg max-width="24px" min-width="24px" src="/images/icons/delete.svg" class="me-2 " />
                             Аннулировать
                           </div>

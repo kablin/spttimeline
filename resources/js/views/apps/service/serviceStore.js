@@ -128,7 +128,12 @@ export const useServiceStore = defineStore('serviceStore', {
     },
 
 
+    async nullEvent(params) {
+      const x = await axios.post('/apps/event/nullEvent', params)
+      return x
+    },
 
+    
 
   },
 })
