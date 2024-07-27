@@ -190,7 +190,7 @@ const register = () => {
   }
 }
 
-/*
+
 const nullevent = () => {
 
   serviceStore
@@ -208,7 +208,7 @@ const nullevent = () => {
 
 const draftevent = () => {
 
-  serviceStore
+ /* serviceStore
     .nullEvent({
       event_id: route.params.event
     })
@@ -216,14 +216,14 @@ const draftevent = () => {
       getData()
     }).catch((error) => {
 
-    })
+    })*/
   draftShow.value = false;
 }
 
 
 const publicevent = () => {
 
-  serviceStore
+  /*serviceStore
     .nullEvent({
       event_id: route.params.event
     })
@@ -231,56 +231,52 @@ const publicevent = () => {
       getData()
     }).catch((error) => {
 
-    })
+    })*/
   publicShow.value = false;
 }
-*/
+
 
 </script>
 
 <template>
-  <v-dialog v-model="nullShow" width="auto">
-    <DialogCloseBtn @click="nullShow = !nullShow" />
-    <v-card class="px-4">
-      <v-card-text> Аннулировать мероприятие?</v-card-text>
-      <v-card-actions>
-        <v-btn color="primary" class="me-auto" @click="nullShow = false;">Закрыть</v-btn>
-        <v-btn variant="flat" color="#602699" rounded="0" class="me-auto" @click="nullevent">Аннулировать</v-btn>
-      </v-card-actions>
-    </v-card>
-  </v-dialog>
-
-  <v-dialog v-model="draftShow" width="auto">
-    <DialogCloseBtn @click="draftShow = !draftShow" />
-    <v-card class="px-4">
-      <v-card-text> Снять с публикации?</v-card-text>
-      <v-card-actions>
-        <v-btn color="primary" class="me-auto" @click="draftShow = false;">Закрыть</v-btn>
-        <v-btn variant="flat" color="#602699" rounded="0" class="me-auto" @click="draftevent">Да</v-btn>
-      </v-card-actions>
-    </v-card>
-  </v-dialog>
-
-
-  <v-dialog v-model="publicShow" width="auto">
-    <DialogCloseBtn @click="publicShow = !publicShow" />
-    <v-card class="px-4">
-      <v-card-text> Опубликовать?</v-card-text>
-      <v-card-actions>
-        <v-btn color="primary" class="me-auto" @click="publicShow = false;">Закрыть</v-btn>
-        <v-btn variant="flat" color="#602699" rounded="0" class="me-auto" @click="publicevent">Да</v-btn>
-      </v-card-actions>
-    </v-card>
-  </v-dialog>
-
-
-
-
-
   <ModalLogin :selected_event="selected_event" :show="loginShow" @closemodal="closemodal" />
 
 
   <div class="px-3" v-if="data">
+
+    <v-dialog v-model="nullShow" width="auto">
+      <DialogCloseBtn @click="nullShow = !nullShow" />
+      <v-card class="px-4">
+        <v-card-text> Аннулировать мероприятие?</v-card-text>
+        <v-card-actions>
+          <v-btn color="primary" class="me-auto" @click="nullShow = false;">Закрыть</v-btn>
+          <v-btn variant="flat" color="#602699" rounded="0" class="me-auto" @click="nullevent">Аннулировать</v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
+
+    <v-dialog v-model="draftShow" width="auto">
+      <DialogCloseBtn @click="draftShow = !draftShow" />
+      <v-card class="px-4">
+        <v-card-text> Снять с публикации?</v-card-text>
+        <v-card-actions>
+          <v-btn color="primary" class="me-auto" @click="draftShow = false;">Закрыть</v-btn>
+          <v-btn variant="flat" color="#602699" rounded="0" class="me-auto" @click="draftevent">Да</v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
+
+
+    <v-dialog v-model="publicShow" width="auto">
+      <DialogCloseBtn @click="publicShow = !publicShow" />
+      <v-card class="px-4">
+        <v-card-text> Опубликовать?</v-card-text>
+        <v-card-actions>
+          <v-btn color="primary" class="me-auto" @click="publicShow = false;">Закрыть</v-btn>
+          <v-btn variant="flat" color="#602699" rounded="0" class="me-auto" @click="publicevent">Да</v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
 
     <v-dialog v-model="messageShow" class="h-100">
       <!--DialogCloseBtn @click="messageShow = !messageShow" /-->
@@ -365,7 +361,7 @@ const publicevent = () => {
                   Зарегистрироваться
                 </v-btn>
 
-                <!--template v-if="$can('manage', 'all')">
+                <template v-if="$can('manage', 'all')">
                   <v-btn color="error" @click="router.push({ name: 'editevent', params: { event: route.params.event } })" block variant="flat" class=" mx-0 mt-5 w-50 fw-600 fs-17 ">
                     Редактировать
                   </v-btn>
@@ -383,7 +379,7 @@ const publicevent = () => {
                     Аннулировать
                   </v-btn>
 
-                </template-->
+                </template>
                 <div class=" mt-5 d-flex ">
                   <p class="gray-color2 fs-16 cursor-pointer fw-300 mx-auto"
                     @click=" dialogTitle = 'Правила посещения'; dialogText = constStore.rules; dialogActive = true">
