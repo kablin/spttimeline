@@ -122,14 +122,14 @@ class EventsController extends Controller
                     ->orWhere('events_desc', 'ILIKE', "%{$q}%")
                     ->orWhere('events_anons_short', 'ILIKE', "%{$q}%");
             });
-            $data = $data ->addSelect([
+        /*    $data = $data ->addSelect([
                 'registered' => events_users::selectraw('Coalesce(COUNT(events_users_id),0)')
                     ->whereColumn('events_users_event_id', 'events.events_id')
                     ->where('events_users.events_users_status', '=', 1)
                     ->Where('events_users.events_users_user_id', '=',  $user_id)
                     ->where('deleted_at', NULL)
-            ]);
-           // $data = $data->where('events_users_user_id', $user_id);
+            ]);*/
+            $data = $data->where('events_users_user_id', $user_id);
             $data = $data->orderby('events_id')->paginate($perPage, ['*'], null, $currentPage);
 
 
