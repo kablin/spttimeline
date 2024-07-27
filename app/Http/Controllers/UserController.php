@@ -228,6 +228,9 @@ class UserController extends Controller
         $Useru->spt_user_mobile = $request->spt_user_mobile;
         $Useru->spt_users_status = $request->spt_users_status;
         $Useru->spt_user_comment = $request->spt_user_comment;
+
+        $Useru->email_verified_at = $request->email_verified_at;
+
         $Useru->update();
         $data['status'] = 'Данные о пользователей обновлены успешно';
         return json_encode($data);
@@ -248,6 +251,7 @@ class UserController extends Controller
           //  $Useru->spt_users_participant = $request->spt_users_participant;
             $Useru->spt_users_status = $request->spt_users_status;
             $Useru->spt_user_comment = $request->spt_user_comment;
+            $Useru->email_verified_at = $request->email_verified_at;
             $Useru->save();
             $data['status'] = 'Данные о пользователе сохранены успешно';
         } else {

@@ -359,7 +359,7 @@ class BtnController extends Controller
 {title: 'Телефон', field: 'spt_user_mobile', type: 'text',limit: 100,order: 4},
 {title: 'Статус', field: 'spt_users_status', type: 'select', url:'/apps/spr_status/list',limit: 0,order: 7},
 {title: 'Комментарий', field: 'spt_user_comment',type: 'text',limit: 1000,order: 8},
-{title: 'Дата подтверждения почты', field: 'email_verified_at',type: 'text',limit: 100,order: 9},
+{title: 'Дата подтверждения почты', field: 'email_verified_at',type: 'date',limit: 100,order: 9},
 ]";
                 $buttons[0]['method'] = 'POST';
                 $buttons[0]['position'] = 'row';
@@ -379,7 +379,7 @@ class BtnController extends Controller
 {title: 'Телефон', field: 'spt_user_mobile', type: 'text',limit: 100,order: 5},
 {title: 'Статус', field: 'spt_users_status', type: 'select', url:'/apps/spr_status/list',limit: 0,order: 8},
 {title: 'Комментарий', field: 'spt_user_comment',type: 'text',limit: 1000,order: 9},
-{title: 'Дата подтверждения почты', field: 'email_verified_at',type: 'text',limit: 100,order: 10},
+{title: 'Дата подтверждения почты', field: 'email_verified_at',type: 'date',limit: 100,order: 10},
 ]";
                 $buttons[1]['method'] = 'POST';
                 $buttons[1]['position'] = 'top';

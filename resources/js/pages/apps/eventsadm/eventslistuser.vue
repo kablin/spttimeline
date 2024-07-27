@@ -8,7 +8,7 @@ const serviceStore = useServiceStore();
 
 const searchQuery = ref("")
 const router = useRouter()
-
+const messageShow = ref(false);
 const rowPerPage = ref(30)
 const currentPage = ref(1)
 const totalPage = ref(1)
@@ -17,14 +17,14 @@ const totalClasses = ref(0)
 const rowsdata = ref({})
 const loading = ref(true)
 
-
+const deleteId = ref()
 const rowMenu = ref([])
 
 
 
 const fetchRows = () => {
   rowsdata.value = []
-  loading.value=true
+  loading.value = true
   serviceStore
     .listuser({
       q: searchQuery.value,
@@ -35,12 +35,12 @@ const fetchRows = () => {
       totalPage.value = response.data.last_page
       totalClasses.value = response.data.total
       rowsdata.value = response.data.data
-      loading.value=false
-     // console.log(rowsdata.value)
+      loading.value = false
+      console.log(rowsdata.value)
     })
     .catch((error) => {
       console.error(error)
-      loading.value=false
+      loading.value = false
     })
 }
 
@@ -55,25 +55,35 @@ watchEffect(() => {
 
 
 
+const unregister = () => {
+
+  serviceStore
+    .unregisterEvent({
+      event_id: deleteId.value
+    })
+    .then((response) => {
+      fetchRows()
+    }).catch((error) => {
+
+    })
+}
+
+
+
 const onAftereRate = (index) => {
 
 
   serviceStore
     .markEvent({
-     
       mark: rowsdata.value[index].events_users_mark,
       event_id: rowsdata.value[index].events_id,
     })
     .then((response) => {
-      
-   
-
     })
     .catch((error) => {
       console.error(error)
-     
     })
-  }
+}
 
 
 
@@ -96,6 +106,22 @@ const paginationData = computed(() => {
 </script>
 
 <template>
+  <v-dialog v-model="messageShow" width="auto">
+    <DialogCloseBtn @click="messageShow = !messageShow" />
+    <v-card class="px-4">
+      <v-card-title>
+
+      </v-card-title>
+      <v-card-text> Отменить регистрацию?</v-card-text>
+      <v-card-actions>
+        <v-btn color="primary" class="me-auto" @click="messageShow = false;">Закрыть</v-btn>
+        <v-btn variant="flat" color="#602699" rounded="0" class="me-auto" @click="unregister">Отменить</v-btn>
+      </v-card-actions>
+    </v-card>
+  </v-dialog>
+
+
+
   <section>
 
     <VRow>
@@ -118,25 +144,25 @@ const paginationData = computed(() => {
                 <th scope="col">ТИП</th>
                 <th scope="col">ФОРМАТ</th>
                 <th scope="col">ОЦЕНИТЕ МЕРОПРИЯТИЕ
-                  <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent"
-                      class="tooltip-menu">
-                      Оценить можно только прошедшее мероприятие
-                    </VTooltip>
+                  <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent" class="tooltip-menu">
+                    Оценить можно только прошедшее мероприятие
+                  </VTooltip>
                 </th>
+                <th scope="col" class="text-uppercase" >Отменить регистрацию</th>
               </tr>
             </thead>
             <!-- 👉 table body -->
             <tbody>
-              <tr v-for="(row, index) in rowsdata" style="height: 3.75rem" :key="index" >
-              
+              <tr v-for="(row, index) in rowsdata" style="height: 3.75rem" :key="index">
+
                 <td>
-                  {{  new Date(row['events_dt_start']).toLocaleDateString('ru-Ru') }}
+                  {{ new Date(row['events_dt_start']).toLocaleDateString('ru-Ru') }}
                 </td>
 
                 <td>
                   {{ row['events_name'] }}
                 </td>
-
+                
                 <td>
                   <VChip color="primary" variant="elevated" rounded="20">
                     {{ row['spr_action_types_name'] }}
@@ -159,18 +185,24 @@ const paginationData = computed(() => {
                 </td>
 
                 <td>
-                  <rate :length="5" v-model="row['events_users_mark']" @after-rate="onAftereRate(index)"/>
+                  <rate
+                    v-if="row['events_dt_end'] ? new Date() > new Date(row['events_dt_end']) : new Date() > new Date(row['events_dt_start'])"
+                    :length="5" v-model="row['events_users_mark']" @after-rate="onAftereRate(index)" />
+                </td>
+                <td class="my-auto">
+                  <VBtn @click="deleteId = row['events_id']; messageShow = true" variant="flat" color="#602699" rounded="0"
+                    class="d-flex mx-auto">
+                    Отменить</VBtn>
                 </td>
 
-              
 
               </tr>
             </tbody>
 
             <!-- 👉 table footer  -->
-            <tfoot   v-show="!rowsdata.length && loading">
+            <tfoot v-show="!rowsdata.length && loading">
               <tr>
-                <td colspan="5" class="text-center">Загрузка
+                <td colspan="6" class="text-center">Загрузка
                   <VProgressCircular indeterminate color="info" />
                 </td>
               </tr>

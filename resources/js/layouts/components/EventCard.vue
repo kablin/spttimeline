@@ -128,13 +128,13 @@ function register() {
 
           </VImg>
           <div class="d-flex align-center gap-3">
-            <div class="mx-auto round-type text-center d-flex align-center justify-center color-white fs-13 fw-600"
+            <!--div class="mx-auto round-type text-center d-flex align-center justify-center color-white fs-13 fw-600"
               :style="{
                 backgroundColor: backgroundcolor
               }">
               {{ props.event.spr_action_types_name.charAt(0).toUpperCase() }}
-            </div>
-            <div class=" align-self-center"> {{ props.event.spr_action_types_name }}</div>
+            </div-->
+            <!--div class=" align-self-center"> {{ props.event.spr_action_types_name }}</div-->
           </div>
 
         </div>

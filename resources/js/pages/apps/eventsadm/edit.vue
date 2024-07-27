@@ -650,8 +650,8 @@ const update = () => {
                 К списку мероприятий
               </VBtn>
             </VCol>
-            <VCol cols="12" sm="4">
-              <VBtn type="submit" block color="success" class="mx-auto">
+            <VCol cols="12" sm="4" v-if="!route.meta.newevent">
+              <VBtn type="submit" block color="success" class="mx-auto" @click="router.push({ name: 'event', params: { event: route.params.event} })">
                 Предпросмотр
               </VBtn>
             </VCol>

@@ -108,10 +108,15 @@ export const useServiceStore = defineStore('serviceStore', {
     },
 
     async userConfirmd(params) {
-      const x = await axios.get('/apps/users/confirmed ',{params} )
+      const x = await axios.get('/apps/users/confirmed',{params} )
       return x
     },
 
+
+    async listEvents(params) {
+      const x = await axios.get('/apps/event/listall',{params} )
+      return x
+    },
     
     
 

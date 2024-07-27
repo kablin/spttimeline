@@ -31,47 +31,54 @@ const logout = () => {
       {{ userData?.ooid_name }}
       {{ userData?.rolename }}
     </div>
-    <VAvatar class="cursor-pointer ms-3" color="primary" variant="tonal">
-      <VImg v-if="userData?.avatar" :src="'/storage/' + userData?.avatar" />
-      <VIcon v-else icon="tabler-user" />
 
-      <!-- SECTION Menu -->
-      <VMenu activator="parent" width="230" location="bottom end" offset="14px">
-        <VList>
-          <!-- 👉 User Avatar & Name -->
-          <VListItem>
-            <template #prepend>
-              <VListItemAction start>
-                <VBadge dot location="bottom right" offset-x="3" offset-y="3" color="success">
-                  <VAvatar color="primary" variant="tonal">
-                    <VImg v-if="userData?.avatar" :src="'/storage/' + userData?.avatar" />
-                    <VIcon v-else icon="tabler-user" />
-                  </VAvatar>
-                </VBadge>
-              </VListItemAction>
-            </template>
+    <!--VImg v-if="userData?.avatar" :src="'/storage/' + userData?.avatar" />
+      <VIcon v-else icon="tabler-user" /-->
 
-            <VListItemTitle class="font-weight-semibold">
-              {{ userData?.fullName }}
-            </VListItemTitle>
-            <VListItemSubtitle>{{ userData?.role }}</VListItemSubtitle>
-          </VListItem>
+    <!-- SECTION Menu -->
+    <VMenu activator="parent" width="230" location="bottom end" offset="14px">
+
+      <template v-slot:activator="{ on }">
+        <VAvatar v-on="on" icon="tabler-user" class="cursor-pointer ms-3" color="primary" variant="tonal"
+          :image="userData?.avatar ? '/storage/' + userData?.avatar : ''"></VAvatar>
+      </template>
 
 
+      <VList>
+        <!-- 👉 User Avatar & Name -->
+        <VListItem>
+          <template #prepend>
+            <VListItemAction start>
+              <VBadge dot location="bottom right" offset-x="3" offset-y="3" color="success">
+                <VAvatar color="primary" variant="tonal" 
+                :image="userData?.avatar ? '/storage/' + userData?.avatar : ''" icon="tabler-user">
+
+                </VAvatar>
+              </VBadge>
+            </VListItemAction>
+          </template>
+
+          <VListItemTitle class="font-weight-semibold">
+            {{ userData?.fullName }}
+          </VListItemTitle>
+          <VListItemSubtitle>{{ userData?.role }}</VListItemSubtitle>
+        </VListItem>
 
 
 
 
-          <VListItem :to="{ name: 'profile', params: { tab: 'account' } }">
-            <template #prepend>
-              <VIcon class="me-2" icon="tabler-settings" size="22" />
-            </template>
-
-            <VListItemTitle>Профиль</VListItemTitle>
-          </VListItem>
 
 
-          <!--VListItem :to="{ name: 'pages-pricing' }">
+        <VListItem :to="{ name: 'profile', params: { tab: 'account' } }">
+          <template #prepend>
+            <VIcon class="me-2" icon="tabler-settings" size="22" />
+          </template>
+
+          <VListItemTitle>Профиль</VListItemTitle>
+        </VListItem>
+
+
+        <!--VListItem :to="{ name: 'pages-pricing' }">
             <template #prepend>
               <VIcon
                 class="me-2"
@@ -97,19 +104,19 @@ const logout = () => {
           </VListItem-->
 
 
-          <VDivider class="my-2" />
+        <VDivider class="my-2" />
 
-          <!-- 👉 Logout -->
-          <VListItem link @click="logout">
-            <template #prepend>
-              <VIcon class="me-2" icon="tabler-logout" size="22" />
-            </template>
+        <!-- 👉 Logout -->
+        <VListItem link @click="logout">
+          <template #prepend>
+            <VIcon class="me-2" icon="tabler-logout" size="22" />
+          </template>
 
-            <VListItemTitle>Выйти</VListItemTitle>
-          </VListItem>
-        </VList>
-      </VMenu>
-      <!-- !SECTION -->
-    </VAvatar>
+          <VListItemTitle>Выйти</VListItemTitle>
+        </VListItem>
+      </VList>
+    </VMenu>
+    <!-- !SECTION -->
+
   </VBadge>
 </template>

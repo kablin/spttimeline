@@ -76,7 +76,7 @@ const fetchRows = () => {
 
   if (selectedDate.value)
     serviceStore
-      .fetchRows({
+      .listEvents({
         datebegin: moment(new Date(selectedDate.value)).format('YYYY-MM-DD'),
         eventtype: eventtype.value,
         eventformat: eventformat.value,

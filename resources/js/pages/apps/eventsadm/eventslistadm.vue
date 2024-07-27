@@ -248,7 +248,7 @@ const edit = (id) => {
                       <VTooltip open-on-click location="bottom" activator="parent" class="tooltip-menu admin-table">
                         <div class="d-flex align-center">
                           <VImg min-width="15" src="/images/icons/heart.svg" class="svg-white me-1" />
-                          <span class="me-5"> 20</span>
+                          <span class="me-5"> {{ row['heartsum']  }}</span>
                           <VIcon icon="tabler-user-plus" size="15" class="me-1" />
                           <span>{{row['events_users']}}</span>
                         </div>
@@ -265,7 +265,7 @@ const edit = (id) => {
                       </template>
                       <v-list>
                         <v-list-item>
-                          <div class="d-flex cursor-pointer ">
+                          <div class="d-flex cursor-pointer " @click="router.push({ name: 'event', params: { event: row.events_id} })">
                             <VImg max-width="24px" min-width="24px" src="/images/icons/eye.svg" class="me-2 " />
                             Предпросмотр
                           </div>
