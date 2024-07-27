@@ -19,6 +19,8 @@ const loading = ref(true)
 
 const datebegin = ref('')
 const eventtype = ref('')
+const eventstatus = ref('')
+
 const eventformat = ref('')
 const guidesList = ref({})
 const rowMenu = ref([])
@@ -39,6 +41,14 @@ const fetchGuides = () => {
   }).catch(error => {
     console.error(error)
   })
+
+  serviceStore.getStatusesList({}).then(response => {
+    guidesList.value['statuses'] = response.data
+  }).catch(error => {
+    console.error(error)
+  })
+
+
 }
 fetchGuides()
 
@@ -52,6 +62,7 @@ const fetchRows = () => {
       currentPage: currentPage.value,
       datebegin: datebegin.value,
       eventtype: eventtype.value,
+      eventstatus:eventstatus.value,
       eventformat: eventformat.value
     })
     .then((response) => {
@@ -171,9 +182,8 @@ const edit = (id) => {
               </VCol>
 
               <VCol cols="12" sm="4" lg="2" class="">
-                <VBtn class="" color="success" prepend-icon="tabler-screen-share ">
-                  Экспорт
-                </VBtn>
+                <VSelect v-model="eventstatus" label="Статус мероприятия" class="w-100" :items="guidesList['statuses']"
+                  item-value="id" item-title="name" />
               </VCol>
             </VRow>
 

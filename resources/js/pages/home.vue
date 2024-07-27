@@ -76,7 +76,7 @@ const fetchRows = () => {
 
   if (selectedDate.value)
     serviceStore
-      .listEvents({
+      .fetchRows({
         datebegin: moment(new Date(selectedDate.value)).format('YYYY-MM-DD'),
         eventtype: eventtype.value,
         eventformat: eventformat.value,
@@ -437,7 +437,7 @@ const closemodal = (val) => {
       </VRow>
 
     </div>
-    <div class="d-flex justify-center mb-5 gap-4">
+    <div class="d-flex justify-center mb-5 mt-8 gap-4">
 
       <div @click="loadmore()" max-width="180px"
         class="back-red d-flex loadmore color-white  justify-center align-center gap-2 py-2 px-2 cursor-pointer">
