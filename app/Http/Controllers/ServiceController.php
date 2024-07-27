@@ -434,7 +434,7 @@ if ($nm==0)   {
            ->leftJoin('spr_event_status', 'events.events_status', '=', 'spr_event_status.spr_event_status_id')
            ->leftJoin('spr_action_types', 'events.events_type', '=', 'spr_action_types.spr_action_types_id')
            ->leftJoin('spr_action_formats', 'events.events_format', '=', 'spr_action_formats.spr_action_formats_id');
-     
+
         return json_encode($data);
     }
     public function getEventreg(Request $request)
@@ -601,7 +601,7 @@ if ($nm==0)   {
     {
         $data = DB::table('events')
             ->select(DB::raw("to_char(events_start_date::date, 'DD.MM.YYYY') as date"), DB::raw('count(*) as count'))
-            ->where('events_status','1')
+            ->where('events_status','2')
             ->groupBy('events_start_date')
             ->get();
         return json_encode($data);
