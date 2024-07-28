@@ -186,5 +186,34 @@ class EventsController extends Controller
         }
         return json_encode($data);
     }
+    public function publishEvent(Request $request)
+    {
+        $event_id = $request->event_id;
+        if (isset($event_id)) {
 
+            $Useru = events::find($event_id);
+            $Useru->events_status = 2;
+            $Useru->update();
+            $data['status'] = 'Мероприятие опубликовано';
+
+        } Else {
+            $data['status']='Запуск без параметра';
+        }
+        return json_encode($data);
+    }
+    public function unpublishEvent(Request $request)
+    {
+        $event_id = $request->event_id;
+        if (isset($event_id)) {
+
+            $Useru = events::find($event_id);
+            $Useru->events_status = 1;
+            $Useru->update();
+            $data['status'] = 'Мероприятие снято с публикации';
+
+        } Else {
+            $data['status']='Запуск без параметра';
+        }
+        return json_encode($data);
+    }
 }
