@@ -26,6 +26,7 @@ const clipped = ref(false)
 const clippedHtml = ref('')
 const route = useRoute()
 
+const rowsdata = ref({})
 
 const background1 = ref('')
 const background2 = ref('')
@@ -49,6 +50,7 @@ const getBreadcrumbs = () => {
     })
   }
 }
+
 
 
 const messageShow = ref(false);
@@ -133,6 +135,23 @@ const getData = () => {
 getData()
 
 
+
+
+const fetchRows = () => {
+  serviceStore
+    .likeEvents({})
+    .then((response) => {
+ 
+      rowsdata.value = response.data
+    })
+    .catch((error) => {
+      console.error(error)
+    })
+}
+
+//fetchRows()
+
+
 onUpdated(() => {
   if (data.value.events_video_www) {
     player = YouTubePlayer('video-player',{width:600});
@@ -141,11 +160,11 @@ onUpdated(() => {
   }
 })
 
-/*
+
 const openlogin = (val) => {
   selected_event.value = val
   loginShow.value = true
-}*/
+}
 
 const closemodal = (val) => {
   loginShow.value = val
@@ -241,6 +260,13 @@ const publicevent = () => {
 
     })
   publicShow.value = false;
+}
+
+
+const openconfirm = () => {
+  dialogTitle.value = "Пользователь не подтвержден"
+  dialogText.value = "Для регистрации на мероприятие подтвердите почтовый адрес, пройдя по ссылке из письма"
+  dialogActive.value = true;
 }
 
 
@@ -375,17 +401,17 @@ const publicevent = () => {
                     Редактировать
                   </v-btn>
 
-                  <v-btn color="error"  density="compact" @click="publicShow = true" block variant="flat"
+                  <v-btn color="error"  v-if="data.events_status!=2"  density="compact" @click="publicShow = true" block variant="flat"
                     class=" mx-0 mt-3 w-50 fw-600 fs-17 ">
                     Опубликовать
                   </v-btn>
 
-                  <v-btn color="error"  density="compact" @click="draftShow = true" block variant="flat"
+                  <v-btn color="error" v-if="data.events_status!=1" density="compact" @click="draftShow = true" block variant="flat"
                     class=" mx-0 mt-3 w-50 fw-600 fs-17 ">
                     Снять с публикации
                   </v-btn>
 
-                  <v-btn color="error" density="compact" @click="nullShow = true" block variant="flat"
+                  <v-btn color="error" v-if="data.events_status!=3" density="compact" @click="nullShow = true" block variant="flat"
                     class=" mx-0 mt-3 w-50 fw-600 fs-17 ">
                     Аннулировать
                   </v-btn>
@@ -710,65 +736,19 @@ const publicevent = () => {
       </div>
 
     </section>
-    <div class="back-blue fs-100 white-color related text-center "> Вам может понравиться </div>
+    <div v-if="rowsdata" class="back-blue fs-100 white-color related text-center "> Вам может понравиться </div>
 
-    <!--VRow class="mb-5 mt-4">
-
-    <VCol cols="12" lg="4" xl="3" md="6" class=" ">
-      <EventCard />
-    </VCol>
-
-    <VCol cols="12" lg="4" xl="3" md="6" class=" ">
-      <EventCard />
-    </VCol>
-
-    <VCol cols="12" lg="4" xl="3" md="6" class=" ">
-      <EventCard />
-    </VCol>
-
-    <VCol cols="12" lg="4" xl="3" md="6" class=" ">
-      <EventCard />
-    </VCol>
+    <VRow v-if="rowsdata.length > 0">
+        <VCol v-for="event in rowsdata" cols="12" lg="4" xl="3" md="6" class=" ">
+          <EventCard :event="event" @openlogin="openlogin" @openconfirm="openconfirm" @refresh="fetchRows(); " />
+        </VCol>
 
 
-  </VRow-->
+      </VRow>
   </div>
 
-  <!--div class="back-red color-white d-flex justify-center align-center gap-10 py-3 cursor-pointer">
-      <div class="fs-18 fw-600 ">загрузить еще</div> 
-      <VImg max-width="80px" src="/images/icons/arrow-right.svg" class=" " />
-</div-->
+
 </template>
 
 <style lang="scss">
-/*
-.page {
-  .app-user-search-filter {
-    inline-size: 31.6rem;
-  }
-
-  .text-capitalize {
-    text-transform: capitalize;
-  }
-
-  .user-list-name:not(:hover) {
-    color: rgba(var(--v-theme-on-background), var(--v-high-emphasis-opacity));
-  }
-
-  .gray-color {
-    font-family: Montserrat;
-    font-size: 20px;
-    font-weight: 700;
-    line-height: 21px;
-    letter-spacing: 0.16px;
-    text-align: left;
-    color: #999999;
-  }
-
-  .shadow {
-    box-shadow: 20px 20px 0 #f1f1f1, 20px -20px 0 0 #f1f1f1, 0px 4px 20px 0px #0000000d;
-    margin-top: 20px;
-    margin-bottom: 40px;
-  }
-}
-*/</style>
+</style>
