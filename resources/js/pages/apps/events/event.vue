@@ -79,7 +79,7 @@ const getData = () => {
     })
     .then((response) => {
 
-      data.value = response.data
+      data.value = response.data[0]
 
       clippedHtml.value = clip(data.value.events_anons_long, 700, { html: true });
       if (clippedHtml.value == data.value.events_anons_long) clipped.value = true
@@ -88,7 +88,7 @@ const getData = () => {
       console.log(data.value)
 
 
-      files.value = JSON.parse(response.data.events_files)
+      files.value = JSON.parse(data.value.events_files)
 
       if (files.value?.cropped)
         imgcropped.value = '/storage/' + files.value.cropped
@@ -135,7 +135,8 @@ getData()
 
 onUpdated(() => {
   if (data.value.events_video_www) {
-    player = YouTubePlayer('video-player');
+    player = YouTubePlayer('video-player',{width:600});
+    
     player.loadVideoById(data.value.events_video_www);
   }
 })
@@ -174,7 +175,14 @@ const register = () => {
           window.open(data.value.events_tickets_www, '_blank').focus();
 
         }
-        else (router.push({ name: 'registerevent', params: { event: data.value.events_id } }))
+        else {
+          serviceStore.registerEvent({ event_id: data.value.event.events_id }).then(response => {
+            router.push({ name: 'registerevent', params: { event: data.value.events_id } })
+          }).catch(error => {
+            console.error(error)
+          })
+
+        }
       }
       else {
         dialogTitle.value = "Пользователь не подтвержден"
@@ -208,30 +216,30 @@ const nullevent = () => {
 
 const draftevent = () => {
 
- /* serviceStore
-    .nullEvent({
-      event_id: route.params.event
-    })
-    .then((response) => {
-      getData()
-    }).catch((error) => {
-
-    })*/
+   serviceStore
+     .unpublishEvent({
+       event_id: route.params.event
+     })
+     .then((response) => {
+       getData()
+     }).catch((error) => {
+ 
+     })
   draftShow.value = false;
 }
 
 
 const publicevent = () => {
 
-  /*serviceStore
-    .nullEvent({
+  serviceStore
+    .publishEvent({
       event_id: route.params.event
     })
     .then((response) => {
       getData()
     }).catch((error) => {
 
-    })*/
+    })
   publicShow.value = false;
 }
 
@@ -362,20 +370,23 @@ const publicevent = () => {
                 </v-btn>
 
                 <template v-if="$can('manage', 'all')">
-                  <v-btn color="error" @click="router.push({ name: 'editevent', params: { event: route.params.event } })" block variant="flat" class=" mx-0 mt-5 w-50 fw-600 fs-17 ">
+                  <v-btn color="error" density="compact"  @click="router.push({ name: 'editevent', params: { event: route.params.event } })"
+                    block variant="flat" class=" mx-0 mt-5 w-50 fw-600 fs-17 ">
                     Редактировать
                   </v-btn>
 
-                  <v-btn color="error" @click="publicShow = true" block variant="flat"
-                    class=" mx-0 mt-5 w-50 fw-600 fs-17 ">
+                  <v-btn color="error"  density="compact" @click="publicShow = true" block variant="flat"
+                    class=" mx-0 mt-3 w-50 fw-600 fs-17 ">
                     Опубликовать
                   </v-btn>
 
-                  <v-btn color="error" @click="draftShow = true" block variant="flat" class=" mx-0 mt-5 w-50 fw-600 fs-17 ">
+                  <v-btn color="error"  density="compact" @click="draftShow = true" block variant="flat"
+                    class=" mx-0 mt-3 w-50 fw-600 fs-17 ">
                     Снять с публикации
                   </v-btn>
 
-                  <v-btn color="error" @click="nullShow = true" block variant="flat" class=" mx-0 mt-5 w-50 fw-600 fs-17 ">
+                  <v-btn color="error" density="compact" @click="nullShow = true" block variant="flat"
+                    class=" mx-0 mt-3 w-50 fw-600 fs-17 ">
                     Аннулировать
                   </v-btn>
 
@@ -491,6 +502,28 @@ const publicevent = () => {
           <v-btn color="#602699" block variant="flat" class=" mx-0 mt-5 w-50 fw-900 fs-18 panton-bold py-8 ">
             Зарегистрироваться
           </v-btn>
+          <template v-if="$can('manage', 'all')">
+                  <v-btn color="error" density="compact"  @click="router.push({ name: 'editevent', params: { event: route.params.event } })"
+                    block variant="flat" class=" mx-0 mt-5 w-50 fw-600 fs-17 ">
+                    Редактировать
+                  </v-btn>
+
+                  <v-btn color="error"  density="compact" @click="publicShow = true" block variant="flat"
+                    class=" mx-0 mt-3 w-50 fw-600 fs-17 ">
+                    Опубликовать
+                  </v-btn>
+
+                  <v-btn color="error"  density="compact" @click="draftShow = true" block variant="flat"
+                    class=" mx-0 mt-3 w-50 fw-600 fs-17 ">
+                    Снять с публикации
+                  </v-btn>
+
+                  <v-btn color="error" density="compact" @click="nullShow = true" block variant="flat"
+                    class=" mx-0 mt-3 w-50 fw-600 fs-17 ">
+                    Аннулировать
+                  </v-btn>
+
+                </template>
           <div class=" mt-5 d-flex ">
             <p class="gray-color2 fs-16 fw-300 mx-auto cursor-pointer"
               @click=" dialogTitle = 'Правила посещения'; dialogText = constStore.rules; dialogActive = true">
@@ -738,5 +771,4 @@ const publicevent = () => {
     margin-bottom: 40px;
   }
 }
-*/
-</style>
+*/</style>

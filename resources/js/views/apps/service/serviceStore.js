@@ -47,13 +47,14 @@ export const useServiceStore = defineStore('serviceStore', {
     },
 
     async fetchRows(params) {
-      var x = null
-      if (isUserLoggedIn())
-        x = await axios.get('/apps/event/listadm', { params })
-      else
-        x = await axios.get('/apps/event/listall', { params })
+      var  x = await axios.get('/apps/event/listadm', { params })
       return x
 
+    },
+
+    async fetchRowshome(params) {
+      var         x = await axios.get('/apps/event/listall', { params })
+      return x
     },
 
 
@@ -132,6 +133,21 @@ export const useServiceStore = defineStore('serviceStore', {
       const x = await axios.post('/apps/event/nullEvent', params)
       return x
     },
+
+    async unpublishEvent(params) {
+      const x = await axios.post('/apps/event/unpublishEvent', params)
+      return x
+    },
+
+    async publishEvent(params) {
+      const x = await axios.post('/apps/event/publishEvent', params)
+      return x
+    },
+
+
+    
+
+
 
     
 

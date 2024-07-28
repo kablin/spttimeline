@@ -76,7 +76,7 @@ const fetchRows = () => {
 
   if (selectedDate.value)
     serviceStore
-      .fetchRows({
+      .fetchRowshome({
         datebegin: moment(new Date(selectedDate.value)).format('YYYY-MM-DD'),
         eventtype: eventtype.value,
         eventformat: eventformat.value,
@@ -98,7 +98,7 @@ const fetchRows = () => {
 const fetchRowsManual = () => {
   if (selectedDate.value && currentManualPage.value > 1)
     serviceStore
-      .fetchRows({
+      .fetchRowshome({
         datebegin: selectedDate.value.toLocaleDateString("en-US"),
         eventtype: eventtype.value,
         eventformat: eventformat.value,
@@ -194,6 +194,12 @@ const fetchGuides = () => {
   }).catch(error => {
     console.error(error)
   })
+}
+
+
+
+
+const fetchCounts = () => {
 
   serviceStore.getcountperDay({}).then(response => {
 
@@ -201,12 +207,11 @@ const fetchGuides = () => {
   }).catch(error => {
     console.error(error)
   })
-
 }
 
 
 fetchGuides()
-
+fetchCounts()
 
 
 
@@ -423,7 +428,7 @@ const closemodal = (val) => {
 
       <VRow v-if="rowsdata.length > 0">
         <VCol v-for="event in rowsdata" cols="12" lg="4" xl="3" md="6" class=" ">
-          <EventCard :event="event" @openlogin="openlogin" @openconfirm="openconfirm" @refresh="fetchRows"/>
+          <EventCard :event="event" @openlogin="openlogin" @openconfirm="openconfirm" @refresh="fetchRows(); fetchCounts()" />
         </VCol>
 
 
