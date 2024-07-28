@@ -111,6 +111,7 @@ class EventsController extends Controller
             $data = DB::table('events')
                 ->leftJoin('spt_spr_status', 'events.events_status', '=', 'spt_spr_status.spt_spr_status_id')
                 ->leftJoin('spr_action_types', 'events.events_type', '=', 'spr_action_types.spr_action_types_id')
+                ->leftJoin('spr_ages', 'events.events_age', '=', 'spr_ages.spr_ages_id')
                 ->leftJoin('spr_action_formats', 'events.events_format', '=', 'spr_action_formats.spr_action_formats_id')
                 ->leftJoin('events_users', 'events.events_id', '=', 'events_users.events_users_event_id')
                 ->where('events_status', 2);
@@ -144,8 +145,10 @@ class EventsController extends Controller
             ->leftJoin('spt_spr_status', 'events.events_status', '=', 'spt_spr_status.spt_spr_status_id')
             ->leftJoin('spr_action_types', 'events.events_type', '=', 'spr_action_types.spr_action_types_id')
             ->leftJoin('spr_action_formats', 'events.events_format', '=', 'spr_action_formats.spr_action_formats_id')
+            ->leftJoin('spr_ages', 'events.events_age', '=', 'spr_ages.spr_ages_id')
             ->leftJoin('events_users', 'events.events_id', '=', 'events_users.events_users_event_id')
             ->where('events_status', 2)
+            ->where('events_users_event_id',null)
             ->where('events_start_date','>=', $datebegin)
             ->orderby('events_id','desc')
         ->take(4)

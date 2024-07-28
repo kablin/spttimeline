@@ -400,6 +400,7 @@ if ($nm==0)   {
         $data = DB::table('events')
             ->leftJoin('spr_event_status', 'events.events_status', '=', 'spr_event_status.spr_event_status_id')
             ->leftJoin('spr_action_types', 'events.events_type', '=', 'spr_action_types.spr_action_types_id')
+            ->leftJoin('spr_ages', 'events.events_age', '=', 'spr_ages.spr_ages_id')
             ->leftJoin('spr_action_formats', 'events.events_format', '=', 'spr_action_formats.spr_action_formats_id');
                 if ($eventformat)   $data = $data->where('events_format', $eventformat);
              if ($eventtype)   $data = $data->where('events_type', $eventtype);
@@ -435,6 +436,7 @@ if ($nm==0)   {
            ->leftJoin('spr_event_status', 'events.events_status', '=', 'spr_event_status.spr_event_status_id')
            ->leftJoin('spr_action_types', 'events.events_type', '=', 'spr_action_types.spr_action_types_id')
            ->leftJoin('spr_action_formats', 'events.events_format', '=', 'spr_action_formats.spr_action_formats_id')
+           ->leftJoin('spr_ages', 'events.events_age', '=', 'spr_ages.spr_ages_id')
        ->get();
         return json_encode($data);
     }
@@ -444,6 +446,7 @@ if ($nm==0)   {
             Where('events_id', '=',  $request->input('event_id'))
             ->leftJoin('spr_event_status', 'events.events_status', '=', 'spr_event_status.spr_event_status_id')
             ->leftJoin('spr_action_types', 'events.events_type', '=', 'spr_action_types.spr_action_types_id')
+            ->leftJoin('spr_ages', 'events.events_age', '=', 'spr_ages.spr_ages_id')
             ->leftJoin('spr_action_formats', 'events.events_format', '=', 'spr_action_formats.spr_action_formats_id');
         if (!is_null(auth()->user()->spt_user_id)) {
             $user_id  = auth()->user()->spt_user_id;
