@@ -56,7 +56,17 @@ function register() {
           window.open(props.event.events_tickets_www, '_blank').focus();
 
         }
-        else (router.push({ name: 'registerevent', params: { event: props.event.events_id } }))
+        else {
+          serviceStore.registerEvent({ event_id: props.event.events_id }).then(response => {
+            router.push({ name: 'registerevent', params: { event: props.event.events_id } })
+          }).catch(error => {
+            console.error(error)
+          })
+        
+
+        }
+
+
       }
       else {
         emit('openconfirm')
@@ -155,7 +165,8 @@ const draftevent = () => {
             </template>
             <v-list>
               <v-list-item>
-                <div class="d-flex cursor-pointer " @click="router.push({ name: 'editevent', params: { event: props.event.events_id } })">
+                <div class="d-flex cursor-pointer "
+                  @click="router.push({ name: 'editevent', params: { event: props.event.events_id } })">
                   <VImg max-width="24px" min-width="24px" src="/images/icons/list.svg" class="me-2 " />
                   Редактировать
                 </div>
@@ -188,31 +199,26 @@ const draftevent = () => {
           {{ props.event.events_start_time }}
         </p>
         <div class="d-flex gap-3 align-center">
-          <VImg max-width="18" max-height="18" src="/images/icons/users.svg" class=" invert ">
+          
+          <VImg max-width="18" max-height="18" :src="'/images/icons/'+ props.event.spr_action_formats_icon" class=" invert ">
             <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent" class="tooltip-menu">
-              очное
+              {{ props.event.spr_action_formats_name }}
             </VTooltip>
           </VImg>
-          <VImg max-width="18" max-height="18" src="/images/icons/movie.svg" class=" invert">
-            <VTooltip class="tooltip-menu" open-on-click :open-on-hover="true" location="bottom" activator="parent">
-              онлайн
-            </VTooltip>
-
-          </VImg>
-          <VImg max-width="18" max-height="18" src="/images/icons/age12.svg" class=" invert">
+          <VImg max-width="18" max-height="18" :src="'/images/icons/'+ props.event.spr_ages_icon"  class=" invert">
             <VTooltip class="tooltip-menu" open-on-click :open-on-hover="true" location="bottom" activator="parent">
               рекомендованный возраст
             </VTooltip>
 
           </VImg>
           <div class="d-flex align-center gap-3">
-            <!--div class="mx-auto round-type text-center d-flex align-center justify-center color-white fs-13 fw-600"
+            <div class="mx-auto round-type text-center d-flex align-center justify-center color-white fs-13 fw-600"
               :style="{
-                backgroundColor: backgroundcolor
+                backgroundColor: props.event.spr_action_types_color
               }">
               {{ props.event.spr_action_types_name.charAt(0).toUpperCase() }}
-            </div-->
-            <!--div class=" align-self-center"> {{ props.event.spr_action_types_name }}</div-->
+            </div>
+            <div class=" align-self-center"> {{ props.event.spr_action_types_name }}</div>
           </div>
 
         </div>

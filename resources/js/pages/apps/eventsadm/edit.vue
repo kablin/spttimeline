@@ -61,55 +61,55 @@ const getData = () => {
       event_id: route.params.event
     })
     .then((response) => {
-      
-      form.value.format = response.data.events_format
-      form.value.type = response.data.events_type
-      form.value.age = response.data.events_age
-      form.value.price = response.data.events_price
 
-      form.value.datebegin = moment(new Date(response.data.events_dt_start)).format('YYYY-MM-DD')
+      form.value.format = response.data[0].events_format
+      form.value.type = response.data[0].events_type
+      form.value.age = response.data[0].events_age
+      form.value.price = response.data[0].events_price
+
+      form.value.datebegin = moment(new Date(response.data[0].events_dt_start)).format('YYYY-MM-DD')
 
       // form.value.datebegin = '2024-12-12'
 
-      form.value.timebegin = response.data.events_start_time
-      form.value.dateend = moment(new Date(response.data.events_dt_end)).format('YYYY-MM-DD')
+      form.value.timebegin = response.data[0].events_start_time
+      form.value.dateend = moment(new Date(response.data[0].events_dt_end)).format('YYYY-MM-DD')
 
-      form.value.timeend = response.data.events_end_time
+      form.value.timeend = response.data[0].events_end_time
 
-      form.value.address = response.data.events_adress
-      form.value.map = response.data.events_maps
-      form.value.events_status = response.data.events_status
-      
-      form.value.place = response.data.events_local_name
-      form.value.site = response.data.events_local_www
+      form.value.address = response.data[0].events_adress
+      form.value.map = response.data[0].events_maps
+      form.value.events_status = response.data[0].events_status
 
-      form.value.tickets = response.data.events_tickets_www
-      form.value.video = response.data.events_video_www
+      form.value.place = response.data[0].events_local_name
+      form.value.site = response.data[0].events_local_www
 
-      form.value.participants =  JSON.parse(response.data.events_participants) ? JSON.parse(response.data.events_participants)?.split(',').map(Number) :''
-      form.value.partners = JSON.parse(response.data.events_partners)?   JSON.parse(response.data.events_partners)?.split(',').map(Number):''
+      form.value.tickets = response.data[0].events_tickets_www
+      form.value.video = response.data[0].events_video_www
 
-      if (response.data.events_carusel == 'true') form.value.carousel = true
-      form.value.userscout = response.data.events_users
+      form.value.participants = JSON.parse(response.data[0].events_participants) ? JSON.parse(response.data[0].events_participants)?.split(',').map(Number) : ''
+      form.value.partners = JSON.parse(response.data[0].events_partners) ? JSON.parse(response.data[0].events_partners)?.split(',').map(Number) : ''
+
+      if (response.data[0].events_carusel == 'true') form.value.carousel = true
+      form.value.userscout = response.data[0].events_users
 
 
-      form.value.name = response.data.events_name
-      form.value.subline = response.data.events_desc
-      form.value.shortdesc = response.data.events_anons_short
-      form.value.fulldesk = response.data.events_anons_long
+      form.value.name = response.data[0].events_name
+      form.value.subline = response.data[0].events_desc
+      form.value.shortdesc = response.data[0].events_anons_short
+      form.value.fulldesk = response.data[0].events_anons_long
 
-      if ( !form.value.participants)  form.value.participants = []
-      if ( !form.value.partners)  form.value.partners = []
+      if (!form.value.participants) form.value.participants = []
+      if (!form.value.partners) form.value.partners = []
 
-      serverfiles.value =  JSON.parse(response.data.events_files)
+      serverfiles.value = JSON.parse(response.data[0].events_files)
 
       if (serverfiles.value.wallpaper)
         img.value = '/storage/' + serverfiles.value.wallpaper
       if (serverfiles.value.cropped)
         imgcropped.value = '/storage/' + serverfiles.value.cropped
 
-   //   console.log(response.data)
-    //  console.log(serverfiles.value)
+      //   console.log(response.data[0])
+      //  console.log(serverfiles.value)
 
 
     })
@@ -248,7 +248,7 @@ const fetchGuides = () => {
   })
 
 
-  
+
 
 }
 fetchGuides()
@@ -285,10 +285,10 @@ const save = () => {
   axios.post('/apps/event/store',
     formData, { headers: { 'Content-Type': 'multipart/form-data' } },
   ).then(r => {
-    
-    
+
+
     router.push({ name: 'editevent', params: { event: r.data.new_id } })
-    
+
     infoMessage.value = r.data.status
     messageShow.value = true
 
@@ -320,11 +320,28 @@ const update = () => {
 
   form.value['event_id'] = route.params.event
   for (var key in form.value) {
-    if (form.value[key]) formData.append(key, form.value[key])
+    if (form.value[key]) {
+      if (formData.has(key))
+        formData.set(key, form.value[key]);
+      else
+        formData.append(key, form.value[key]);
+    }
   }
 
-  if (form.value['datebegin'] && form.value['timebegin']) formData.append('events_dt_start', form.value['datebegin'] + ' ' + form.value['timebegin'])
-  if (form.value['dateend'] && form.value['timeend']) formData.append('events_dt_end', form.value['dateend'] + ' ' + form.value['timeend'])
+  if (form.value['datebegin'] && form.value['timebegin']) {
+    if (formData.has('events_dt_start'))
+      formData.set('events_dt_start', form.value['datebegin'] + ' ' + form.value['timebegin']);
+    else
+      formData.append('events_dt_start', form.value['datebegin'] + ' ' + form.value['timebegin']);
+  }
+
+  if (form.value['dateend'] && form.value['timeend']) {
+    if (formData.has('events_dt_end'))
+      formData.set('events_dt_end', form.value['dateend'] + ' ' + form.value['timeend']);
+    else
+      formData.append('events_dt_end', form.value['dateend'] + ' ' + form.value['timeend']);
+
+  }
 
   axios.post('/apps/event/update',
     formData, { headers: { 'Content-Type': 'multipart/form-data' } },
@@ -369,7 +386,7 @@ const update = () => {
 
           <VRow class="">
 
-            <VCol cols="12" >
+            <VCol cols="12">
               <VSelect class="" :rules="[requiredValidator]" :items="guidesList['statuses']" item-value="id"
                 item-title="name" v-model="form.events_status">
                 <template #label>
@@ -436,15 +453,13 @@ const update = () => {
 
           <VRow class="">
             <VCol cols="12" class="d-flex gap-4">
-              <VTextField clearable label="Адрес проведения мероприятия" class="" 
-                v-model="form.address" />
+              <VTextField clearable label="Адрес проведения мероприятия" class="" v-model="form.address" />
             </VCol>
           </VRow>
 
           <VRow class="">
             <VCol cols="12" class="d-flex gap-4">
-              <VTextField  clearable label="Ссылка на яндекс-карту" class="" 
-                v-model="form.map" />
+              <VTextField clearable label="Ссылка на яндекс-карту" class="" v-model="form.map" />
             </VCol>
           </VRow>
 
@@ -467,15 +482,14 @@ const update = () => {
                 variant="outlined" v-model="form.tickets" />
             </VCol>
             <VCol cols="12" sm="6" class="d-flex gap-4">
-              <VTextField clearable class="" placeholder="код видео на youtube, например aQfqR99C-wY" label="Ссылка на видео" variant="outlined"
-                v-model="form.video" />
+              <VTextField clearable class="" placeholder="код видео на youtube, например aQfqR99C-wY"
+                label="Ссылка на видео" variant="outlined" v-model="form.video" />
             </VCol>
           </VRow>
           <VRow class="">
             <VCol cols="12" class="d-flex gap-4">
-              <VSelect label="С участием (множественный выбор)" multiple class="" :items="guidesList['participants']" item-value="id"
-                item-title="name"
-                v-model="form.participants" />
+              <VSelect label="С участием (множественный выбор)" multiple class="" :items="guidesList['participants']"
+                item-value="id" item-title="name" v-model="form.participants" />
             </VCol>
           </VRow>
 
@@ -483,8 +497,7 @@ const update = () => {
           <VRow class="">
             <VCol cols="12" class="d-flex gap-4">
               <VSelect multiple label="Партнеры" class="" :items="guidesList['partners']" item-value="id"
-                item-title="name"
-                v-model="form.partners" />
+                item-title="name" v-model="form.partners" />
             </VCol>
           </VRow>
 
@@ -506,7 +519,7 @@ const update = () => {
 
                 <p v-if="rest.isDragActive.value" class="text-center">Бросьте сюда ...</p>
                 <p v-else class="text-center">Перетащите сюда файлы или выберите их на устройстве</p>
-                <VBtn  variant="flat" color="#602699" rounded="0" class="d-flex mx-auto">Открыть</VBtn>
+                <VBtn variant="flat" color="#602699" rounded="0" class="d-flex mx-auto">Открыть</VBtn>
                 <div v-for="file in files"> {{ file.name }}</div>
               </div>
 
@@ -535,7 +548,7 @@ const update = () => {
 
                 <p v-if="restlogo.isDragActive.value" class="text-center">Бросьте сюда ...</p>
                 <p v-else class="text-center">Перетащите сюда ОДИН файл для заставки или выберите его на устройстве</p>
-                <VBtn  variant="flat" color="#602699" rounded="0" class="d-flex mx-auto">Открыть
+                <VBtn variant="flat" color="#602699" rounded="0" class="d-flex mx-auto">Открыть
                 </VBtn>
 
               </div>
@@ -612,13 +625,14 @@ const update = () => {
           </VRow>
 
           <VRow class="">
-            <VCol cols="12"  md="4" v-for="file, index  in serverfiles?.files" :key="index">
+            <VCol cols="12" md="4" v-for="file, index  in serverfiles?.files" :key="index">
 
-            <template v-if="file">
-              <VBtn @click="dropserverfile(file)" variant="flat" color="#602699" rounded="0" class="mb-2 d-flex mx-auto">
-                Удалить</VBtn>
-              <VImg :src="'/storage/' + file" />
-            </template>
+              <template v-if="file">
+                <VBtn @click="dropserverfile(file)" variant="flat" color="#602699" rounded="0"
+                  class="mb-2 d-flex mx-auto">
+                  Удалить</VBtn>
+                <VImg :src="'/storage/' + file" />
+              </template>
             </VCol>
           </VRow>
 
@@ -651,7 +665,8 @@ const update = () => {
               </VBtn>
             </VCol>
             <VCol cols="12" sm="4" v-if="!route.meta.newevent">
-              <VBtn type="submit" block color="success" class="mx-auto" @click="router.push({ name: 'event', params: { event: route.params.event} })">
+              <VBtn type="submit" block color="success" class="mx-auto"
+                @click="router.push({ name: 'event', params: { event: route.params.event } })">
                 Предпросмотр
               </VBtn>
             </VCol>
