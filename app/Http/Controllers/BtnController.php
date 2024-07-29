@@ -361,9 +361,9 @@ class BtnController extends Controller
 {title: 'E-mail', field: 'email',type: 'text',limit: 255,order: 2},
 {title: 'Тип пользователя', field: 'spt_users_type', type: 'select', url:'/apps/spr_utype/list',limit: 0,order: 3},
 {title: 'Телефон', field: 'spt_user_mobile', type: 'text',limit: 100,order: 4},
-{title: 'Статус', field: 'spt_users_status', type: 'select', url:'/apps/spr_status/list',limit: 0,order: 7},
-{title: 'Комментарий', field: 'spt_user_comment',type: 'text',limit: 1000,order: 8},
-{title: 'Дата подтверждения почты', field: 'email_verified_at',type: 'date',limit: 100,order: 9},
+{title: 'Статус', field: 'spt_users_status', type: 'select', url:'/apps/spr_status/list',limit: 0,order: 5},
+{title: 'Комментарий', field: 'spt_user_comment',type: 'text',limit: 1000,order: 6},
+{title: 'Дата подтверждения почты', field: 'email_verified_at',type: 'date',limit: 100,order: 7},
 ]";
                 $buttons[0]['method'] = 'POST';
                 $buttons[0]['position'] = 'row';
@@ -381,9 +381,9 @@ class BtnController extends Controller
 {title: 'Пароль', field: 'password',type: 'text',limit: 255,order: 3},
 {title: 'Тип пользователя', field: 'spt_users_type', type: 'select', url:'/apps/spr_utype/list',limit: 0,order: 4},
 {title: 'Телефон', field: 'spt_user_mobile', type: 'text',limit: 100,order: 5},
-{title: 'Статус', field: 'spt_users_status', type: 'select', url:'/apps/spr_status/list',limit: 0,order: 8},
-{title: 'Комментарий', field: 'spt_user_comment',type: 'text',limit: 1000,order: 9},
-{title: 'Дата подтверждения почты', field: 'email_verified_at',type: 'date',limit: 100,order: 10},
+{title: 'Статус', field: 'spt_users_status', type: 'select', url:'/apps/spr_status/list',limit: 0,order: 6},
+{title: 'Комментарий', field: 'spt_user_comment',type: 'text',limit: 1000,order: 7},
+{title: 'Дата подтверждения почты', field: 'email_verified_at',type: 'date',limit: 100,order:8},
 ]";
                 $buttons[1]['method'] = 'POST';
                 $buttons[1]['position'] = 'top';
