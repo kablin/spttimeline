@@ -205,7 +205,7 @@ const draftevent = () => {
               {{ props.event.spr_action_formats_name }}
             </VTooltip>
           </VImg>
-          <VImg max-width="18" max-height="18" :src="'/images/icons/'+ props.event.spr_ages_icon"  class=" invert">
+          <VImg max-width="18" max-height="18" min-height="18" :src="'/images/icons/'+ props.event.spr_ages_icon"  class=" ">
             <VTooltip class="tooltip-menu" open-on-click :open-on-hover="true" location="bottom" activator="parent">
               рекомендованный возраст
             </VTooltip>

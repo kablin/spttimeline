@@ -46,7 +46,7 @@ const shareItems = ref()
 
 
 
-
+/*
 const getBreadcrumbs = () => {
   breadCrumbs.value = []
   if (route.meta.breadcrumb) {
@@ -59,7 +59,7 @@ const getBreadcrumbs = () => {
     })
   }
 }
-
+*/
 
 
 const messageShow = ref(false);
@@ -71,7 +71,7 @@ const draftShow = ref(false);
 const publicShow = ref(false);
 
 
-watchEffect(getBreadcrumbs)
+//watchEffect(getBreadcrumbs)
 
 
 const fullImg = (url) => {
@@ -97,10 +97,9 @@ const getData = () => {
 
       clippedHtml.value = clip(data.value.events_anons_long, 700, { html: true });
       if (clippedHtml.value == data.value.events_anons_long) clipped.value = true
+      breadCrumbs.value.push({ title:data.value.spr_action_types_name , name: "home", to: "/home" })
+      
       breadCrumbs.value.push({ title: data.value.events_name })
-
-      console.log(data.value)
-
 
       files.value = JSON.parse(data.value.events_files)
 
@@ -364,7 +363,7 @@ const openconfirm = () => {
                     {{ data.spr_action_formats_name }}
                   </VTooltip>
                 </VImg>
-                <VImg max-width="22" max-height="22" :src="'/images/icons/' + data.spr_ages_icon" class=" ">
+                <VImg max-width="22" max-height="22" :src="'/images/icons/' + data.spr_ages_icon" class=" invert ">
                   <VTooltip class="tooltip-menu" open-on-click :open-on-hover="true" location="bottom" activator="parent">
                     рекомендованный возраст
                   </VTooltip>
@@ -519,7 +518,7 @@ const openconfirm = () => {
                 {{ data.spr_action_formats_name }}
               </VTooltip>
             </VImg>
-            <VImg max-width="22" max-height="22" :src="'/images/icons/' + data.spr_ages_icon" class=" ">
+            <VImg max-width="22" max-height="22" :src="'/images/icons/' + data.spr_ages_icon" class="invert ">
               <VTooltip class="tooltip-menu" open-on-click :open-on-hover="true" location="bottom" activator="parent">
                 рекомендованный возраст
               </VTooltip>

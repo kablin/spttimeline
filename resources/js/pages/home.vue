@@ -262,7 +262,7 @@ const closemodal = (val) => {
                   онлайн
                 </VTooltip>
               </VImg>
-              <VImg max-width="22" src="/images/icons/age12.svg" class=" ">
+              <VImg max-width="22" src="/images/icons/age12.svg" class=" invert ">
                 <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent" class="tooltip-menu">
                   рекомендованный возраст
                 </VTooltip>
@@ -314,7 +314,7 @@ const closemodal = (val) => {
                   онлайн
                 </VTooltip>
               </VImg>
-              <VImg max-width="22" src="/images/icons/age12.svg" class=" ">
+              <VImg max-width="22" src="/images/icons/age12.svg" class=" invert">
                 <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent" class="tooltip-menu">
                   рекомендованный возраст
                 </VTooltip>
