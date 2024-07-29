@@ -141,7 +141,7 @@ const fetchRows = () => {
   serviceStore
     .likeEvents({})
     .then((response) => {
- 
+
       rowsdata.value = response.data
     })
     .catch((error) => {
@@ -149,13 +149,13 @@ const fetchRows = () => {
     })
 }
 
-//fetchRows()
+fetchRows()
 
 
 onUpdated(() => {
   if (data.value.events_video_www) {
-    player = YouTubePlayer('video-player',{width:600});
-    
+    player = YouTubePlayer('video-player', { width: 600 });
+
     player.loadVideoById(data.value.events_video_www);
   }
 })
@@ -235,15 +235,15 @@ const nullevent = () => {
 
 const draftevent = () => {
 
-   serviceStore
-     .unpublishEvent({
-       event_id: route.params.event
-     })
-     .then((response) => {
-       getData()
-     }).catch((error) => {
- 
-     })
+  serviceStore
+    .unpublishEvent({
+      event_id: route.params.event
+    })
+    .then((response) => {
+      getData()
+    }).catch((error) => {
+
+    })
   draftShow.value = false;
 }
 
@@ -333,24 +333,19 @@ const openconfirm = () => {
 
               <p class="fs-64 fw-700 text-left">{{ data.events_name }}</p>
               <div class="mt-12 d-flex gap-5">
-                <VImg max-width="22" src="/images/icons/users.svg" class=" ">
+                <VImg max-width="22" max-height="22" :src="'/images/icons/' + data.spr_action_formats_icon" class="  ">
                   <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent" class="tooltip-menu">
-                    очное
+                    {{ data.spr_action_formats_name }}
                   </VTooltip>
                 </VImg>
-                <VImg max-width="22" src="/images/icons/movie.svg" class=" ">
-                  <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent" class="tooltip-menu">
-                    онлайн
-                  </VTooltip>
-                </VImg>
-                <VImg max-width="22" src="/images/icons/age12.svg" class=" ">
-                  <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent" class="tooltip-menu">
+                <VImg max-width="22" max-height="22" :src="'/images/icons/' + data.spr_ages_icon" class=" ">
+                  <VTooltip class="tooltip-menu" open-on-click :open-on-hover="true" location="bottom" activator="parent">
                     рекомендованный возраст
                   </VTooltip>
                 </VImg>
 
-                <VChip color="error" radius="20" variant="elevated" class="fw-600">
-                  cпектакль
+                <VChip :color="data.spr_action_types_color" radius="20" variant="elevated" class="fw-600">
+                  {{ data.spr_action_types_name }}
                 </VChip>
               </div>
 
@@ -396,23 +391,24 @@ const openconfirm = () => {
                 </v-btn>
 
                 <template v-if="$can('manage', 'all')">
-                  <v-btn color="error" density="compact"  @click="router.push({ name: 'editevent', params: { event: route.params.event } })"
-                    block variant="flat" class=" mx-0 mt-5 w-50 fw-600 fs-17 ">
+                  <v-btn color="error" density="compact"
+                    @click="router.push({ name: 'editevent', params: { event: route.params.event } })" block
+                    variant="flat" class=" mx-0 mt-5 w-50 fw-600 fs-17 ">
                     Редактировать
                   </v-btn>
 
-                  <v-btn color="error"  v-if="data.events_status!=2"  density="compact" @click="publicShow = true" block variant="flat"
-                    class=" mx-0 mt-3 w-50 fw-600 fs-17 ">
+                  <v-btn color="error" v-if="data.events_status != 2" density="compact" @click="publicShow = true" block
+                    variant="flat" class=" mx-0 mt-3 w-50 fw-600 fs-17 ">
                     Опубликовать
                   </v-btn>
 
-                  <v-btn color="error" v-if="data.events_status!=1" density="compact" @click="draftShow = true" block variant="flat"
-                    class=" mx-0 mt-3 w-50 fw-600 fs-17 ">
+                  <v-btn color="error" v-if="data.events_status != 1" density="compact" @click="draftShow = true" block
+                    variant="flat" class=" mx-0 mt-3 w-50 fw-600 fs-17 ">
                     Снять с публикации
                   </v-btn>
 
-                  <v-btn color="error" v-if="data.events_status!=3" density="compact" @click="nullShow = true" block variant="flat"
-                    class=" mx-0 mt-3 w-50 fw-600 fs-17 ">
+                  <v-btn color="error" v-if="data.events_status != 3" density="compact" @click="nullShow = true" block
+                    variant="flat" class=" mx-0 mt-3 w-50 fw-600 fs-17 ">
                     Аннулировать
                   </v-btn>
 
@@ -487,24 +483,18 @@ const openconfirm = () => {
           </div>
 
           <div class=" d-flex gap-5">
-            <VImg max-width="22" src="/images/icons/users.svg" class=" ">
+            <VImg max-width="22" max-height="22" :src="'/images/icons/' + data.spr_action_formats_icon" class="  ">
               <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent" class="tooltip-menu">
-                очное
+                {{ data.spr_action_formats_name }}
               </VTooltip>
             </VImg>
-            <VImg max-width="22" src="/images/icons/movie.svg" class=" ">
-              <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent" class="tooltip-menu">
-                онлайн
-              </VTooltip>
-            </VImg>
-            <VImg max-width="22" src="/images/icons/age12.svg" class=" ">
-              <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent" class="tooltip-menu">
+            <VImg max-width="22" max-height="22" :src="'/images/icons/' + data.spr_ages_icon" class=" ">
+              <VTooltip class="tooltip-menu" open-on-click :open-on-hover="true" location="bottom" activator="parent">
                 рекомендованный возраст
               </VTooltip>
             </VImg>
-
-            <VChip color="error" radius="20" variant="elevated" class="fw-600">
-              cпектакль
+            <VChip :color="data.spr_action_types_color" radius="20" variant="elevated" class="fw-600">
+              {{ data.spr_action_types_name }}
             </VChip>
           </div>
 
@@ -529,27 +519,28 @@ const openconfirm = () => {
             Зарегистрироваться
           </v-btn>
           <template v-if="$can('manage', 'all')">
-                  <v-btn color="error" density="compact"  @click="router.push({ name: 'editevent', params: { event: route.params.event } })"
-                    block variant="flat" class=" mx-0 mt-5 w-50 fw-600 fs-17 ">
-                    Редактировать
-                  </v-btn>
+            <v-btn color="error" density="compact"
+              @click="router.push({ name: 'editevent', params: { event: route.params.event } })" block variant="flat"
+              class=" mx-0 mt-5 w-50 fw-600 fs-17 ">
+              Редактировать
+            </v-btn>
 
-                  <v-btn color="error"  density="compact" @click="publicShow = true" block variant="flat"
-                    class=" mx-0 mt-3 w-50 fw-600 fs-17 ">
-                    Опубликовать
-                  </v-btn>
+            <v-btn color="error" density="compact" @click="publicShow = true" block variant="flat"
+              class=" mx-0 mt-3 w-50 fw-600 fs-17 ">
+              Опубликовать
+            </v-btn>
 
-                  <v-btn color="error"  density="compact" @click="draftShow = true" block variant="flat"
-                    class=" mx-0 mt-3 w-50 fw-600 fs-17 ">
-                    Снять с публикации
-                  </v-btn>
+            <v-btn color="error" density="compact" @click="draftShow = true" block variant="flat"
+              class=" mx-0 mt-3 w-50 fw-600 fs-17 ">
+              Снять с публикации
+            </v-btn>
 
-                  <v-btn color="error" density="compact" @click="nullShow = true" block variant="flat"
-                    class=" mx-0 mt-3 w-50 fw-600 fs-17 ">
-                    Аннулировать
-                  </v-btn>
+            <v-btn color="error" density="compact" @click="nullShow = true" block variant="flat"
+              class=" mx-0 mt-3 w-50 fw-600 fs-17 ">
+              Аннулировать
+            </v-btn>
 
-                </template>
+          </template>
           <div class=" mt-5 d-flex ">
             <p class="gray-color2 fs-16 fw-300 mx-auto cursor-pointer"
               @click=" dialogTitle = 'Правила посещения'; dialogText = constStore.rules; dialogActive = true">
@@ -739,16 +730,13 @@ const openconfirm = () => {
     <div v-if="rowsdata" class="back-blue fs-100 white-color related text-center "> Вам может понравиться </div>
 
     <VRow v-if="rowsdata.length > 0">
-        <VCol v-for="event in rowsdata" cols="12" lg="4" xl="3" md="6" class=" ">
-          <EventCard :event="event" @openlogin="openlogin" @openconfirm="openconfirm" @refresh="fetchRows(); " />
-        </VCol>
+      <VCol v-for="event in rowsdata" cols="12" lg="4" xl="3" md="6" class=" ">
+        <EventCard :event="event" @openlogin="openlogin" @openconfirm="openconfirm" @refresh="fetchRows();" />
+      </VCol>
 
 
-      </VRow>
+    </VRow>
   </div>
-
-
 </template>
 
-<style lang="scss">
-</style>
+<style lang="scss"></style>

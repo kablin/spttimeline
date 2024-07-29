@@ -53,7 +53,7 @@ const fetchGuides = () => {
 fetchGuides()
 
 const fetchRows = () => {
-  loading.value=true
+  loading.value = true
   rowsdata.value = []
   serviceStore
     .fetchRows({
@@ -62,18 +62,19 @@ const fetchRows = () => {
       currentPage: currentPage.value,
       datebegin: datebegin.value,
       eventtype: eventtype.value,
-      eventstatus:eventstatus.value,
+      eventstatus: eventstatus.value,
       eventformat: eventformat.value
     })
     .then((response) => {
       totalPage.value = response.data.last_page
       totalClasses.value = response.data.total
       rowsdata.value = response.data.data
-      loading.value=false
+      loading.value = false
+      console.log(rowsdata.value)
     })
     .catch((error) => {
       console.error(error)
-      loading.value=false
+      loading.value = false
     })
 }
 
@@ -134,15 +135,15 @@ const edit = (id) => {
 
 const nullevent = () => {
 
-serviceStore
-  .nullEvent({
-    event_id: deleteId.value
-  })
-  .then((response) => {
-    fetchRows()
-  }).catch((error) => {
+  serviceStore
+    .nullEvent({
+      event_id: deleteId.value
+    })
+    .then((response) => {
+      fetchRows()
+    }).catch((error) => {
 
-  })
+    })
   messageShow.value = false;
 }
 
@@ -245,7 +246,7 @@ serviceStore
               <tr v-for="(row, index) in rowsdata" style="height: 3.75rem" :key="index">
 
                 <td>
-                  {{  new Date(row['events_dt_start']).toLocaleDateString('ru-Ru') }}
+                  {{ new Date(row['events_dt_start']).toLocaleDateString('ru-Ru') }}
                 </td>
 
                 <td>
@@ -255,30 +256,25 @@ serviceStore
                 <td>
                   <VChip color="primary" variant="elevated" rounded="20">
                     {{ row['spr_action_types_name'] }}
-                    
+
                   </VChip>
                 </td>
 
                 <td class="">
-                  <VImg max-width="24" v-if="row['events_format'] == 1" src="/images/icons/users.svg" class="invert60 ">
+                  <VImg max-width="24" max-height="18" :src="'/images/icons/' + row['spr_action_formats_icon']"
+                    class=" invert60 ">
                     <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent"
                       class="tooltip-menu">
-                      очное
-                    </VTooltip>
-                  </VImg>
-                  <VImg max-width="24" v-if="row['events_format'] == 2" src="/images/icons/movie.svg" class="invert60 ">
-                    <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent"
-                      class="tooltip-menu">
-                      онлайн
+                      {{ row['spr_action_formats_name'] }}
                     </VTooltip>
                   </VImg>
                 </td>
 
                 <td>
-                  <VImg max-width="24" :src="'/images/icons/st' + row['spt_spr_status_id'] + '.svg'" class="invert60 ">
+                  <VImg max-width="24" :src="'/images/icons/' + row['spr_event_status_icon']" class="invert60 ">
                     <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent"
                       class="tooltip-menu">
-                      {{ row['spt_spr_status_name'] }}
+                      {{ row['spr_event_status_name'] }}
                     </VTooltip>
                   </VImg>
                 </td>
@@ -289,9 +285,9 @@ serviceStore
                       <VTooltip open-on-click location="bottom" activator="parent" class="tooltip-menu admin-table">
                         <div class="d-flex align-center">
                           <VImg min-width="15" src="/images/icons/heart.svg" class="svg-white me-1" />
-                          <span class="me-5"> {{ row['heartsum']  }}</span>
+                          <span class="me-5"> {{ row['heartsum'] }}</span>
                           <VIcon icon="tabler-user-plus" size="15" class="me-1" />
-                          <span>{{row['events_users']}}</span>
+                          <span>{{ row['events_users'] }}</span>
                         </div>
 
 
@@ -306,7 +302,8 @@ serviceStore
                       </template>
                       <v-list>
                         <v-list-item>
-                          <div class="d-flex cursor-pointer " @click="router.push({ name: 'event', params: { event: row.events_id} })">
+                          <div class="d-flex cursor-pointer "
+                            @click="router.push({ name: 'event', params: { event: row.events_id } })">
                             <VImg max-width="24px" min-width="24px" src="/images/icons/eye.svg" class="me-2 " />
                             Предпросмотр
                           </div>
@@ -325,7 +322,7 @@ serviceStore
                           </div>
                         </v-list-item>
                         <v-list-item>
-                          <div class="d-flex cursor-pointer " @click="messageShow = true; deleteId=row.events_id">
+                          <div class="d-flex cursor-pointer " @click="messageShow = true; deleteId = row.events_id">
                             <VImg max-width="24px" min-width="24px" src="/images/icons/delete.svg" class="me-2 " />
                             Аннулировать
                           </div>

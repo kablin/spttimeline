@@ -398,8 +398,7 @@ if ($nm==0)   {
         $eventtype =$request->eventtype;
         $datebegin =$request->datebegin;
         $data = DB::table('events')
-            ->select( "events_id", "events_name",  "events_format",  "events_type",  "events_age", "events_desc", "events_anons_short", "events_anons_long", "events_adress", "events_local_name", "events_local_www", "events_tickets_www", "events_video_www",  "events_participants",  "events_partners",  "events_tags",  "events_files",  "events_dt_start",  "events_dt_end",  "events_start_date",  "events_start_time",  "events_end_date",  "events_end_time",  "events_users"
-                , "events_carusel",  "events_status",  "events.created_at", "events.updated_at",  "events.deleted_at",  "events_price", "events_maps","spr_event_status_name","spr_action_types_name","spr_action_formats_name","spr_ages_name")
+            ->select( "spr_event_status.*", "spr_action_formats.*" ,"spr_action_types.*","events.*")
             ->leftJoin('spr_event_status', 'events.events_status', '=', 'spr_event_status.spr_event_status_id')
             ->leftJoin('spr_action_types', 'events.events_type', '=', 'spr_action_types.spr_action_types_id')
             ->leftJoin('spr_ages', 'events.events_age', '=', 'spr_ages.spr_ages_id')
@@ -445,8 +444,7 @@ if ($nm==0)   {
     public function getEventreg(Request $request)
     {
         $data = events:://find($request->input('event_id'))
-            select( "events_id", "events_name",  "events_format",  "events_type",  "events_age", "events_desc", "events_anons_short", "events_anons_long", "events_adress", "events_local_name", "events_local_www", "events_tickets_www", "events_video_www",  "events_participants",  "events_partners",  "events_tags",  "events_files",  "events_dt_start",  "events_dt_end",  "events_start_date",  "events_start_time",  "events_end_date",  "events_end_time",  "events_users"
-                , "events_carusel",  "events_status",  "events.created_at", "events.updated_at",  "events.deleted_at",  "events_price", "events_maps","spr_event_status_name","spr_action_types_name","spr_action_formats_name","spr_ages_name")
+        select("spr_ages.*", "spr_action_formats.*" ,"spr_action_types.*","events.*")
             -> Where('events_id', '=',  $request->input('event_id'))
             ->leftJoin('spr_event_status', 'events.events_status', '=', 'spr_event_status.spr_event_status_id')
             ->leftJoin('spr_action_types', 'events.events_type', '=', 'spr_action_types.spr_action_types_id')
