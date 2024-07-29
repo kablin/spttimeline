@@ -3619,6 +3619,11 @@ js-sdsl@^4.1.4:
   resolved "https://registry.yarnpkg.com/js-sdsl/-/js-sdsl-4.2.0.tgz#278e98b7bea589b8baaf048c20aeb19eb7ad09d0"
   integrity sha512-dyBIzQBDkCqCu+0upx25Y2jGdbTGxE9fshMsCdK0ViOongpV+n5tXRcZY9v7CaVQ79AGS9KA1KHtojxiM7aXSQ==
 
+js-share@^2.3.2:
+  version "2.3.2"
+  resolved "https://registry.yarnpkg.com/js-share/-/js-share-2.3.2.tgz#c0567412b2a646830287edf6aa385ba18af53cd2"
+  integrity sha512-gHYhv8CyfEWjoGmqodX1KSc0LnRcdswx3cxyiM/vutnsQ1lbUC4HrPt0O9Fukz7QCxCoHSw/YqVJpZdoOc4ogA==
+
 js-tokens@^4.0.0:
   version "4.0.0"
   resolved "https://registry.yarnpkg.com/js-tokens/-/js-tokens-4.0.0.tgz#19203fb59991df98e3a287050d4647cdeaf32499"

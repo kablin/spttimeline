@@ -8,6 +8,7 @@ import ModalLogin from "@/layouts/components/ModalLogin.vue";
 import clip from "text-clipper";
 import { isUserLoggedIn } from '@/router/utils'
 import YouTubePlayer from 'youtube-player';
+import JSShare from "js-share";
 
 import { AbilityBuilder } from '@casl/ability'
 
@@ -39,6 +40,11 @@ const background5 = ref('')
 
 const selected_event = ref('0')
 const loginShow = ref(false);
+
+
+const shareItems = ref()
+
+
 
 
 const getBreadcrumbs = () => {
@@ -159,6 +165,17 @@ fetchRows()
 
 
 onUpdated(() => {
+
+  shareItems.value = document.querySelectorAll('.social_share');
+for (var i = 0; i < shareItems.length; i += 1) {
+  shareItems[i].addEventListener('click', function share(e) {
+    console.log('!!!!')
+    return JSShare.go(this);
+  });
+}
+
+
+
   if (data.value.events_video_www) {
     player = YouTubePlayer('video-player', { width: 600 });
 
@@ -451,15 +468,14 @@ const openconfirm = () => {
 
                   <ul>
                     <li class="my-3">
-                      <a href="ya.ru">
+                      <button @click="JSShare.go($event.target)"  class="btn btn-default social_share" :data-title="data.events_name" data-type="fb">
                         <VIcon size="24" icon="ic:round-facebook" class="me-2" />FaceBook
-                      </a>
+                      </button>
                     </li>
-
                     <li class="my-3">
-                      <a href="#">
+                      <button @click="JSShare.go($event.target)" :data-text="data.events_anons_short" class="btn btn-default social_share" :data-title="data.events_name" data-type="vk">
                         <VIcon size="24" icon="entypo-social:vk-with-circle" class="me-2" />ВКонтакте
-                      </a>
+                      </button>
                     </li>
                     <li class="my-3">
                       <a href="#" @click="navigator.clipboard.writeText(window.location)">
