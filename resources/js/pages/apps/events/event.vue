@@ -2,11 +2,14 @@
 import { useServiceStore } from "@/views/apps/service/serviceStore";
 import EventCard from "@/layouts/components/EventCard.vue";
 import DialogForm from "@/layouts/components/DialogForm.vue";
+import ability from "@/plugins/casl/ability";
 import { useConstStore } from "@/views/apps/useConstStore"
 import ModalLogin from "@/layouts/components/ModalLogin.vue";
 import clip from "text-clipper";
 import { isUserLoggedIn } from '@/router/utils'
 import YouTubePlayer from 'youtube-player';
+
+import { AbilityBuilder } from '@casl/ability'
 
 const serviceStore = useServiceStore();
 const searchQuery = ref("");
@@ -82,6 +85,9 @@ const getData = () => {
     .then((response) => {
 
       data.value = response.data[0]
+
+      if (!ability.can('manage', 'all') && data.value.events_status !== 2)
+        router.push({ name: 'home', })
 
       clippedHtml.value = clip(data.value.events_anons_long, 700, { html: true });
       if (clippedHtml.value == data.value.events_anons_long) clipped.value = true
@@ -171,6 +177,13 @@ const closemodal = (val) => {
 }
 
 
+const buy_ticket = () => {
+  if (data.value.events_tickets_www)
+    window.open(data.value.events_tickets_www, '_blank').focus()
+  else router.push({ name: 'registerevent', params: { event: data.value.events_id } })
+
+}
+
 const register = () => {
   if (!isUserLoggedIn()) {
     selected_event.value = data.value.events_tickets_www ? data.value.events_tickets_www : route.params.event
@@ -178,24 +191,21 @@ const register = () => {
   }
   else {
     serviceStore.userConfirmd({}).then(response => {
-      console.log(response.data)
       if (response.data.confirmed) {
         if (data.value.events_tickets_www) {
 
-          serviceStore.registerEvent({ event_id: data.value.event.events_id }).then(response => {
+          serviceStore.registerEvent({ event_id: data.value.events_id }).then(response => {
             dialogTitle.value = ''
             dialogActive.value = true;
-            dialogText.value = "Вы зарегестрировались на " + data.value.event.events_name
-
-
+            dialogText.value = "Вы зарегестрировались на " + data.value.events_name
           }).catch(error => {
             console.error(error)
           })
-          window.open(data.value.events_tickets_www, '_blank').focus();
+          window.open(data.value.events_tickets_www, '_blank').focus()
 
         }
         else {
-          serviceStore.registerEvent({ event_id: data.value.event.events_id }).then(response => {
+          serviceStore.registerEvent({ event_id: data.value.events_id }).then(response => {
             router.push({ name: 'registerevent', params: { event: data.value.events_id } })
           }).catch(error => {
             console.error(error)
@@ -274,7 +284,6 @@ const openconfirm = () => {
 
 <template>
   <ModalLogin :selected_event="selected_event" :show="loginShow" @closemodal="closemodal" />
-
 
   <div class="px-3" v-if="data">
 
@@ -386,7 +395,13 @@ const openconfirm = () => {
                 <VImg max-width="24" src="/images/icons/circle-plus.svg" class=" " />
               </div-->
 
-                <v-btn color="#602699" @click="register" block variant="flat" class=" mx-0 mt-5 w-50 fw-600 fs-17 ">
+
+                <v-btn v-if="data.registered" color="#602699" @click="buy_ticket" block variant="flat"
+                  class=" mx-0 mt-5 w-50 fw-600 fs-17 ">
+                  Купить билет
+                </v-btn>
+                <v-btn v-else color="#602699" @click="register" block variant="flat"
+                  class=" mx-0 mt-5 w-50 fw-600 fs-17 ">
                   Зарегистрироваться
                 </v-btn>
 
@@ -727,8 +742,8 @@ const openconfirm = () => {
       </div>
 
     </section>
-    <div v-if="rowsdata" class="back-blue fs-100 white-color related text-center "> Вам может понравиться </div>
-
+    <div v-if="rowsdata.length > 0" class="back-blue fs-100 white-color related text-center "> Вам может понравиться
+    </div>
     <VRow v-if="rowsdata.length > 0">
       <VCol v-for="event in rowsdata" cols="12" lg="4" xl="3" md="6" class=" ">
         <EventCard :event="event" @openlogin="openlogin" @openconfirm="openconfirm" @refresh="fetchRows();" />
