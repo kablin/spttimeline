@@ -391,9 +391,11 @@ class BtnController extends Controller
                 $buttons[1]['variant'] = 'flat';
                 $buttons[1]['color'] = 'primary';
             }
-/*
-            if ($request->page_name == 'SprLogs') {
 
+            if ($request->page_name == 'SprLogs') {
+                $buttons = [];
+            }
+/*
                 $buttons[0]['name'] = 'Редактировать';
                 $buttons[0]['icon'] = 'clarity:edit-line';
                 $buttons[0]['url'] = '/apps/spr_log/update';
