@@ -48,7 +48,7 @@ const bottom = ref(false)
 const windowWidth = ref(window.innerWidth)
 
 const onScroll = (event) => {
-  if (window.scrollY > 130)
+  if (window.scrollY > 150)
     bottom.value = true
 
   else if (window.scrollY < 100){
