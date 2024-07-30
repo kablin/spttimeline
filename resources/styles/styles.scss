@@ -304,8 +304,10 @@ a {
 
 
 .grayscale {
-    background-blend-mode: luminosity;
-    background-color: #fff;
+    background-blend-mode:    luminosity, luminosity;
+    background-color: rgba(255, 255, 255, 1);
+    
+    
 }
 
 .v-overlay__content {

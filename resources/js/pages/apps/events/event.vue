@@ -38,7 +38,9 @@ const background3 = ref('')
 const background4 = ref('')
 const background5 = ref('')
 
-const selected_event = ref('0')
+const selected_event = ref()
+const redirect_event = ref()
+
 const loginShow = ref(false);
 
 
@@ -92,13 +94,15 @@ const getData = () => {
 
       data.value = response.data[0]
 
+      console.log(data.value)
+
       if (!ability.can('manage', 'all') && data.value.events_status !== 2)
         router.push({ name: 'home', })
 
       clippedHtml.value = clip(data.value.events_anons_long, 700, { html: true });
       if (clippedHtml.value == data.value.events_anons_long) clipped.value = true
-      breadCrumbs.value.push({ title:data.value.spr_action_types_name , name: "home", to: "/home" })
-      
+      breadCrumbs.value.push({ title: data.value.spr_action_types_name, name: "home", to: "/home" })
+
       breadCrumbs.value.push({ title: data.value.events_name })
 
       files.value = JSON.parse(data.value.events_files)
@@ -164,17 +168,12 @@ fetchRows()
 
 
 onUpdated(() => {
-
   shareItems.value = document.querySelectorAll('.social_share');
-for (var i = 0; i < shareItems.length; i += 1) {
-  shareItems[i].addEventListener('click', function share(e) {
-    console.log('!!!!')
-    return JSShare.go(this);
-  });
-}
-
-
-
+  for (var i = 0; i < shareItems.length; i += 1) {
+    shareItems[i].addEventListener('click', function share(e) {
+      return JSShare.go(this);
+    });
+  }
   if (data.value.events_video_www) {
     player = YouTubePlayer('video-player', { width: 600 });
 
@@ -183,14 +182,13 @@ for (var i = 0; i < shareItems.length; i += 1) {
 })
 
 
-const openlogin = (val) => {
-  selected_event.value = val
+const openlogin = (id, redirect) => {
+  selected_event.value = id
+  redirect_event.value = redirect
   loginShow.value = true
 }
 
-const closemodal = (val) => {
-  loginShow.value = val
-}
+
 
 
 const buy_ticket = () => {
@@ -200,29 +198,32 @@ const buy_ticket = () => {
 
 }
 
-const register = () => {
+
+
+const register = (refresh = false) => {
   if (!isUserLoggedIn()) {
-    selected_event.value = data.value.events_tickets_www ? data.value.events_tickets_www : route.params.event
     loginShow.value = true
   }
   else {
     serviceStore.userConfirmd({}).then(response => {
       if (response.data.confirmed) {
-        if (data.value.events_tickets_www) {
 
-          serviceStore.registerEvent({ event_id: data.value.events_id }).then(response => {
+        if (redirect_event.value) {
+
+          serviceStore.registerEvent({ event_id: selected_event.value }).then(response => {
             dialogTitle.value = ''
             dialogActive.value = true;
-            dialogText.value = "Вы зарегестрировались на " + data.value.events_name
+            dialogText.value = "Вы успешно зарегестрировались"
+            window.open(redirect_event.value, '_blank').focus()
+            if (refresh) router.go(router.currentRoute)
           }).catch(error => {
             console.error(error)
           })
-          window.open(data.value.events_tickets_www, '_blank').focus()
 
         }
         else {
-          serviceStore.registerEvent({ event_id: data.value.events_id }).then(response => {
-            router.push({ name: 'registerevent', params: { event: data.value.events_id } })
+          serviceStore.registerEvent({ event_id: selected_event.value }).then(response => {
+            router.push({ name: 'registerevent', params: { event: selected_event.value } })
           }).catch(error => {
             console.error(error)
           })
@@ -243,6 +244,16 @@ const register = () => {
   }
 }
 
+const closemodal = (val, success) => {
+  loginShow.value = val
+  if (success) register(true)
+}
+
+const registermain = () => {
+  redirect_event.value = data.value.events_tickets_www
+  selected_event.value = route.params.event
+  register()
+}
 
 const nullevent = () => {
 
@@ -348,10 +359,11 @@ const openconfirm = () => {
 
 
     <section class="page event-page container">
-      <DialogForm :formActive="dialogActive" @closeform="dialogActive = false" :title="dialogTitle" :text="dialogText" />
+      <DialogForm :formActive="dialogActive" @closeform="dialogActive = false" max-width="600" :title="dialogTitle"
+        :text="dialogText" />
 
       <div class="courusel-zone">
-        <div :style="{ backgroundImage: 'url(' + imgcropped + ')' }"
+        <div :style="{ backgroundImage: ' linear-gradient(rgba(0, 0, 0, 0.3),rgba(0, 0, 0, 0.3)), url(' + imgcropped + ')' }"
           class=" w-100 h-100 pe-10 py-12 courusel-img grayscale d-none d-sm-block">
           <VRow>
             <VCol cols="12" lg="6" xl="7" md="12" class=" ">
@@ -391,7 +403,7 @@ const openconfirm = () => {
               </div>
 
               <p class="fw-300 mt-5 mb-0 fs-30 text-left text-uppercase">{{ data.events_desc }}</p>
-              <p class="fs-17 mt-5 fw-600 text-left" style="max-width:660px" v-html="data.events_anons_short"></p>
+              <p class="fs-17 mt-5 fw-400 text-left" style="max-width:660px" v-html="data.events_anons_short"></p>
             </VCol>
 
             <VCol cols="6" lg="4" xl="3" md="6" class=" ">
@@ -416,7 +428,7 @@ const openconfirm = () => {
                   class=" mx-0 mt-5 w-50 fw-600 fs-17 ">
                   Купить билет
                 </v-btn>
-                <v-btn v-else color="#602699" @click="register" block variant="flat"
+                <v-btn v-else color="#602699" @click="registermain" block variant="flat"
                   class=" mx-0 mt-5 w-50 fw-600 fs-17 ">
                   Зарегистрироваться
                 </v-btn>
@@ -467,12 +479,14 @@ const openconfirm = () => {
 
                   <ul>
                     <li class="my-3">
-                      <button @click="JSShare.go($event.target)"  class="btn btn-default social_share" :data-title="data.events_name" data-type="fb">
+                      <button @click="JSShare.go($event.target)" class="btn btn-default social_share"
+                        :data-title="data.events_name" data-type="fb">
                         <VIcon size="24" icon="ic:round-facebook" class="me-2" />FaceBook
                       </button>
                     </li>
                     <li class="my-3">
-                      <button @click="JSShare.go($event.target)" :data-text="data.events_anons_short" class="btn btn-default social_share" :data-title="data.events_name" data-type="vk">
+                      <button @click="JSShare.go($event.target)" :data-text="data.events_anons_short"
+                        class="btn btn-default social_share" :data-title="data.events_name" data-type="vk">
                         <VIcon size="24" icon="entypo-social:vk-with-circle" class="me-2" />ВКонтакте
                       </button>
                     </li>
@@ -759,13 +773,13 @@ const openconfirm = () => {
     </section>
     <div v-if="rowsdata.length > 0" class="back-blue fs-100 white-color related text-center "> Вам может понравиться
     </div>
-    <VRow v-if="rowsdata.length > 0">
+    <!--VRow v-if="rowsdata.length > 0">
       <VCol v-for="event in rowsdata" cols="12" lg="4" xl="3" md="6" class=" ">
         <EventCard :event="event" @openlogin="openlogin" @openconfirm="openconfirm" @refresh="fetchRows();" />
       </VCol>
 
 
-    </VRow>
+    </VRow-->
   </div>
 </template>
 

@@ -2,6 +2,15 @@
 import axios from '@axios'
 
 import CryptoJS from 'crypto-js';
+import { useServiceStore } from "@/views/apps/service/serviceStore";
+
+
+export  function  registerEvent(eventid, redirect)
+{
+  const serviceStore = useServiceStore();
+
+
+}
 
 
 

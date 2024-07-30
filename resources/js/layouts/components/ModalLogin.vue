@@ -86,11 +86,12 @@ const onSubmitlogin = () => {
         errors.value = res.errors
         if (res.success) {
           //loginShow.value = false
-          emit('closemodal', false)
           ability.update(res.abilities)
-          if (!isNaN(props.selected_event))
+          emit('closemodal', false,true)
+         // console.log('111')
+         /*  if (!isNaN(props.selected_event))
             router.push({ name: 'registerevent', params: { event: props.selected_event } })
-          else w_open(props.selected_event)
+          else w_open(props.selected_event)*/
 
         }
       })
@@ -162,7 +163,7 @@ const w_open = (url) => {
 
   <DialogForm :formActive="dialogActive" @closeform="dialogActive = false" :title="dialogTitle" :text="dialogText" />
 
-  <v-dialog v-model="registerShow" class="h-100">
+  <v-dialog v-model="registerShow" max-width="600" class="h-100">
     <DialogCloseBtn @click="registerShow = !registerShow" />
 
 
@@ -237,7 +238,7 @@ const w_open = (url) => {
             <!-- create account -->
             <VCol cols="12" class="text-center text-base  d-block d-lg-none">
               <span>У вас есть аккаунт? </span>
-              <a @click="registerShow = false; emit('closemodal', true)" class="cursor-pointer">
+              <a @click="registerShow = false; emit('closemodal', true,false)" class="cursor-pointer">
                 Войти
               </a>
             </VCol>
@@ -252,8 +253,8 @@ const w_open = (url) => {
 
   </v-dialog>
 
-  <v-dialog v-model="props.show" class="h-100">
-    <DialogCloseBtn @click="emit('closemodal', false)" />
+  <v-dialog v-model="props.show" max-width="600" class="h-100">
+    <DialogCloseBtn @click="emit('closemodal', false,false)" />
     <VForm ref="refLoginForm" @submit.prevent="onSubmitlogin" class="register-form">
       <v-card class="px-4">
 
@@ -293,7 +294,7 @@ const w_open = (url) => {
             <!-- create account -->
             <VCol cols="12" class="text-center">
               <span>Впервые? </span>
-              <a @click=" emit('closemodal', false); registerShow = true;" class="cursor-pointer">
+              <a @click=" emit('closemodal', false,false); registerShow = true;" class="cursor-pointer">
                 Получить доступ
               </a>
             </VCol>
@@ -301,7 +302,7 @@ const w_open = (url) => {
           </VRow>
         </v-card-text>
         <v-card-actions>
-          <v-btn color="primary" class="me-auto" @click="emit('closemodal', false)">Закрыть</v-btn>
+          <v-btn color="primary" class="me-auto" @click="emit('closemodal', false,false)">Закрыть</v-btn>
         </v-card-actions>
       </v-card>
     </VForm>

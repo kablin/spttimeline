@@ -251,7 +251,7 @@ watchEffect(getBreadcrumbs)
       </div>
 
 
-      <div class="w-100  pinnots   ">
+      <div class="pinnots   ">
 
       </div>
 

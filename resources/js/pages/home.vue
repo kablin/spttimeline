@@ -5,6 +5,7 @@ import EventCard from "@/layouts/components/EventCard.vue";
 import ModalLogin from "@/layouts/components/ModalLogin.vue";
 import DialogForm from "@/layouts/components/DialogForm.vue";
 import 'vue3-carousel/dist/carousel.css'
+import { isUserLoggedIn } from '@/router/utils'
 import { useServiceStore } from "@/views/apps/service/serviceStore";
 import { Carousel, Slide, Pagination, Navigation } from 'vue3-carousel'
 import moment from 'moment'
@@ -57,7 +58,8 @@ const background2 = '/images/data/carousel.jpg'
 
 const loginShow = ref(false);
 
-const selected_event = ref('')
+const selected_event = ref()
+const redirect_event = ref('')
 
 
 const search = ref('')
@@ -215,8 +217,10 @@ fetchCounts()
 
 
 
-const openlogin = (val) => {
-  selected_event.value = val
+const openlogin = (id, redirect) => {
+  selected_event.value = id
+  redirect_event.value = redirect
+  
   loginShow.value = true
 }
 
@@ -227,8 +231,57 @@ const openconfirm = () => {
 }
 
 
-const closemodal = (val) => {
+
+
+const register = (refresh = false) => {
+  if (!isUserLoggedIn()) {
+    loginShow.value = true
+  }
+  else {
+    serviceStore.userConfirmd({}).then(response => {
+      if (response.data.confirmed) {
+
+        if (redirect_event.value) {
+          serviceStore.registerEvent({ event_id: selected_event.value }).then(response => {
+            dialogTitle.value = ''
+            dialogActive.value = true;
+            dialogText.value = "Вы успешно зарегестрировались"
+            window.open(redirect_event.value, '_blank').focus()
+            router.push({ name: 'event', params: { event: selected_event.value } })
+          }).catch(error => {
+            console.error(error)
+          })
+
+        }
+        else {
+          serviceStore.registerEvent({ event_id: selected_event.value }).then(response => {
+            router.push({ name: 'registerevent', params: { event: selected_event.value } })
+          }).catch(error => {
+            console.error(error)
+          })
+
+        }
+      }
+      else {
+        dialogTitle.value = "Пользователь не подтвержден"
+        dialogText.value = "Для регистрации на мероприятие подтвердите почтовый адрес, пройдя по ссылке из письма"
+        dialogActive.value = true;
+
+      }
+    }).catch(error => {
+      console.error(error)
+    })
+
+
+  }
+}
+
+
+
+const closemodal = (val,success) => {
   loginShow.value = val
+  if (success) register(true)
+  
 }
 
 
@@ -247,7 +300,7 @@ const closemodal = (val) => {
         <slide v-for="slide in 5" :key="slide" class="">
 
 
-          <a href="#test" :style="{ backgroundImage: 'url(' + background2 + ')' }"
+          <a href="#test" :style="{ backgroundImage: ' linear-gradient(rgba(0, 0, 0, 0.3),rgba(0, 0, 0, 0.3)), url(' + background2 + ')' }"
             class=" w-100 h-100 py-12 courusel-img d-none d-sm-block">
 
             <p class="fs-64 fw-700 text-left">“Будет, что почитать”</p>
@@ -281,7 +334,7 @@ const closemodal = (val) => {
             </div>
 
             <p class="fw-300 mt-5 mb-0 fs-30 text-left">ПЛАСТИЧЕСКИЙ ТЕАТР</p>
-            <p class="fs-17 mt-5 fw-600 text-left" style="max-width:660px">Мультижанровый спектакль «Будет что почитать»
+            <p class="fs-17 mt-5 fw-400 text-left" style="max-width:660px">Мультижанровый спектакль «Будет что почитать»
               с участием поэтессы
               Тины Бем и «ЭТО» русской компании современного танца Александра Могилева при участии композитора
               Александра Муравьева.</p>

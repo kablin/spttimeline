@@ -37,7 +37,7 @@ function preview() {
 }
 
 function register() {
-  if (!isUserLoggedIn()) emit('openlogin', props.event.events_tickets_www ? props.event.events_tickets_www : props.event.events_id)
+  if (!isUserLoggedIn()) emit('openlogin', props.event.events_id, props.event.events_tickets_www)
 
   else {
     serviceStore.userConfirmd({}).then(response => {
@@ -200,12 +200,12 @@ const draftevent = () => {
         </p>
         <div class="d-flex gap-3 align-center">
           
-          <VImg max-width="18" max-height="18" :src="'/images/icons/'+ props.event.spr_action_formats_icon" class=" invert ">
+          <VImg max-width="25" max-height="25" :src="'/images/icons/'+ props.event.spr_action_formats_icon" class=" invert ">
             <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent" class="tooltip-menu">
               {{ props.event.spr_action_formats_name }}
             </VTooltip>
           </VImg>
-          <VImg max-width="18" max-height="18" min-height="18" :src="'/images/icons/'+ props.event.spr_ages_icon"  class=" ">
+          <VImg max-width="25" max-height="25" min-height="25" :src="'/images/icons/'+ props.event.spr_ages_icon"  class=" ">
             <VTooltip class="tooltip-menu" open-on-click :open-on-hover="true" location="bottom" activator="parent">
               рекомендованный возраст
             </VTooltip>
@@ -223,7 +223,7 @@ const draftevent = () => {
 
         </div>
         <div class="d-flex align-center gap-3 ">
-          <VImg max-width="18" max-height="18" src="/images/icons/ticket.svg" class=" invert " />
+          <VImg max-width="25" max-height="25" src="/images/icons/ticket.svg" class=" invert " />
           <template v-if="props.event.events_price">
             от {{ props.event.events_price }} ₽
           </template>
