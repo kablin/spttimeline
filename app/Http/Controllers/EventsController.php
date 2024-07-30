@@ -141,16 +141,29 @@ class EventsController extends Controller
     }
     public function getEventsLike(Request $request){
         $datebegin = date('Y-m-d');
-        $data = DB::table('events')
+      //  $data = DB::table('events')
+        $data = events:: select("spr_ages.*", "spr_action_formats.*" ,"spr_action_types.*","events.*","spr_event_status.*")
+            ->leftJoin('spr_event_status', 'events.events_status', '=', 'spr_event_status.spr_event_status_id')
             ->leftJoin('spt_spr_status', 'events.events_status', '=', 'spt_spr_status.spt_spr_status_id')
             ->leftJoin('spr_action_types', 'events.events_type', '=', 'spr_action_types.spr_action_types_id')
             ->leftJoin('spr_action_formats', 'events.events_format', '=', 'spr_action_formats.spr_action_formats_id')
             ->leftJoin('spr_ages', 'events.events_age', '=', 'spr_ages.spr_ages_id')
-            ->leftJoin('events_users', 'events.events_id', '=', 'events_users.events_users_event_id')
+           // ->leftJoin('events_users', 'events.events_id', '=', 'events_users.events_users_event_id')
             ->where('events_status', 2)
-            ->where('events_users_event_id',null)
-            ->where('events_start_date','>=', $datebegin)
-            ->orderby('events_id','desc')
+          //  ->where('events_users_event_id',null)
+
+            ->where('events_start_date','>=', $datebegin);
+        if (!is_null(auth()->user()->spt_user_id)) {
+            $user_id = auth()->user()->spt_user_id;
+            $data = $data->addSelect([
+                'registered' => events_users::selectraw('Coalesce(COUNT(events_users_id),0)')
+                    ->whereColumn('events_users_event_id', 'events.events_id')
+                    ->where('events_users.events_users_status', '=', 1)
+                    ->Where('events_users.events_users_user_id', '=', $user_id)
+                    ->where('deleted_at', NULL)
+            ]);
+        }
+        $data = $data ->orderby('events_id','desc')
         ->take(4)
             ->get();
         return json_encode($data);
@@ -162,7 +175,7 @@ class EventsController extends Controller
         $eventformat =$request->eventformat;
         $eventtype =$request->eventtype;
         $datebegin =$request->datebegin;
-        $data = DB::table('events')
+        $data = events:: select("spr_ages.*", "spr_action_formats.*" ,"spr_action_types.*","events.*","spr_event_status.*")//DB::table('events')
             ->leftJoin('spr_event_status', 'events.events_status', '=', 'spr_event_status.spr_event_status_id')
             ->leftJoin('spr_ages', 'events.events_age', '=', 'spr_ages.spr_ages_id')
             ->leftJoin('spr_action_types', 'events.events_type', '=', 'spr_action_types.spr_action_types_id')
@@ -175,6 +188,16 @@ class EventsController extends Controller
                 ->orWhere('events_desc', 'ILIKE', "%{$q}%")
                 ->orWhere('events_anons_short', 'ILIKE', "%{$q}%");
         });
+        if (!is_null(auth()->user()->spt_user_id)) {
+            $user_id = auth()->user()->spt_user_id;
+            $data = $data->addSelect([
+                'registered' => events_users::selectraw('Coalesce(COUNT(events_users_id),0)')
+                    ->whereColumn('events_users_event_id', 'events.events_id')
+                    ->where('events_users.events_users_status', '=', 1)
+                    ->Where('events_users.events_users_user_id', '=', $user_id)
+                    ->where('deleted_at', NULL)
+            ]);
+        }
         $data = $data  ->where('events_status', '=', 2);
         $data = $data   ->orderby('events_id')->paginate($perPage,['*'],null,$currentPage);
 

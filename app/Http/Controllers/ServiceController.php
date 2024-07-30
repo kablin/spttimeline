@@ -444,7 +444,7 @@ if ($nm==0)   {
     public function getEventreg(Request $request)
     {
         $data = events:://find($request->input('event_id'))
-        select("spr_ages.*", "spr_action_formats.*" ,"spr_action_types.*","events.*")
+        select("spr_ages.*", "spr_action_formats.*" ,"spr_action_types.*","events.*","spr_event_status.*")
             -> Where('events_id', '=',  $request->input('event_id'))
             ->leftJoin('spr_event_status', 'events.events_status', '=', 'spr_event_status.spr_event_status_id')
             ->leftJoin('spr_action_types', 'events.events_type', '=', 'spr_action_types.spr_action_types_id')
