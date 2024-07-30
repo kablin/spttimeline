@@ -411,6 +411,13 @@ if ($nm==0)   {
                    ->orWhere('events_desc', 'ILIKE', "%{$q}%")
                    ->orWhere('events_anons_short', 'ILIKE', "%{$q}%");
         });
+        $data = $data->addSelect([
+            'reg_count' => events_users::selectraw('Coalesce(COUNT(events_users_id),0)')
+                ->whereColumn('events_users_event_id', 'events.events_id')
+                ->where('events_users.events_users_status', '=', 1)
+              //  ->Where('events_users.events_users_event_id', '=', $user_id)
+                ->where('deleted_at', NULL)
+        ]);
         $data = $data ->addSelect([
             'heartcount' => events_users::selectraw('COUNT(*)')
             ->whereColumn('events_users_event_id', 'events.events_id')

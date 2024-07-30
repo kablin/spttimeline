@@ -10,12 +10,18 @@ class EventsController extends Controller
 {
     public function starstoEvent(Request $request)
     {
+        $date_now = date('Y-m-d H:i:s');
+
         $data['status'] = 0;
         $event_id = $request->event_id;
+        $datae = events_users::where('events_id', $event_id)
+                        ->first();
+        if (!is_null($datae)) {
+        if($datae['events_dt_end'] < $date_now){
         $mark = $request->mark;
         if (isset($event_id) and isset($mark)) {
             if (!is_null(auth()->user()->spt_user_id)) {
-                $user_id  = auth()->user()->spt_user_id;
+                $user_id = auth()->user()->spt_user_id;
 
                 $dataau = events_users::where('events_users_event_id', $event_id)
                     ->where('events_users_user_id', $user_id)
@@ -23,7 +29,7 @@ class EventsController extends Controller
                     ->first();
                 if (!is_null($dataau)) {
 
-                   // $Useru = new events_users;
+                    // $Useru = new events_users;
                     $dataau->events_users_mark = $mark;
                     $dataau->update();
                     $data['status'] = 'Оценка учтена';
@@ -32,7 +38,10 @@ class EventsController extends Controller
                     $data['status'] = 'На мероприятие не зарегистрирован';
                 }
 
-            }
+            }}}else {
+            $data['status'] = 'Дождитесь окончания мероприятия';
+        }
+
         }
         return json_encode($data);
     }
@@ -245,6 +254,23 @@ class EventsController extends Controller
 
         } Else {
             $data['status']='Запуск без параметра';
+        }
+        return json_encode($data);
+    }
+
+    public function getEventsRegList(Request $request){
+        $event_id = $request->event_id;
+        if (isset($event_id)) {
+            $data = events_users:: select("events_users.*", "spt_users.spt_user_id", "spt_users.email_verified_at", "spt_users.name", "spt_users.email")
+                ->leftjoin('spt_users', 'events_users.events_users_user_id', 'spt_users.spt_user_id')
+                ->where('events_users.events_users_status', '=', 1)
+                ->Where('events_users.events_users_event_id', '=', $event_id)
+                ->where('events_users.deleted_at', NULL)
+                ->orderby('spt_users.name', 'asc')
+                ->get();
+
+        } else {
+            $data['error'] = "Не передан параметр";
         }
         return json_encode($data);
     }
