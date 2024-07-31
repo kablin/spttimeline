@@ -6,6 +6,9 @@ const router = useRouter()
 
 
 <template>
+  <RouterLink to="/">
+        <VImg min-width="24" src="/images/icons/home.svg" class="cursor-pointer " />
+      </RouterLink>
   <RouterLink :to="{ name: 'apps-users-list' }" v-if="$can('manage','all')" >
     <VImg min-width="24" src="/images/icons/user.svg" class="cursor-pointer " />
   </RouterLink>

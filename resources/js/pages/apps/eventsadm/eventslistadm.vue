@@ -308,13 +308,13 @@ const nullevent = () => {
                             Предпросмотр
                           </div>
                         </v-list-item>
-                        <v-list-item>
+                        <!--v-list-item>
 
                           <div class="d-flex cursor-pointer ">
                             <VImg max-width="24px" min-width="24px" src="/images/icons/send.svg" class="me-2 " />
                             Сделать рассылку
                           </div>
-                        </v-list-item>
+                        </v-list-item-->
                         <v-list-item>
                           <div class="d-flex cursor-pointer " @click="edit(row.events_id)">
                             <VImg max-width="24px" min-width="24px" src="/images/icons/list.svg" class="me-2 " />
