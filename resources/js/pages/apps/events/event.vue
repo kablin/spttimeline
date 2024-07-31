@@ -773,13 +773,13 @@ const openconfirm = () => {
     </section>
     <div v-if="rowsdata.length > 0" class="back-blue fs-100 white-color related text-center "> Вам может понравиться
     </div>
-    <!--VRow v-if="rowsdata.length > 0">
+    <VRow v-if="rowsdata.length > 0">
       <VCol v-for="event in rowsdata" cols="12" lg="4" xl="3" md="6" class=" ">
         <EventCard :event="event" @openlogin="openlogin" @openconfirm="openconfirm" @refresh="fetchRows();" />
       </VCol>
 
 
-    </VRow-->
+    </VRow>
   </div>
 </template>
 

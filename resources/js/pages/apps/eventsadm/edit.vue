@@ -281,6 +281,7 @@ const save = () => {
 
   if (form.value['datebegin'] && form.value['timebegin']) formData.append('events_dt_start', form.value['datebegin'] + ' ' + form.value['timebegin'])
   if (form.value['dateend'] && form.value['timeend']) formData.append('events_dt_end', form.value['dateend'] + ' ' + form.value['timeend'])
+  if (!form.value['dateend'] && form.value['timeend']) formData.append('events_dt_end', form.value['datebegin'] + ' ' + form.value['timeend'])
 
   axios.post('/apps/event/store',
     formData, { headers: { 'Content-Type': 'multipart/form-data' } },

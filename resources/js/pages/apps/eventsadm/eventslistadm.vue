@@ -285,16 +285,16 @@ const nullevent = () => {
                       <VTooltip open-on-click location="bottom" activator="parent" class="tooltip-menu admin-table">
                         <div class="d-flex align-center">
                           <VImg min-width="15" src="/images/icons/heart.svg" class="svg-white me-1" />
-                          <span class="me-5"> {{ row['heartsum'] }}</span>
+                          <span class="me-5"> {{row['heartcount'] ? Math.round((row['heartsum']/row['heartcount']) * 10) / 10  :"-"  }}</span>
                           <VIcon icon="tabler-user-plus" size="15" class="me-1" />
-                          <span>{{ row['events_users'] }}</span>
+                          <span>{{ row['reg_count'] }}</span>
                         </div>
 
 
                       </VTooltip>
                     </VImg>
 
-
+                                    
 
                     <VMenu v-model="rowMenu[row.events_id]" transition="slide-y-transition">
                       <template #activator="{ props }">
