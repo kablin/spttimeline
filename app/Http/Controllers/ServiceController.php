@@ -396,6 +396,7 @@ if ($nm==0)   {
         $q = $request->get('q');
         $eventformat =$request->eventformat;
         $eventtype =$request->eventtype;
+        $eventstatus = $request->eventstatus;
         $datebegin =$request->datebegin;
         $data = DB::table('events')
             ->select( "spr_event_status.*", "spr_action_formats.*" ,"spr_action_types.*","events.*")
@@ -405,7 +406,8 @@ if ($nm==0)   {
             ->leftJoin('spr_action_formats', 'events.events_format', '=', 'spr_action_formats.spr_action_formats_id');
                 if ($eventformat)   $data = $data->where('events_format', $eventformat);
              if ($eventtype)   $data = $data->where('events_type', $eventtype);
-             if ($datebegin)   $data = $data->where('events_start_date', $datebegin);
+             if ( $eventstatus)   $data = $data->where('events_status',  $eventstatus);
+        if ($datebegin)   $data = $data->where('events_start_date', $datebegin);
              if (!is_null($q)) $data =  $data->where(function ($query) use ($q) {
              $query->where('events_name', 'ILIKE', "%{$q}%")
                    ->orWhere('events_desc', 'ILIKE', "%{$q}%")
