@@ -15,13 +15,13 @@ class EventsController extends Controller
 
         $data['status'] = 0;
         $event_id = $request->event_id;
-        $datae = events_users::where('events_id', $event_id)
+        $datae = events::where('events_id', $event_id)
                         ->first();
         if (!is_null($datae)) {
         if($datae['events_dt_end'] < $date_now){
         $mark = $request->mark;
         if (isset($event_id) and isset($mark)) {
-            if (!is_null(auth()->user()->spt_user_id)) {
+            if (isset(auth()->user()->spt_user_id)) {
                 $user_id = auth()->user()->spt_user_id;
 
                 $dataau = events_users::where('events_users_event_id', $event_id)
