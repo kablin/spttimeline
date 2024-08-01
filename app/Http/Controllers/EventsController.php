@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 use App\Models\events;
 use App\Models\events_users;
+use App\Models\spt_users;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -197,7 +198,7 @@ class EventsController extends Controller
                 ->orWhere('events_desc', 'ILIKE', "%{$q}%")
                 ->orWhere('events_anons_short', 'ILIKE', "%{$q}%");
         });
-        if (!is_null(auth()->user()->spt_user_id)) {
+        if (isset(auth()->user()->spt_user_id)) {
             $user_id = auth()->user()->spt_user_id;
             $data = $data->addSelect([
                 'registered' => events_users::selectraw('Coalesce(COUNT(events_users_id),0)')
@@ -207,8 +208,8 @@ class EventsController extends Controller
                     ->where('deleted_at', NULL)
             ]);
         }
-        $data = $data  ->where('events_status', '=', 2);
-        $data = $data   ->orderby('events_id')->paginate($perPage,['*'],null,$currentPage);
+        $data = $data ->where('events_status', '=', 2);
+        $data = $data ->orderby('events_id')->paginate($perPage,['*'],null,$currentPage);
 
         return json_encode($data);
     }
