@@ -94,6 +94,9 @@ const onSubmit = () => {
             ability.update(res.abilities)
 
           }
+
+
+
         })
   })
 }
@@ -174,7 +177,7 @@ const onSubmit = () => {
               <VCol cols="12">
                 <p class="color-black fs-16 fw-700 text-uppercase">ЭЛЕКТРОННАЯ ПОЧТА </p>
                 <VTextField v-model="email" :rules="[requiredValidator, emailValidator]" label="ЭЛЕКТРОННАЯ ПОЧТА"
-                  class="no-border" type="email" />
+                  class="no-border" type="email" :error-messages="errors.email"/>
               </VCol>
 
               <!-- password -->

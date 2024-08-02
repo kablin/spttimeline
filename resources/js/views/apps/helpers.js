@@ -18,7 +18,7 @@ export async function login(email, password) {
 
 
 
-  const errors = ref({
+  var errors = ref({
     email: undefined,
     password: undefined,
   })
@@ -83,11 +83,11 @@ export async function login(email, password) {
 
   }).catch(e => {
     const { errors: formErrors } = e.response.data
-    errors.value = formErrors
+    errors = formErrors
 
   })
 
-  return { abilities: userAbilities, errors: errors.value, success: success }
+  return { abilities: userAbilities, errors: errors, success: success }
 }
 
 
@@ -95,10 +95,10 @@ export async function login(email, password) {
 export async function register(phone, email, username,  password, password_, privacyPolicies, mailSending, rules) {
 
  
-  const errors = ref({
+  var errors = {
     email: undefined,
     password: undefined,
-  })
+  }
 
   let message = ''
   let success = false
@@ -166,14 +166,16 @@ export async function register(phone, email, username,  password, password_, pri
     }
 
   }).catch(e => {
-    console.error(e)
+
+    //console.error(e.response)
     const { errors: formErrors } = e.response.data
-    errors.value = formErrors
+    errors = formErrors
+    
 
   })
 
 
   
-  return { abilities: userAbilities, errors: errors.value, success: success, message:message }
+  return { abilities: userAbilities, errors: errors, success: success, message:message }
 
 }
