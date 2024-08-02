@@ -1,8 +1,11 @@
 <?php
 
 namespace App\Http\Controllers;
+use Illuminate\Support\Collection;
+//use Illuminate\Support\Number;
 use App\Models\events;
 use App\Models\events_users;
+use App\Models\participants;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -14,13 +17,13 @@ class EventsController extends Controller
 
         $data['status'] = 0;
         $event_id = $request->event_id;
-        $datae = events_users::where('events_id', $event_id)
+        $datae = events::where('events_id', $event_id)
                         ->first();
         if (!is_null($datae)) {
         if($datae['events_dt_end'] < $date_now){
         $mark = $request->mark;
         if (isset($event_id) and isset($mark)) {
-            if (!is_null(auth()->user()->spt_user_id)) {
+            if (isset(auth()->user()->spt_user_id)) {
                 $user_id = auth()->user()->spt_user_id;
 
                 $dataau = events_users::where('events_users_event_id', $event_id)
@@ -197,7 +200,7 @@ class EventsController extends Controller
                 ->orWhere('events_desc', 'ILIKE', "%{$q}%")
                 ->orWhere('events_anons_short', 'ILIKE', "%{$q}%");
         });
-        if (!is_null(auth()->user()->spt_user_id)) {
+        if (isset(auth()->user()->spt_user_id)) {
             $user_id = auth()->user()->spt_user_id;
             $data = $data->addSelect([
                 'registered' => events_users::selectraw('Coalesce(COUNT(events_users_id),0)')
@@ -207,8 +210,8 @@ class EventsController extends Controller
                     ->where('deleted_at', NULL)
             ]);
         }
-        $data = $data  ->where('events_status', '=', 2);
-        $data = $data   ->orderby('events_id')->paginate($perPage,['*'],null,$currentPage);
+        $data = $data ->where('events_status', '=', 2);
+        $data = $data ->orderby('events_id')->paginate($perPage,['*'],null,$currentPage);
 
         return json_encode($data);
     }
@@ -273,5 +276,47 @@ class EventsController extends Controller
             $data['error'] = "Не передан параметр";
         }
         return json_encode($data);
+    }
+
+    public function getEventsPartList(Request $request){
+        $event_id = $request->event_id;
+        if (isset($event_id)) {
+            $data = events:: select("events_id", "events_participants")
+                ->Where('events_id', '=', $event_id)
+                ->where('deleted_at', NULL)
+                ->first();
+            if (isset($data)) {
+                $string = str_replace('"','',$data['events_participants']);
+                $array = explode(",", $string);
+                //$collect_1 = new Collection();
+                $collection = new Collection();
+                //$collect_1 = collect( $array);
+                foreach($array as $item) {
+                    $datae = participants:://find(intval($item))->first();
+                     Where('participants_id', '=', $item)->first();
+
+                    $collection->push((object)['id' => $item,
+                        'name' => $datae['participants_name'],
+                        'desc_1' => $datae['participants_desc_1'],
+                        'desc_2' => $datae['participants_desc_2'],
+                        'desc_3' => $datae['participants_desc_3'],
+                        'photo' => $datae['participants_photo'],
+
+                    ]);
+
+                }
+                //$data['test'] =$array;
+                $dataw['list'] = $collection->toArray();
+                $dataw['count'] = $collection->count();
+
+            } else {
+                $dataw['status'] = "Нет участников";
+                $dataw['count'] = 0;
+            }
+
+        } else {
+            $dataw['error'] = "Не передан параметр";
+        }
+        return json_encode($dataw);
     }
 }

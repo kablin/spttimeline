@@ -125,6 +125,7 @@ Route::get('/apps/event/getcountperDay', [ServiceController::class, 'countperDay
 Route::get('/apps/event/get', [ServiceController::class, 'getEvent']);
 Route::get('/apps/event/listlike', [EventsController::class, 'getEventsLike']);
 Route::get('/apps/event/eventsregList', [EventsController::class, 'getEventsRegList']);
+Route::get('/apps/event/eventspartList', [EventsController::class, 'getEventsPartList']);
 
 /*
  * c авторизацией
