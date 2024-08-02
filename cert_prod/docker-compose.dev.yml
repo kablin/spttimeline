@@ -1,0 +1,162 @@
+version: '3'
+services:
+  db:
+    image: postgres:15.3-alpine
+    container_name: spttimeline-db
+    command: postgres -c log_min_duration_statement=3000
+    shm_size: 512m
+    volumes:
+      - ./docker/db/:/var/lib/postgresql/data
+    restart: unless-stopped
+    environment:
+      - TZ=Europe/Moscow
+      - POSTGRES_DB=timeline
+      - POSTGRES_USER=${DB_USERNAME}
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+    ports:
+      - '61006:5432'
+    logging: &log_settings
+      driver: json-file
+      options:
+        tag: "{{.ImageName}}|{{.Name}}|{{.ImageFullID}}|{{.FullID}}"
+    networks:
+      - my-net
+
+
+  certbot:
+    build:
+      context: ./
+      dockerfile: docker/certbot.docker
+    volumes:
+      - ./docker/certbot/data:/etc/letsencrypt
+      - ./docker/certbot/www:/var/www/certbot
+      - ./docker/certbot/log:/var/log/letsencrypt
+    entrypoint: "/bin/sh -c 'trap exit TERM; while :; do certbot renew; sleep 12h & wait $${!}; done;'"
+    restart: always
+
+ 
+
+  redis:
+    image: redis:7.0.10
+    container_name: spttimeline-redis
+    restart: unless-stopped
+    environment:
+      - TZ=Europe/Moscow
+    logging: *log_settings
+    networks:
+      - my-net
+  
+
+  spt2nginx:
+    container_name: sptspttimeline-nginx
+    depends_on:
+      - spt2fpm
+    build:
+      context: ./
+      dockerfile: docker/nginx.docker
+
+    volumes:
+      - ./:/var/www
+      - ./docker/certbot/data:/etc/letsencrypt
+      - ./docker/certbot/www:/var/www/certbot
+
+    ports:
+      - "443:443"
+      - "80:80"
+    networks:
+      - my-net
+
+
+
+  spt2fpm:
+    container_name: spttimeline-fpm
+    depends_on:
+      - db
+    build:
+      context: ./
+      args:
+        USER_ID: ${USER_ID:-0}
+        GROUP_ID: ${GROUP_ID:-0}
+      dockerfile: docker/php-fpm.docker
+    volumes:
+      - ./:/var/www
+    environment:
+      - "DB_PORT=5432"
+      - "DB_HOST=db"
+    networks:
+      - my-net
+
+
+  spt2-adminer:
+    image: adminer
+    restart: always
+    ports:
+      - 5088:8080
+    networks:
+      - my-net
+
+
+  spt2-node:
+    image: node:20
+    tty: true
+    working_dir: /var/www
+    volumes:
+      - ./:/var/www
+    ports:
+      - "8000:8000"
+      - "5183:5183"
+    networks:
+      - my-net
+
+  spt2-cli:
+    container_name: spttimeline-cli
+    restart: always
+    build:
+      context: ./
+      args:
+        USER_ID: ${USER_ID:-0}
+        GROUP_ID: ${GROUP_ID:-0}
+      dockerfile: docker/php-cli.docker
+    volumes:
+        - ./:/var/www
+        - ./docker/composer:/var/composer
+    tty: true
+    environment:
+        - "DB_PORT=5432"
+        - "DB_HOST=db"
+        - "COMPOSER_MEMORY_LIMIT=-1"
+    depends_on:
+        - db
+    ports:
+      - "7010:8000"
+    networks:
+      - my-net
+
+  sftp-timeline:
+    build:
+      context: ./
+      args:
+        USER_ID: ${USER_ID:-0}
+        GROUP_ID: ${GROUP_ID:-0}
+      dockerfile: docker/sftp.docker
+    container_name: timeline-sftp
+    volumes:
+      - ./:/var/www/html/
+    restart: unless-stopped
+    environment:
+      - TZ=Europe/Moscow
+    ports: 
+      - '61022:22'
+    networks:
+      - my-net
+
+
+
+
+networks:
+  my-net:
+    driver: bridge
+    driver_opts:
+      com.docker.network.driver.mtu: 1450
+    
+      
