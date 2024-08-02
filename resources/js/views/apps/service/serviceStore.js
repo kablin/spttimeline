@@ -150,9 +150,14 @@ export const useServiceStore = defineStore('serviceStore', {
       return x
     },
 
+
+    async eventspartList(params) {
+      const x = await axios.get('/apps/event/eventspartList',{ params})
+      return x
+    },
     
 
-
+    
 
     
 

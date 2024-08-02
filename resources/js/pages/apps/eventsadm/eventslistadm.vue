@@ -202,19 +202,19 @@ const nullevent = () => {
 
 
               <VCol cols="12" sm="4" lg="3">
-                <VSelect class="w-100" v-model="eventformat" label="Формат" :items="guidesList['formats']" item-value="id"
+                <VSelect class="w-100" v-model="eventformat" clearable label="Формат" :items="guidesList['formats']" item-value="id"
                   item-title="name" />
               </VCol>
 
 
               <VCol cols="12" sm="4" lg="3">
-                <VSelect v-model="eventtype" label="Тип мероприятия" class="w-100" :items="guidesList['types']"
+                <VSelect v-model="eventtype" label="Тип мероприятия" clearable class="w-100" :items="guidesList['types']"
                   item-value="id" item-title="name" />
 
               </VCol>
 
               <VCol cols="12" sm="4" lg="2" class="">
-                <VSelect v-model="eventstatus" label="Статус мероприятия" class="w-100" :items="guidesList['statuses']"
+                <VSelect v-model="eventstatus" label="Статус мероприятия" clearable class="w-100" :items="guidesList['statuses']"
                   item-value="id" item-title="name" />
               </VCol>
             </VRow>

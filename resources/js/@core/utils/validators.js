@@ -143,4 +143,4 @@ export const russianoneValidator = value => {
   return /^[\u0401\u0451\u0410-\u044f]{1,2}$/i.test(String(value)) || 'Одна/две русские буквы'
 }
 
-export const dateRangeValidator = (value, target) => (value) >= (target) || 'Дата окончания должна быть позже даты начала'
+export const dateRangeValidator = (value, target) =>( ((value) >= (target) ) || value==null )  || 'Дата окончания должна быть позже даты начала'

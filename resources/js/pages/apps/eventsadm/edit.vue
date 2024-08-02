@@ -30,6 +30,7 @@ import {
   alphaDashValidator,
   emailValidator,
   requiredValidator,
+  dateRangeValidator,
   russianValidator,
   integerValidator
 } from '@validators'
@@ -281,7 +282,9 @@ const save = () => {
 
   if (form.value['datebegin'] && form.value['timebegin']) formData.append('events_dt_start', form.value['datebegin'] + ' ' + form.value['timebegin'])
   if (form.value['dateend'] && form.value['timeend']) formData.append('events_dt_end', form.value['dateend'] + ' ' + form.value['timeend'])
-  if (!form.value['dateend'] && form.value['timeend']) formData.append('events_dt_end', form.value['datebegin'] + ' ' + form.value['timeend'])
+  else if (form.value['dateend'] && !form.value['timeend']) formData.append('events_dt_end', form.value['dateend'] + ' 23:59' )
+  else if (!form.value['dateend'] && form.value['timeend']) formData.append('events_dt_end', form.value['datebegin'] + ' ' + form.value['timeend'])
+  else if (!form.value['dateend'] && !form.value['timeend']) formData.append('events_dt_end', form.value['datebegin'] + ' 23:59' )
 
   axios.post('/apps/event/store',
     formData, { headers: { 'Content-Type': 'multipart/form-data' } },
@@ -341,8 +344,26 @@ const update = () => {
       formData.set('events_dt_end', form.value['dateend'] + ' ' + form.value['timeend']);
     else
       formData.append('events_dt_end', form.value['dateend'] + ' ' + form.value['timeend']);
-
   }
+  else  if (form.value['dateend'] && !form.value['timeend']) {
+    if (formData.has('events_dt_end'))
+      formData.set('events_dt_end', form.value['dateend'] + ' 23:59');
+    else
+      formData.append('events_dt_end', form.value['dateend'] + ' 23:59' );
+  }
+  else  if (!form.value['dateend'] && form.value['timeend']) {
+    if (formData.has('events_dt_end'))
+      formData.set('events_dt_end', form.value['datebegin'] + ' ' + form.value['timeend']);
+    else
+      formData.append('events_dt_end', form.value['datebegin'] + ' ' + form.value['timeend']);
+  }
+  else  if (!form.value['dateend'] && !form.value['timeend']) {
+    if (formData.has('events_dt_end'))
+      formData.set('events_dt_end', form.value['datebegin'] + ' 23:59');
+    else
+      formData.append('events_dt_end', form.value['datebegin'] + ' 23:59');
+  }
+
 
   axios.post('/apps/event/update',
     formData, { headers: { 'Content-Type': 'multipart/form-data' } },
@@ -444,7 +465,7 @@ const update = () => {
 
             </VCol>
             <VCol cols="12" md="6" class="d-flex gap-4">
-              <VTextField clearable class="" type="date" label="Дата завершения" variant="outlined"
+              <VTextField clearable class="" type="date" label="Дата завершения" :rules="[dateRangeValidator( form.dateend,form.datebegin)]" variant="outlined"
                 v-model="form.dateend" />
               <VTextField clearable class="" type="time" label="Время завершения" variant="outlined"
                 v-model="form.timeend" />

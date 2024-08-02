@@ -31,6 +31,7 @@ const clippedHtml = ref('')
 const route = useRoute()
 
 const rowsdata = ref({})
+const participants = ref({})
 
 const background1 = ref('')
 const background2 = ref('')
@@ -148,6 +149,23 @@ const getData = () => {
 }
 
 getData()
+
+
+
+const eventspartList = () => {
+  serviceStore
+    .eventspartList({event_id: route.params.event})
+    .then((response) => {
+
+      participants.value = response.data
+      console.log(participants.value)
+    })
+    .catch((error) => {
+      console.error(error)
+    })
+}
+eventspartList()
+
 
 
 
@@ -679,7 +697,7 @@ const openconfirm = () => {
           </VCol>
         </VRow>
 
-        <VRow class="mt-8 ">
+        <VRow class="mt-8 " v-if="participants.count > 0">
           <VCol cols="12" md="3">
             <div class="d-flex">
               <div class="colored align-self-center me-3" min-width="72px">
@@ -689,36 +707,26 @@ const openconfirm = () => {
             </div>
 
           </VCol>
+         
           <VCol cols="12" md="9" class="photo-col">
-            <div class="d-flex ">
+            <div v-for="participant in participants.list" class="d-flex mt-4">
               <v-avatar size="68">
                 <v-img src="/images/ava2.png"></v-img>
               </v-avatar>
               <div class="ps-5">
-                <p class="fs-14 fw-700 mb-0">АЛЕКСАНДР МОГИЛЁВ
+                <p class="fs-14 fw-700 mb-0">{{ participantname }}
 
                 </p>
                 <ul>
-                  <li>Танцовщик и хореограф</li>
-                  <li>Основатель школы и системы обучения танцу •ЭТО ЛЮДИ•</li>
+                  <li v-if ="participant.desc_1">{{ participant.desc_1 }}</li>
+                  <li v-if ="participant.desc_2">{{ participant.desc_2 }}</li>
+                  <li v-if ="participant.desc_3">{{ participant.desc_3 }}</li>
                 </ul>
               </div>
             </div>
 
 
-            <div class="d-flex mt-7">
-              <v-avatar size="68">
-                <v-img src="/images/ava2.png"></v-img>
-              </v-avatar>
-              <div class="ps-5">
-                <p class="fs-14 fw-700 mb-0">АЛЕКСАНДР МУРАВЬЕВ
 
-                </p>
-                <ul>
-                  <li>Композитр</li>
-                </ul>
-              </div>
-            </div>
           </VCol>
         </VRow>
 
