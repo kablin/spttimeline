@@ -117,7 +117,7 @@ Route::post('/apps/users/adduser2', [UserController::class, 'UserAdd2']);
  * без авторизации
  *
  */
-Route::get('/apps/event/listall', [EventsController::class, 'getEventlistall']);
+Route::get('/apps/event/listall_ext', [EventsController::class, 'getEventlistall_ext']);
 Route::get('/apps/spr_action_types/list', [ServiceController::class, 'getSprActionTypesList']);
 Route::get('/apps/spr_action_formats/list', [ServiceController::class, 'getSprActionFormatsList']);
 Route::get('/apps/spr_ages/list', [ServiceController::class, 'getSprAgesList']);
@@ -186,6 +186,7 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
     Route::get('/apps/event/listadm', [ServiceController::class, 'getEventlistadm']);
     Route::get('/apps/event/getreg', [ServiceController::class, 'getEventreg']);
     Route::get('/apps/event/listuser', [EventsController::class, 'getuserEventlist']);
+    Route::get('/apps/event/listall', [EventsController::class, 'getEventlistall']);
     //Route::get('/apps/event/listlike', [EventsController::class, 'getEventsLike']);
 
     Route::post('/apps/event/nullEvent', [EventsController::class, 'nullEvent']);
