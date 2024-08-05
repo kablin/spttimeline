@@ -62,7 +62,7 @@ function register() {
           }).catch(error => {
             console.error(error)
           })
-        
+
 
         }
 
@@ -78,6 +78,14 @@ function register() {
 
   }
 }
+
+const buy_ticket = () => {
+  if (props.event.events_tickets_www)
+    window.open(props.event.events_tickets_www, '_blank').focus()
+  else router.push({ name: 'registerevent', params: { event: props.event.events_id } })
+
+}
+
 
 
 const nullevent = () => {
@@ -199,13 +207,15 @@ const draftevent = () => {
           {{ props.event.events_start_time }}
         </p>
         <div class="d-flex gap-3 align-center">
-          
-          <VImg max-width="25" max-height="25" :src="'/images/icons/'+ props.event.spr_action_formats_icon" class=" invert ">
+
+          <VImg max-width="25" max-height="25" :src="'/images/icons/' + props.event.spr_action_formats_icon"
+            class=" invert ">
             <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent" class="tooltip-menu">
               {{ props.event.spr_action_formats_name }}
             </VTooltip>
           </VImg>
-          <VImg max-width="25" max-height="25" min-height="25" :src="'/images/icons/'+ props.event.spr_ages_icon"  class=" ">
+          <VImg max-width="25" max-height="25" min-height="25" :src="'/images/icons/' + props.event.spr_ages_icon"
+            class=" ">
             <VTooltip class="tooltip-menu" open-on-click :open-on-hover="true" location="bottom" activator="parent">
               рекомендованный возраст
             </VTooltip>
@@ -252,9 +262,15 @@ const draftevent = () => {
         class=" mx-0 w-50 fw-600 fs-17 ">
         Подробнее
       </v-btn>
-      <v-btn color="#602699" rounded="0" @click="register" variant="flat" class=" mx-0  w-50 fw-600 fs-17 ">
+
+      <v-btn v-if="props.event.registered" color="#602699" @click="buy_ticket" rounded="0" variant="flat"
+        class=" mx-0  w-50 fw-600 fs-17 ">
+        Купить билет
+      </v-btn>
+      <v-btn v-else color="#602699" rounded="0" @click="register" variant="flat" class=" mx-0  w-50 fw-600 fs-17 ">
         Регистрация
       </v-btn>
+
 
     </div>
 
