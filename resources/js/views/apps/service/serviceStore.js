@@ -52,8 +52,14 @@ export const useServiceStore = defineStore('serviceStore', {
 
     },
 
+    
+
     async fetchRowshome(params) {
-      var         x = await axios.get('/apps/event/listall', { params })
+      var x = null
+      if (isUserLoggedIn())
+        x = await axios.get('/apps/event/listall', { params })
+      else
+        x = await axios.get('/apps/event/listall_ext', { params })
       return x
     },
 
