@@ -123,7 +123,7 @@ Route::get('/apps/spr_action_formats/list', [ServiceController::class, 'getSprAc
 Route::get('/apps/spr_ages/list', [ServiceController::class, 'getSprAgesList']);
 Route::get('/apps/event/getcountperDay', [ServiceController::class, 'countperDay']);
 Route::get('/apps/event/get', [ServiceController::class, 'getEvent']);
-Route::get('/apps/event/listlike', [EventsController::class, 'getEventsLike']);
+Route::get('/apps/event/listlike_ext', [EventsController::class, 'getEventsLike_ext']);
 Route::get('/apps/event/eventsregList', [EventsController::class, 'getEventsRegList']);
 Route::get('/apps/event/eventspartList', [EventsController::class, 'getEventsPartList']);
 
@@ -187,7 +187,7 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
     Route::get('/apps/event/getreg', [ServiceController::class, 'getEventreg']);
     Route::get('/apps/event/listuser', [EventsController::class, 'getuserEventlist']);
     Route::get('/apps/event/listall', [EventsController::class, 'getEventlistall']);
-    //Route::get('/apps/event/listlike', [EventsController::class, 'getEventsLike']);
+    Route::get('/apps/event/listlike', [EventsController::class, 'getEventsLike']);
 
     Route::post('/apps/event/nullEvent', [EventsController::class, 'nullEvent']);
     Route::post('/apps/event/unpublishEvent', [EventsController::class, 'unpublishEvent']);
