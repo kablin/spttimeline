@@ -89,7 +89,7 @@ const fetchRows = () => {
       .then((response) => {
         rowsdata.value = response.data.data
         totalPage.value = response.data.last_page
-        console.log(rowsdata.value)
+
       })
       .catch((error) => {
         console.error(error)
@@ -162,11 +162,6 @@ watchEffect(() => {
   })
 })
 
-
-watchEffect(() => {
-  //  console.log(selectedDate.value)
-
-})
 
 const globalSearch = () => {
   //router.push({ name: "personrezult", params: { personid: searchID.value } })

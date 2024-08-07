@@ -47,7 +47,7 @@ function register() {
           serviceStore.registerEvent({ event_id: props.event.events_id }).then(response => {
             messageShow.value = true;
             infoMessage.value = "Вы зарегестрировались на " + props.event.events_name
-
+            emit('refresh')
 
           }).catch(error => {
             console.error(error)

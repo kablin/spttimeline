@@ -36,7 +36,6 @@ const fetchRows = () => {
       totalClasses.value = response.data.total
       rowsdata.value = response.data.data
       loading.value = false
-      console.log(rowsdata.value)
     })
     .catch((error) => {
       console.error(error)

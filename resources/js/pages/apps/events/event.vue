@@ -94,9 +94,6 @@ const getData = () => {
     .then((response) => {
 
       data.value = response.data[0]
-
-      console.log(data.value)
-
       if (!ability.can('manage', 'all') && data.value.events_status !== 2)
         router.push({ name: 'home', })
 
@@ -156,9 +153,7 @@ const eventspartList = () => {
   serviceStore
     .eventspartList({event_id: route.params.event})
     .then((response) => {
-
       participants.value = response.data
-      console.log(participants.value)
     })
     .catch((error) => {
       console.error(error)

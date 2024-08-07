@@ -28,7 +28,6 @@ const sendlink = () => {
   axios.post('/email/verification-notification',
     {},
   ).then(r => {
-    console.log(r.data)
     formActive.value = false; emit('closeform', false);
   }).catch(e => {
     console.error(e)

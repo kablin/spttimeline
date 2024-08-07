@@ -152,7 +152,11 @@ export const useServiceStore = defineStore('serviceStore', {
 
    
     async likeEvents(params) {
-      const x = await axios.get('/apps/event/listlike',{ params})
+      var x = null
+      if (isUserLoggedIn())
+        x = await axios.get('/apps/event/listlike', { params })
+      else
+        x = await axios.get('/apps/event/listlike_ext', { params })
       return x
     },
 

@@ -88,7 +88,7 @@ const onSubmitlogin = () => {
           //loginShow.value = false
           ability.update(res.abilities)
           emit('closemodal', false,true)
-         // console.log('111')
+
          /*  if (!isNaN(props.selected_event))
             router.push({ name: 'registerevent', params: { event: props.selected_event } })
           else w_open(props.selected_event)*/

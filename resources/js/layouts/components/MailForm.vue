@@ -19,7 +19,7 @@ const onSubmit = () => {
       mailActive.value = false
       emit("closeform", false);
       emit('sended', true);
-      console.log('sended')
+
     }
   })
 }

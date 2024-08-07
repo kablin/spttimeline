@@ -26,7 +26,6 @@ serviceStore
   .getProfile({
   })
   .then((response) => {
-      console.log(response.data)
       data.value = response.data
 
   
@@ -58,7 +57,6 @@ const changeAvatar = file => {
            formData.set('avatar', files[0]);
         else
         formData.append("avatar", files[0]);
-       // console.log(formData)
       }
     }
   }

@@ -77,7 +77,6 @@ const onSubmit = () => {
         privacyPolicies.value, mailSending.value, rules.value).then(res => {
           errors.value = res.errors
 
-          console.log(res)
           if (res.success) {
 
             infoMessage.value = res.message

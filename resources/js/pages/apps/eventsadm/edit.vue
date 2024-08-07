@@ -49,7 +49,7 @@ const onSubmit = () => {
   })
 }
 
-const formData = new FormData()
+let formData = new FormData()
 const files = ref([])
 const serverfiles = ref({})
 const deletefiles = ref([])
@@ -68,12 +68,12 @@ const getData = () => {
       form.value.age = response.data[0].events_age
       form.value.price = response.data[0].events_price
 
-      form.value.datebegin = moment(new Date(response.data[0].events_dt_start)).format('YYYY-MM-DD')
+      form.value.datebegin = response.data[0].events_start_date // moment(new Date(response.data[0].events_dt_start)).format('YYYY-MM-DD')
 
       // form.value.datebegin = '2024-12-12'
 
       form.value.timebegin = response.data[0].events_start_time
-      form.value.dateend = moment(new Date(response.data[0].events_dt_end)).format('YYYY-MM-DD')
+      form.value.dateend =response.data[0].events_end_date// moment(new Date(response.data[0].events_dt_end)).format('YYYY-MM-DD')
 
       form.value.timeend = response.data[0].events_end_time
 
@@ -109,8 +109,6 @@ const getData = () => {
       if (serverfiles.value.cropped)
         imgcropped.value = '/storage/' + serverfiles.value.cropped
 
-      //   console.log(response.data[0])
-      //  console.log(serverfiles.value)
 
 
     })
@@ -197,16 +195,8 @@ const dropfile = (index) => {
 
 const dropserverfile = (path) => {
   deletefiles.value.push(path)
-
-  //console.log(serverfiles.value)
-
   var key = Object.keys(serverfiles.value.files).find(key => serverfiles.value.files[key] === path);
-  //console.log(key)
-  //console.log(serverfiles.value.files)
-  //delete serverfiles.value.files.files[key]
   delete serverfiles.value.files[key]
-
-  //console.log(serverfiles.value)
 
 }
 
@@ -267,7 +257,6 @@ const crop = () => {
     else
       formData.append("cropped", blob);
 
-    //console.log(formData)
   }, imgtype.value);
 
 }
@@ -321,6 +310,8 @@ const update = () => {
       })
 
   });
+
+  formData = new FormData()
 
   form.value['event_id'] = route.params.event
   for (var key in form.value) {
