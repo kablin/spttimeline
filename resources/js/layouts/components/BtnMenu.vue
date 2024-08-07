@@ -61,6 +61,12 @@ const router = useRouter()
             </RouterLink>
 
       </v-list-item>
+      <v-list-item>
+        <RouterLink :to="{ name: 'apps-logs-mail-list' }">
+          Лог отправки почты
+        </RouterLink>
+
+      </v-list-item>
     </v-list>
   </VMenu>
 

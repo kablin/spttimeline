@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 
 use App\Models\events_users;
+use App\Models\mail_log;
 use Illuminate\Http\Request;
 use App\Models\spr_action_formats;
 use App\Models\spr_action_types;
@@ -647,5 +648,20 @@ if ($nm==0)   {
             ->get();
         return json_encode($data);
     }
- 
+    public function getMailLog(Request $request)
+    {
+        $currentPage = $request->get('currentPage');
+        $perPage = $request->get('perPage');
+        $q = $request->get('q');
+
+        $data = mail_log::orderby('id','desc');
+        if (!is_null($q)) $data =  $data->where(function ($query) use ($q) {
+            $query->where('user_email', 'ILIKE', "%{$q}%")
+                ->orWhere('user_name', 'ILIKE', "%{$q}%")
+                ->orWhere('theme', 'ILIKE', "%{$q}%");
+        });
+        $data = $data->paginate($perPage, ['*'], null, $currentPage);
+
+        return json_encode($data);
+    }
 }

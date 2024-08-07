@@ -281,7 +281,28 @@ export default defineConfig({
           },
 
         },
+        {
+          path: '/apps/logs_mail/index',
+          name: 'apps-logs-mail-list',
+          component: '/resources/js/pages/apps/guides/index.vue',
 
+          meta: {
+            action: 'manage',
+            subject: 'all',
+            guideName: 'SprLogsMail',
+            url: '/apps/mail/log',
+            ind: 'id',
+            breadcrumb: [
+              {
+                title: 'ЛОГ ПОЧТЫ',
+
+
+              },
+              { title: 'Лог отправки почты' }
+            ]
+          },
+
+        },
 
         {
           path: '/apps/editevent/:event',

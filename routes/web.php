@@ -134,6 +134,7 @@ Route::get('/apps/event/eventspartList', [EventsController::class, 'getEventsPar
 Route::group(['middleware' => 'auth:sanctum'], function () {
 
     Route::get('/apps/login/log', [AccessController::class, 'getLoginLog']);
+    Route::get('/apps/mail/log', [ServiceController::class, 'getMailLog']);
 
 
     Route::get('/apps/spr_event_status/list', [BtnController::class, 'getSprEventStatusList']);

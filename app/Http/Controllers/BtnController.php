@@ -399,6 +399,9 @@ class BtnController extends Controller
             if ($request->page_name == 'SprLogs') {
                 $buttons = [];
             }
+            if ($request->page_name == 'SprLogsMail') {
+                $buttons = [];
+            }
 /*
                 $buttons[0]['name'] = 'Редактировать';
                 $buttons[0]['icon'] = 'clarity:edit-line';
@@ -551,6 +554,53 @@ class BtnController extends Controller
                 $col[7]['textclass'] = ' text-base';
 
            }
+            if ($request->page_name == 'SprLogsMail') {
+                $col[0]['name'] = 'ID';
+                $col[0]['field'] = 'id';
+                $col[0]['order'] = '1';
+                $col[0]['textclass'] = ' text-base';
+
+                $col[1]['name'] = 'Пользователь';
+                $col[1]['field'] = 'user_name';
+                $col[1]['order'] = '2';
+                $col[1]['textclass'] = ' text-base';
+
+                $col[2]['name'] = 'Логин';
+                $col[2]['field'] = 'user_email';
+                $col[2]['order'] = '3';
+                $col[2]['textclass'] = ' text-base';
+
+                $col[3]['name'] = 'IP';
+                $col[3]['field'] = 'IP_adr';
+                $col[3]['order'] = '4';
+                $col[3]['textclass'] = ' text-base';
+
+                $col[4]['name'] = 'id_user';
+                $col[4]['field'] = 'id_user';
+                $col[4]['order'] = '5';
+                $col[4]['textclass'] = ' text-base';
+
+                $col[5]['name'] = 'Дата входа';
+                $col[5]['field'] = 'created_at';
+                $col[5]['order'] = '6';
+                $col[5]['textclass'] = ' text-base';
+
+                $col[6]['name'] = 'Результат';
+                $col[6]['field'] = 'rez';
+                $col[6]['order'] = '7';
+                $col[6]['textclass'] = ' text-base';
+
+                $col[7]['name'] = 'USER_ID_initiator';
+                $col[7]['field'] = 'id_user_initiator';
+                $col[7]['order'] = '8';
+                $col[7]['textclass'] = ' text-base';
+
+                $col[8]['name'] = 'Тема';
+                $col[8]['field'] = 'theme';
+                $col[8]['order'] = '9';
+                $col[8]['textclass'] = ' text-base';
+
+            }
 
             if ($request->page_name == 'Spr_action_types_list') {
 
