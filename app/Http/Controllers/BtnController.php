@@ -283,7 +283,8 @@ class BtnController extends Controller
 {title: 'Описание 1', field: 'partners_desc_1',type: 'text',limit: 255,order: 3}, 
 {title: 'Описание 2', field: 'partners_desc_2',type: 'text',limit: 255,order: 4}, 
 {title: 'Описание 3', field: 'partners_desc_3',type: 'text',limit: 255,order: 5}, 
-{title: 'Фото', field: 'partners_photo',type: 'text',limit: 500,order: 6}, 
+{title: 'Фото', field: 'partners_photo',type: 'img',limit: 500,order: 6}, 
+{title: 'Загрузить Фото', field: 'partners_photo_load',type: 'file',limit: 500,order: 7},  
 
 ]";
                 $buttons[0]['method'] = 'POST';
@@ -302,7 +303,8 @@ class BtnController extends Controller
 {title: 'Описание 1', field: 'partners_desc_1',type: 'text',limit: 255,order: 3}, 
 {title: 'Описание 2', field: 'partners_desc_2',type: 'text',limit: 255,order: 4}, 
 {title: 'Описание 3', field: 'partners_desc_3',type: 'text',limit: 255,order: 5}, 
-{title: 'Фото', field: 'partners_photo',type: 'text',limit: 500,order: 6}, 
+{title: 'Фото', field: 'partners_photo',type: 'img',limit: 500,order: 6}, 
+{title: 'Загрузить фото', field: 'partners_photo_load',type: 'file',limit: 500,order: 7},  
 
 ]";
                 $buttons[1]['method'] = 'POST';
@@ -322,7 +324,8 @@ class BtnController extends Controller
 {title: 'Описание 1', field: 'participants_desc_1',type: 'text',limit: 255,order: 3}, 
 {title: 'Описание 2', field: 'participants_desc_2',type: 'text',limit: 255,order: 4}, 
 {title: 'Описание 3', field: 'participants_desc_3',type: 'text',limit: 255,order: 5}, 
-{title: 'Фото', field: 'participants_photo',type: 'text',limit: 500,order: 6}, 
+{title: 'Фото', field: 'participants_photo',type: 'img',limit: 500,order: 6}, 
+{title: 'Загрузить Фото', field: 'participants_photo_load',type: 'file',limit: 500,order: 7},  
 
 ]";
                 $buttons[0]['method'] = 'POST';
@@ -341,7 +344,8 @@ class BtnController extends Controller
 {title: 'Описание 1', field: 'participants_desc_1',type: 'text',limit: 255,order: 3}, 
 {title: 'Описание 2', field: 'participants_desc_2',type: 'text',limit: 255,order: 4}, 
 {title: 'Описание 3', field: 'participants_desc_3',type: 'text',limit: 255,order: 5}, 
-{title: 'Фото', field: 'participants_photo',type: 'text',limit: 500,order: 6}, 
+{title: 'Фото', field: 'participants_photo',type: 'img',limit: 500,order: 6},
+{title: 'Загрузить фото', field: 'participants_photo_load',type: 'file',limit: 500,order: 7},  
 
 ]";
                 $buttons[1]['method'] = 'POST';

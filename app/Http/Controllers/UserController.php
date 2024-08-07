@@ -1,19 +1,18 @@
 <?php
 
 namespace App\Http\Controllers;
-
+use Illuminate\Http\Request;
 
 use App\Models\spr_event_status;
 use App\Models\spt_users;
 use App\Models\partners;
 use App\Models\participants;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use App\DataTables\UsersDataTable;
-use Yajra\DataTables\DataTables;
 use App\Models\spt_users_type;
 use App\Models\User;
-
+use App\Models\files;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Log;
 
 class UserController extends Controller
@@ -348,12 +347,24 @@ class UserController extends Controller
         $UserType = participants::find($request->input('participants_id'));
         $UserType->participants_name = $request->input('participants_name');
         $UserType->participants_status = $request->input('participants_status');
-        $UserType->participants_photo = $request->input('participants_photo');
+        //$path='';
+     //   if ($path = $request->file('participants_photo_load')?->store('files','public'))
+      //              $UserType->participants_photo = $path;
+        //$UserType->participants_photo = $request->input('participants_photo');
+
+        //$path = $request->file('participants_photo_load')->store('files','public');
+        $path = $request->file('participants_photo_load')?->store('files','public');
+               if (isset($path)) {
+            $UserType->participants_photo = $path;//$request->partners_photo_load;
+                        //$data['status2'] = $path1;
+        }
+
         $UserType->participants_desc_1 = $request->input('participants_desc_1');
         $UserType->participants_desc_2 = $request->input('participants_desc_2');
         $UserType->participants_desc_3 = $request->input('participants_desc_3');
         $UserType->update();
         $data['status'] = 'Запись обновлена успешно';
+
         return json_encode($data);
     }
     public function updatepartners(Request $request)//, $id
@@ -361,7 +372,13 @@ class UserController extends Controller
         $UserType = partners::find($request->input('partners_id'));
         $UserType->partner_name = $request->input('partners_name');
         $UserType->partners_status = $request->input('partners_status');
-        $UserType->partners_photo = $request->input('partners_photo');
+
+        //if ($path = $request->file('partners_photo_load')?->store('files','public'))
+        $path = $request->file('partners_photo_load')?->store('files','public');
+        if (isset($path)) {
+            $UserType->partners_photo = $path;//$request->partners_photo_load;
+        }
+       // $UserType->partners_photo = $request->input('partners_photo');
         $UserType->partners_desc_1 = $request->input('partners_desc_1');
         $UserType->partners_desc_2 = $request->input('partners_desc_2');
         $UserType->partners_desc_3 = $request->input('partners_desc_3');
@@ -375,7 +392,11 @@ class UserController extends Controller
         $Useru = new partners;
         if(!$request->partners_status) $st=2; else  $st=$request->partners_status;
         $Useru->partners_name = $request->partners_name;
-        $Useru->partners_photo = $request->partners_photo;
+        $path = $request->file('partners_photo_load')?->store('files','public');
+        if (isset($path)) {
+            $Useru->partners_photo = $path;//$request->partners_photo_load;
+        }
+        // $Useru->partners_photo = $request->partners_photo_load;
         $Useru->partners_desc_1 = $request->partners_desc_1;
         $Useru->partners_desc_2 = $request->partners_desc_2;
         $Useru->partners_desc_3 = $request->partners_desc_3;
@@ -391,7 +412,11 @@ class UserController extends Controller
         $Useru = new participants;
         if(!$request->participants_status) $st=2; else  $st=$request->participants_status;
         $Useru->participants_name = $request->participants_name;
-        $Useru->participants_photo = $request->participants_photo;
+      //  $Useru->participants_photo = $request->participants_photo_load;
+        $path = $request->file('participants_photo_load')?->store('files','public');
+        if (isset($path)) {
+            $Useru->participants_photo = $path;//$request->partners_photo_load;
+        }
         $Useru->participants_desc_1 = $request->participants_desc_1;
         $Useru->participants_desc_2 = $request->participants_desc_2;
         $Useru->participants_desc_3 = $request->participants_desc_3;
