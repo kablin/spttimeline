@@ -195,6 +195,24 @@ class EventsController extends Controller
             ->get();
         return json_encode($data);
     }
+    public function getEventsCarousel_ext(Request $request){
+        $datebegin = date('Y-m-d');
+        //  $data = DB::table('events')
+        $data = events:: select("spr_ages.*", "spr_action_formats.*" ,"spr_action_types.*","events.*","spr_event_status.*")
+            ->leftJoin('spr_event_status', 'events.events_status', '=', 'spr_event_status.spr_event_status_id')
+            ->leftJoin('spt_spr_status', 'events.events_status', '=', 'spt_spr_status.spt_spr_status_id')
+            ->leftJoin('spr_action_types', 'events.events_type', '=', 'spr_action_types.spr_action_types_id')
+            ->leftJoin('spr_action_formats', 'events.events_format', '=', 'spr_action_formats.spr_action_formats_id')
+            ->leftJoin('spr_ages', 'events.events_age', '=', 'spr_ages.spr_ages_id')
+            ->where('events_status', 2)
+            ->where('events_carusel', 'true')
+
+            ->where('events_start_date','>=', $datebegin);
+        $data = $data ->orderby('events_id','desc')
+            ->take(8)
+            ->get();
+        return json_encode($data);
+    }
     public function getEventlistall(Request $request){
         $currentPage = $request->get('currentPage');//??1
         $perPage = $request->get('perPage');

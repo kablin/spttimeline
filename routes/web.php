@@ -126,6 +126,9 @@ Route::get('/apps/event/get', [ServiceController::class, 'getEvent']);
 Route::get('/apps/event/listlike_ext', [EventsController::class, 'getEventsLike_ext']);
 Route::get('/apps/event/eventsregList', [EventsController::class, 'getEventsRegList']);
 Route::get('/apps/event/eventspartList', [EventsController::class, 'getEventsPartList']);
+Route::get('/apps/event/getcarousel', [EventsController::class, 'getEventsCarousel_ext']);
+
+
 
 /*
  * c авторизацией
