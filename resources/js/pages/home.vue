@@ -36,6 +36,7 @@ const guidesList = ref({})
 const month = ref(("0" + (new Date().getMonth() + 1)).slice(-2))
 const filter = ref('1')
 const rowsdata = ref({})
+const carouselsdata = ref({})
 
 const setSelectedDate = ref(new Date())
 const componentKey = ref(0)
@@ -120,8 +121,27 @@ const fetchRowsManual = () => {
 
 
 
-
 watchEffect(fetchRows)
+
+
+const fetchCarousel = () => {
+
+
+  serviceStore
+    .getCarousel({
+
+    })
+    .then((response) => {
+      carouselsdata.value = response.data
+    })
+    .catch((error) => {
+      console.error(error)
+    })
+}
+
+
+fetchCarousel()
+
 
 watch(search, (newValue, oldValue) => {
   if (newValue != oldValue) {
@@ -215,7 +235,7 @@ fetchCounts()
 const openlogin = (id, redirect) => {
   selected_event.value = id
   redirect_event.value = redirect
-  
+
   loginShow.value = true
 }
 
@@ -273,10 +293,10 @@ const register = (refresh = false) => {
 
 
 
-const closemodal = (val,success) => {
+const closemodal = (val, success) => {
   loginShow.value = val
   if (success) register(true)
-  
+
 }
 
 
@@ -292,88 +312,50 @@ const closemodal = (val,success) => {
   <div class="px-3">
     <div class="courusel-zone mt-6  ">
       <Carousel :items-to-show="1" :wrapAround="true" min-height="490px">
-        <slide v-for="slide in 5" :key="slide" class="">
+        <slide v-for="slide in carouselsdata" :key="slide" class="">
 
 
-          <a href="#test" :style="{ backgroundImage: ' linear-gradient(rgba(0, 0, 0, 0.3),rgba(0, 0, 0, 0.3)), url(' + background2 + ')' }"
-            class=" w-100 h-100 py-12 courusel-img d-none d-sm-block">
+          <a   @click="router.push({ name: 'event', params: { event: slide.events_id } })"
+            :style="{ backgroundImage: ' linear-gradient(rgba(0, 0, 0, 0.3),rgba(0, 0, 0, 0.3)), url(' + 
+            (JSON.parse(slide.events_files)?.cropped ? ('/storage/'+JSON.parse(slide.events_files)?.cropped) :'') + ')' }"
+            class=" w-100 h-100 py-12 courusel-img cursor-pointer grayscale d-none d-sm-block">
 
-            <p class="fs-64 fw-700 text-left">“Будет, что почитать”</p>
+            <p class="fs-64 fw-700 text-left">{{ slide.events_name }}</p>
             <div class="mt-12 d-flex gap-5">
-              <VImg max-width="22" src="/images/icons/users.svg" class=" ">
-                <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent" class="tooltip-menu">
-                  очное
-                </VTooltip>
-              </VImg>
-              <VImg max-width="22" src="/images/icons/movie.svg" class=" ">
-                <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent" class="tooltip-menu">
-                  онлайн
-                </VTooltip>
-              </VImg>
-              <VImg max-width="22" src="/images/icons/age12.svg" class=" invert ">
+              <VImg max-width="22" max-height="22" :src="'/images/icons/' + slide.spr_action_formats_icon" class="  ">
+                  <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent" class="tooltip-menu">
+                    {{ slide.spr_action_formats_name }}
+                  </VTooltip>
+                </VImg>
+                <VImg max-width="22" max-height="22" :src="'/images/icons/' + slide.spr_ages_icon" class=" invert ">
                 <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent" class="tooltip-menu">
                   рекомендованный возраст
                 </VTooltip>
               </VImg>
 
-              <VChip color="error" radius="20" variant="elevated" class="fw-600">
-                cпектакль
-              </VChip>
+              <VChip :color="slide.spr_action_types_color" radius="20" variant="elevated" class="fw-600">
+                  {{ slide.spr_action_types_name }}
+                </VChip>
             </div>
 
             <div class="mt-5 d-flex gap-5">
               <VImg max-width="22" src="/images/icons/ticket.svg" class=" " />
-              <p class="fw-300 fs-30 mb-0 text-left">
-                бесплатно
-              </p>
+              <template v-if="slide.events_price">
+                  <p class="fw-300 fs-30 mb-0 text-left">
+                    от {{ slide.events_price }} ₽
+                  </p>
+                </template>
+                <template v-else>
+                  <p class="fw-300 fs-30 mb-0 text-left">
+                    бесплатно
+                  </p>
+                </template>
             </div>
 
-            <p class="fw-300 mt-5 mb-0 fs-30 text-left">ПЛАСТИЧЕСКИЙ ТЕАТР</p>
-            <p class="fs-17 mt-5 fw-400 text-left" style="max-width:660px">Мультижанровый спектакль «Будет что почитать»
-              с участием поэтессы
-              Тины Бем и «ЭТО» русской компании современного танца Александра Могилева при участии композитора
-              Александра Муравьева.</p>
+            <p class="fw-300 mt-5 mb-0 fs-30 text-left">{{ slide.events_desc }}</p>
+            <p class="fs-17 mt-5 fw-400 text-left" style="max-width:660px" v-html="slide.events_anons_short"></p>
           </a>
-
-          <a href="#test" :style="{ backgroundImage: 'url(' + background2 + ')' }"
-            class=" w-100 h-100 py-12 courusel-img d-sm-none courusel-img__small">
-
-
-            <p class="fs-20 fw-600 text-left mb-0"> пн 12 июня 19.00 </p>
-            <p class="fw-600 mt-2 mb-0 fs-20 text-left">ПЛАСТИЧЕСКИЙ ТЕАТР</p>
-
-            <p class="fs-25 fw-900 panton-bold  text-left">“Будет, что почитать”</p>
-            <div class="mt-5 d-flex gap-5">
-              <VImg max-width="22" src="/images/icons/ticket.svg" class=" " />
-              <p class="fw-300 fs-30 mb-0 text-left">
-                бесплатно
-              </p>
-            </div>
-
-
-            <div class=" d-flex gap-5">
-              <VImg max-width="22" src="/images/icons/users.svg" class=" ">
-                <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent" class="tooltip-menu">
-                  очное
-                </VTooltip>
-              </VImg>
-              <VImg max-width="22" src="/images/icons/movie.svg" class=" ">
-                <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent" class="tooltip-menu">
-                  онлайн
-                </VTooltip>
-              </VImg>
-              <VImg max-width="22" src="/images/icons/age12.svg" class=" invert">
-                <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent" class="tooltip-menu">
-                  рекомендованный возраст
-                </VTooltip>
-              </VImg>
-
-              <VChip color="error" radius="20" variant="elevated" class="fw-600">
-                cпектакль
-              </VChip>
-            </div>
-
-          </a>
+        
         </slide>
 
         <template #addons>
@@ -476,7 +458,8 @@ const closemodal = (val,success) => {
 
       <VRow v-if="rowsdata.length > 0">
         <VCol v-for="event in rowsdata" cols="12" lg="4" xl="3" md="6" class=" ">
-          <EventCard :event="event" @openlogin="openlogin" @openconfirm="openconfirm" @refresh="fetchRows(); fetchCounts()" />
+          <EventCard :event="event" @openlogin="openlogin" @openconfirm="openconfirm"
+            @refresh="fetchRows(); fetchCounts()" />
         </VCol>
 
 

@@ -49,7 +49,7 @@ const onSubmit = () => {
   })
 }
 
-let formData = new FormData()
+const formData = new FormData()
 const files = ref([])
 const serverfiles = ref({})
 const deletefiles = ref([])
@@ -311,7 +311,7 @@ const update = () => {
 
   });
 
-  formData = new FormData()
+  //formData = new FormData()
 
   form.value['event_id'] = route.params.event
   for (var key in form.value) {
@@ -321,6 +321,7 @@ const update = () => {
       else
         formData.append(key, form.value[key]);
     }
+    else formData.delete(key)
   }
 
   if (form.value['datebegin'] && form.value['timebegin']) {

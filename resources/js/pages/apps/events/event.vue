@@ -151,7 +151,7 @@ getData()
 
 const eventspartList = () => {
   serviceStore
-    .eventspartList({event_id: route.params.event})
+    .eventspartList({ event_id: route.params.event })
     .then((response) => {
       participants.value = response.data
     })
@@ -376,7 +376,8 @@ const openconfirm = () => {
         :text="dialogText" />
 
       <div class="courusel-zone">
-        <div :style="{ backgroundImage: ' linear-gradient(rgba(0, 0, 0, 0.3),rgba(0, 0, 0, 0.3)), url(' + imgcropped + ')' }"
+        <div
+          :style="{ backgroundImage: ' linear-gradient(rgba(0, 0, 0, 0.3),rgba(0, 0, 0, 0.3)), url(' + imgcropped + ')' }"
           class=" w-100 h-100 pe-10 py-12 courusel-img grayscale d-none d-sm-block">
           <VRow>
             <VCol cols="12" lg="6" xl="7" md="12" class=" ">
@@ -702,20 +703,23 @@ const openconfirm = () => {
             </div>
 
           </VCol>
-         
+
           <VCol cols="12" md="9" class="photo-col">
             <div v-for="participant in participants.list" class="d-flex mt-4">
-              <v-avatar size="68">
-                <v-img src="/images/ava2.png"></v-img>
-              </v-avatar>
+
+              <VAvatar size="68" color="primary" variant="tonal"  :image="participant?.photo ? '/storage/' + participant?.photo : ''" icon="tabler-user">
+
+              </VAvatar>
+
+
               <div class="ps-5">
                 <p class="fs-14 fw-700 mb-0">{{ participantname }}
 
                 </p>
                 <ul>
-                  <li v-if ="participant.desc_1">{{ participant.desc_1 }}</li>
-                  <li v-if ="participant.desc_2">{{ participant.desc_2 }}</li>
-                  <li v-if ="participant.desc_3">{{ participant.desc_3 }}</li>
+                  <li v-if="participant.desc_1">{{ participant.desc_1 }}</li>
+                  <li v-if="participant.desc_2">{{ participant.desc_2 }}</li>
+                  <li v-if="participant.desc_3">{{ participant.desc_3 }}</li>
                 </ul>
               </div>
             </div>

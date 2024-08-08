@@ -165,10 +165,15 @@ export const useServiceStore = defineStore('serviceStore', {
       const x = await axios.get('/apps/event/eventspartList',{ params})
       return x
     },
-    
+
+
+    async getCarousel(params) {
+      const x = await axios.get('/apps/event/getcarousel',{ params})
+      return x
+    },
 
     
-
+    
     
 
   },
