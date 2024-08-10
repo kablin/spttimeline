@@ -52,25 +52,27 @@ class ServiceController extends Controller
         }
         return $type;
     }
+
     public function SpractionformatsAdd(Request $request)
     {
 
-            $Useru = new spr_action_formats;
-        if(!$request->spr_action_formats_status) $st=2; else $st=$request->spr_action_formats_status;
+        $Useru = new spr_action_formats;
+        if (!$request->spr_action_formats_status) $st = 2; else $st = $request->spr_action_formats_status;
         //if($request->spr_action_formats_status) $st=$request->spr_action_formats_status;
-            $Useru->spr_action_formats_name = $request->spr_action_formats_name;
-            //$Useru->spr_action_formats_status = $request->spr_action_formats_status;
+        $Useru->spr_action_formats_name = $request->spr_action_formats_name;
+        //$Useru->spr_action_formats_status = $request->spr_action_formats_status;
         $Useru->spr_action_types_status = $st;
-            $Useru->save();
-            $data['status'] = 'Данные сохранены успешно';
+        $Useru->save();
+        $data['status'] = 'Данные сохранены успешно';
 
         return json_encode($data);
     }
+
     public function SpractiontypesAdd(Request $request)
     {
 
         $Useru = new spr_action_types;
-        if(!$request->spr_action_types_status) $st=2; else  $st=$request->spr_action_types_status;
+        if (!$request->spr_action_types_status) $st = 2; else  $st = $request->spr_action_types_status;
         $Useru->spr_action_types_name = $request->spr_action_types_name;
         $Useru->spr_action_types_icon = $request->spr_action_types_icon;
         $Useru->spr_action_types_color = $request->spr_action_types_color;
@@ -80,11 +82,12 @@ class ServiceController extends Controller
 
         return json_encode($data);
     }
+
     public function SpragesAdd(Request $request)
     {
 
         $Useru = new spr_ages;
-        if(!$request->spr_ages_status) $st=2; else  $st=$request->spr_ages_status;
+        if (!$request->spr_ages_status) $st = 2; else  $st = $request->spr_ages_status;
         $Useru->spr_ages_name = $request->spr_ages_name;
         $Useru->spr_ages_icon = $request->spr_ages_icon;
         $Useru->spr_ages_status = $st;
@@ -93,11 +96,12 @@ class ServiceController extends Controller
 
         return json_encode($data);
     }
+
     public function SpreventstatusAdd(Request $request)
     {
 
         $Useru = new spr_event_status;
-        if(!$request->spr_event_status_status) $st=2; else  $st=$request->spr_event_status_status;
+        if (!$request->spr_event_status_status) $st = 2; else  $st = $request->spr_event_status_status;
         $Useru->spr_event_status_name = $request->spr_event_status_name;
         $Useru->spr_event_status_status = $st;
         $Useru->save();
@@ -111,20 +115,20 @@ class ServiceController extends Controller
     {
         $f_array = [];
         $ff_array = [];
-        $path1 = $request->file('cropped')?->store('cropped','public');
-        $f_array['cropped']= $path1;
-        $path2 = $request->file('wallpaper')?->store('wallpaper','public');
-        $f_array['wallpaper']= $path2;
-       // Log::info($path1);
+        $path1 = $request->file('cropped')?->store('cropped', 'public');
+        $f_array['cropped'] = $path1;
+        $path2 = $request->file('wallpaper')?->store('wallpaper', 'public');
+        $f_array['wallpaper'] = $path2;
+        // Log::info($path1);
         if (is_array($request->file('files')))
             foreach ($request->file('files') as $key => $value) {
-              $path = $request->file('files')[$key]->store('files','public');
-            //  $ff_array['files']= $path;
+                $path = $request->file('files')[$key]->store('files', 'public');
+                //  $ff_array['files']= $path;
                 array_push($ff_array, $path);
 
-              //  Log::info($path);
+                //  Log::info($path);
             }
-        $f_array['files']= $ff_array;
+        $f_array['files'] = $ff_array;
         $event = new events;
         $event->events_type = $request->type;
         $event->events_format = $request->format;
@@ -137,11 +141,11 @@ class ServiceController extends Controller
         if (isset($request->events_dt_end)) $event->events_dt_end = $request->events_dt_end;
         if (isset($request->timeend)) $event->events_end_time = $request->timeend;
         if (isset($request->events_status)) $event->events_status = $request->events_status;
-       /* if ($request->datebegin)$event->events_dt_start = $request->datebegin;
-        if (isset($request->timebegin)) $event->events_start_time = $request->timebegin;
-        if (isset($request->dateend)) $event->events_dt_end = $request->dateend;
-        if (isset($request->timeend)) $event->events_end_time = $request->timeend;
-        */
+        /* if ($request->datebegin)$event->events_dt_start = $request->datebegin;
+         if (isset($request->timebegin)) $event->events_start_time = $request->timebegin;
+         if (isset($request->dateend)) $event->events_dt_end = $request->dateend;
+         if (isset($request->timeend)) $event->events_end_time = $request->timeend;
+         */
         if (isset($request->subline)) $event->events_desc = $request->subline;
         if (isset($request->name)) $event->events_name = $request->name;
         if (isset($request->userscout)) $event->events_users = $request->userscout;
@@ -153,32 +157,33 @@ class ServiceController extends Controller
         if (isset($request->participants)) $event->events_participants = json_encode($request->participants);
         if (isset($request->video)) $event->events_video_www = $request->video;
         if (isset($request->tickets)) $event->events_tickets_www = $request->tickets;
-        if (isset($request->site))  $event->events_local_www = $request->site;
+        if (isset($request->site)) $event->events_local_www = $request->site;
         if (isset($request->place)) $event->events_local_name = $request->place;
         if (isset($request->address)) $event->events_adress = $request->address;
-        isset($request->map) ? $event->events_maps = $request->map : $event->events_maps='' ;
-         //$event->events_ = $request->'];
+        isset($request->map) ? $event->events_maps = $request->map : $event->events_maps = '';
+        //$event->events_ = $request->'];
 
         $event->save();
         $id_new = $event->events_id;
 
         $data['status'] = 'Данные сохранены успешно';
-        $data['new_id'] =$id_new;
-       // $data['data'] =  $request;
+        $data['new_id'] = $id_new;
+        // $data['data'] =  $request;
         return json_encode($data);
     }
+
     public function updateEvent(Request $request)
     {
 
-    
+
         $event_id = $request->event_id;
         if (isset($event_id)) {
 
             /*файл*/
-           // $data['ERROR1'] = 'Не проходит';
+            // $data['ERROR1'] = 'Не проходит';
 
-           // Log::info($request->files);
-        
+            // Log::info($request->files);
+
 
             if (!is_null(auth()->user()->spt_user_id)) {
                 $event_id = $request->event_id;
@@ -190,8 +195,8 @@ class ServiceController extends Controller
                 $max_size = (int)ini_get('upload_max_filesize') * 1000;
                 $all_ext = implode(',', $this->allExtensions());
                 $event = events::find($event_id);
-                $fpre_array =$event->events_files? json_decode($event->events_files, true) : [];
-                if(!isset($fpre_array['files'])) $fpre_array['files']=[];
+                $fpre_array = $event->events_files ? json_decode($event->events_files, true) : [];
+                if (!isset($fpre_array['files'])) $fpre_array['files'] = [];
                 $path1 = $request->file('cropped')?->store('cropped', 'public');
                 //array_push($f_array['cropped'], $path);
                 if (isset($path1)) {
@@ -206,7 +211,7 @@ class ServiceController extends Controller
 
                 }
                 // $f_array['cropped']= $path1;
-              //  Log::info($path1);
+                //  Log::info($path1);
                 $path2 = $request->file('wallpaper')?->store('wallpaper', 'public');
                 // array_push($f_array['wallpaper'], $path);
 
@@ -224,15 +229,15 @@ class ServiceController extends Controller
                 }
 
 
-              //  Log::info($path2);
-              //  $nm = 0;
-               // $nmf = 2;
+                //  Log::info($path2);
+                //  $nm = 0;
+                // $nmf = 2;
                 if (is_array($request->file('files')))
                     foreach ($request->file('files') as $key => $value) {
-                     //   $nm = $nm + 1;
+                        //   $nm = $nm + 1;
                         $path = $request->file('files')[$key]?->store('files', 'public');
-                      //  Log::info("path - ".$path);
-                        $fpre_array['files'][]=$path;
+                        //  Log::info("path - ".$path);
+                        $fpre_array['files'][] = $path;
                         // array_push($ff_array, $path);
                         /*if (isset($fpre_array['files'])) {
                             array_push($fpre_array['files'], $path);
@@ -241,23 +246,23 @@ class ServiceController extends Controller
                             array_push($ff_array, $path);
                             $nmf = 1;
                         }*/
-                       //Log::info($path);
+                        //Log::info($path);
                     }
-             /*   if ($nmf == 1 or $nmf == 2) {
-                    $f_array['files'] = $fpre_array['files'];
-                }
-                if ($nmf == 0) {
-                    $f_array['files'] = $ff_array;
-                }
-*/
-                    $f_array['files'] = $fpre_array['files'];
+                /*   if ($nmf == 1 or $nmf == 2) {
+                       $f_array['files'] = $fpre_array['files'];
+                   }
+                   if ($nmf == 0) {
+                       $f_array['files'] = $ff_array;
+                   }
+   */
+                $f_array['files'] = $fpre_array['files'];
 
-/*
-if ($nm==0)   {
-   // $fpre_array=json_decode($event->events_files,true) ;
-    $f_array['files'] = $fpre_array['files'];} else {
-    $f_array['files']= $ff_array;}*/
-            ///    $f_array['files'] = $fpre_array['files'];
+                /*
+                if ($nm==0)   {
+                   // $fpre_array=json_decode($event->events_files,true) ;
+                    $f_array['files'] = $fpre_array['files'];} else {
+                    $f_array['files']= $ff_array;}*/
+                ///    $f_array['files'] = $fpre_array['files'];
                 /*
                 $file = $request->files->get('0');//files['cropped'];
                 $ext = $file->getClientOriginalExtension();
@@ -299,58 +304,59 @@ if ($nm==0)   {
             }
 
 
-           // $event =  events::find($event_id);
+            // $event =  events::find($event_id);
             $event->events_type = $request->type;
             $event->events_format = $request->format;
 
             if (isset($request->age)) $event->events_age = $request->age;
 //            if (isset($request->price)) $event->events_price = $request->price;
-            isset($request->price) ? $event->events_price = $request->price : $event->events_price='0';
+            isset($request->price) ? $event->events_price = $request->price : $event->events_price = '0';
             if (isset($request->datebegin)) $event->events_start_date = $request->datebegin;
 //            if (isset($request->dateend)) $event->events_end_date = $request->dateend;
-            isset($request->dateend) ? $event->events_end_date = $request->dateend : $event->events_end_date=null;
-           if (isset($request->events_dt_start)) $event->events_dt_start = $request->events_dt_start;
+            isset($request->dateend) ? $event->events_end_date = $request->dateend : $event->events_end_date = null;
+            if (isset($request->events_dt_start)) $event->events_dt_start = $request->events_dt_start;
             if (isset($request->timebegin)) $event->events_start_time = $request->timebegin;
-            isset($request->events_dt_end) ? $event->events_dt_end = $request->events_dt_end : $event->events_dt_end=null;
- //if (isset($request->events_dt_end)) $event->events_dt_end = $request->events_dt_end;
- //           if (isset($request->timeend)) $event->events_end_time = $request->timeend;
-            isset($request->timeend) ? $event->events_end_time = $request->timeend : $event->events_end_time=null;
-            isset($request->subline) ? $event->events_desc = $request->subline : $event->events_desc='';
+            isset($request->events_dt_end) ? $event->events_dt_end = $request->events_dt_end : $event->events_dt_end = null;
+            //if (isset($request->events_dt_end)) $event->events_dt_end = $request->events_dt_end;
+            //           if (isset($request->timeend)) $event->events_end_time = $request->timeend;
+            isset($request->timeend) ? $event->events_end_time = $request->timeend : $event->events_end_time = null;
+            isset($request->subline) ? $event->events_desc = $request->subline : $event->events_desc = '';
 
 //            if (isset($request->subline)) $event->events_desc = $request->subline;
-       //     if (isset($request->name)) $event->events_name = $request->name;
-            isset($request->name) ? $event->events_name = $request->name : $event->events_name='';
-            isset($request->userscout) ? $event->events_users = $request->userscout : $event->events_users=null;
-           // if (isset($request->userscout)) $event->events_users = $request->userscout;
-            isset($request->shortdesc) ? $event->events_anons_short = $request->shortdesc : $event->events_anons_short='';
-  //          if (isset($request->shortdesc)) $event->events_anons_short = $request->shortdesc;
-            isset($request->fulldesk) ? $event->events_anons_long = $request->fulldesk : $event->events_anons_long='';
+            //     if (isset($request->name)) $event->events_name = $request->name;
+            isset($request->name) ? $event->events_name = $request->name : $event->events_name = '';
+            isset($request->userscout) ? $event->events_users = $request->userscout : $event->events_users = null;
+            // if (isset($request->userscout)) $event->events_users = $request->userscout;
+            isset($request->shortdesc) ? $event->events_anons_short = $request->shortdesc : $event->events_anons_short = '';
+            //          if (isset($request->shortdesc)) $event->events_anons_short = $request->shortdesc;
+            isset($request->fulldesk) ? $event->events_anons_long = $request->fulldesk : $event->events_anons_long = '';
             //if (isset($request->fulldesk)) $event->events_anons_long = $request->fulldesk;
-            isset($request->carousel) ? $event->events_carusel = $request->carousel : $event->events_carusel=null;
+            isset($request->carousel) ? $event->events_carusel = $request->carousel : $event->events_carusel = null;
 //            if (isset($request->carousel)) $event->events_carusel = $request->carousel;
 
             if (isset($request->partners)) $event->events_partners = json_encode($request->partners);
             if (isset($f_array)) $event->events_files = json_encode($f_array);
             if (isset($request->participants)) $event->events_participants = json_encode($request->participants);
-            isset($request->video) ? $event->events_video_www = $request->video : $event->events_video_www='' ;
-            isset($request->tickets) ? $event->events_tickets_www = $request->tickets : $event->events_tickets_www='' ;
-            isset($request->site) ? $event->events_local_www = $request->site : $event->events_local_www='' ;
-            isset($request->place) ? $event->events_local_name = $request->place : $event->events_local_name='' ;
-            isset($request->address) ? $event->events_adress = $request->address : $event->events_adress='' ;
-            isset($request->map) ? $event->events_maps = $request->map : $event->events_maps='' ;
+            isset($request->video) ? $event->events_video_www = $request->video : $event->events_video_www = '';
+            isset($request->tickets) ? $event->events_tickets_www = $request->tickets : $event->events_tickets_www = '';
+            isset($request->site) ? $event->events_local_www = $request->site : $event->events_local_www = '';
+            isset($request->place) ? $event->events_local_name = $request->place : $event->events_local_name = '';
+            isset($request->address) ? $event->events_adress = $request->address : $event->events_adress = '';
+            isset($request->map) ? $event->events_maps = $request->map : $event->events_maps = '';
 
             if (isset($request->events_status)) $event->events_status = $request->events_status;
             $event->update();
 
             $data['status'] = 'Данные успешно обновлены';
-            $data['wallpaper']=$f_array;
+            $data['wallpaper'] = $f_array;
         } else {
             $data['status'] = 'Ошибка.Не передан параметр';
 
         }
-        $data['data'] =  $request;
+        $data['data'] = $request;
         return json_encode($data);
     }
+
     public function updateactiontypes(Request $request)//, $id
     {
         $UserType = spr_action_types::find($request->input('spr_action_types_id'));
@@ -362,6 +368,7 @@ if ($nm==0)   {
         $data['status'] = 'Запись обновлена успешно';
         return json_encode($data);
     }
+
     public function updateactionformats(Request $request)//, $id
     {
         $UserType = spr_action_formats::find($request->input('spr_action_formats_id'));
@@ -382,6 +389,7 @@ if ($nm==0)   {
         $data['status'] = 'Запись обновлена успешно';
         return json_encode($data);
     }
+
     public function updateeventstatus(Request $request)//, $id
     {
         $UserType = spr_event_status::find($request->input('spr_event_status_id'));
@@ -391,51 +399,53 @@ if ($nm==0)   {
         $data['status'] = 'Запись обновлена успешно';
         return json_encode($data);
     }
-    public function getEventlistadm(Request $request){
+
+    public function getEventlistadm(Request $request)
+    {
         $currentPage = $request->get('currentPage');//??1
         $perPage = $request->get('perPage');
         $q = $request->get('q');
-        $eventformat =$request->eventformat;
-        $eventtype =$request->eventtype;
+        $eventformat = $request->eventformat;
+        $eventtype = $request->eventtype;
         $eventstatus = $request->eventstatus;
-        $datebegin =$request->datebegin;
+        $datebegin = $request->datebegin;
         $data = DB::table('events')
-            ->select( "spr_event_status.*", "spr_action_formats.*" ,"spr_action_types.*","events.*")
+            ->select("spr_event_status.*", "spr_action_formats.*", "spr_action_types.*", "events.*")
             ->leftJoin('spr_event_status', 'events.events_status', '=', 'spr_event_status.spr_event_status_id')
             ->leftJoin('spr_action_types', 'events.events_type', '=', 'spr_action_types.spr_action_types_id')
             ->leftJoin('spr_ages', 'events.events_age', '=', 'spr_ages.spr_ages_id')
             ->leftJoin('spr_action_formats', 'events.events_format', '=', 'spr_action_formats.spr_action_formats_id');
-                if ($eventformat)   $data = $data->where('events_format', $eventformat);
-             if ($eventtype)   $data = $data->where('events_type', $eventtype);
-             if ( $eventstatus)   $data = $data->where('events_status',  $eventstatus);
-        if ($datebegin)   $data = $data->where('events_start_date', $datebegin);
-             if (!is_null($q)) $data =  $data->where(function ($query) use ($q) {
-             $query->where('events_name', 'ILIKE', "%{$q}%")
-                   ->orWhere('events_desc', 'ILIKE', "%{$q}%")
-                   ->orWhere('events_anons_short', 'ILIKE', "%{$q}%");
+        if ($eventformat) $data = $data->where('events_format', $eventformat);
+        if ($eventtype) $data = $data->where('events_type', $eventtype);
+        if ($eventstatus) $data = $data->where('events_status', $eventstatus);
+        if ($datebegin) $data = $data->where('events_start_date', $datebegin);
+        if (!is_null($q)) $data = $data->where(function ($query) use ($q) {
+            $query->where('events_name', 'ILIKE', "%{$q}%")
+                ->orWhere('events_desc', 'ILIKE', "%{$q}%")
+                ->orWhere('events_anons_short', 'ILIKE', "%{$q}%");
         });
         $data = $data->addSelect([
             'reg_count' => events_users::selectraw('Coalesce(COUNT(events_users_id),0)')
                 ->whereColumn('events_users_event_id', 'events.events_id')
                 ->where('events_users.events_users_status', '=', 1)
-              //  ->Where('events_users.events_users_event_id', '=', $user_id)
+                //  ->Where('events_users.events_users_event_id', '=', $user_id)
                 ->where('deleted_at', NULL)
         ]);
-        $data = $data ->addSelect([
+        $data = $data->addSelect([
             'heartcount' => events_users::selectraw('COUNT(*)')
-            ->whereColumn('events_users_event_id', 'events.events_id')
-            ->where('events_users.events_users_status', '=', 1)
-            ->Where('events_users.events_users_mark', '>', 0)
-            ->where('deleted_at', NULL)
+                ->whereColumn('events_users_event_id', 'events.events_id')
+                ->where('events_users.events_users_status', '=', 1)
+                ->Where('events_users.events_users_mark', '>', 0)
+                ->where('deleted_at', NULL)
         ]);
-        $data = $data ->addSelect([
+        $data = $data->addSelect([
             'heartsum' => events_users::selectraw('coalesce(SUM(events_users_mark),0)')
                 ->whereColumn('events_users_event_id', 'events.events_id')
                 ->where('events_users.events_users_status', '=', 1)
                 ->Where('events_users.events_users_mark', '>', 0)
                 ->where('deleted_at', NULL)
         ]);
-           $data = $data   ->orderby('events_id')->paginate($perPage,['*'],null,$currentPage);
+        $data = $data->orderby('events_id')->paginate($perPage, ['*'], null, $currentPage);
 
         return json_encode($data);
     }
@@ -444,14 +454,14 @@ if ($nm==0)   {
     {
         if (isset($request->event_id)) {
             if (is_numeric($request->event_id)) {
-       $data = events:://find($request->input('event_id'))
-       Where('events_id', '=',  $request->input('event_id'))
-            ->leftJoin('spr_event_status', 'events.events_status', '=', 'spr_event_status.spr_event_status_id')
-           ->leftJoin('spr_action_types', 'events.events_type', '=', 'spr_action_types.spr_action_types_id')
-           ->leftJoin('spr_action_formats', 'events.events_format', '=', 'spr_action_formats.spr_action_formats_id')
-           ->leftJoin('spr_ages', 'events.events_age', '=', 'spr_ages.spr_ages_id')
-       ->get();
-                if ($data->count()<1){
+                $data = events:://find($request->input('event_id'))
+                Where('events_id', '=', $request->input('event_id'))
+                    ->leftJoin('spr_event_status', 'events.events_status', '=', 'spr_event_status.spr_event_status_id')
+                    ->leftJoin('spr_action_types', 'events.events_type', '=', 'spr_action_types.spr_action_types_id')
+                    ->leftJoin('spr_action_formats', 'events.events_format', '=', 'spr_action_formats.spr_action_formats_id')
+                    ->leftJoin('spr_ages', 'events.events_age', '=', 'spr_ages.spr_ages_id')
+                    ->get();
+                if ($data->count() < 1) {
                     $data['ERROR'] = ' Данные не получены';
                 }
 
@@ -463,120 +473,131 @@ if ($nm==0)   {
         }
         return json_encode($data);
     }
+
     public function getEventreg(Request $request)
     {
         if (isset($request->event_id)) {
             if (is_numeric($request->event_id)) {
-        $data = events:://find($request->input('event_id'))
-        select("spr_ages.*", "spr_action_formats.*", "spr_action_types.*", "events.*", "spr_event_status.*")
-            ->Where('events_id', '=', $request->input('event_id'))
-            ->leftJoin('spr_event_status', 'events.events_status', '=', 'spr_event_status.spr_event_status_id')
-            ->leftJoin('spr_action_types', 'events.events_type', '=', 'spr_action_types.spr_action_types_id')
-            ->leftJoin('spr_ages', 'events.events_age', '=', 'spr_ages.spr_ages_id')
-            ->leftJoin('spr_action_formats', 'events.events_format', '=', 'spr_action_formats.spr_action_formats_id');
-        if (!is_null(auth()->user()->spt_user_id)) {
-            $user_id = auth()->user()->spt_user_id;
-            $data = $data->addSelect([
-                'registered' => events_users::selectraw('Coalesce(COUNT(events_users_id),0)')
-                    ->whereColumn('events_users_event_id', 'events.events_id')
-                    ->where('events_users.events_users_status', '=', 1)
-                    ->Where('events_users.events_users_user_id', '=', $user_id)
-                    ->where('deleted_at', NULL)
-            ]);
-        }
-        $data = $data->get();
-        if ($data->count()<1){
-            $data['ERROR'] = ' Данные не получены';
-        }
+                $data = events:://find($request->input('event_id'))
+                select("spr_ages.*", "spr_action_formats.*", "spr_action_types.*", "events.*", "spr_event_status.*")
+                    ->Where('events_id', '=', $request->input('event_id'))
+                    ->leftJoin('spr_event_status', 'events.events_status', '=', 'spr_event_status.spr_event_status_id')
+                    ->leftJoin('spr_action_types', 'events.events_type', '=', 'spr_action_types.spr_action_types_id')
+                    ->leftJoin('spr_ages', 'events.events_age', '=', 'spr_ages.spr_ages_id')
+                    ->leftJoin('spr_action_formats', 'events.events_format', '=', 'spr_action_formats.spr_action_formats_id');
+                if (!is_null(auth()->user()->spt_user_id)) {
+                    $user_id = auth()->user()->spt_user_id;
+                    $data = $data->addSelect([
+                        'registered' => events_users::selectraw('Coalesce(COUNT(events_users_id),0)')
+                            ->whereColumn('events_users_event_id', 'events.events_id')
+                            ->where('events_users.events_users_status', '=', 1)
+                            ->Where('events_users.events_users_user_id', '=', $user_id)
+                            ->where('deleted_at', NULL)
+                    ]);
+                }
+                $data = $data->get();
+                if ($data->count() < 1) {
+                    $data['ERROR'] = ' Данные не получены';
+                }
             } else {
                 $data['ERROR'] = 'Параметр в неверном формате';
             }
-    } else {
-        $data['ERROR'] = 'Не передан параметр';
-    }
+        } else {
+            $data['ERROR'] = 'Не передан параметр';
+        }
         return json_encode($data);
     }
+
     public function getSprActionTypesListAdm(Request $request)
     {
         $currentPage = $request->get('currentPage');
         $perPage = $request->get('perPage');
         $data = DB::table('spr_action_types')
-            ->select('spr_action_types_name','spr_action_types_color','spr_action_types_icon',  'spr_action_types_id','spr_action_types_status','spt_spr_status_name as spr_action_types_status_txt')
+            ->select('spr_action_types_name', 'spr_action_types_color', 'spr_action_types_icon', 'spr_action_types_id', 'spr_action_types_status', 'spt_spr_status_name as spr_action_types_status_txt')
             ->leftJoin('spt_spr_status', 'spr_action_types.spr_action_types_status', '=', 'spt_spr_status.spt_spr_status_id')
-            ->orderby('spr_action_types_id')->paginate($perPage,['*'],null,$currentPage);
-                       //->get();
+            ->orderby('spr_action_types_id')->paginate($perPage, ['*'], null, $currentPage);
+        //->get();
         return json_encode($data);
     }
+
     public function getSprActionTypesList(Request $request)
-    {     $data = DB::table('spr_action_types')
-            ->select('spr_action_types_id as id','spr_action_types_name as name','spr_action_types_color as color','spr_action_types_icon as icon')
-            ->where('spr_action_types_status','1')
+    {
+        $data = DB::table('spr_action_types')
+            ->select('spr_action_types_id as id', 'spr_action_types_name as name', 'spr_action_types_color as color', 'spr_action_types_icon as icon')
+            ->where('spr_action_types_status', '1')
             ->get();
         return json_encode($data);
     }
+
     public function getSprAgesListAdm(Request $request)
     {
         $currentPage = $request->get('currentPage');
         $perPage = $request->get('perPage');
         $data = DB::table('spr_ages')
-            ->select('spr_ages_name', 'spr_ages_id','spr_ages_status','spr_ages_icon','spt_spr_status_name as spr_ages_status_txt')
+            ->select('spr_ages_name', 'spr_ages_id', 'spr_ages_status', 'spr_ages_icon', 'spt_spr_status_name as spr_ages_status_txt')
             ->leftJoin('spt_spr_status', 'spr_ages.spr_ages_status', '=', 'spt_spr_status.spt_spr_status_id')
-            ->orderby('spr_ages_id')->paginate($perPage,['*'],null,$currentPage);
+            ->orderby('spr_ages_id')->paginate($perPage, ['*'], null, $currentPage);
 
         return json_encode($data);
     }
+
     public function getSprEventStatusListAdm(Request $request)
     {
         $currentPage = $request->get('currentPage');
         $perPage = $request->get('perPage');
         $data = DB::table('spr_event_status')
-            ->select('spr_event_status_name', 'spr_event_status_id','spr_event_status_status','spt_spr_status_name as spr_event_status_txt')
+            ->select('spr_event_status_name', 'spr_event_status_id', 'spr_event_status_status', 'spt_spr_status_name as spr_event_status_txt')
             ->leftJoin('spt_spr_status', 'spr_event_status.spr_event_status_status', '=', 'spt_spr_status.spt_spr_status_id')
-            ->orderby('spr_event_status_id')->paginate($perPage,['*'],null,$currentPage);
+            ->orderby('spr_event_status_id')->paginate($perPage, ['*'], null, $currentPage);
 
         return json_encode($data);
     }
+
     public function getSprAgesList(Request $request)
-    {     $data = DB::table('spr_ages')
-        ->select('spr_ages_id as id','spr_ages_name as name')
-        ->where('spr_ages_status','1')
-        ->get();
+    {
+        $data = DB::table('spr_ages')
+            ->select('spr_ages_id as id', 'spr_ages_name as name')
+            ->where('spr_ages_status', '1')
+            ->get();
         return json_encode($data);
     }
-    
+
     public function getSprActionFormatsListAdm(Request $request)
     {
         $currentPage = $request->get('currentPage');
         $perPage = $request->get('perPage');
         $data = DB::table('spr_action_formats')
-            ->select('spr_action_formats_name', 'spr_action_formats_id','spr_action_formats_status','spt_spr_status_name as spr_action_formats_status_txt')
+            ->select('spr_action_formats_name', 'spr_action_formats_id', 'spr_action_formats_status', 'spt_spr_status_name as spr_action_formats_status_txt')
             ->leftJoin('spt_spr_status', 'spr_action_formats.spr_action_formats_status', '=', 'spt_spr_status.spt_spr_status_id')
-            ->orderby('spr_action_formats_id')->paginate($perPage,['*'],null,$currentPage);
+            ->orderby('spr_action_formats_id')->paginate($perPage, ['*'], null, $currentPage);
         //->get();
         return json_encode($data);
     }
+
     public function getSprActionFormatsList(Request $request)
     {
         $data = DB::table('spr_action_formats')
-            ->select( 'spr_action_formats_id as id','spr_action_formats_name as name')
+            ->select('spr_action_formats_id as id', 'spr_action_formats_name as name')
             //->select('spr_action_formats_name', 'spr_action_formats_id')
-            ->where('spr_action_formats_status','1')
+            ->where('spr_action_formats_status', '1')
             ->orderby('spr_action_formats_id')
             ->get();
         return json_encode($data);
     }
+
     //
-   public function myCmpS($a, $b)
+    public function myCmpS($a, $b)
     {
         if ($a['n6'] == $b['n6']) return 0;
         return $a['n6'] > $b['n6'] ? 1 : -1;
     }
 
-  public function myCmpD($a, $b)
+    public function myCmpD($a, $b)
     {
         if ($a['n6'] == $b['n6']) return 0;
         return $a['n6'] < $b['n6'] ? 1 : -1;
     }
+
     public function Median($Array)
     {
         return ServiceController::Quartile_50($Array);
@@ -606,7 +627,7 @@ if ($nm==0)   {
         //$base = round($pos, 2)
         $rest = $pos - $base;
 
-        if (count($Array)<1) {
+        if (count($Array) < 1) {
             return 0;// пустой массив
         }
 
@@ -643,25 +664,76 @@ if ($nm==0)   {
     {
         $data = DB::table('events')
             ->select(DB::raw("to_char(events_start_date::date, 'DD.MM.YYYY') as date"), DB::raw('count(*) as count'))
-            ->where('events_status','2')
+            ->where('events_status', '2')
             ->groupBy('events_start_date')
             ->get();
         return json_encode($data);
     }
+
     public function getMailLog(Request $request)
     {
         $currentPage = $request->get('currentPage');
         $perPage = $request->get('perPage');
         $q = $request->get('q');
 
-        $data = mail_log::orderby('id','desc');
-        if (!is_null($q)) $data =  $data->where(function ($query) use ($q) {
+        $data = mail_log::orderby('id', 'desc');
+        if (!is_null($q)) $data = $data->where(function ($query) use ($q) {
             $query->where('user_email', 'ILIKE', "%{$q}%")
                 ->orWhere('user_name', 'ILIKE', "%{$q}%")
                 ->orWhere('theme', 'ILIKE', "%{$q}%");
         });
         $data = $data->paginate($perPage, ['*'], null, $currentPage);
 
+        return json_encode($data);
+    }
+    public function tomail(Request $request)
+    {
+return array(
+"driver" => "smtp",
+"host" => "app.debugmail.io",
+"port" => "25",
+"from" => array(
+"address" => "john.doe@example.org",
+"name" => "John Doe"
+),
+"encryption" => "tls",
+"username" => "df23fb0c-71a0-4356-be9e-79dd2ab05e6c",
+"password" => "828305a0-072d-4a40-822a-5902c09c13db",
+"sendmail" => "/usr/sbin/sendmail -bs",
+"pretend" => false
+);
+}
+    public function MailFromMain(Request $request)
+    {
+        if ($request->start ==5) {
+            $main_email = 'hello@example.com';//! указать
+            $data_mail['email'] = $request->email;
+            $data_mail['name'] = $request->name;
+            $data_mail['phone'] = $request->phone;
+            $data_mail['text'] = $request->text;
+            $data_mail['accept'] = $request->accept;
+            $send_rez = "TEST";
+
+            if (Mail::to($main_email)->send(new FromMainMail($data_mail))) {
+                $send_rez = "TRUE";
+            } else {
+                $send_rez = "FALSE";
+            }
+
+
+            $LOG_MAIL = new mail_log;
+            //$LOG_MAIL->id_user_initiator = $userId;
+          // $LOG_MAIL->id_user = $datau['spt_user_id'];
+            $LOG_MAIL->user_name = $request->name;
+            $LOG_MAIL->user_email = $request->email;
+            $LOG_MAIL->spt_mail_theme = 'Сообщение с главной страницы сайта' . config('app.name');
+            $LOG_MAIL->rez = $send_rez;
+            // $SPT_MAIL->spt_rep_list_comment = "Сформировано " . date('Y-m-d H:i:s');
+            $LOG_MAIL->save();
+            $data['REZULT'] = 'Результат: '.$send_rez ;
+        }else{
+            $data['ERROR'] = 'Не передан параметр';
+        }
         return json_encode($data);
     }
 }

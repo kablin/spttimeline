@@ -128,7 +128,7 @@ Route::get('/apps/event/eventsregList', [EventsController::class, 'getEventsRegL
 Route::get('/apps/event/eventspartList', [EventsController::class, 'getEventsPartList']);
 Route::get('/apps/event/getcarousel', [EventsController::class, 'getEventsCarousel_ext']);
 
-
+Route::post('/apps/mail/sendmain', [ServiceController::class, 'MailFromMain']);
 
 /*
  * c авторизацией
