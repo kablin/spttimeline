@@ -46,7 +46,7 @@ class FromMainMail extends Mailable
     public function content()
     {
         return new Content(
-            markdown: 'emails.mainmail',//waterlist',
+            markdown: 'mail.tpls.mainmail',//waterlist',
             with: [
                 'name' => $this->data,
             ],

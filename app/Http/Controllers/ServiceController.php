@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-
 use App\Models\events_users;
 use App\Models\mail_log;
 use Illuminate\Http\Request;
@@ -15,6 +14,8 @@ use App\Models\files;
 use Hamcrest\Arrays\IsArray;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use App\Mail\FromMainMail;
+use Illuminate\Support\Facades\Mail;
 
 use SoapClient;
 
