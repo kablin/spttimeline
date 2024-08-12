@@ -8,7 +8,7 @@ use App\Models\User;
 use App\Models\spt_login;
 use Validator;
 use Illuminate\Support\Facades\Mail;
-use App\Notifications\NewUserNotification;
+
 use Illuminate\Auth\Events\Registered;
 
 use Illuminate\Contracts\Events\Dispatcher;
@@ -62,7 +62,7 @@ class AuthController extends Controller
 
 
         if ($user->save()) {
-            //     $user->notify(new NewUserNotification());
+            
 
             $this->dispatcher->dispatch(new Registered($user));
 

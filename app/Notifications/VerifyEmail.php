@@ -56,7 +56,7 @@ class VerifyEmail extends Notification
         }
 
 		return (new MailMessage)
-		->subject('Вы зарегистрировались на сайте '.config('app.name'))
+		->subject('Вы зарегистрировались на сайте Контекст клуб')
 		->markdown('mail.tpls.register', [
 			'verify' =>$this->verificationUrl($notifiable)
 			]);

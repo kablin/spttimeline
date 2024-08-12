@@ -7,11 +7,9 @@ use App\Models\spt_access;
 use App\Models\User;
 
 use App\Models\spt_login;
-use App\Notifications\GrandAccessNotification;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
-use App\Notifications\NewUserNotification;
 
 
 class AccessController extends Controller

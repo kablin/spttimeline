@@ -45,13 +45,21 @@ class ResetPasswordNotification extends Notification
     public function toMail($notifiable)
     {
         $url =   $this->resetUrl($notifiable);
+
+        return (new MailMessage)
+		->subject('Запрос сброса пароля')
+		->markdown('mail.tpls.forgot', [
+			'verify' =>$url,
+            'count' => config('auth.passwords.'.config('auth.defaults.passwords').'.expire')
+			]);
+/*
         return (new MailMessage)
             ->subject('Запрос сброса пароля')
             ->line('Вы получили это письмо потому мы получили запрос на сброс пароля для вашего аккаунта')
             ->action('Сбросить пароль', $url)
             ->line(Lang::get('Время действия ссылки :count минут.', ['count' => config('auth.passwords.'.config('auth.defaults.passwords').'.expire')]))
             ->line('Если вы не запрашивали сброс пароля просто не реагируйте на это письмо')
-        ->salutation("С уважением, \n Служба поддержки пользователей");
+        ->salutation("С уважением, \n Служба поддержки пользователей");*/
 
     }
     /**

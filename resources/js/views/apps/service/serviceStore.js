@@ -172,6 +172,11 @@ export const useServiceStore = defineStore('serviceStore', {
       return x
     },
 
+    async sendMail(params) {
+      const x = await axios.post('/apps/mail/sendmain', params)
+      return x
+    },
+
     
     
     
