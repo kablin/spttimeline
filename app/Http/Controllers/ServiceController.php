@@ -725,9 +725,10 @@ return array(
             $LOG_MAIL = new mail_log;
             //$LOG_MAIL->id_user_initiator = $userId;
           // $LOG_MAIL->id_user = $datau['spt_user_id'];
+            $LOG_MAIL->IP_adr =   $request->ip();
             $LOG_MAIL->user_name = $request->name;
             $LOG_MAIL->user_email = $request->email;
-            $LOG_MAIL->spt_mail_theme = 'Сообщение с главной страницы сайта' . config('app.name');
+            $LOG_MAIL->theme = 'Сообщение с главной страницы сайта' . config('app.name');
             $LOG_MAIL->rez = $send_rez;
             // $SPT_MAIL->spt_rep_list_comment = "Сформировано " . date('Y-m-d H:i:s');
             $LOG_MAIL->save();
