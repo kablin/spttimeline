@@ -126,7 +126,8 @@ class EventsController extends Controller
                 ->leftJoin('spr_ages', 'events.events_age', '=', 'spr_ages.spr_ages_id')
                 ->leftJoin('spr_action_formats', 'events.events_format', '=', 'spr_action_formats.spr_action_formats_id')
                 ->leftJoin('events_users', 'events.events_id', '=', 'events_users.events_users_event_id')
-                ->where('events_status', 2);
+                ->where('events_status', 2)
+            ->where('events_users_status', 1);
             if ($eventformat) $data = $data->where('events_format', $eventformat);
             if ($eventtype) $data = $data->where('events_type', $eventtype);
             if ($datebegin) $data = $data->where('events_start_date', $datebegin);
