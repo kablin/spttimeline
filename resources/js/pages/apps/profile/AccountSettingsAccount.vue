@@ -176,6 +176,7 @@ const send = () => {
                   v-model="data.email"
                   label="E-mail"
                   type="email"
+                  readonly
                 />
               </VCol>
 
