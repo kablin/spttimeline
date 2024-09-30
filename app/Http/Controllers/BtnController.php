@@ -145,7 +145,7 @@ class BtnController extends Controller
                 $buttons[0]['form_definition'] = "[
 {title: 'Тип мероприятия', field: 'spr_action_types_name',type: 'text',limit: 255,order: 1}, 
 {title: 'Цвет', field: 'spr_action_types_color',type: 'text',limit: 100,order: 2}, 
-{title: 'Иконка', field: 'spr_action_types_icon',type: 'text',limit: 100,order: 3}, 
+
 {title: 'Статус', field: 'spr_action_types_status', type: 'select', url:'/apps/spr_status/list',limit: 0,order: 4},
 ]";
 
@@ -614,7 +614,7 @@ class BtnController extends Controller
                 $col[1]['order'] = '2';
                 $col[1]['textclass'] = ' text-base';
 
-                $col[2]['name'] = 'Иконка';
+    
                 $col[2]['field'] = 'spr_action_types_icon';
                 $col[2]['order'] = '3';
                 $col[2]['textclass'] = ' text-base';
