@@ -146,7 +146,7 @@ class BtnController extends Controller
 {title: 'Тип мероприятия', field: 'spr_action_types_name',type: 'text',limit: 255,order: 1}, 
 {title: 'Цвет', field: 'spr_action_types_color',type: 'text',limit: 100,order: 2}, 
 
-{title: 'Статус', field: 'spr_action_types_status', type: 'select', url:'/apps/spr_status/list',limit: 0,order: 4},
+{title: 'Статус', field: 'spr_action_types_status', type: 'select', url:'/apps/spr_status/list',limit: 0,order: 3},
 ]";
 
                 $buttons[0]['method'] = 'post';
@@ -614,15 +614,11 @@ class BtnController extends Controller
                 $col[1]['order'] = '2';
                 $col[1]['textclass'] = ' text-base';
 
-    
-                $col[2]['field'] = 'spr_action_types_icon';
+
+                $col[2]['name'] = 'Статус';
+                $col[2]['field'] = 'spr_action_types_status_txt';
                 $col[2]['order'] = '3';
                 $col[2]['textclass'] = ' text-base';
-
-                $col[3]['name'] = 'Статус';
-                $col[3]['field'] = 'spr_action_types_status_txt';
-                $col[3]['order'] = '4';
-                $col[3]['textclass'] = ' text-base';
 
             }
             if ($request->page_name == 'Spr_action_formats_list') {
