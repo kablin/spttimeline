@@ -4972,6 +4972,11 @@ rust-result@^1.0.0:
   dependencies:
     individual "^2.0.0"
 
+rutube-player@^1.0.5:
+  version "1.0.5"
+  resolved "https://registry.yarnpkg.com/rutube-player/-/rutube-player-1.0.5.tgz#1a8b2ce9cb79a846587102cc647cf4e8bb53e44a"
+  integrity sha512-0ZXYbG9BBaiDNqyJTIL9C4AJ6ItRj9Kf0Y01ih87X1QV46rJh/4CEQMMoDlkwgVppsV3l8gFNR8RznKyL/gxwg==
+
 safe-json-parse@4.0.0:
   version "4.0.0"
   resolved "https://registry.yarnpkg.com/safe-json-parse/-/safe-json-parse-4.0.0.tgz#7c0f578cfccd12d33a71c0e05413e2eca171eaac"

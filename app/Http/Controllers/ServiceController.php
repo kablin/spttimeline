@@ -558,7 +558,7 @@ class ServiceController extends Controller
     {
         $data = DB::table('spr_ages')
             ->select('spr_ages_id as id', 'spr_ages_name as name')
-            ->where('spr_ages_status', '1')
+            ->where('spr_ages_status', '1')->orderBy('id')
             ->get();
         return json_encode($data);
     }

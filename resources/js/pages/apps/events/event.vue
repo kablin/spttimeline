@@ -7,7 +7,8 @@ import { useConstStore } from "@/views/apps/useConstStore"
 import ModalLogin from "@/layouts/components/ModalLogin.vue";
 import clip from "text-clipper";
 import { isUserLoggedIn } from '@/router/utils'
-import YouTubePlayer from 'youtube-player';
+//import YouTubePlayer from 'youtube-player';
+import Rutube from 'rutube-player';
 import JSShare from "js-share";
 
 import { AbilityBuilder } from '@casl/ability'
@@ -73,7 +74,7 @@ const nullShow = ref(false);
 const draftShow = ref(false);
 const publicShow = ref(false);
 
-
+const player_load = ref(false);
 //watchEffect(getBreadcrumbs)
 
 
@@ -83,6 +84,7 @@ const fullImg = (url) => {
 }
 
 let player;
+const rt = new Rutube();
 
 
 const getData = () => {
@@ -187,10 +189,16 @@ onUpdated(() => {
       return JSShare.go(this);
     });
   }
-  if (data.value.events_video_www) {
-    player = YouTubePlayer('video-player', { width: 600 });
+  if (data.value.events_video_www && !player_load.value)  {
+    player_load.value = true
+    rt.Player('player', {
+      width: 600,
+     // height: 315,
+      videoId: data.value.events_video_www,
+    });
 
-    player.loadVideoById(data.value.events_video_www);
+    //player = YouTubePlayer('video-player', { width: 600 });
+    //player.loadVideoById(data.value.events_video_www);
   }
 })
 
@@ -707,7 +715,8 @@ const openconfirm = () => {
           <VCol cols="12" md="9" class="photo-col">
             <div v-for="participant in participants.list" class="d-flex mt-4">
 
-              <VAvatar size="68" color="primary" variant="tonal"  :image="participant?.photo ? '/storage/' + participant?.photo : ''" icon="tabler-user">
+              <VAvatar size="68" color="primary" variant="tonal"
+                :image="participant?.photo ? '/storage/' + participant?.photo : ''" icon="tabler-user">
 
               </VAvatar>
 
@@ -743,7 +752,8 @@ const openconfirm = () => {
           </VCol>
           <VCol cols="12" md="9" class="photo-col">
             <div class="d-flex">
-              <div id="video-player"></div>
+              <!--div id="video-player"></div-->
+              <div id="player"></div>
             </div>
           </VCol>
         </VRow>

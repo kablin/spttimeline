@@ -508,12 +508,12 @@ const update = () => {
           </VRow>
 
 
-          <VRow class="">
+          <!--VRow class="">
             <VCol cols="12" class="d-flex gap-4">
               <VSelect multiple label="Партнеры" class="" :items="guidesList['partners']" item-value="id"
                 item-title="name" v-model="form.partners" />
             </VCol>
-          </VRow>
+          </VRow-->
 
           <VRow class="">
             <VCol cols="6" class="">
