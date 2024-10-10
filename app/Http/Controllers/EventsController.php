@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 use Illuminate\Support\Collection;
 //use Illuminate\Support\Number;
+use Illuminate\Support\Carbon;
 use App\Models\events;
 use App\Models\events_users;
 use App\Models\participants;
@@ -262,6 +263,51 @@ class EventsController extends Controller
         $eventformat =$request->eventformat;
         $eventtype =$request->eventtype;
         $datebegin =$request->datebegin;
+
+        $data_pre = events:: //select("spr_ages.*", "spr_action_formats.*" ,"spr_action_types.*","events.*","spr_event_status.*")//DB::table('events')
+        leftJoin('spr_event_status', 'events.events_status', '=', 'spr_event_status.spr_event_status_id')
+            ->leftJoin('spr_ages', 'events.events_age', '=', 'spr_ages.spr_ages_id')
+            ->leftJoin('spr_action_types', 'events.events_type', '=', 'spr_action_types.spr_action_types_id')
+            ->leftJoin('spr_action_formats', 'events.events_format', '=', 'spr_action_formats.spr_action_formats_id');
+        if ($eventformat)   $data_pre = $data_pre->where('events_format', $eventformat);
+        if ($eventtype)   $data_pre = $data_pre->where('events_type', $eventtype);
+        if ($datebegin)   $data_pre = $data_pre->where('events_start_date', $datebegin);
+        if (!is_null($q)) $data_pre =  $data_pre->where(function ($query) use ($q) {
+            $query->where('events_name', 'ILIKE', "%{$q}%")
+                ->orWhere('events_desc', 'ILIKE', "%{$q}%")
+                ->orWhere('events_anons_short', 'ILIKE', "%{$q}%");
+        });
+        $data_pre = $data_pre ->where('events_status', '=', 2)->get();
+        $data_pre_count = $data_pre->count();
+        if ($data_pre_count<1){
+            $date_before = events::select("events.events_id")
+                ->leftJoin('spr_event_status', 'events.events_status', '=', 'spr_event_status.spr_event_status_id')
+                    ->leftJoin('spr_ages', 'events.events_age', '=', 'spr_ages.spr_ages_id')
+                    ->leftJoin('spr_action_types', 'events.events_type', '=', 'spr_action_types.spr_action_types_id')
+                    ->leftJoin('spr_action_formats', 'events.events_format', '=', 'spr_action_formats.spr_action_formats_id');
+            if ($eventformat)   $date_before = $date_before->where('events_format', $eventformat);
+            if ($eventtype)   $date_before = $date_before->where('events_type', $eventtype);
+            if ($datebegin)   $date_before = $date_before->where('events_dt_start','<', (new Carbon($datebegin))->format('%Y%m%d'));//STR_TO_DATE($datebegin,'%Y%m%d'));
+            if (!is_null($q)) $date_before =  $date_before->where(function ($query) use ($q) {
+                $query->where('events_name', 'ILIKE', "%{$q}%")
+                    ->orWhere('events_desc', 'ILIKE', "%{$q}%")
+                    ->orWhere('events_anons_short', 'ILIKE', "%{$q}%");
+            });
+            $date_before = $date_before ->where('events_status', '=', 2)->orderby('events_dt_start','desc') ->take(2)->get();
+            $date_before_a = json_decode(json_encode($date_before));
+            $date_before_count =  $date_before->count();
+            if ($date_before_count>0){
+                $idc = 0; $idr = '';
+                foreach( $date_before  as $before) {
+                    $idc =$idc +1;
+                    $id = $before->events_id;
+                    if($date_before_count==2 and $idc == 1){$id=$id.","; }
+                    $idr=$idr.$id;
+                }
+
+
+            }
+        }
         $data = events:: select("spr_ages.*", "spr_action_formats.*" ,"spr_action_types.*","events.*","spr_event_status.*")//DB::table('events')
         ->leftJoin('spr_event_status', 'events.events_status', '=', 'spr_event_status.spr_event_status_id')
             ->leftJoin('spr_ages', 'events.events_age', '=', 'spr_ages.spr_ages_id')
@@ -269,7 +315,19 @@ class EventsController extends Controller
             ->leftJoin('spr_action_formats', 'events.events_format', '=', 'spr_action_formats.spr_action_formats_id');
         if ($eventformat)   $data = $data->where('events_format', $eventformat);
         if ($eventtype)   $data = $data->where('events_type', $eventtype);
-        if ($datebegin)   $data = $data->where('events_start_date', $datebegin);
+        if ($data_pre_count>0){
+            if ($datebegin)   $data = $data->where('events_dt_start','>=', (new Carbon($datebegin))->format('%Y%m%d'));
+        } else {
+            if ($date_before_count>0){
+                $dArray = explode(",", $idr);
+             //  if ($datebegin) $data = $data->where('events_start_date','>=', $datebegin);
+                if ($datebegin) $data =  $data->where(function ($query) use (  $dArray , $datebegin) {
+                    $query->whereIn('events_id',$dArray)
+                        ->orWhere('events_dt_start','>=', (new Carbon($datebegin))->format('%Y%m%d'));
+                });
+               }
+        }
+        // if ($datebegin)   $data = $data->where('events_start_date', $datebegin);
         if (!is_null($q)) $data =  $data->where(function ($query) use ($q) {
             $query->where('events_name', 'ILIKE', "%{$q}%")
                 ->orWhere('events_desc', 'ILIKE', "%{$q}%")
