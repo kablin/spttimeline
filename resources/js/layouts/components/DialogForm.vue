@@ -2,6 +2,7 @@
 import axios from '@axios'
 
 const formActive = ref(false)
+const isshown = ref(false)
 
 const props = defineProps({
   formActive: {
@@ -18,9 +19,22 @@ const props = defineProps({
 
 const emit = defineEmits(["closeform"]);
 
+
+
 watchEffect(() => {
-  //alert (props.formActive)
-  formActive.value = props.formActive
+  props.formActive
+  if (isshown.value == false && props.formActive==true  && formActive.value == false)
+  {
+    isshown.value = true
+    formActive.value = props.formActive
+  }
+  else
+  {
+    isshown.value = false
+    emit('closeform', false)
+  }
+  
+ 
 })
 
 
