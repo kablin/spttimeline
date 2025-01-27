@@ -26,7 +26,8 @@ import { isUserLoggedIn } from '@/router/utils'
           <VImg max-width="22" min-width="22" min-height="22" src="/images/icons/vkw.svg" class=" " />
         </a>
       </div>
-      <p class="color-white fs-15  mt-5">© 2023-{{ new Date().getFullYear() }} Bright People<br>Агентство "Яркие люди"</p>
+      <p class="color-white fs-15  mt-5">© 2023-{{ new Date().getFullYear() }} Bright People<br>Агентство "Яркие люди"
+      </p>
 
     </div>
 
@@ -42,6 +43,17 @@ import { isUserLoggedIn } from '@/router/utils'
         +7 (495) 648-63-58<br> <a class="color-white" href="mailto:tickets@br-people.ru">tickets@br-people.ru</a></p>
 
     </div>
+
+
+
+    <div class="ps-15 d-flex my-auto align-items-center">
+      <div>
+        <a class="color-white fs-15  " href="https://headquaters.space">HEADQUATERS </a>
+      </div>
+    </div>
+
+
+
   </div>
 
 
@@ -73,7 +85,11 @@ import { isUserLoggedIn } from '@/router/utils'
         <VImg min-width="150" max-width="190" min-height="90" src="/images/logowhite.svg"
           class="auth-illustration mb-2" />
       </RouterLink>
-      <p class="color-white fs-15  mt-5">© 2023-{{ new Date().getFullYear() }} Bright People<br>Агентство "Яркие люди"</p>
+      <p class="color-white fs-15  mt-5">© 2023-{{ new Date().getFullYear() }} Bright People<br>Агентство "Яркие люди"
+      </p>
+      <div>
+        <a class="color-white fs-15  " href="https://headquaters.space">HEADQUATERS </a>
+      </div>
 
     </div>
 
