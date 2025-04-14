@@ -40,11 +40,12 @@ function register() {
 
   if (props.event.events_tickets_www) {
     window.open(props.event.events_tickets_www,'_self').focus()
+    return
   }
 
 
 
-  if (!isUserLoggedIn()) emit('openlogin', props.event.events_id, props.event.events_tickets_www)
+  if (!isUserLoggedIn()  && !props.event.events_tickets_www ) emit('openlogin', props.event.events_id, props.event.events_tickets_www)
 
   else {
     serviceStore.userConfirmd({}).then(response => {
