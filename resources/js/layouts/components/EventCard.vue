@@ -39,7 +39,7 @@ function preview() {
 function register() {
 
   if (props.event.events_tickets_www) {
-    window.open(redirect_event.value,'_self').focus()
+    window.open(props.event.events_tickets_www,'_self').focus()
   }
 
 
