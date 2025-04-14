@@ -37,6 +37,13 @@ function preview() {
 }
 
 function register() {
+
+  if (props.event.events_tickets_www) {
+    window.open(redirect_event.value,'_self').focus()
+  }
+
+
+
   if (!isUserLoggedIn()) emit('openlogin', props.event.events_id, props.event.events_tickets_www)
 
   else {
