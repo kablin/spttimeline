@@ -189,11 +189,11 @@ onUpdated(() => {
       return JSShare.go(this);
     });
   }
-  if (data.value.events_video_www && !player_load.value)  {
+  if (data.value.events_video_www && !player_load.value) {
     player_load.value = true
     rt.Player('player', {
       width: 600,
-     // height: 315,
+      // height: 315,
       videoId: data.value.events_video_www,
     });
 
@@ -214,7 +214,7 @@ const openlogin = (id, redirect) => {
 
 const buy_ticket = () => {
   if (data.value.events_tickets_www)
-    window.open(data.value.events_tickets_www, '_blank').focus()
+    window.open(data.value.events_tickets_www,'_self').focus()
   else router.push({ name: 'registerevent', params: { event: data.value.events_id } })
 
 }
@@ -222,6 +222,11 @@ const buy_ticket = () => {
 
 
 const register = (refresh = false) => {
+
+  if (redirect_event.value) {
+    window.open(redirect_event.value,'_self').focus()
+  }
+
   if (!isUserLoggedIn()) {
     loginShow.value = true
   }
@@ -235,7 +240,7 @@ const register = (refresh = false) => {
             dialogTitle.value = ''
             dialogActive.value = true;
             dialogText.value = "Вы успешно зарегестрировались"
-            window.open(redirect_event.value, '_blank').focus()
+            window.open(redirect_event.value).focus()
             if (refresh) router.go(router.currentRoute)
           }).catch(error => {
             console.error(error)
@@ -393,12 +398,14 @@ const openconfirm = () => {
               <p class="fs-64 fw-700 text-left">{{ data.events_name }}</p>
               <div class="mt-12 d-flex gap-5">
                 <VImg max-width="22" max-height="22" :src="'/images/icons/' + data.spr_action_formats_icon" class="  ">
-                  <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent" class="tooltip-menu">
+                  <VTooltip open-on-click :open-on-hover="true" location="bottom" activator="parent"
+                    class="tooltip-menu">
                     {{ data.spr_action_formats_name }}
                   </VTooltip>
                 </VImg>
                 <VImg max-width="22" max-height="22" :src="'/images/icons/' + data.spr_ages_icon" class=" invert ">
-                  <VTooltip class="tooltip-menu" open-on-click :open-on-hover="true" location="bottom" activator="parent">
+                  <VTooltip class="tooltip-menu" open-on-click :open-on-hover="true" location="bottom"
+                    activator="parent">
                     рекомендованный возраст
                   </VTooltip>
                 </VImg>
@@ -581,7 +588,8 @@ const openconfirm = () => {
           <VImg max-width="24" src="/images/icons/circle-plus.svg" class=" " />
         </div-->
 
-          <v-btn color="#602699" block variant="flat" class=" mx-0 mt-5 w-50 fw-900 fs-18 panton-bold py-8 ">
+          <v-btn color="#602699" @click="registermain" block variant="flat"
+            class=" mx-0 mt-5 w-50 fw-900 fs-18 panton-bold py-8 ">
             Зарегистрироваться
           </v-btn>
           <template v-if="$can('manage', 'all')">
@@ -660,7 +668,8 @@ const openconfirm = () => {
                 <VCol cols="6" class="d-flex">
                   <div class="square_inner">
                     <div v-if="background2" :style="{ backgroundImage: 'url(' + background2 + ')  ' }"
-                      @click="fullImg(background2)" class="square square__small square__top courusel-img grayscale"></div>
+                      @click="fullImg(background2)" class="square square__small square__top courusel-img grayscale">
+                    </div>
 
                     <div v-if="background3" :style="{ backgroundImage: 'url(' + background3 + ')  ' }"
                       @click="fullImg(background3)" class="square square__small  courusel-img grayscale"></div>
@@ -670,7 +679,8 @@ const openconfirm = () => {
 
                   <div class="square_inner">
                     <div v-if="background4" :style="{ backgroundImage: 'url(' + background4 + ')  ' }"
-                      @click="fullImg(background4)" class="square square__small square__top courusel-img grayscale"></div>
+                      @click="fullImg(background4)" class="square square__small square__top courusel-img grayscale">
+                    </div>
 
                     <div v-if="background5" :style="{ backgroundImage: 'url(' + background5 + ')  ' }"
                       @click="fullImg(background5)" class="square square__small courusel-img grayscale"></div>
